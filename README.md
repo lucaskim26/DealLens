@@ -1,4 +1,4 @@
-# DealLens -- SEC Data Pipeline for MELI (Milestones 01-03)
+# DealLens -- SEC Data Pipeline for MELI (Milestones 01-04)
 
 A small, dependency-free prototype that pulls MercadoLibre's (MELI, CIK
 1099590) financial statement data from SEC EDGAR's XBRL company-facts API
@@ -30,19 +30,23 @@ src/
   normalize.py         period classification, provenance/restatement handling, extraction
   calculations.py      margins, YoY growth, FCF -- derived from NormalizedFacts only
   context.py            rule-based Insight generation -- derived from CalculatedMetrics only
-  models.py             NormalizedFact, CalculatedMetric, Insight -- the shapes downstream code consumes
+  take.py                deterministic Bull/Bear/Verdict synthesis -- derived from Insights only
+  models.py             NormalizedFact, CalculatedMetric, Insight, DealLensTake -- the shapes downstream code consumes
 run_meli_ingestion.py     entry point: fetch -> normalize -> save -> report
 run_meli_calculations.py  entry point: normalize (cached) -> calculate -> save -> report
 run_meli_context.py       entry point: normalize+calculate (cached) -> generate insights -> save -> report
+run_meli_take.py           entry point: full pipeline (cached) -> synthesize take -> save -> report
 tests/
   test_normalize.py     provenance/restatement rule coverage
   test_calculations.py  period-matching and calculation-guard coverage
   test_context.py        trend-classifier edge cases and rule coverage
+  test_take.py            weighted-average scoring and threshold-boundary coverage
 data/
   raw/               unmodified SEC companyfacts JSON (source of truth)
   normalized/        MELI_normalized.json and .csv (Milestone 01 output)
   calculated/        MELI_calculated.json and .csv (Milestone 02 output)
   insights/          MELI_insights.json (Milestone 03 output)
+  take/              MELI_take.json (Milestone 04 output)
 ```
 
 Run tests with:
@@ -265,4 +269,57 @@ Run it:
 
 ```
 python3 run_meli_context.py
+```
+
+## Milestone 04: The DealLens Take (deterministic synthesis)
+
+`src/take.py` consumes `list[Insight]` (Milestone 03's output) and
+produces a `DealLensTake` per period_type: a Bull Case, a Bear Case,
+Neutral Notes, and an overall Verdict. No LLM -- a documented, auditable
+weighted average, kept in `data/take/`.
+
+Takes are produced **separately for FY and Q**, never pooled -- a
+quarter's near-term momentum shouldn't dilute, or be diluted by, the
+annual fundamentals story.
+
+**Scoring:**
+
+1. Each `Insight.topic` has a fixed weight -- `cash_flow_health: 1.5`,
+   `revenue_growth: 1.5`, `margin_trend: 1.0` -- per product guidance that
+   cash generation and top-line growth matter more than margin trend
+   alone. An unrecognized topic defaults to weight 1.0 rather than
+   crashing, and the weight actually used is always visible in `basis`.
+2. Each `Insight.signal` maps to a fixed score: `positive: +1.0`,
+   `warning: -0.5`, `negative: -1.0`, `neutral: 0.0` -- `warning` is a
+   softer negative than `negative` (shrinking-but-still-positive isn't as
+   bad as negative-and-worsening).
+3. `verdict_score` is a **weighted average**, not a weighted sum:
+   `sum(weight * score) / sum(weight)`, over only the topics that actually
+   produced an Insight for that period. This is what makes the score
+   robust to missing insights -- if only one topic is available, the score
+   reflects that signal at full strength rather than being diluted toward
+   zero by topics that never fired.
+4. `verdict_label` reads off two fixed thresholds: `>= 0.4` is "Strong
+   Fundamentals," `<= -0.4` is "Weak Fundamentals," otherwise "Mixed
+   Fundamentals." These require a fairly clean sweep of positive signals
+   to earn "Strong" -- verified against MELI's own data: FY2025 scores
+   `+0.25` (strong FCF offset by margin compression and inconclusive
+   growth -> Mixed), and the most recent quarter scores `+0.38` (one
+   clearly positive signal alone isn't enough to cross into Strong).
+
+**Conflicting signals are surfaced, not resolved into a narrative.** A
+"stellar growth, terrible margins" scenario naturally produces both a
+populated `bull_case` and `bear_case`, weighted proportionally in the
+score -- no synthesized prose explaining the tension, which would drift
+back toward the LLM-shaped territory this milestone deliberately avoids.
+Showing both sides side by side *is* the honest handling of conflict.
+
+`DealLensTake.neutral_notes` keeps "mixed"/"inconsistent" Insights
+visible rather than forcing them into bull or bear -- preserving
+Milestone 03's refusal to overclaim.
+
+Run it:
+
+```
+python3 run_meli_take.py
 ```

@@ -132,3 +132,36 @@ class Insight:
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+
+@dataclass(frozen=True)
+class TakeSignal:
+    """One Insight folded into a DealLensTake -- just enough to render a
+    bullet in the bull/bear/neutral lists, plus the weight it contributed
+    to the verdict score."""
+
+    topic: str
+    headline: str
+    signal: str  # "positive" | "negative" | "warning" | "neutral"
+    weight: float
+
+
+@dataclass(frozen=True)
+class DealLensTake:
+    """Deterministic synthesis of a period's Insights into a headline
+    verdict -- no LLM, just a documented, auditable weighted average (see
+    src/take.py). Produced separately for FY and Q; never pooled together.
+    """
+
+    period_type: str  # "FY" | "Q"
+    fiscal_year: int
+    end: str
+    bull_case: tuple[TakeSignal, ...]  # signal == "positive"
+    bear_case: tuple[TakeSignal, ...]  # signal in ("negative", "warning")
+    neutral_notes: tuple[TakeSignal, ...]  # signal == "neutral" -- kept visible, not dropped
+    verdict_score: float  # weighted average of signal scores, roughly -1.0 to +1.0
+    verdict_label: str  # "Strong Fundamentals" | "Mixed Fundamentals" | "Weak Fundamentals"
+    basis: str  # deterministic, human-readable trace of how verdict_score was computed
+
+    def to_dict(self) -> dict:
+        return asdict(self)
