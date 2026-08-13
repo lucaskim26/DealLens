@@ -1,0 +1,200 @@
+[
+  {
+    "topic": "revenue_growth",
+    "metric": "revenue_yoy_growth",
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-12-31",
+    "signal": "neutral",
+    "headline": "Revenue growth trend is mixed",
+    "detail": "YoY revenue growth over the trailing 3 FY periods: 40.1% -> 37.5% -> 39.1%",
+    "evidence": [
+      {
+        "metric": "revenue_yoy_growth",
+        "period_type": "FY",
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 0.40139146567718
+      },
+      {
+        "metric": "revenue_yoy_growth",
+        "period_type": "FY",
+        "fiscal_year": 2024,
+        "end": "2024-12-31",
+        "value": 0.37532269808697954
+      },
+      {
+        "metric": "revenue_yoy_growth",
+        "period_type": "FY",
+        "fiscal_year": 2025,
+        "end": "2025-12-31",
+        "value": 0.3906242479665014
+      }
+    ]
+  },
+  {
+    "topic": "margin_trend",
+    "metric": "gross_margin",
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-12-31",
+    "signal": "warning",
+    "headline": "Gross margin is compressing",
+    "detail": "Gross margin over the trailing 3 FY periods: 50.2% -> 46.1% -> 44.5%",
+    "evidence": [
+      {
+        "metric": "gross_margin",
+        "period_type": "FY",
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 0.5024160984973853
+      },
+      {
+        "metric": "gross_margin",
+        "period_type": "FY",
+        "fiscal_year": 2024,
+        "end": "2024-12-31",
+        "value": 0.46094238821774075
+      },
+      {
+        "metric": "gross_margin",
+        "period_type": "FY",
+        "fiscal_year": 2025,
+        "end": "2025-12-31",
+        "value": 0.44502128543245767
+      }
+    ]
+  },
+  {
+    "topic": "cash_flow_health",
+    "metric": "free_cash_flow",
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-12-31",
+    "signal": "positive",
+    "headline": "Free cash flow is positive and growing",
+    "detail": "Free cash flow over the trailing 3 FY periods: $4,631,000,000 -> $7,058,000,000 -> $10,773,000,000",
+    "evidence": [
+      {
+        "metric": "free_cash_flow",
+        "period_type": "FY",
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 4631000000
+      },
+      {
+        "metric": "free_cash_flow",
+        "period_type": "FY",
+        "fiscal_year": 2024,
+        "end": "2024-12-31",
+        "value": 7058000000
+      },
+      {
+        "metric": "free_cash_flow",
+        "period_type": "FY",
+        "fiscal_year": 2025,
+        "end": "2025-12-31",
+        "value": 10773000000
+      }
+    ]
+  },
+  {
+    "topic": "revenue_growth",
+    "metric": "revenue_yoy_growth",
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-06-30",
+    "signal": "positive",
+    "headline": "Revenue growth is accelerating",
+    "detail": "YoY revenue growth over the trailing 3 Q periods: 39.5% -> 49.0% -> 49.8%",
+    "evidence": [
+      {
+        "metric": "revenue_yoy_growth",
+        "period_type": "Q",
+        "fiscal_year": 2025,
+        "end": "2025-09-30",
+        "value": 0.39476656626506024
+      },
+      {
+        "metric": "revenue_yoy_growth",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-03-31",
+        "value": 0.4903117101937658
+      },
+      {
+        "metric": "revenue_yoy_growth",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-06-30",
+        "value": 0.4976435935198822
+      }
+    ]
+  },
+  {
+    "topic": "margin_trend",
+    "metric": "gross_margin",
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-06-30",
+    "signal": "neutral",
+    "headline": "Gross margin trend is mixed",
+    "detail": "Gross margin over the trailing 3 Q periods: 43.3% -> 43.7% -> 40.9%",
+    "evidence": [
+      {
+        "metric": "gross_margin",
+        "period_type": "Q",
+        "fiscal_year": 2025,
+        "end": "2025-09-30",
+        "value": 0.43312187879605885
+      },
+      {
+        "metric": "gross_margin",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-03-31",
+        "value": 0.43663086489542113
+      },
+      {
+        "metric": "gross_margin",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-06-30",
+        "value": 0.40898810109155276
+      }
+    ]
+  },
+  {
+    "topic": "cash_flow_health",
+    "metric": "free_cash_flow",
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-03-31",
+    "signal": "neutral",
+    "headline": "Free cash flow is positive but inconsistent",
+    "detail": "Free cash flow over the trailing 3 Q periods: $1,366,000,000 -> $759,000,000 -> $1,804,000,000",
+    "evidence": [
+      {
+        "metric": "free_cash_flow",
+        "period_type": "Q",
+        "fiscal_year": 2024,
+        "end": "2024-03-31",
+        "value": 1366000000
+      },
+      {
+        "metric": "free_cash_flow",
+        "period_type": "Q",
+        "fiscal_year": 2025,
+        "end": "2025-03-31",
+        "value": 759000000
+      },
+      {
+        "metric": "free_cash_flow",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-03-31",
+        "value": 1804000000
+      }
+    ]
+  }
+]

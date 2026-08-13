@@ -1,4 +1,4 @@
-# DealLens -- SEC Data Pipeline for MELI (Milestones 01-02)
+# DealLens -- SEC Data Pipeline for MELI (Milestones 01-03)
 
 A small, dependency-free prototype that pulls MercadoLibre's (MELI, CIK
 1099590) financial statement data from SEC EDGAR's XBRL company-facts API
@@ -29,16 +29,20 @@ src/
   concept_map.py      metric -> ordered list of candidate XBRL concepts (documented fallback rule)
   normalize.py         period classification, provenance/restatement handling, extraction
   calculations.py      margins, YoY growth, FCF -- derived from NormalizedFacts only
-  models.py            NormalizedFact and CalculatedMetric -- the shapes downstream code consumes
+  context.py            rule-based Insight generation -- derived from CalculatedMetrics only
+  models.py             NormalizedFact, CalculatedMetric, Insight -- the shapes downstream code consumes
 run_meli_ingestion.py     entry point: fetch -> normalize -> save -> report
 run_meli_calculations.py  entry point: normalize (cached) -> calculate -> save -> report
+run_meli_context.py       entry point: normalize+calculate (cached) -> generate insights -> save -> report
 tests/
   test_normalize.py     provenance/restatement rule coverage
   test_calculations.py  period-matching and calculation-guard coverage
+  test_context.py        trend-classifier edge cases and rule coverage
 data/
   raw/               unmodified SEC companyfacts JSON (source of truth)
   normalized/        MELI_normalized.json and .csv (Milestone 01 output)
   calculated/        MELI_calculated.json and .csv (Milestone 02 output)
+  insights/          MELI_insights.json (Milestone 03 output)
 ```
 
 Run tests with:
@@ -212,4 +216,53 @@ Run it:
 
 ```
 python3 run_meli_calculations.py
+```
+
+## Milestone 03: Context Engine (rule-based Insights)
+
+`src/context.py` consumes `dict[str, list[CalculatedMetric]]` (Milestone
+02's output) and produces `Insight` records -- short, structured, human-
+readable observations about trend direction. No LLM or external API is
+involved: it's deterministic rule-based logic, kept in `data/insights/`.
+
+Insights are generated only for the **most recent** FY and the most recent
+Q (one "where do things stand right now" story per period type), each
+using a **trailing 3-period window** of history as context. If fewer than
+3 comparable periods exist, that insight is silently not generated for
+that period type -- consistent with never guessing from partial data.
+
+**Design, in three layers** (kept separate so the rules never turn into
+nested-if spaghetti):
+
+1. **One shared math helper**, `_classify_direction`, takes a plain list of
+   numbers and returns `"increasing" | "decreasing" | "flat" | "mixed"`
+   (or `"insufficient_data"`). Reused by all three rules -- growth trend,
+   margin trend, and FCF's own value trajectory are all just "is this
+   sequence of numbers going up, down, or reversing." A genuine reversal
+   (an up move AND a down move within the window) is classified `"mixed"`
+   rather than forced into a binary call -- deliberately, so e.g. a
+   revenue growth rate of 40% -> 37% -> 39% reads as "mixed," not
+   misleadingly "decelerating" (only the most recent move) or
+   "accelerating" (only comparing the endpoints).
+2. **Copy lookup tables** map a classification (or, for FCF, a
+   `(is_healthy, direction)` pair) to `(signal, headline)` -- no
+   conditionals, just dict lookups.
+3. **A rule registry** (`RULES`), each entry a small function with a
+   uniform signature that pulls its trailing window, classifies, looks up
+   copy, and builds an `Insight`. Adding a 4th rule later means writing one
+   function and appending it to the tuple.
+
+**The three MVP rules:** Revenue Growth Trend (`revenue_yoy_growth`),
+Gross Margin Trend (`gross_margin`), and FCF Health (`free_cash_flow`,
+combining current-value sign with trailing direction via the lookup
+table above -- e.g. "positive but shrinking" vs. "negative but
+improving" are different signals, not collapsed into one).
+
+Every `Insight` carries an `evidence` tuple of the exact `CalculatedMetric`
+values examined -- same traceability principle as every layer before it.
+
+Run it:
+
+```
+python3 run_meli_context.py
 ```
