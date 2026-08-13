@@ -1,0 +1,5 @@
+# No hard runtime dependency -- the ingestion script uses only the Python
+# standard library. certifi is used opportunistically if installed, to work
+# around a common macOS python.org SSL certificate-verification issue; if
+# it's missing, the code falls back to the system default SSL context.
+certifi
