@@ -1,0 +1,75 @@
+import { DealLensDataProvider, useDealLensData } from "./data/DealLensDataContext";
+import { Header } from "./components/Header";
+import { PeriodToggle } from "./components/PeriodToggle";
+import { VerdictHero } from "./components/VerdictHero";
+import { VerdictBasis } from "./components/VerdictBasis";
+import { SignalColumns } from "./components/SignalColumns";
+import { NeutralNotes } from "./components/NeutralNotes";
+import { InsightDetails } from "./components/InsightDetails";
+import { MetricsExplorer } from "./components/MetricsExplorer";
+import { Footer } from "./components/Footer";
+
+function Dashboard() {
+  const { state, period } = useDealLensData();
+
+  if (state.status === "loading") {
+    return (
+      <div className="flex min-h-[60vh] items-center justify-center text-slate-400">
+        Loading DealLens data&hellip;
+      </div>
+    );
+  }
+
+  if (state.status === "error") {
+    return (
+      <div className="mx-auto max-w-5xl px-6 py-16 text-center">
+        <p className="font-medium text-rose-600">Couldn&rsquo;t load DealLens data</p>
+        <p className="mt-2 text-sm text-slate-500">{state.message}</p>
+        <p className="mt-4 text-xs text-slate-400">
+          Run <code className="rounded bg-slate-100 px-1 py-0.5 text-slate-500">python3 sync_data.py</code> from the
+          repository root, then reload.
+        </p>
+      </div>
+    );
+  }
+
+  const { takes, insights, calculated } = state.data;
+  const take = takes[period];
+  const periodInsights = insights.filter((i) => i.period_type === period);
+
+  if (!take) {
+    return (
+      <div className="mx-auto max-w-5xl px-6 py-16 text-center text-slate-400">
+        No data available for this period.
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <div className="mx-auto flex max-w-5xl justify-end px-6 pt-6">
+        <PeriodToggle />
+      </div>
+      <VerdictHero take={take} />
+      <SignalColumns bullCase={take.bull_case} bearCase={take.bear_case} />
+      <NeutralNotes signals={take.neutral_notes} />
+      <VerdictBasis basis={take.basis} />
+      <InsightDetails insights={periodInsights} />
+      <MetricsExplorer calculated={calculated} periodType={period} />
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <DealLensDataProvider>
+      <div className="min-h-screen bg-slate-50 text-slate-700 antialiased">
+        <Header />
+        <main className="pb-8">
+          <Dashboard />
+        </main>
+        <Footer />
+      </div>
+    </DealLensDataProvider>
+  );
+}

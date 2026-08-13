@@ -1,0 +1,65 @@
+{
+  "FY": {
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-12-31",
+    "bull_case": [
+      {
+        "topic": "cash_flow_health",
+        "headline": "Free cash flow is positive and growing",
+        "signal": "positive",
+        "weight": 1.5
+      }
+    ],
+    "bear_case": [
+      {
+        "topic": "margin_trend",
+        "headline": "Gross margin is compressing",
+        "signal": "warning",
+        "weight": 1.0
+      }
+    ],
+    "neutral_notes": [
+      {
+        "topic": "revenue_growth",
+        "headline": "Revenue growth trend is mixed",
+        "signal": "neutral",
+        "weight": 1.5
+      }
+    ],
+    "verdict_score": 0.25,
+    "verdict_label": "Mixed Fundamentals",
+    "basis": "revenue_growth: neutral x1.5, margin_trend: warning x1, cash_flow_health: positive x1.5 -> score +0.25 (Mixed Fundamentals)"
+  },
+  "Q": {
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-06-30",
+    "bull_case": [
+      {
+        "topic": "revenue_growth",
+        "headline": "Revenue growth is accelerating",
+        "signal": "positive",
+        "weight": 1.5
+      }
+    ],
+    "bear_case": [],
+    "neutral_notes": [
+      {
+        "topic": "margin_trend",
+        "headline": "Gross margin trend is mixed",
+        "signal": "neutral",
+        "weight": 1.0
+      },
+      {
+        "topic": "cash_flow_health",
+        "headline": "Free cash flow is positive but inconsistent",
+        "signal": "neutral",
+        "weight": 1.5
+      }
+    ],
+    "verdict_score": 0.375,
+    "verdict_label": "Mixed Fundamentals",
+    "basis": "revenue_growth: positive x1.5, margin_trend: neutral x1, cash_flow_health: neutral x1.5 -> score +0.38 (Mixed Fundamentals)"
+  }
+}

@@ -1,4 +1,4 @@
-# DealLens -- SEC Data Pipeline for MELI (Milestones 01-04)
+# DealLens -- SEC Data Pipeline & Frontend MVP for MELI (Milestones 01-05)
 
 A small, dependency-free prototype that pulls MercadoLibre's (MELI, CIK
 1099590) financial statement data from SEC EDGAR's XBRL company-facts API
@@ -47,6 +47,13 @@ data/
   calculated/        MELI_calculated.json and .csv (Milestone 02 output)
   insights/          MELI_insights.json (Milestone 03 output)
   take/              MELI_take.json (Milestone 04 output)
+sync_data.py            copies take/insights/calculated JSON into frontend/public/data/
+frontend/                Vite + React + TypeScript + Tailwind + Recharts (Milestone 05)
+  src/
+    types.ts             TypeScript mirror of src/models.py's dataclasses
+    data/DealLensDataContext.tsx  fetches public/data/*.json, holds FY|Q period selection
+    lib/                 glossary.ts (plain-English definitions), signalStyles.ts, format.ts
+    components/           read-only presentational components, no local business logic
 ```
 
 Run tests with:
@@ -322,4 +329,46 @@ Run it:
 
 ```
 python3 run_meli_take.py
+```
+
+## Milestone 05: Frontend MVP
+
+`frontend/` is a read-only React + Vite + TypeScript app that renders the
+backend's output for a retail-investor audience -- no database, no API
+server. It fetches three static JSON files (`take.json`, `insights.json`,
+`calculated.json`) from `frontend/public/data/`, copied there by
+`sync_data.py` from the backend's `data/take/`, `data/insights/`, and
+`data/calculated/` output. Re-run `python3 sync_data.py` after any backend
+pipeline run to refresh what the frontend serves.
+
+**Layout follows the product's own Conclusion -> Context -> Data
+philosophy**, top to bottom on one page: an Annual/Quarterly toggle, a
+Verdict Hero (the headline label and score gauge), Bull Case / Bear Case
+cards, Other Observations (neutral signals, kept visible rather than
+forced into bull or bear), an expandable "how was this calculated"
+trace of `DealLensTake.basis`, per-topic Insight cards with trailing-period
+sparklines, and a Metrics Explorer with fuller historical charts and a
+data table.
+
+**Plain-English glossary layer.** Retail investors aren't assumed to know
+what "gross margin" or "free cash flow" means. `frontend/src/lib/glossary.ts`
+maps each calculated metric to an "explain it like I'm 5" definition,
+rendered via an expandable `<details>` disclosure ("What does this
+mean?") on every Insight card and Metrics Explorer chart, plus hover
+tooltips on the metrics table's column headers -- native `<details>` and
+`title` rather than a hover-only tooltip library, so it works the same on
+touch and desktop.
+
+**Visual design**: a clean, minimalist light theme (soft `slate-50`
+background, white cards with `shadow-sm` rather than heavy borders,
+generous spacing) aimed at feeling approachable rather than like a dense
+trading terminal. Signal colors (positive/negative/warning/neutral) use
+600-weight text on pale-50 fills for AA-contrast professionalism without
+looking garish.
+
+Run it:
+
+```
+python3 sync_data.py
+cd frontend && npm install && npm run dev
 ```
