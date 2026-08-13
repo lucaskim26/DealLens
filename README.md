@@ -1,4 +1,4 @@
-# DealLens -- Milestone 01: SEC Data Ingestion for MELI
+# DealLens -- SEC Data Pipeline for MELI (Milestones 01-02)
 
 A small, dependency-free prototype that pulls MercadoLibre's (MELI, CIK
 1099590) financial statement data from SEC EDGAR's XBRL company-facts API
@@ -25,16 +25,20 @@ needed on some macOS Python installs whose default SSL context can't verify
 
 ```
 src/
-  sec_client.py     SEC EDGAR HTTP client: User-Agent header, raw-response caching
-  concept_map.py    metric -> ordered list of candidate XBRL concepts (documented fallback rule)
-  normalize.py       period classification, provenance/restatement handling, extraction
-  models.py          NormalizedFact -- the record shape downstream code consumes
-run_meli_ingestion.py   entry point: fetch -> normalize -> save -> report
+  sec_client.py       SEC EDGAR HTTP client: User-Agent header, raw-response caching
+  concept_map.py      metric -> ordered list of candidate XBRL concepts (documented fallback rule)
+  normalize.py         period classification, provenance/restatement handling, extraction
+  calculations.py      margins, YoY growth, FCF -- derived from NormalizedFacts only
+  models.py            NormalizedFact and CalculatedMetric -- the shapes downstream code consumes
+run_meli_ingestion.py     entry point: fetch -> normalize -> save -> report
+run_meli_calculations.py  entry point: normalize (cached) -> calculate -> save -> report
 tests/
-  test_normalize.py  provenance/restatement rule coverage
+  test_normalize.py     provenance/restatement rule coverage
+  test_calculations.py  period-matching and calculation-guard coverage
 data/
   raw/               unmodified SEC companyfacts JSON (source of truth)
-  normalized/        MELI_normalized.json and .csv (derived output)
+  normalized/        MELI_normalized.json and .csv (Milestone 01 output)
+  calculated/        MELI_calculated.json and .csv (Milestone 02 output)
 ```
 
 Run tests with:
@@ -133,7 +137,7 @@ occurrences, not just which filing the dedupe rule picked for the value.
 
 | Metric | Concept(s) actually used | Notes |
 |---|---|---|
-| Revenue | `Revenues`, `RevenueFromContractWithCustomerExcludingAssessedTax` | tag switched ~2018 (ASC 606) |
+| Revenue | `SalesRevenueServicesNet`, `Revenues`, `RevenueFromContractWithCustomerExcludingAssessedTax` | tag changed twice: `SalesRevenueServicesNet` (2008-2017) -> `Revenues` (2016+) -> ASC 606 tag (2018+); `SalesRevenueServicesNet` was added after Milestone 02's calculation layer exposed the gap it left (see below) |
 | Gross Profit | `GrossProfit` | |
 | Operating Income | `OperatingIncomeLoss` | |
 | Net Income | `NetIncomeLoss`, `ProfitLoss` | |
@@ -153,10 +157,59 @@ filing date, and accession number behind every value, is in
 `data/normalized/MELI_normalized.json` / `.csv`. Run
 `python3 run_meli_ingestion.py` to see the full per-metric report.
 
-## Out of scope (by design, per this milestone)
+## Milestone 01 out of scope (by design)
 
-- No financial ratios or derived metrics -- only the 13 raw line items.
 - No frontend.
 - No database -- output is flat JSON/CSV files.
 - No other tickers -- this proves the approach on one filer before
   generalizing the concept map to companies with different tagging habits.
+
+## Milestone 02: Derived Financial Calculations
+
+`src/calculations.py` consumes `dict[str, list[NormalizedFact]]` (Milestone
+01's output) and derives Gross/Operating/Net Income Margin, Revenue YoY
+Growth (FY and quarterly), and Free Cash Flow. It performs no I/O and never
+touches raw SEC data -- purely a function of the normalized layer, kept in
+`data/calculated/` rather than mixed into `data/normalized/`, since these
+are an opinionated derived layer, not a faithful transcription.
+
+**Rules:**
+
+1. **Exact period matching.** A margin combines two different metrics (e.g.
+   `gross_profit` / `revenue`); they're only paired when they share the
+   identical `(period_type, start, end)` -- never "most recent of each,"
+   which could silently combine mismatched periods. Free Cash Flow
+   (`cash_flow_from_operations - capital_expenditures`) uses the same rule.
+   Wherever an exact match isn't available, the period is skipped with an
+   explicit reason -- nothing is estimated or interpolated.
+2. **YoY growth matches by calendar anniversary, not fiscal-year arithmetic.**
+   Revenue YoY growth pairs two facts of the same `period_type` whose `end`
+   date's (month, day) match a year apart -- so Q1 only ever compares
+   against Q1, never Q2. Guards against zero or negative prior-year values
+   (undefined/non-meaningful growth) skip with a reason rather than
+   producing an infinite or nonsensical percentage.
+3. **Defensive CapEx sign handling.** CapEx's XBRL concepts are defined as a
+   positive cash-outflow magnitude, confirmed during the Milestone 01
+   audit, so FCF = CFO - CapEx. This is not trusted blindly: `abs(capex)`
+   is used so that if a filing ever reports CapEx as negative, FCF still
+   subtracts the outflow instead of silently adding it (which would
+   inflate FCF); any such sign anomaly is recorded as a warning.
+
+**Validation finding:** the first run against MELI produced 160 skipped
+periods, the overwhelming majority "no matching revenue for this exact
+period" concentrated in 2008-2015. Investigating confirmed a genuine
+Milestone 01 gap, not a calculations bug: MELI tagged revenue under
+`SalesRevenueServicesNet` from 2008-2017, a concept that wasn't in
+`concept_map.py`'s fallback list. Adding it (see the Revenue row above)
+extended normalized revenue from 69 to 122 periods and dropped total
+calculation skips from 160 to 9 -- the remaining 9 are genuine boundaries
+of the historical data (e.g. FY2008 has no FY2007 to compare against),
+each still reported with its reason. This is presented as the intended
+outcome of the strict-matching design: a silent fallback would have masked
+the gap instead of surfacing it.
+
+Run it:
+
+```
+python3 run_meli_calculations.py
+```

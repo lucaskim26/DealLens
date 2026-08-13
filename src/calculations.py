@@ -1,0 +1,278 @@
+"""Derive margins, YoY growth, and free cash flow from NormalizedFacts.
+
+This module is pure computation: it only consumes `dict[str, list[NormalizedFact]]`
+(the output of normalize.py's normalize_all) and produces CalculatedMetric
+records. It never touches raw SEC data or performs I/O.
+
+Two rules apply throughout, both carried over from the ingestion milestone's
+"never invent, never silently substitute" principle:
+
+1. Exact period matching. A margin or FCF figure combines two different
+   NormalizedFacts (e.g. gross_profit and revenue); they are only combined
+   when they share the identical (period_type, start, end) -- never "most
+   recent of each," which could silently pair mismatched periods (e.g. FY
+   revenue against a stray quarterly gross profit). YoY growth combines two
+   facts of the same period_type exactly one fiscal year apart, matched by
+   the period's own (month, day) of `end` rather than a hardcoded quarter
+   number, so it works for both FY and any discrete quarter uniformly.
+   Whenever a match isn't available, the period is skipped and recorded
+   with a reason -- nothing is estimated or interpolated.
+
+2. Zero/negative denominator guards. A margin or growth rate divided by
+   zero is undefined, not infinite or zero; a YoY growth rate against a
+   non-positive prior-year value isn't a meaningful percentage. Both are
+   skipped with an explicit reason rather than computed into a nonsensical
+   number.
+
+CapEx sign handling: the XBRL "PaymentsToAcquire..." concepts CapEx is
+sourced from are defined as a positive cash-outflow magnitude (confirmed
+during the ingestion milestone's audit), so FCF = CFO - CapEx. This module
+does not trust that convention blindly: it uses abs(capex_value) so that if
+a filer ever reports CapEx as a negative number in the raw data, FCF still
+correctly subtracts the outflow instead of silently adding it (which would
+inflate FCF). Whenever that sign anomaly is encountered, it's recorded as a
+warning rather than silently corrected without a trace.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date
+
+from .models import CalculatedMetric, CalculationInput, NormalizedFact
+
+
+@dataclass(frozen=True)
+class SkipReason:
+    metric: str  # the CalculatedMetric key being attempted, e.g. "gross_margin"
+    period_label: str  # human-readable period, e.g. "FY2016" or "Q 2020-06-30"
+    reason: str
+
+
+def _period_label(fact: NormalizedFact) -> str:
+    if fact.period_type in ("FY", "instant-FY"):
+        return f"FY{fact.fiscal_year}"
+    return f"{fact.period_type} {fact.end}"
+
+
+def _make_input(fact: NormalizedFact) -> CalculationInput:
+    return CalculationInput(
+        metric=fact.metric,
+        period_type=fact.period_type,
+        fiscal_year=fact.fiscal_year,
+        end=fact.end,
+        value=fact.value,
+        revision_type=fact.revision_type,
+    )
+
+
+def _index_by_period(facts: list[NormalizedFact]) -> dict[tuple, NormalizedFact]:
+    """(period_type, start, end) -> fact. Safe because normalize.py already
+    guarantees at most one fact per (concept, start, end) per metric."""
+    return {(f.period_type, f.start, f.end): f for f in facts}
+
+
+def compute_margin(
+    facts_by_metric: dict[str, list[NormalizedFact]],
+    numerator_key: str,
+    denominator_key: str,
+    metric_key: str,
+    label: str,
+) -> tuple[list[CalculatedMetric], list[SkipReason]]:
+    """A margin = numerator / denominator, only for periods where both
+    metrics report the exact same (period_type, start, end)."""
+    numerator_facts = facts_by_metric.get(numerator_key, [])
+    denominator_index = _index_by_period(facts_by_metric.get(denominator_key, []))
+
+    results: list[CalculatedMetric] = []
+    skipped: list[SkipReason] = []
+
+    for num_fact in sorted(numerator_facts, key=lambda f: (f.end, f.period_type)):
+        key = (num_fact.period_type, num_fact.start, num_fact.end)
+        den_fact = denominator_index.get(key)
+        if den_fact is None:
+            skipped.append(SkipReason(
+                metric=metric_key,
+                period_label=_period_label(num_fact),
+                reason=f"no matching {denominator_key} for this exact period",
+            ))
+            continue
+        if den_fact.value == 0:
+            skipped.append(SkipReason(
+                metric=metric_key,
+                period_label=_period_label(num_fact),
+                reason=f"{denominator_key} is zero; margin undefined",
+            ))
+            continue
+
+        results.append(CalculatedMetric(
+            metric=metric_key,
+            label=label,
+            period_type=num_fact.period_type,
+            fiscal_year=num_fact.fiscal_year,
+            end=num_fact.end,
+            value=num_fact.value / den_fact.value,
+            unit="ratio",
+            inputs=(_make_input(num_fact), _make_input(den_fact)),
+        ))
+
+    return results, skipped
+
+
+def compute_all_margins(
+    facts_by_metric: dict[str, list[NormalizedFact]],
+) -> tuple[list[CalculatedMetric], list[SkipReason]]:
+    specs = [
+        ("gross_profit", "revenue", "gross_margin", "Gross Margin"),
+        ("operating_income", "revenue", "operating_margin", "Operating Margin"),
+        ("net_income", "revenue", "net_income_margin", "Net Income Margin"),
+    ]
+    results: list[CalculatedMetric] = []
+    skipped: list[SkipReason] = []
+    for numerator_key, denominator_key, metric_key, label in specs:
+        r, s = compute_margin(facts_by_metric, numerator_key, denominator_key, metric_key, label)
+        results.extend(r)
+        skipped.extend(s)
+    return results, skipped
+
+
+# YoY growth is only computed for these period types -- FY and discrete
+# quarters. YTD-cumulative periods are intentionally excluded: comparing
+# e.g. YTD-9M growth is still meaningful in principle, but wasn't asked
+# for here and mixing it in would clutter the "quarterly" story.
+_YOY_ELIGIBLE_PERIOD_TYPES = ("FY", "Q")
+
+
+def _yoy_anniversary_key(fact: NormalizedFact) -> tuple:
+    end_date = date.fromisoformat(fact.end)
+    return (fact.period_type, end_date.month, end_date.day, fact.fiscal_year)
+
+
+def compute_yoy_growth(
+    facts_by_metric: dict[str, list[NormalizedFact]],
+    metric_key: str = "revenue",
+    label: str = "Revenue",
+) -> tuple[list[CalculatedMetric], list[SkipReason]]:
+    """YoY growth = (current - prior) / prior, matched by the SAME
+    period_type exactly one fiscal year apart (FY vs FY, or the same
+    calendar quarter a year earlier) -- never FY vs Q."""
+    facts = facts_by_metric.get(metric_key, [])
+    eligible = [f for f in facts if f.period_type in _YOY_ELIGIBLE_PERIOD_TYPES]
+    index = {_yoy_anniversary_key(f): f for f in eligible}
+
+    result_metric = f"{metric_key}_yoy_growth"
+    result_label = f"{label} YoY Growth"
+
+    results: list[CalculatedMetric] = []
+    skipped: list[SkipReason] = []
+
+    for current in sorted(eligible, key=lambda f: (f.end, f.period_type)):
+        period_type, month, day, fiscal_year = _yoy_anniversary_key(current)
+        prior = index.get((period_type, month, day, fiscal_year - 1))
+
+        if prior is None:
+            skipped.append(SkipReason(
+                metric=result_metric,
+                period_label=_period_label(current),
+                reason=f"no comparable {period_type} period found for {fiscal_year - 1}",
+            ))
+            continue
+        if prior.value == 0:
+            skipped.append(SkipReason(
+                metric=result_metric,
+                period_label=_period_label(current),
+                reason="prior-year value is zero; growth undefined",
+            ))
+            continue
+        if prior.value < 0:
+            skipped.append(SkipReason(
+                metric=result_metric,
+                period_label=_period_label(current),
+                reason="prior-year value is negative; percentage growth not meaningful",
+            ))
+            continue
+
+        results.append(CalculatedMetric(
+            metric=result_metric,
+            label=result_label,
+            period_type=current.period_type,
+            fiscal_year=current.fiscal_year,
+            end=current.end,
+            value=(current.value - prior.value) / prior.value,
+            unit="ratio",
+            inputs=(_make_input(current), _make_input(prior)),
+        ))
+
+    return results, skipped
+
+
+def compute_free_cash_flow(
+    facts_by_metric: dict[str, list[NormalizedFact]],
+) -> tuple[list[CalculatedMetric], list[SkipReason], list[str]]:
+    """FCF = Cash Flow from Operations - CapEx, matched on the exact same
+    (period_type, start, end). CapEx is used as abs(value): it's defined as
+    a positive outflow magnitude, but a negative raw value is defended
+    against rather than trusted, since `CFO - (-capex)` would silently
+    inflate FCF instead of subtracting the outflow."""
+    cfo_facts = facts_by_metric.get("cash_flow_from_operations", [])
+    capex_index = _index_by_period(facts_by_metric.get("capital_expenditures", []))
+
+    results: list[CalculatedMetric] = []
+    skipped: list[SkipReason] = []
+    warnings: list[str] = []
+
+    for cfo_fact in sorted(cfo_facts, key=lambda f: (f.end, f.period_type)):
+        key = (cfo_fact.period_type, cfo_fact.start, cfo_fact.end)
+        capex_fact = capex_index.get(key)
+        if capex_fact is None:
+            skipped.append(SkipReason(
+                metric="free_cash_flow",
+                period_label=_period_label(cfo_fact),
+                reason="no matching capital_expenditures for this exact period",
+            ))
+            continue
+
+        capex_magnitude = abs(capex_fact.value)
+        if capex_fact.value < 0:
+            warnings.append(
+                f"free_cash_flow {_period_label(cfo_fact)}: capital_expenditures reported as "
+                f"a negative value ({capex_fact.value:,}); used abs() = {capex_magnitude:,} as "
+                f"the outflow magnitude so FCF was not accidentally inflated."
+            )
+
+        results.append(CalculatedMetric(
+            metric="free_cash_flow",
+            label="Free Cash Flow",
+            period_type=cfo_fact.period_type,
+            fiscal_year=cfo_fact.fiscal_year,
+            end=cfo_fact.end,
+            value=cfo_fact.value - capex_magnitude,
+            unit="USD",
+            inputs=(_make_input(cfo_fact), _make_input(capex_fact)),
+        ))
+
+    return results, skipped, warnings
+
+
+def calculate_all(
+    facts_by_metric: dict[str, list[NormalizedFact]],
+) -> tuple[list[CalculatedMetric], list[SkipReason], list[str]]:
+    """Run every calculation. Returns (results, skipped, warnings)."""
+    results: list[CalculatedMetric] = []
+    skipped: list[SkipReason] = []
+    warnings: list[str] = []
+
+    margin_results, margin_skipped = compute_all_margins(facts_by_metric)
+    results.extend(margin_results)
+    skipped.extend(margin_skipped)
+
+    yoy_results, yoy_skipped = compute_yoy_growth(facts_by_metric, "revenue", "Revenue")
+    results.extend(yoy_results)
+    skipped.extend(yoy_skipped)
+
+    fcf_results, fcf_skipped, fcf_warnings = compute_free_cash_flow(facts_by_metric)
+    results.extend(fcf_results)
+    skipped.extend(fcf_skipped)
+    warnings.extend(fcf_warnings)
+
+    return results, skipped, warnings

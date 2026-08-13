@@ -47,6 +47,11 @@ METRIC_SPECS: tuple[MetricSpec, ...] = (
             "RevenueFromContractWithCustomerExcludingAssessedTax",
             "RevenueFromContractWithCustomerIncludingAssessedTax",
             "SalesRevenueNet",
+            # MELI reported revenue under this concept 2008-2017, before
+            # switching to `Revenues` (2016+) and later ASC 606 tags. Kept
+            # last so it only fills periods the newer concepts don't cover,
+            # never overrides them where both exist (see README rule 1).
+            "SalesRevenueServicesNet",
         ),
     ),
     MetricSpec(

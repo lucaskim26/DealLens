@@ -59,3 +59,40 @@ class NormalizedFact:
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+
+@dataclass(frozen=True)
+class CalculationInput:
+    """One NormalizedFact consumed by a calculation, kept alongside the
+    result so every derived number can be traced back to exactly what
+    produced it -- same traceability principle as NormalizedFact itself."""
+
+    metric: str  # e.g. "revenue"
+    period_type: str
+    fiscal_year: int
+    end: str
+    value: float
+    revision_type: str  # carried through from the source NormalizedFact
+
+
+@dataclass(frozen=True)
+class CalculatedMetric:
+    """A derived metric computed from one or more NormalizedFacts.
+
+    One shape covers margins (2 inputs, same period), YoY growth (2 inputs,
+    same period_type a year apart), and FCF (2 inputs, same period) alike --
+    see src/calculations.py for how each is built.
+    """
+
+    metric: str  # "gross_margin" | "operating_margin" | "net_income_margin"
+                 # | "revenue_yoy_growth" | "free_cash_flow"
+    label: str
+    period_type: str  # the period this result is FOR
+    fiscal_year: int
+    end: str
+    value: float
+    unit: str  # "ratio" | "USD"
+    inputs: tuple[CalculationInput, ...]
+
+    def to_dict(self) -> dict:
+        return asdict(self)  # asdict recurses into the inputs tuple too

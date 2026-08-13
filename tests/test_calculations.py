@@ -1,0 +1,223 @@
+"""Tests for src/calculations.py: exact period matching, YoY guards, and
+defensive FCF sign handling.
+
+Run with:
+    python3 -m unittest discover -s tests
+"""
+
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from src.calculations import compute_free_cash_flow, compute_margin, compute_yoy_growth
+from src.models import NormalizedFact
+
+
+def _fact(
+    metric="revenue",
+    period_type="FY",
+    fiscal_year=2024,
+    start="2024-01-01",
+    end="2024-12-31",
+    value=1000.0,
+    revision_type="none",
+    **overrides,
+) -> NormalizedFact:
+    defaults = dict(
+        metric=metric,
+        label=metric,
+        statement="income_statement",
+        concept="TestConcept",
+        unit="USD",
+        period_type=period_type,
+        fiscal_year=fiscal_year,
+        start=start,
+        end=end,
+        value=value,
+        form="10-K",
+        filed="2024-02-01",
+        accession_number="A",
+        filing_fiscal_year=fiscal_year,
+        filing_fiscal_period="FY",
+        revision_type=revision_type,
+        original_value=None,
+        original_form=None,
+        original_filed=None,
+        original_accession_number=None,
+    )
+    defaults.update(overrides)
+    return NormalizedFact(**defaults)
+
+
+class ComputeMarginTests(unittest.TestCase):
+
+    def test_exact_period_match_computes_margin(self):
+        facts_by_metric = {
+            "gross_profit": [_fact(metric="gross_profit", value=400.0)],
+            "revenue": [_fact(metric="revenue", value=1000.0)],
+        }
+        results, skipped = compute_margin(facts_by_metric, "gross_profit", "revenue", "gross_margin", "Gross Margin")
+
+        self.assertEqual(len(results), 1)
+        self.assertEqual(skipped, [])
+        self.assertAlmostEqual(results[0].value, 0.4)
+        self.assertEqual(results[0].unit, "ratio")
+        self.assertEqual({i.metric for i in results[0].inputs}, {"gross_profit", "revenue"})
+
+    def test_mismatched_period_type_does_not_match(self):
+        # Same end date, but one is FY and the other is a discrete Q --
+        # must not be paired even though end dates coincide.
+        facts_by_metric = {
+            "gross_profit": [_fact(metric="gross_profit", period_type="Q",
+                                    start="2024-10-01", end="2024-12-31", value=100.0)],
+            "revenue": [_fact(metric="revenue", period_type="FY",
+                               start="2024-01-01", end="2024-12-31", value=1000.0)],
+        }
+        results, skipped = compute_margin(facts_by_metric, "gross_profit", "revenue", "gross_margin", "Gross Margin")
+
+        self.assertEqual(results, [])
+        self.assertEqual(len(skipped), 1)
+        self.assertIn("no matching revenue", skipped[0].reason)
+
+    def test_missing_denominator_period_is_skipped_not_estimated(self):
+        facts_by_metric = {
+            "gross_profit": [_fact(metric="gross_profit", fiscal_year=2016,
+                                    start="2016-01-01", end="2016-12-31", value=100.0)],
+            "revenue": [],
+        }
+        results, skipped = compute_margin(facts_by_metric, "gross_profit", "revenue", "gross_margin", "Gross Margin")
+
+        self.assertEqual(results, [])
+        self.assertEqual(len(skipped), 1)
+        self.assertEqual(skipped[0].period_label, "FY2016")
+
+    def test_zero_denominator_is_skipped(self):
+        facts_by_metric = {
+            "gross_profit": [_fact(metric="gross_profit", value=100.0)],
+            "revenue": [_fact(metric="revenue", value=0.0)],
+        }
+        results, skipped = compute_margin(facts_by_metric, "gross_profit", "revenue", "gross_margin", "Gross Margin")
+
+        self.assertEqual(results, [])
+        self.assertEqual(len(skipped), 1)
+        self.assertIn("zero", skipped[0].reason)
+
+
+class ComputeYoyGrowthTests(unittest.TestCase):
+
+    def test_fy_matches_fy_one_year_apart(self):
+        facts_by_metric = {
+            "revenue": [
+                _fact(fiscal_year=2023, start="2023-01-01", end="2023-12-31", value=1000.0),
+                _fact(fiscal_year=2024, start="2024-01-01", end="2024-12-31", value=1200.0),
+            ]
+        }
+        results, skipped = compute_yoy_growth(facts_by_metric, "revenue", "Revenue")
+
+        self.assertEqual(len(results), 1)  # 2023 has no prior year -> only 2024 computed
+        self.assertAlmostEqual(results[0].value, 0.2)
+        self.assertEqual(results[0].fiscal_year, 2024)
+
+    def test_quarter_matches_same_quarter_not_adjacent_quarter(self):
+        facts_by_metric = {
+            "revenue": [
+                _fact(period_type="Q", fiscal_year=2023, start="2023-01-01", end="2023-03-31", value=100.0),  # Q1 2023
+                _fact(period_type="Q", fiscal_year=2023, start="2023-04-01", end="2023-06-30", value=110.0),  # Q2 2023
+                _fact(period_type="Q", fiscal_year=2024, start="2024-01-01", end="2024-03-31", value=150.0),  # Q1 2024
+            ]
+        }
+        results, skipped = compute_yoy_growth(facts_by_metric, "revenue", "Revenue")
+
+        # Q1 2024 must match Q1 2023 (100.0), not Q2 2023 (110.0).
+        q1_2024_result = [r for r in results if r.end == "2024-03-31"]
+        self.assertEqual(len(q1_2024_result), 1)
+        self.assertAlmostEqual(q1_2024_result[0].value, 0.5)  # (150-100)/100
+
+    def test_no_prior_year_is_skipped_not_estimated(self):
+        facts_by_metric = {
+            "revenue": [_fact(fiscal_year=2009, start="2009-01-01", end="2009-12-31", value=500.0)],
+        }
+        results, skipped = compute_yoy_growth(facts_by_metric, "revenue", "Revenue")
+
+        self.assertEqual(results, [])
+        self.assertEqual(len(skipped), 1)
+        self.assertIn("no comparable", skipped[0].reason)
+
+    def test_zero_prior_value_is_skipped(self):
+        # 2023 itself is also skipped (no 2022 comparable) -- that's
+        # expected; what matters here is why 2024 was skipped.
+        facts_by_metric = {
+            "revenue": [
+                _fact(fiscal_year=2023, start="2023-01-01", end="2023-12-31", value=0.0),
+                _fact(fiscal_year=2024, start="2024-01-01", end="2024-12-31", value=1200.0),
+            ]
+        }
+        results, skipped = compute_yoy_growth(facts_by_metric, "revenue", "Revenue")
+
+        self.assertEqual(results, [])
+        skip_2024 = next(s for s in skipped if s.period_label == "FY2024")
+        self.assertIn("zero", skip_2024.reason)
+
+    def test_negative_prior_value_is_skipped(self):
+        facts_by_metric = {
+            "revenue": [
+                _fact(fiscal_year=2023, start="2023-01-01", end="2023-12-31", value=-50.0),
+                _fact(fiscal_year=2024, start="2024-01-01", end="2024-12-31", value=1200.0),
+            ]
+        }
+        results, skipped = compute_yoy_growth(facts_by_metric, "revenue", "Revenue")
+
+        self.assertEqual(results, [])
+        skip_2024 = next(s for s in skipped if s.period_label == "FY2024")
+        self.assertIn("negative", skip_2024.reason)
+
+
+class ComputeFreeCashFlowTests(unittest.TestCase):
+
+    def test_normal_positive_capex_is_subtracted(self):
+        facts_by_metric = {
+            "cash_flow_from_operations": [_fact(metric="cash_flow_from_operations", value=1000.0)],
+            "capital_expenditures": [_fact(metric="capital_expenditures", value=300.0)],
+        }
+        results, skipped, warnings = compute_free_cash_flow(facts_by_metric)
+
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0].value, 700.0)
+        self.assertEqual(results[0].unit, "USD")
+        self.assertEqual(warnings, [])
+
+    def test_negative_capex_is_still_subtracted_as_magnitude_not_added(self):
+        # Defensive case: if CapEx were ever reported as negative, FCF must
+        # still be CFO - |capex|, not CFO - (-capex) = CFO + capex, which
+        # would incorrectly inflate free cash flow.
+        facts_by_metric = {
+            "cash_flow_from_operations": [_fact(metric="cash_flow_from_operations", value=1000.0)],
+            "capital_expenditures": [_fact(metric="capital_expenditures", value=-300.0)],
+        }
+        results, skipped, warnings = compute_free_cash_flow(facts_by_metric)
+
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0].value, 700.0)  # NOT 1300.0
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("negative", warnings[0])
+
+    def test_missing_capex_period_is_skipped_not_estimated(self):
+        facts_by_metric = {
+            "cash_flow_from_operations": [_fact(metric="cash_flow_from_operations",
+                                                 fiscal_year=2016, start="2016-01-01",
+                                                 end="2016-12-31", value=1000.0)],
+            "capital_expenditures": [],
+        }
+        results, skipped, warnings = compute_free_cash_flow(facts_by_metric)
+
+        self.assertEqual(results, [])
+        self.assertEqual(len(skipped), 1)
+        self.assertEqual(skipped[0].period_label, "FY2016")
+
+
+if __name__ == "__main__":
+    unittest.main()
