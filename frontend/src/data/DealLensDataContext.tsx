@@ -1,7 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import type { CalculatedByMetric, Insight, TakesByPeriod } from "../types";
+import type { CalculatedByMetric, CompanyInfo, Insight, TakesByPeriod } from "../types";
 
 interface DealLensData {
+  company: CompanyInfo;
   takes: TakesByPeriod;
   insights: Insight[];
   calculated: CalculatedByMetric;
@@ -37,13 +38,14 @@ export function DealLensDataProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
 
     Promise.all([
+      fetchJson<CompanyInfo>("/data/company.json"),
       fetchJson<TakesByPeriod>("/data/take.json"),
       fetchJson<Insight[]>("/data/insights.json"),
       fetchJson<CalculatedByMetric>("/data/calculated.json"),
     ])
-      .then(([takes, insights, calculated]) => {
+      .then(([company, takes, insights, calculated]) => {
         if (cancelled) return;
-        setState({ status: "ready", data: { takes, insights, calculated } });
+        setState({ status: "ready", data: { company, takes, insights, calculated } });
         // Default to FY if it exists; otherwise fall back to whatever is available.
         if (!takes.FY && takes.Q) {
           setPeriod("Q");

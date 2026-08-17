@@ -1,0 +1,52 @@
+{
+  "FY": {
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-09-27",
+    "bull_case": [
+      {
+        "topic": "margin_trend",
+        "headline": "Gross margin is expanding",
+        "signal": "positive",
+        "weight": 1.0
+      }
+    ],
+    "bear_case": [],
+    "neutral_notes": [
+      {
+        "topic": "cash_flow_health",
+        "headline": "Free cash flow is positive but inconsistent",
+        "signal": "neutral",
+        "weight": 1.5
+      }
+    ],
+    "verdict_score": 0.4,
+    "verdict_label": "Strong Fundamentals",
+    "basis": "margin_trend: positive x1, cash_flow_health: neutral x1.5 -> score +0.40 (Strong Fundamentals)"
+  },
+  "Q": {
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-06-27",
+    "bull_case": [
+      {
+        "topic": "margin_trend",
+        "headline": "Gross margin is expanding",
+        "signal": "positive",
+        "weight": 1.0
+      }
+    ],
+    "bear_case": [],
+    "neutral_notes": [
+      {
+        "topic": "cash_flow_health",
+        "headline": "Free cash flow is positive but inconsistent",
+        "signal": "neutral",
+        "weight": 1.5
+      }
+    ],
+    "verdict_score": 0.4,
+    "verdict_label": "Strong Fundamentals",
+    "basis": "margin_trend: positive x1, cash_flow_health: neutral x1.5 -> score +0.40 (Strong Fundamentals)"
+  }
+}

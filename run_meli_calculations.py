@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Milestone 02 entry point: derive margins, YoY growth, and FCF for MELI.
+"""Milestone 02 entry point: derive margins, YoY growth, and FCF for a company.
 
 Usage:
-    python3 run_meli_calculations.py [--refresh]
+    python3 run_meli_calculations.py [TICKER] [--refresh]
+
+TICKER defaults to MELI (backward compatible with Milestones 01-05).
+Must be present in src/companies.py's TICKER_TO_CIK registry.
 
 Reuses the raw SEC data cached by run_meli_ingestion.py (data/raw/) and
 re-runs normalization in-process -- no new SEC request unless --refresh or
@@ -13,6 +16,7 @@ layer, not a faithful transcription of SEC data.
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import sys
@@ -22,16 +26,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from src.calculations import calculate_all
+from src.companies import build_company_info, resolve_cik
 from src.normalize import normalize_all
 from src.sec_client import fetch_company_facts
 
-MELI_CIK = 1099590
-MELI_TICKER = "MELI"
-
 ROOT = Path(__file__).parent
-RAW_PATH = ROOT / "data" / "raw" / f"CIK{MELI_CIK:010d}.json"
-CALCULATED_JSON_PATH = ROOT / "data" / "calculated" / f"{MELI_TICKER}_calculated.json"
-CALCULATED_CSV_PATH = ROOT / "data" / "calculated" / f"{MELI_TICKER}_calculated.csv"
 
 CSV_FIELDS = [
     "metric", "label", "period_type", "fiscal_year", "end", "value", "unit",
@@ -44,15 +43,22 @@ METRIC_ORDER = [
 ]
 
 
-def save_calculated(results) -> None:
-    CALCULATED_JSON_PATH.parent.mkdir(parents=True, exist_ok=True)
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("ticker", nargs="?", default="MELI", help="Ticker symbol (default: MELI)")
+    parser.add_argument("--refresh", action="store_true", help="Force re-download from SEC")
+    return parser.parse_args()
+
+
+def save_calculated(results, json_path: Path, csv_path: Path) -> None:
+    json_path.parent.mkdir(parents=True, exist_ok=True)
 
     by_metric = defaultdict(list)
     for r in results:
         by_metric[r.metric].append(r.to_dict())
-    CALCULATED_JSON_PATH.write_text(json.dumps(dict(by_metric), indent=2))
+    json_path.write_text(json.dumps(dict(by_metric), indent=2))
 
-    with CALCULATED_CSV_PATH.open("w", newline="") as fh:
+    with csv_path.open("w", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=CSV_FIELDS)
         writer.writeheader()
         for r in results:
@@ -71,7 +77,7 @@ def format_value(metric: str, value: float) -> str:
     return f"{value:+.2%}" if "growth" in metric else f"{value:.2%}"
 
 
-def print_report(entity: str, results, skipped, warnings) -> None:
+def print_report(entity: str, results, skipped, warnings, json_path: Path, csv_path: Path) -> None:
     print(f"\nEntity: {entity}")
     print("=" * 72)
 
@@ -116,18 +122,29 @@ def print_report(entity: str, results, skipped, warnings) -> None:
     print("\n" + "=" * 72)
     print(f"Total periods calculated: {total_calculated}")
     print(f"Total periods skipped:    {total_skipped}")
-    print(f"\nCalculated JSON: {CALCULATED_JSON_PATH.relative_to(ROOT)}")
-    print(f"Calculated CSV:  {CALCULATED_CSV_PATH.relative_to(ROOT)}")
+    print(f"\nCalculated JSON: {json_path.relative_to(ROOT)}")
+    print(f"Calculated CSV:  {csv_path.relative_to(ROOT)}")
 
 
 def main() -> None:
-    force_refresh = "--refresh" in sys.argv
+    args = parse_args()
+    ticker = args.ticker.upper()
+    cik = resolve_cik(ticker)
 
-    company_facts = fetch_company_facts(MELI_CIK, RAW_PATH, force_refresh=force_refresh)
+    raw_path = ROOT / "data" / "raw" / f"CIK{cik:010d}.json"
+    calculated_json_path = ROOT / "data" / "calculated" / f"{ticker}_calculated.json"
+    calculated_csv_path = ROOT / "data" / "calculated" / f"{ticker}_calculated.csv"
+    company_json_path = ROOT / "data" / "company" / f"{ticker}_company.json"
+
+    company_facts = fetch_company_facts(cik, raw_path, force_refresh=args.refresh)
+
+    company_json_path.parent.mkdir(parents=True, exist_ok=True)
+    company_json_path.write_text(json.dumps(build_company_info(company_facts, ticker, cik).to_dict(), indent=2))
+
     facts_by_metric, normalize_report = normalize_all(company_facts)
     results, skipped, warnings = calculate_all(facts_by_metric)
-    save_calculated(results)
-    print_report(normalize_report["entity"], results, skipped, warnings)
+    save_calculated(results, calculated_json_path, calculated_csv_path)
+    print_report(normalize_report["entity"], results, skipped, warnings, calculated_json_path, calculated_csv_path)
 
 
 if __name__ == "__main__":

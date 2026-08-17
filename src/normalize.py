@@ -81,6 +81,71 @@ Four rules are implemented here, each documented where it's applied:
    period dates as the 10-K. Those aren't the financial statements, and
    without this filter a later-filed proxy fact could be mistaken for a
    restatement (or silently steal provenance) under rule 3 above.
+
+5. Fiscal year labeling does NOT assume a calendar fiscal year. An earlier
+   version derived `fiscal_year` as `end.year` -- correct for a filer whose
+   fiscal year happens to end December 31 (true of every company tested
+   before Milestone 06), but wrong in general: Apple's fiscal 2024 ended
+   September 28, 2024, and is labeled "2024" by Apple itself, which this
+   milestone's multi-company validation exists specifically to catch rather
+   than assume away.
+
+   The fix reads the label from SEC's own `fy` field instead of computing
+   it -- but not blindly, and this took two attempts to get right against
+   MELI's own data before it actually generalized.
+
+   Attempt 1: read `fy` off the EARLIEST-filed occurrence of a period
+   (reasoning: `fy` means "fiscal year of the FILING," not "of the fact's
+   own period" -- documented where `filing_fiscal_year` is defined in
+   models.py -- but that problem shouldn't apply to a fact's original,
+   first-ever-reported occurrence, since the filing that first reports a
+   period would seem to necessarily *be* the filing for that period).
+   Wrong: for periods from before MELI's own XBRL mandate (pre-2011ish),
+   the EARLIEST XBRL-tagged occurrence of e.g. FY2008 wasn't MELI's
+   original FY2008 10-K -- XBRL didn't exist for MELI yet in 2009 -- it
+   was a much later filing's historical comparative table (a "5-year
+   selected financial data" exhibit), tagged only once XBRL became
+   mandatory. That later filing's `fy` describes ITS OWN fiscal year, not
+   2008, so "earliest filed" silently produced fiscal_year=2010 for a
+   period ending in 2008.
+
+   Attempt 2: keep "earliest filed," but only trust its `fy` if it's
+   structurally plausible for the fact's own `end` date -- a 12-month
+   fiscal period spans parts of at most two calendar years, so a genuine
+   label must satisfy `abs(fy - end.year) <= 1`. Better, but still wrong
+   in a quieter way: some of those historical-comparative-table fy values
+   happened to land only ONE year off the fact's true period (e.g. a fact
+   ending 2009-12-31 first tagged in a filing whose own fiscal year was
+   2010) -- close enough to slip past the plausibility bound while still
+   being wrong.
+
+   The actual fix: the real signal isn't how early an occurrence was
+   filed, it's whether it was filed PROMPTLY after the period it covers --
+   SEC requires a 10-K within 60-90 days of fiscal year end and a 10-Q
+   within 40-45 days, with a further 15-/5-day extension available under
+   Rule 12b-25, so 105 days is the legal maximum for any compliant primary
+   filing (see _MAX_PROMPT_FILING_DAYS). That bound isn't just theoretically
+   motivated: a wider, rounder 150-day window was tried first and let
+   through a same-year-adjacent false positive -- a discrete Q4 figure
+   (which a calendar-FY filer's own 10-K never tags, since the 10-K
+   reports the full year, not the standalone quarter) whose only tagged
+   occurrence is the FOLLOWING year's Q1 10-Q reporting it as a sequential
+   comparative, landing ~120-135 days after Q4's own end -- inside 150,
+   outside the legally-grounded 105. So: among occurrences filed within
+   105 days after `end`, take the earliest, and use its `fy` -- still
+   subject to the +-1-year plausibility bound as a second, independent
+   check. If no occurrence was filed promptly (a period that was only ever
+   tagged as historical comparative data, never as its own filing's
+   primary period), or the resulting `fy` still fails plausibility, or
+   `fy` is missing, fall back to the calendar year of `end` -- correct
+   only for calendar-fiscal-year filers -- and count it; that count is
+   surfaced in the run report (`fiscal_year_fallback_count`) rather than
+   silently swallowed, so a fiscal-year label that used the weaker
+   fallback is always visible, per the same "never silently assume"
+   principle as rule 2's period classification. This generalizes to any
+   fiscal year end, needs no per-company configuration, and reduces to the
+   old calendar-year answer for every calendar-fiscal-year filer already
+   tested.
 """
 
 from __future__ import annotations
@@ -115,6 +180,71 @@ def _period_key(raw_fact: dict, period_type: str) -> tuple:
     if period_type == "instant":
         return (raw_fact["end"],)
     return (raw_fact.get("start"), raw_fact["end"])
+
+
+# SEC's filing deadlines run up to 90 days after period end for a 10-K
+# (smallest filer category) and 45 for a 10-Q, and Rule 12b-25 allows a
+# further 15-day (10-K) / 5-day (10-Q) extension on request -- so 105 days
+# is the legal maximum for any compliant primary filing, derived from SEC's
+# own deadline rules rather than picked by feel. It also turned out to
+# matter empirically, not just in theory: a wider 150-day window let
+# through a same-year-adjacent false positive -- a discrete Q4 figure (which
+# MELI, like most calendar-FY filers, never tags in its own timely filing;
+# a 10-K covering Q4 reports the full year, not the discrete quarter) whose
+# only tagged occurrence is the FOLLOWING year's Q1 10-Q reporting it as a
+# sequential comparative. That lands ~120-135 days after Q4's own end (Q1's
+# own ~90-day end, plus Q1's own ~40-day filing deadline) -- outside 105,
+# inside 150. 105 sits in the gap between "legally-latest compliant primary
+# filing" and that comparative pattern, confirmed against real MELI data
+# (see tests/test_normalize.py).
+_MAX_PROMPT_FILING_DAYS = 105
+
+# A 12-month fiscal period can span parts of at most two calendar years,
+# so any legitimate fiscal-year label can only be the earlier or later of
+# those two -- this is a structural bound, not a chosen tolerance. Kept as
+# a second, independent check even after the promptness filter below.
+_MAX_PLAUSIBLE_FY_OFFSET = 1
+
+
+def _derive_fiscal_year(raw_group: list[dict], chosen: dict) -> tuple[int, bool]:
+    """Fiscal year label per rule 5 in the module docstring.
+
+    Prefers the `fy` field of whichever occurrence was filed PROMPTLY
+    after this fact's own `end` date (see _MAX_PROMPT_FILING_DAYS) -- i.e.
+    an occurrence that plausibly *is* the filing primarily reporting this
+    period, not a later filing repeating it as historical comparative
+    data. "Earliest filed" alone isn't a reliable proxy for that: a period
+    from before a filer's XBRL mandate can have its EARLIEST-ever-tagged
+    occurrence be a much later filing's comparative table, and that
+    filing's `fy` describes its own fiscal year, not this fact's period.
+    Filing promptness (was this filed within a normal SEC deadline window
+    of the period it covers) is what actually distinguishes "this filing's
+    own period" from "a comparative footnote" -- an earlier version of
+    this function used only a +-1-year plausibility check on `fy`, which
+    missed cases where a comparative table's filing year happened to land
+    exactly one year after the fact's true period (see test coverage in
+    tests/test_normalize.py for the real case this caught against MELI).
+
+    Returns (fiscal_year, used_fallback); used_fallback is True whenever no
+    occurrence was filed promptly, or the resulting `fy` still fails the
+    +-1-year plausibility check, or `fy` is missing -- in which case the
+    calendar year of `chosen`'s `end` is used instead (correct only for a
+    calendar-fiscal-year filer) and the caller is expected to count it.
+    """
+    end_date = date.fromisoformat(chosen["end"])
+    end_year = end_date.year
+
+    prompt_occurrences = [
+        f for f in raw_group
+        if 0 <= (date.fromisoformat(f["filed"]) - end_date).days <= _MAX_PROMPT_FILING_DAYS
+    ]
+    if prompt_occurrences:
+        original = min(prompt_occurrences, key=lambda f: (f["filed"], f["accn"]))
+        fy = original.get("fy")
+        if fy is not None and abs(fy - end_year) <= _MAX_PLAUSIBLE_FY_OFFSET:
+            return fy, False
+
+    return end_year, True
 
 
 def _implied_precision(val: float) -> int | None:
@@ -179,7 +309,7 @@ def extract_metric(company_facts: dict, spec: MetricSpec):
     """Extract all periods for one metric.
 
     Returns (facts, concepts_available, concepts_used, duplicates_resolved,
-    unclassified_count).
+    unclassified_count, fiscal_year_fallback_count).
     """
     us_gaap = company_facts.get("facts", {}).get("us-gaap", {})
 
@@ -211,6 +341,7 @@ def extract_metric(company_facts: dict, spec: MetricSpec):
     normalized: list[NormalizedFact] = []
     duplicates_resolved = 0
     unclassified_count = 0
+    fiscal_year_fallback_count = 0
 
     for key, (concept, raw_group) in period_to_group.items():
         chosen, original, revision_type, dropped = _resolve_duplicates(raw_group, spec.unit)
@@ -245,6 +376,10 @@ def extract_metric(company_facts: dict, spec: MetricSpec):
                 continue
             start = chosen["start"]
 
+        fiscal_year, used_fallback = _derive_fiscal_year(raw_group, chosen)
+        if used_fallback:
+            fiscal_year_fallback_count += 1
+
         normalized.append(
             NormalizedFact(
                 metric=spec.key,
@@ -253,7 +388,7 @@ def extract_metric(company_facts: dict, spec: MetricSpec):
                 concept=concept,
                 unit=spec.unit,
                 period_type=period_type,
-                fiscal_year=date.fromisoformat(chosen["end"]).year,
+                fiscal_year=fiscal_year,
                 start=start,
                 end=chosen["end"],
                 value=chosen["val"],
@@ -272,7 +407,14 @@ def extract_metric(company_facts: dict, spec: MetricSpec):
 
     normalized.sort(key=lambda f: (f.end, f.period_type))
     concepts_used = sorted({f.concept for f in normalized})
-    return normalized, concepts_available, concepts_used, duplicates_resolved, unclassified_count
+    return (
+        normalized,
+        concepts_available,
+        concepts_used,
+        duplicates_resolved,
+        unclassified_count,
+        fiscal_year_fallback_count,
+    )
 
 
 def normalize_all(company_facts: dict) -> tuple[dict[str, list[NormalizedFact]], dict]:
@@ -281,7 +423,9 @@ def normalize_all(company_facts: dict) -> tuple[dict[str, list[NormalizedFact]],
     report: dict = {"entity": company_facts.get("entityName"), "cik": company_facts.get("cik"), "metrics": {}}
 
     for spec in METRIC_SPECS:
-        facts, concepts_available, concepts_used, dup_count, unclassified = extract_metric(company_facts, spec)
+        facts, concepts_available, concepts_used, dup_count, unclassified, fy_fallback = extract_metric(
+            company_facts, spec
+        )
         facts_by_metric[spec.key] = facts
         report["metrics"][spec.key] = {
             "label": spec.label,
@@ -297,6 +441,7 @@ def normalize_all(company_facts: dict) -> tuple[dict[str, list[NormalizedFact]],
             "unclassified_periods_dropped": unclassified,
             "precision_change_periods": sum(1 for f in facts if f.revision_type == "precision_change"),
             "material_restatement_periods": sum(1 for f in facts if f.revision_type == "material_restatement"),
+            "fiscal_year_fallback_count": fy_fallback,
         }
 
     return facts_by_metric, report

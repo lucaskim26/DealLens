@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Milestone 01 entry point: ingest MELI financial data from SEC EDGAR.
+"""Milestone 01 entry point: ingest a company's financial data from SEC EDGAR.
 
 Usage:
-    python3 run_meli_ingestion.py [--refresh]
+    python3 run_meli_ingestion.py [TICKER] [--refresh]
+
+TICKER defaults to MELI (backward compatible with Milestones 01-05).
+Must be present in src/companies.py's TICKER_TO_CIK registry.
 
 --refresh forces a re-download from SEC instead of using the cached raw
 JSON in data/raw/.
@@ -10,6 +13,7 @@ JSON in data/raw/.
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import sys
@@ -17,16 +21,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
+from src.companies import build_company_info, resolve_cik
 from src.normalize import normalize_all
 from src.sec_client import fetch_company_facts
 
-MELI_CIK = 1099590
-MELI_TICKER = "MELI"
-
 ROOT = Path(__file__).parent
-RAW_PATH = ROOT / "data" / "raw" / f"CIK{MELI_CIK:010d}.json"
-NORMALIZED_JSON_PATH = ROOT / "data" / "normalized" / f"{MELI_TICKER}_normalized.json"
-NORMALIZED_CSV_PATH = ROOT / "data" / "normalized" / f"{MELI_TICKER}_normalized.csv"
 
 CSV_FIELDS = [
     "metric", "label", "statement", "concept", "unit", "period_type",
@@ -37,16 +36,23 @@ CSV_FIELDS = [
 ]
 
 
-def save_normalized(facts_by_metric: dict) -> None:
-    NORMALIZED_JSON_PATH.parent.mkdir(parents=True, exist_ok=True)
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("ticker", nargs="?", default="MELI", help="Ticker symbol (default: MELI)")
+    parser.add_argument("--refresh", action="store_true", help="Force re-download from SEC")
+    return parser.parse_args()
+
+
+def save_normalized(facts_by_metric: dict, json_path: Path, csv_path: Path) -> None:
+    json_path.parent.mkdir(parents=True, exist_ok=True)
 
     as_json = {
         metric: [f.to_dict() for f in facts]
         for metric, facts in facts_by_metric.items()
     }
-    NORMALIZED_JSON_PATH.write_text(json.dumps(as_json, indent=2))
+    json_path.write_text(json.dumps(as_json, indent=2))
 
-    with NORMALIZED_CSV_PATH.open("w", newline="") as fh:
+    with csv_path.open("w", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=CSV_FIELDS)
         writer.writeheader()
         for facts in facts_by_metric.values():
@@ -54,7 +60,7 @@ def save_normalized(facts_by_metric: dict) -> None:
                 writer.writerow(f.to_dict())
 
 
-def print_report(report: dict, facts_by_metric: dict) -> None:
+def print_report(report: dict, facts_by_metric: dict, raw_path: Path, json_path: Path, csv_path: Path) -> None:
     print(f"\nEntity: {report['entity']} (CIK {report['cik']})")
     print("=" * 72)
 
@@ -78,6 +84,10 @@ def print_report(report: dict, facts_by_metric: dict) -> None:
             print(f"    material restatements detected: {m['material_restatement_periods']}")
         if m["unclassified_periods_dropped"]:
             print(f"    periods dropped (unclassifiable duration): {m['unclassified_periods_dropped']}")
+        if m["fiscal_year_fallback_count"]:
+            print(f"    !! fiscal_year used calendar-year fallback (no plausible SEC fy "
+                  f"available -- correct only if this filer's fiscal year is calendar-year): "
+                  f"{m['fiscal_year_fallback_count']} period(s)")
 
         facts = facts_by_metric[metric_key]
         fy_facts = [f for f in facts if f.period_type in ("FY", "instant-FY")]
@@ -108,18 +118,29 @@ def print_report(report: dict, facts_by_metric: dict) -> None:
     print(f"  precision_change:         {total_precision}")
     print(f"  material_restatement:     {total_material}")
 
-    print(f"\nRaw SEC response:   {RAW_PATH.relative_to(ROOT)}")
-    print(f"Normalized JSON:    {NORMALIZED_JSON_PATH.relative_to(ROOT)}")
-    print(f"Normalized CSV:     {NORMALIZED_CSV_PATH.relative_to(ROOT)}")
+    print(f"\nRaw SEC response:   {raw_path.relative_to(ROOT)}")
+    print(f"Normalized JSON:    {json_path.relative_to(ROOT)}")
+    print(f"Normalized CSV:     {csv_path.relative_to(ROOT)}")
 
 
 def main() -> None:
-    force_refresh = "--refresh" in sys.argv
+    args = parse_args()
+    ticker = args.ticker.upper()
+    cik = resolve_cik(ticker)
 
-    company_facts = fetch_company_facts(MELI_CIK, RAW_PATH, force_refresh=force_refresh)
+    raw_path = ROOT / "data" / "raw" / f"CIK{cik:010d}.json"
+    normalized_json_path = ROOT / "data" / "normalized" / f"{ticker}_normalized.json"
+    normalized_csv_path = ROOT / "data" / "normalized" / f"{ticker}_normalized.csv"
+    company_json_path = ROOT / "data" / "company" / f"{ticker}_company.json"
+
+    company_facts = fetch_company_facts(cik, raw_path, force_refresh=args.refresh)
+
+    company_json_path.parent.mkdir(parents=True, exist_ok=True)
+    company_json_path.write_text(json.dumps(build_company_info(company_facts, ticker, cik).to_dict(), indent=2))
+
     facts_by_metric, report = normalize_all(company_facts)
-    save_normalized(facts_by_metric)
-    print_report(report, facts_by_metric)
+    save_normalized(facts_by_metric, normalized_json_path, normalized_csv_path)
+    print_report(report, facts_by_metric, raw_path, normalized_json_path, normalized_csv_path)
 
 
 if __name__ == "__main__":

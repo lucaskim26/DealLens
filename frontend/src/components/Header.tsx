@@ -1,4 +1,9 @@
+import { useDealLensData } from "../data/DealLensDataContext";
+
 export function Header() {
+  const { state } = useDealLensData();
+  const company = state.status === "ready" ? state.data.company : null;
+
   return (
     <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur-sm">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
@@ -9,8 +14,10 @@ export function Header() {
           </span>
         </div>
         <div className="flex items-baseline gap-2 text-sm">
-          <span className="font-mono font-semibold text-slate-700">MELI</span>
-          <span className="text-slate-400">MercadoLibre, Inc. &middot; CIK 1099590</span>
+          <span className="font-mono font-semibold text-slate-700">{company?.ticker ?? "—"}</span>
+          <span className="text-slate-400">
+            {company ? `${company.name} · CIK ${company.cik}` : "Loading…"}
+          </span>
         </div>
       </div>
     </header>

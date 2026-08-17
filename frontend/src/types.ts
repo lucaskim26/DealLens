@@ -6,6 +6,15 @@ export type PeriodType = "FY" | "Q" | "YTD-H1" | "YTD-9M" | "instant-FY" | "inst
 
 export type Signal = "positive" | "negative" | "neutral" | "warning";
 
+// data/company/{TICKER}_company.json -- Milestone 06. Sourced from SEC's
+// own entityName plus the ticker/CIK the pipeline was invoked with; not
+// hardcoded in any component (see Header.tsx).
+export interface CompanyInfo {
+  ticker: string;
+  name: string;
+  cik: number;
+}
+
 export interface CalculationInput {
   metric: string;
   period_type: PeriodType;
@@ -26,7 +35,7 @@ export interface CalculatedMetric {
   inputs: CalculationInput[];
 }
 
-// data/calculated/MELI_calculated.json: metric key -> its CalculatedMetric history
+// calculated.json: metric key -> its CalculatedMetric history
 export type CalculatedByMetric = Record<string, CalculatedMetric[]>;
 
 export interface InsightEvidence {
@@ -68,6 +77,6 @@ export interface DealLensTake {
   basis: string;
 }
 
-// data/take/MELI_take.json: {"FY": DealLensTake, "Q": DealLensTake} --
-// a period_type absent from the object means no take was generated for it.
+// take.json: {"FY": DealLensTake, "Q": DealLensTake} -- a period_type
+// absent from the object means no take was generated for it.
 export type TakesByPeriod = Partial<Record<"FY" | "Q", DealLensTake>>;

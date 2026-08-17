@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import type { CalculatedByMetric } from "../types";
+import { useDealLensData } from "../data/DealLensDataContext";
 import { MetricChart } from "./MetricChart";
 import { MetricsTable, type MetricsTableRow } from "./MetricsTable";
 
@@ -26,6 +27,8 @@ function buildTableRows(calculated: CalculatedByMetric, periodType: "FY" | "Q"):
 }
 
 export function MetricsExplorer({ calculated, periodType }: { calculated: CalculatedByMetric; periodType: "FY" | "Q" }) {
+  const { state } = useDealLensData();
+  const ticker = state.status === "ready" ? state.data.company.ticker : "TICKER";
   const tableRows = useMemo(() => buildTableRows(calculated, periodType), [calculated, periodType]);
 
   const chartSeries = useMemo(
@@ -63,7 +66,7 @@ export function MetricsExplorer({ calculated, periodType }: { calculated: Calcul
           <MetricsTable rows={tableRows} periodType={periodType} />
           <p className="mt-2 text-xs text-slate-400">
             Showing the {tableRows.length} most recent periods. Full history is in{" "}
-            <code className="rounded bg-slate-100 px-1 py-0.5 text-slate-500">data/calculated/MELI_calculated.json</code>.
+            <code className="rounded bg-slate-100 px-1 py-0.5 text-slate-500">data/calculated/{ticker}_calculated.json</code>.
           </p>
         </div>
       )}
