@@ -1,5 +1,42 @@
 # Milestone 06 — Generalization & Validation Report
 
+> **Update — Robustness phase, Step 1 (resolved).** The YoY Exact Date
+> Matching bug documented throughout this report (Part 2's AAPL/KO
+> findings, Part 3 items 2 and 5) is **fixed** as of commit `ceaa1ee`.
+> Root cause and fix:
+>
+> 1. `calculations.py`'s `compute_yoy_growth` (formerly keyed on exact
+>    `(month, day)` of `end`) now matches periods by `(period_type,
+>    fiscal_period, fiscal_year)` — the filer's own SEC-reported labels,
+>    sourced in `normalize.py` from whichever raw occurrence was filed
+>    within 105 days of the fact's own `end` date (a genuinely prompt,
+>    original filing), with a structural check rejecting `fp` values that
+>    describe the *containing filing's* period rather than the individual
+>    fact's (e.g. a discrete Q4 fact embedded in an FY 10-K, which SEC
+>    tags `fp="FY"`).
+> 2. A second, deeper bug surfaced via the mandatory MELI regression diff:
+>    `extract_metric`'s concept fallback discarded occurrences from every
+>    concept except whichever one won a given period, which hid the true
+>    prompt filing whenever a filer migrated XBRL tags over time (MELI:
+>    `SalesRevenueServicesNet` → `Revenues` around 2018). Fixed by
+>    accumulating occurrences across *all* candidate concepts for
+>    fiscal-label derivation, while still using only the winning concept's
+>    value.
+>
+> **Validated:** MELI's calculated values, insights, and Take output are
+> byte-identical to the pre-fix baseline (coverage-only changes to
+> `revenue_yoy_growth`, all attributable to genuinely unreliable
+> pre-XBRL-mandate or Q4-only-in-FY-10-K periods). **AAPL's
+> `revenue_yoy_growth` went from 0 of 86 possible periods (documented
+> below) to 65 of 86** — the concrete proof the fix is structurally
+> correct, not just theoretically motivated. CVNA and KO were not
+> re-validated in this pass; their diagnostics below reflect the pre-fix
+> state and are expected to improve similarly (KO's quarterly YoY growth
+> in particular, per its own `(month, day)`-drift finding), but that has
+> not been confirmed. The rest of this report is preserved unedited as
+> the original diagnostic record — inline notes below point back to this
+> update wherever a finding it affects appears.
+
 Companies tested: **AAPL** (Apple Inc., CIK 320193 — non-calendar fiscal year),
 **CVNA** (Carvana Co., CIK 1690820 — loss-making/high-growth with dramatic
 swings), **KO** (The Coca-Cola Company, CIK 21344 — mature/low-growth).
@@ -86,7 +123,9 @@ dates shift by 1-6 days every year (52/53-week fiscal calendar), so the
 can structurally never succeed for this company. This is not a data gap;
 the data to compute every one of these growth rates exists in the
 normalized output. **Not fixed in this pass, per instructions** — flagged
-below as requiring an architectural change.
+below as requiring an architectural change. **[RESOLVED — see "Update,
+Robustness phase Step 1" note at the top of this report. AAPL now
+produces 65 of 86 possible periods.]**
 
 **Context.** With `revenue_yoy_growth` producing nothing, the
 `revenue_growth` rule silently returns `None` (exactly as designed for
@@ -253,7 +292,8 @@ directly.
   period-end dates aren't fixed calendar dates** — total failure on Apple
   (0/86 periods across 19 years), partial failure on KO (annual fine,
   quarterly 0/26). This is the single most consequential finding of the
-  validation pass.
+  validation pass. **[RESOLVED — see "Update" note at the top of this
+  report.]**
 - KO's `Total Liabilities` could not be retrieved under the current
   single-candidate concept mapping, because the value doesn't exist as a
   directly-tagged fact in KO's filings at all (only derivable).
@@ -289,7 +329,9 @@ directly.
   not a config tweak. This should not be built without your review of the
   approach, per the instruction not to modify Context Engine or Take logic
   based on a single company's result — and this bug sits directly upstream
-  of both.
+  of both. **[RESOLVED — see "Update" note at the top of this report.
+  Fixed with fiscal-label-relative matching, not a tolerance window, per
+  review; Context/Take rules and weights were not touched.]**
 - **Whether "Total Liabilities" should ever be a derived value** (Assets −
   Equity) when no direct tag exists is a real design decision — it would
   be DealLens's first non-XBRL-sourced number, worth deciding deliberately
@@ -316,7 +358,8 @@ directly.
 
 ## Not done in this pass (by instruction)
 
-- The YoY anniversary-matching bug is diagnosed, not fixed.
+- ~~The YoY anniversary-matching bug is diagnosed, not fixed.~~ **Fixed in
+  Robustness phase Step 1 — see "Update" note at the top of this report.**
 - No changes to `src/context.py` or `src/take.py` rules or weights.
 - `concept_map.py` fallback lists unchanged (KO's gaps documented, not patched).
 - Not proceeding to Milestone 07.
