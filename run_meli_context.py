@@ -52,31 +52,37 @@ def save_insights(insights, json_path: Path) -> None:
     json_path.write_text(json.dumps([i.to_dict() for i in insights], indent=2))
 
 
-def print_report(entity: str, insights, json_path: Path) -> None:
+def print_report(entity: str, insights, skipped, json_path: Path) -> None:
     print(f"\nEntity: {entity}")
     print("=" * 72)
 
     by_period_type = defaultdict(list)
     for insight in insights:
         by_period_type[insight.period_type].append(insight)
+    skipped_by_period_type = defaultdict(list)
+    for skip in skipped:
+        skipped_by_period_type[skip.period_type].append(skip)
 
     for period_type, section_title in (("FY", "Most Recent Fiscal Year"), ("Q", "Most Recent Quarter")):
         section_insights = by_period_type.get(period_type, [])
         print(f"\n[{section_title}]")
         if not section_insights:
             print("    no insights available (insufficient trailing history)")
-            continue
+        else:
+            anchor = section_insights[0]
+            period_desc = f"FY{anchor.fiscal_year}" if period_type == "FY" else f"Q ending {anchor.end}"
+            print(f"    period: {period_desc}")
+            for insight in section_insights:
+                marker = SIGNAL_MARKER.get(insight.signal, "[?]")
+                print(f"    {marker} {insight.topic:<20s} {insight.signal:<9s} {insight.headline}")
+                print(f"          {insight.detail}")
 
-        anchor = section_insights[0]
-        period_desc = f"FY{anchor.fiscal_year}" if period_type == "FY" else f"Q ending {anchor.end}"
-        print(f"    period: {period_desc}")
-        for insight in section_insights:
-            marker = SIGNAL_MARKER.get(insight.signal, "[?]")
-            print(f"    {marker} {insight.topic:<20s} {insight.signal:<9s} {insight.headline}")
-            print(f"          {insight.detail}")
+        for skip in skipped_by_period_type.get(period_type, []):
+            print(f"    [skip] {skip.topic:<20s} {skip.reason}")
 
     print("\n" + "=" * 72)
     print(f"Total insights generated: {len(insights)}")
+    print(f"Total insights skipped:   {len(skipped)}")
     print(f"Insights JSON: {json_path.relative_to(ROOT)}")
 
 
@@ -101,9 +107,9 @@ def main() -> None:
     for r in results:
         calculated_by_metric[r.metric].append(r)
 
-    insights = generate_insights(calculated_by_metric)
+    insights, skipped = generate_insights(calculated_by_metric)
     save_insights(insights, insights_json_path)
-    print_report(normalize_report["entity"], insights, insights_json_path)
+    print_report(normalize_report["entity"], insights, skipped, insights_json_path)
 
 
 if __name__ == "__main__":

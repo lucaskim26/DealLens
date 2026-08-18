@@ -9,8 +9,14 @@ Scope for this MVP: one Insight per rule per period_type ("FY" and "Q"),
 describing the MOST RECENT period using a trailing window of history as
 context -- this is a "where do things stand right now" engine, not a full
 historical backtest. If fewer than the window size of comparable periods
-exist (e.g. early in a company's history), the rule is silently skipped
-for that period_type rather than guessing from partial data.
+exist (e.g. early in a company's history), the rule produces no Insight
+for that period_type rather than guessing from partial data -- but that
+absence is never silent: every rule returns a `ContextSkipReason`
+alongside `None` explaining why, and `generate_insights` surfaces the
+full list rather than swallowing it. A downstream reader (the Take
+synthesis layer, or a person auditing the run) can then tell "this
+dimension is genuinely neutral" apart from "this dimension is missing,"
+which a bare `None` can't distinguish.
 
 Three layers keep this from becoming a nested-if mess:
 
@@ -35,11 +41,25 @@ or worsening" -- a different, complementary question.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Callable
 
 from .models import CalculatedMetric, Insight, InsightEvidence
 
 TRAILING_WINDOW = 3
+
+
+@dataclass(frozen=True)
+class ContextSkipReason:
+    """Why a rule produced no Insight for one (topic, period_type) --
+    mirrors calculations.py's SkipReason (same "never silently become
+    neutral" principle, one layer up: missing evidence must be as visible
+    as a missing calculation, not indistinguishable from a rule that ran
+    and concluded nothing noteworthy)."""
+
+    topic: str  # "revenue_growth" | "margin_trend" | "cash_flow_health"
+    period_type: str  # "FY" | "Q"
+    reason: str
 
 
 # --- Layer 1: pure math helpers -----------------------------------------
@@ -114,6 +134,21 @@ def _format_usd_sequence(facts: list[CalculatedMetric]) -> str:
     return " -> ".join(f"${f.value:,.0f}" for f in facts)
 
 
+def _insufficient_history_reason(
+    calculated_by_metric: dict[str, list[CalculatedMetric]],
+    metric_key: str,
+    topic: str,
+    period_type: str,
+    window: int = TRAILING_WINDOW,
+) -> ContextSkipReason:
+    found = len([f for f in calculated_by_metric.get(metric_key, []) if f.period_type == period_type])
+    return ContextSkipReason(
+        topic=topic,
+        period_type=period_type,
+        reason=f"insufficient trailing history for {metric_key}: found {found} of {window} required {period_type} periods",
+    )
+
+
 # --- Layer 2: copy lookup tables ----------------------------------------
 
 _GROWTH_TREND_COPY = {
@@ -147,10 +182,12 @@ _FCF_HEALTH_COPY = {
 
 def rule_revenue_growth_trend(
     calculated_by_metric: dict[str, list[CalculatedMetric]], period_type: str
-) -> Insight | None:
+) -> tuple[Insight | None, ContextSkipReason | None]:
     trailing = _trailing_metrics(calculated_by_metric, "revenue_yoy_growth", period_type)
     if trailing is None:
-        return None
+        return None, _insufficient_history_reason(
+            calculated_by_metric, "revenue_yoy_growth", "revenue_growth", period_type
+        )
 
     direction = _classify_direction([f.value for f in trailing])
     signal, headline = _GROWTH_TREND_COPY[direction]
@@ -167,15 +204,17 @@ def rule_revenue_growth_trend(
         detail=f"YoY revenue growth over the trailing {TRAILING_WINDOW} {period_type} periods: "
                 f"{_format_ratio_sequence(trailing)}",
         evidence=_make_evidence(trailing),
-    )
+    ), None
 
 
 def rule_gross_margin_trend(
     calculated_by_metric: dict[str, list[CalculatedMetric]], period_type: str
-) -> Insight | None:
+) -> tuple[Insight | None, ContextSkipReason | None]:
     trailing = _trailing_metrics(calculated_by_metric, "gross_margin", period_type)
     if trailing is None:
-        return None
+        return None, _insufficient_history_reason(
+            calculated_by_metric, "gross_margin", "margin_trend", period_type
+        )
 
     direction = _classify_direction([f.value for f in trailing])
     signal, headline = _MARGIN_TREND_COPY[direction]
@@ -192,15 +231,17 @@ def rule_gross_margin_trend(
         detail=f"Gross margin over the trailing {TRAILING_WINDOW} {period_type} periods: "
                 f"{_format_ratio_sequence(trailing)}",
         evidence=_make_evidence(trailing),
-    )
+    ), None
 
 
 def rule_fcf_health(
     calculated_by_metric: dict[str, list[CalculatedMetric]], period_type: str
-) -> Insight | None:
+) -> tuple[Insight | None, ContextSkipReason | None]:
     trailing = _trailing_metrics(calculated_by_metric, "free_cash_flow", period_type)
     if trailing is None:
-        return None
+        return None, _insufficient_history_reason(
+            calculated_by_metric, "free_cash_flow", "cash_flow_health", period_type
+        )
 
     direction = _classify_direction([f.value for f in trailing])
     latest = trailing[-1]
@@ -218,10 +259,10 @@ def rule_fcf_health(
         detail=f"Free cash flow over the trailing {TRAILING_WINDOW} {period_type} periods: "
                 f"{_format_usd_sequence(trailing)}",
         evidence=_make_evidence(trailing),
-    )
+    ), None
 
 
-RuleFn = Callable[[dict[str, list[CalculatedMetric]], str], "Insight | None"]
+RuleFn = Callable[[dict[str, list[CalculatedMetric]], str], "tuple[Insight | None, ContextSkipReason | None]"]
 
 RULES: tuple[RuleFn, ...] = (
     rule_revenue_growth_trend,
@@ -233,14 +274,19 @@ RULES: tuple[RuleFn, ...] = (
 _INSIGHT_PERIOD_TYPES = ("FY", "Q")
 
 
-def generate_insights(calculated_by_metric: dict[str, list[CalculatedMetric]]) -> list[Insight]:
-    """Run every rule for every period type in scope. Returns the list of
-    Insights that could be generated -- rules silently produce nothing for
-    a period_type without enough trailing history."""
+def generate_insights(
+    calculated_by_metric: dict[str, list[CalculatedMetric]],
+) -> tuple[list[Insight], list[ContextSkipReason]]:
+    """Run every rule for every period type in scope. Returns (insights,
+    skipped) -- every rule that couldn't produce an Insight contributes an
+    explicit ContextSkipReason instead of vanishing silently."""
     insights: list[Insight] = []
+    skipped: list[ContextSkipReason] = []
     for period_type in _INSIGHT_PERIOD_TYPES:
         for rule in RULES:
-            insight = rule(calculated_by_metric, period_type)
+            insight, skip = rule(calculated_by_metric, period_type)
             if insight is not None:
                 insights.append(insight)
-    return insights
+            if skip is not None:
+                skipped.append(skip)
+    return insights, skipped

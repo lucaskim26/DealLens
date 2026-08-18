@@ -14,8 +14,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.context import (
+    ContextSkipReason,
     _classify_direction,
     _trailing_metrics,
+    generate_insights,
     rule_fcf_health,
     rule_gross_margin_trend,
     rule_revenue_growth_trend,
@@ -130,9 +132,10 @@ class RevenueGrowthTrendRuleTests(unittest.TestCase):
                 _calc("revenue_yoy_growth", "FY", 2024, "2024-12-31", 0.35),
             ]
         }
-        insight = rule_revenue_growth_trend(calculated, "FY")
+        insight, skip = rule_revenue_growth_trend(calculated, "FY")
 
         self.assertIsNotNone(insight)
+        self.assertIsNone(skip)
         self.assertEqual(insight.topic, "revenue_growth")
         self.assertEqual(insight.signal, "positive")
         self.assertIn("accelerating", insight.headline.lower())
@@ -147,22 +150,35 @@ class RevenueGrowthTrendRuleTests(unittest.TestCase):
                 _calc("revenue_yoy_growth", "FY", 2024, "2024-12-31", 0.10),
             ]
         }
-        insight = rule_revenue_growth_trend(calculated, "FY")
+        insight, skip = rule_revenue_growth_trend(calculated, "FY")
 
+        self.assertIsNone(skip)
         self.assertEqual(insight.signal, "warning")
         self.assertIn("decelerating", insight.headline.lower())
 
-    def test_insufficient_history_returns_none_not_a_guess(self):
+    def test_insufficient_history_produces_explicit_skip_reason_not_none(self):
         calculated = {
             "revenue_yoy_growth": [
                 _calc("revenue_yoy_growth", "FY", 2023, "2023-12-31", 0.20),
                 _calc("revenue_yoy_growth", "FY", 2024, "2024-12-31", 0.35),
             ]
         }
-        self.assertIsNone(rule_revenue_growth_trend(calculated, "FY"))
+        insight, skip = rule_revenue_growth_trend(calculated, "FY")
 
-    def test_missing_metric_returns_none(self):
-        self.assertIsNone(rule_revenue_growth_trend({}, "FY"))
+        self.assertIsNone(insight)
+        self.assertIsInstance(skip, ContextSkipReason)
+        self.assertEqual(skip.topic, "revenue_growth")
+        self.assertEqual(skip.period_type, "FY")
+        self.assertIn("insufficient trailing history", skip.reason)
+        self.assertIn("found 2 of 3", skip.reason)
+
+    def test_missing_metric_produces_explicit_skip_reason_not_none(self):
+        insight, skip = rule_revenue_growth_trend({}, "FY")
+
+        self.assertIsNone(insight)
+        self.assertIsInstance(skip, ContextSkipReason)
+        self.assertEqual(skip.topic, "revenue_growth")
+        self.assertIn("found 0 of 3", skip.reason)
 
 
 class GrossMarginTrendRuleTests(unittest.TestCase):
@@ -175,8 +191,9 @@ class GrossMarginTrendRuleTests(unittest.TestCase):
                 _calc("gross_margin", "FY", 2024, "2024-12-31", 0.44),
             ]
         }
-        insight = rule_gross_margin_trend(calculated, "FY")
+        insight, skip = rule_gross_margin_trend(calculated, "FY")
 
+        self.assertIsNone(skip)
         self.assertEqual(insight.topic, "margin_trend")
         self.assertEqual(insight.signal, "positive")
         self.assertIn("expanding", insight.headline.lower())
@@ -189,8 +206,9 @@ class GrossMarginTrendRuleTests(unittest.TestCase):
                 _calc("gross_margin", "FY", 2024, "2024-12-31", 0.38),
             ]
         }
-        insight = rule_gross_margin_trend(calculated, "FY")
+        insight, skip = rule_gross_margin_trend(calculated, "FY")
 
+        self.assertIsNone(skip)
         self.assertEqual(insight.signal, "warning")
         self.assertIn("compressing", insight.headline.lower())
 
@@ -202,10 +220,26 @@ class GrossMarginTrendRuleTests(unittest.TestCase):
                 _calc("gross_margin", "FY", 2024, "2024-12-31", 0.40),
             ]
         }
-        insight = rule_gross_margin_trend(calculated, "FY")
+        insight, skip = rule_gross_margin_trend(calculated, "FY")
 
+        self.assertIsNone(skip)
         self.assertEqual(insight.signal, "neutral")
         self.assertIn("mixed", insight.headline.lower())
+
+    def test_insufficient_history_produces_explicit_skip_reason_not_none(self):
+        calculated = {
+            "gross_margin": [
+                _calc("gross_margin", "FY", 2024, "2024-12-31", 0.42),
+            ]
+        }
+        insight, skip = rule_gross_margin_trend(calculated, "FY")
+
+        self.assertIsNone(insight)
+        self.assertIsInstance(skip, ContextSkipReason)
+        self.assertEqual(skip.topic, "margin_trend")
+        self.assertEqual(skip.period_type, "FY")
+        self.assertIn("insufficient trailing history", skip.reason)
+        self.assertIn("found 1 of 3", skip.reason)
 
 
 class FcfHealthRuleTests(unittest.TestCase):
@@ -218,8 +252,9 @@ class FcfHealthRuleTests(unittest.TestCase):
                 _calc("free_cash_flow", "FY", 2024, "2024-12-31", 1000.0),
             ]
         }
-        insight = rule_fcf_health(calculated, "FY")
+        insight, skip = rule_fcf_health(calculated, "FY")
 
+        self.assertIsNone(skip)
         self.assertEqual(insight.topic, "cash_flow_health")
         self.assertEqual(insight.signal, "positive")
         self.assertIn("growing", insight.headline.lower())
@@ -232,8 +267,9 @@ class FcfHealthRuleTests(unittest.TestCase):
                 _calc("free_cash_flow", "FY", 2024, "2024-12-31", 500.0),
             ]
         }
-        insight = rule_fcf_health(calculated, "FY")
+        insight, skip = rule_fcf_health(calculated, "FY")
 
+        self.assertIsNone(skip)
         self.assertEqual(insight.signal, "warning")
         self.assertIn("shrinking", insight.headline.lower())
 
@@ -245,8 +281,9 @@ class FcfHealthRuleTests(unittest.TestCase):
                 _calc("free_cash_flow", "FY", 2024, "2024-12-31", -600.0),
             ]
         }
-        insight = rule_fcf_health(calculated, "FY")
+        insight, skip = rule_fcf_health(calculated, "FY")
 
+        self.assertIsNone(skip)
         self.assertEqual(insight.signal, "negative")
         self.assertIn("worsening", insight.headline.lower())
 
@@ -260,8 +297,9 @@ class FcfHealthRuleTests(unittest.TestCase):
                 _calc("free_cash_flow", "FY", 2024, "2024-12-31", -100.0),
             ]
         }
-        insight = rule_fcf_health(calculated, "FY")
+        insight, skip = rule_fcf_health(calculated, "FY")
 
+        self.assertIsNone(skip)
         self.assertEqual(insight.signal, "warning")
         self.assertIn("improving", insight.headline.lower())
 
@@ -273,11 +311,76 @@ class FcfHealthRuleTests(unittest.TestCase):
                 _calc("free_cash_flow", "FY", 2024, "2024-12-31", 0.0),
             ]
         }
-        insight = rule_fcf_health(calculated, "FY")
+        insight, skip = rule_fcf_health(calculated, "FY")
 
         # value >= 0 is the healthy bucket, so this should use the "True" side
         # of the lookup table (improving into breakeven), not the negative one.
+        self.assertIsNone(skip)
         self.assertEqual(insight.signal, "positive")
+
+    def test_insufficient_history_produces_explicit_skip_reason_not_none(self):
+        calculated = {
+            "free_cash_flow": [
+                _calc("free_cash_flow", "FY", 2023, "2023-12-31", 700.0),
+                _calc("free_cash_flow", "FY", 2024, "2024-12-31", 1000.0),
+            ]
+        }
+        insight, skip = rule_fcf_health(calculated, "FY")
+
+        self.assertIsNone(insight)
+        self.assertIsInstance(skip, ContextSkipReason)
+        self.assertEqual(skip.topic, "cash_flow_health")
+        self.assertEqual(skip.period_type, "FY")
+        self.assertIn("insufficient trailing history", skip.reason)
+        self.assertIn("found 2 of 3", skip.reason)
+
+
+class GenerateInsightsTests(unittest.TestCase):
+    """generate_insights returns (insights, skipped) -- missing evidence
+    must show up as an explicit ContextSkipReason, not just be absent from
+    the insights list with no trace of why."""
+
+    def test_full_data_produces_no_skips(self):
+        calculated = {
+            "revenue_yoy_growth": [
+                _calc("revenue_yoy_growth", "FY", 2022, "2022-12-31", 0.10),
+                _calc("revenue_yoy_growth", "FY", 2023, "2023-12-31", 0.20),
+                _calc("revenue_yoy_growth", "FY", 2024, "2024-12-31", 0.35),
+            ],
+            "gross_margin": [
+                _calc("gross_margin", "FY", 2022, "2022-12-31", 0.38),
+                _calc("gross_margin", "FY", 2023, "2023-12-31", 0.40),
+                _calc("gross_margin", "FY", 2024, "2024-12-31", 0.44),
+            ],
+            "free_cash_flow": [
+                _calc("free_cash_flow", "FY", 2022, "2022-12-31", 500.0),
+                _calc("free_cash_flow", "FY", 2023, "2023-12-31", 700.0),
+                _calc("free_cash_flow", "FY", 2024, "2024-12-31", 1000.0),
+            ],
+        }
+        insights, skipped = generate_insights(calculated)
+
+        # 3 rules x FY only (no Q data at all) -- Q contributes 3 skips.
+        self.assertEqual(len(insights), 3)
+        self.assertEqual(len(skipped), 3)
+        self.assertTrue(all(s.period_type == "Q" for s in skipped))
+
+    def test_missing_metric_produces_skip_not_silent_omission(self):
+        # revenue_yoy_growth entirely absent -- must not silently vanish
+        # from the output with no trace.
+        calculated = {
+            "gross_margin": [
+                _calc("gross_margin", "FY", 2022, "2022-12-31", 0.38),
+                _calc("gross_margin", "FY", 2023, "2023-12-31", 0.40),
+                _calc("gross_margin", "FY", 2024, "2024-12-31", 0.44),
+            ],
+        }
+        insights, skipped = generate_insights(calculated)
+
+        revenue_skips = [s for s in skipped if s.topic == "revenue_growth" and s.period_type == "FY"]
+        self.assertEqual(len(revenue_skips), 1)
+        self.assertIn("found 0 of 3", revenue_skips[0].reason)
+        self.assertTrue(all(i.topic != "revenue_growth" for i in insights))
 
 
 if __name__ == "__main__":

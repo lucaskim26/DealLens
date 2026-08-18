@@ -106,7 +106,7 @@ def main() -> None:
     for r in results:
         calculated_by_metric[r.metric].append(r)
 
-    insights = generate_insights(calculated_by_metric)
+    insights, _skipped = generate_insights(calculated_by_metric)
     takes = synthesize_takes(insights)
     save_takes(takes, take_json_path)
     print_report(normalize_report["entity"], takes, take_json_path)
