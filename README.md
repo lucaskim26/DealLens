@@ -372,3 +372,70 @@ Run it:
 python3 sync_data.py
 cd frontend && npm install && npm run dev
 ```
+
+## Milestone 08: Valuation Engine
+
+Answers a different question from every prior milestone: not "are the
+fundamentals healthy" but "is the current price reasonable relative to
+those fundamentals." This needs a second, unrelated data source --
+market prices -- and is deliberately **architecturally separate** from
+the Fundamentals `DealLensTake`: `ValuationInsight` (in `src/models.py`)
+is a distinct type from `Insight`, produced by a separate rule registry
+in `src/context.py`, and never passed to `take.synthesize_take`. That
+separation is structural (a type mismatch), not just a convention --
+Valuation cannot silently leak into `verdict_score`.
+
+**Market data: Alpha Vantage, weekly closes.** `src/market_data.py`
+fetches and caches (`data/market/`) a company's price history via
+`fetch_market_data.py`. Requires a free `DEALLENS_ALPHA_VANTAGE_KEY`
+environment variable -- never committed. Weekly, not daily: Alpha
+Vantage's free tier no longer includes full-history daily data
+(`outputsize=full` is premium-only, confirmed live during this
+milestone's validation), while `TIME_SERIES_WEEKLY` remains free-tier
+with full history. Caching is indefinite -- a closed week's price never
+changes, so there's nothing to go stale.
+
+**Filing-date alignment, to prevent look-ahead bias.** A fundamentals
+period is paired with the first available price close **on or after
+the SEC filing date** (`find_price_on_or_after`), never the period's own
+`end` date. The market didn't know a quarter's EPS on the day the
+quarter ended -- only once the 10-Q/10-K was actually filed, often
+30-90 days later. Pairing period-end price with not-yet-public
+fundamentals would silently look into the future.
+
+**Metrics** (`src/valuation.py`), all built only from data the pipeline
+already ingests (plus one new concept, `diluted_shares_outstanding`, for
+Market Cap):
+
+1. **P/E** = price / TTM diluted EPS. Skipped when TTM EPS <= 0 -- a
+   negative P/E isn't "cheap," it's undefined, the same sign-flip
+   category as `compute_yoy_growth`'s negative-prior-year guard.
+2. **Price-to-Book** = Market Cap / Shareholders' Equity. Skipped when
+   equity <= 0, mirroring Milestone 07's leverage-ratio distress
+   reasoning.
+3. **FCF Yield** = TTM Free Cash Flow / Market Cap. No sign guard --
+   unlike P/E, a negative yield is a perfectly meaningful number (burning
+   cash relative to market cap).
+
+The quarterly track TTM-sums the trailing 4 quarters (a single quarter's
+EPS or FCF isn't annualized); the FY track uses each fiscal year's own
+already-annual figure directly.
+
+**Context: relative to the company's own history, never a universal
+threshold.** `rule_pe_valuation` / `rule_pb_valuation` /
+`rule_fcf_yield_valuation` classify each multiple `high`/`fair`/`low`
+against that same company's own trailing median (3 fiscal years, or 12
+trailing quarters -- both ~3 years). DealLens deliberately never asserts
+"a P/E below 15 is cheap" -- what multiple is "correct" is
+company- and industry-specific, and asserting a universal cutoff would be
+actual investment advice, which this project explicitly is not.
+
+Run it:
+
+```
+export DEALLENS_ALPHA_VANTAGE_KEY=your-free-key
+python3 fetch_market_data.py
+python3 run_meli_valuation.py
+python3 sync_data.py
+cd frontend && npm install && npm run dev
+```

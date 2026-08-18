@@ -1,11 +1,18 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import type { CalculatedByMetric, CompanyInfo, Insight, TakesByPeriod } from "../types";
+import type { CalculatedByMetric, CompanyInfo, Insight, TakesByPeriod, ValuationInsight } from "../types";
 
 interface DealLensData {
   company: CompanyInfo;
   takes: TakesByPeriod;
   insights: Insight[];
   calculated: CalculatedByMetric;
+  // Milestone 08: Valuation is a separate, optional pipeline stage (needs a
+  // market-data API key) -- null means "not generated for this company
+  // yet", not an error. Kept out of the strict Promise.all below so a
+  // missing valuation.json never blocks the Fundamentals view from
+  // loading, consistent with Valuation being architecturally independent.
+  valuation: CalculatedByMetric | null;
+  valuationInsights: ValuationInsight[] | null;
 }
 
 type LoadState =
@@ -30,6 +37,19 @@ async function fetchJson<T>(path: string): Promise<T> {
   return response.json() as Promise<T>;
 }
 
+// Never throws -- a missing/failed optional fetch resolves to null rather
+// than rejecting, so it can sit outside the strict Promise.all that gates
+// the whole app's ready state (see DealLensData.valuation's comment).
+async function fetchJsonOptional<T>(path: string): Promise<T | null> {
+  try {
+    const response = await fetch(path);
+    if (!response.ok) return null;
+    return (await response.json()) as T;
+  } catch {
+    return null;
+  }
+}
+
 export function DealLensDataProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<LoadState>({ status: "loading" });
   const [period, setPeriod] = useState<"FY" | "Q">("FY");
@@ -42,10 +62,12 @@ export function DealLensDataProvider({ children }: { children: ReactNode }) {
       fetchJson<TakesByPeriod>("/data/take.json"),
       fetchJson<Insight[]>("/data/insights.json"),
       fetchJson<CalculatedByMetric>("/data/calculated.json"),
+      fetchJsonOptional<CalculatedByMetric>("/data/valuation.json"),
+      fetchJsonOptional<ValuationInsight[]>("/data/valuation_insights.json"),
     ])
-      .then(([company, takes, insights, calculated]) => {
+      .then(([company, takes, insights, calculated, valuation, valuationInsights]) => {
         if (cancelled) return;
-        setState({ status: "ready", data: { company, takes, insights, calculated } });
+        setState({ status: "ready", data: { company, takes, insights, calculated, valuation, valuationInsights } });
         // Default to FY if it exists; otherwise fall back to whatever is available.
         if (!takes.FY && takes.Q) {
           setPeriod("Q");

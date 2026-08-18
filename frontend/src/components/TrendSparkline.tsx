@@ -1,9 +1,11 @@
 import { Line, LineChart, ResponsiveContainer, Tooltip, YAxis } from "recharts";
 import type { InsightEvidence } from "../types";
-import { formatRatioAsPercent, formatUsdCompact } from "../lib/format";
+import { MULTIPLE_METRICS, formatRatioAsMultiple, formatRatioAsPercent, formatUsdCompact } from "../lib/format";
 
 function formatValue(metric: string, value: number): string {
-  return metric === "free_cash_flow" ? formatUsdCompact(value) : formatRatioAsPercent(value);
+  if (metric === "free_cash_flow") return formatUsdCompact(value);
+  if (MULTIPLE_METRICS.has(metric)) return formatRatioAsMultiple(value);
+  return formatRatioAsPercent(value);
 }
 
 export function TrendSparkline({ evidence, color }: { evidence: InsightEvidence[]; color: string }) {

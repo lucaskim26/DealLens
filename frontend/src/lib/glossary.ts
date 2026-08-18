@@ -17,6 +17,12 @@ export const GLOSSARY: Record<string, string> = {
     "Measures if the company has enough short-term assets (like cash and inventory) to pay off its short-term debts. A ratio above 1.0 is generally considered healthy.",
   leverage_ratio:
     "Shows how much of the company's assets are financed by debt. A rising trend means the company is taking on more risk.",
+  pe_ratio:
+    "Price-to-Earnings. How much investors are willing to pay for every $1 the company earns. A lower number relative to history often means the stock is cheaper.",
+  price_to_book:
+    "Price-to-Book. Compares the stock's market value to the actual value of its assets minus liabilities. Tells you how much you are paying for the company's net worth.",
+  fcf_yield:
+    "Free Cash Flow Yield. The cash the company generates per share as a percentage of its stock price. Like an interest rate on a savings account, a higher yield is usually better.",
 };
 
 export function getDefinition(metric: string): string | undefined {

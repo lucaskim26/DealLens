@@ -6,6 +6,7 @@ import { VerdictBasis } from "./components/VerdictBasis";
 import { SignalColumns } from "./components/SignalColumns";
 import { NeutralNotes } from "./components/NeutralNotes";
 import { InsightDetails } from "./components/InsightDetails";
+import { ValuationSection } from "./components/ValuationSection";
 import { MetricsExplorer } from "./components/MetricsExplorer";
 import { Footer } from "./components/Footer";
 
@@ -33,9 +34,10 @@ function Dashboard() {
     );
   }
 
-  const { takes, insights, calculated } = state.data;
+  const { takes, insights, calculated, valuationInsights } = state.data;
   const take = takes[period];
   const periodInsights = insights.filter((i) => i.period_type === period);
+  const periodValuationInsights = (valuationInsights ?? []).filter((i) => i.period_type === period);
 
   if (!take) {
     return (
@@ -52,6 +54,7 @@ function Dashboard() {
       </div>
       <VerdictHero take={take} />
       <SignalColumns bullCase={take.bull_case} bearCase={take.bear_case} />
+      <ValuationSection insights={periodValuationInsights} />
       <NeutralNotes signals={take.neutral_notes} />
       <VerdictBasis basis={take.basis} />
       <InsightDetails insights={periodInsights} />

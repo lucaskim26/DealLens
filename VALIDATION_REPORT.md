@@ -428,3 +428,60 @@ Generalization phase (see "Update" note at the top of this report):
 - ~~Not proceeding to Milestone 07.~~ **The Robustness & Generalization
   phase (Steps 1-5) is now complete. Milestone 07 (Balance Sheet /
   Financial Health) is next.**
+
+---
+
+## Post-M06 milestones
+
+**Milestone 07 (Balance Sheet / Financial Health)** — complete, committed
+(backend + frontend). Added Current Ratio and Leverage Ratio, both
+weighted 1.0 in the Take. Leverage Ratio (Liabilities/Assets), not
+Debt-to-Equity, specifically to avoid the sign-flip trap of a denominator
+(equity) that can legitimately go negative; that case is instead handled
+as an explicit distress override (`leverage > 1.0`) regardless of trend.
+
+**Milestone 08 (Valuation Engine) — built and live-validated on MELI.**
+P/E, Price-to-Book, and FCF Yield, sourced from Alpha Vantage weekly
+prices aligned to SEC filing dates (never period-end, to avoid
+look-ahead bias), with TTM aggregation for the quarterly track. Kept
+architecturally independent of the Fundamentals `DealLensTake` --
+`ValuationInsight` is a distinct type from `Insight` and is never passed
+to `synthesize_take`, so Valuation cannot leak into `verdict_score`
+even by accident.
+
+Live-validation findings against MELI, all independently re-derived by
+hand from the saved evidence trail and confirmed exact:
+
+- Filing-date alignment verified for all four filings checked (FY2025 and
+  the most recent quarter, both P/E and FCF Yield) -- each correctly
+  resolved to the first available weekly close on or after the actual
+  SEC filing date, never before it.
+- TTM diluted EPS (36.05, from the trailing 4 quarters) and the resulting
+  P/E (50.50x) recomputed by hand and matched exactly.
+- Price-to-Book recomputed by hand from raw evidence (market cap =
+  price x diluted shares outstanding, then / equity) and matched exactly
+  (13.20x).
+- FCF Yield's numerator specifically verified to be true `free_cash_flow`
+  (CFO - CapEx), not the raw CFO figure that also appears in the
+  evidence trail for filing-date provenance only -- using CFO instead
+  would have silently produced a visibly different, wrong number
+  (0.1360 instead of the correct 0.1209).
+- All six historical medians (P/E, Price-to-Book, FCF Yield x FY/Q)
+  recomputed from the saved trailing windows and matched the reported
+  values exactly; the high/fair/low classification against the +-15%
+  band was consistent with each recomputed deviation.
+- Two disclosed (non-bug) precision notes: FCF Yield's quarterly trailing
+  median sits very close to zero, which makes its percentage-deviation
+  classification numerically sensitive to small absolute moves; and
+  Price-to-Book's Q2 2026 shares-outstanding figure is sourced from a
+  6-month (YTD-H1) weighted-average fact rather than a discrete 3-month
+  Q2 fact, since MELI doesn't tag the latter separately -- numerically
+  negligible for MELI specifically, but an inherent property of using
+  `WeightedAverageNumberOfDilutedSharesOutstanding` as a shares-outstanding
+  proxy.
+- One real implementation bug found and fixed during live validation
+  (not a methodology issue): `src/market_data.py` initially omitted the
+  same SSL context fallback `sec_client.py` already established for a
+  known macOS certificate-verification issue.
+
+Full suite: 154/154 passing.

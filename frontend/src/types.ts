@@ -58,6 +58,25 @@ export interface Insight {
   evidence: InsightEvidence[];
 }
 
+// Milestone 08. Deliberately a separate interface from Insight, not a
+// variant of it -- ValuationInsight has no universal "good" level (see
+// src/models.py's ValuationInsight docstring), so `level` describes where
+// a multiple sits relative to the company's OWN trailing history, not a
+// judgment. Never fed into DealLensTake; rendered in its own section.
+export type ValuationLevel = "high" | "fair" | "low";
+
+export interface ValuationInsight {
+  topic: string;
+  metric: string;
+  period_type: "FY" | "Q";
+  fiscal_year: number;
+  end: string;
+  level: ValuationLevel;
+  headline: string;
+  detail: string;
+  evidence: InsightEvidence[];
+}
+
 export interface TakeSignal {
   topic: string;
   headline: string;

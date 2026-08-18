@@ -36,6 +36,17 @@ def sources_for(ticker: str) -> list[tuple[Path, str]]:
     ]
 
 
+def optional_sources_for(ticker: str) -> list[tuple[Path, str]]:
+    # Milestone 08: Valuation is its own, optional pipeline stage (needs a
+    # market-data API key via fetch_market_data.py) -- its absence
+    # shouldn't block syncing the Fundamentals data every other company
+    # already has, so these are copied best-effort rather than required.
+    return [
+        (ROOT / "data" / "valuation" / f"{ticker}_valuation.json", "valuation.json"),
+        (ROOT / "data" / "valuation" / f"{ticker}_valuation_insights.json", "valuation_insights.json"),
+    ]
+
+
 def main() -> None:
     ticker = (sys.argv[1] if len(sys.argv) > 1 else "MELI").upper()
     DEST.mkdir(parents=True, exist_ok=True)
@@ -46,6 +57,17 @@ def main() -> None:
                 f"{source} does not exist -- run the corresponding run_meli_*.py "
                 f"{ticker} script first to generate it."
             )
+        dest_path = DEST / dest_name
+        shutil.copyfile(source, dest_path)
+        print(f"copied {source.relative_to(ROOT)} -> {dest_path.relative_to(ROOT)}")
+
+    for source, dest_name in optional_sources_for(ticker):
+        if not source.exists():
+            print(
+                f"skipped {source.relative_to(ROOT)} (not generated yet -- run "
+                f"fetch_market_data.py and run_meli_valuation.py {ticker} first)"
+            )
+            continue
         dest_path = DEST / dest_name
         shutil.copyfile(source, dest_path)
         print(f"copied {source.relative_to(ROOT)} -> {dest_path.relative_to(ROOT)}")
