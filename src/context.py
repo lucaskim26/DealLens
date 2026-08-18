@@ -95,6 +95,25 @@ def _classify_direction(values: list[float]) -> str:
     return "flat"
 
 
+def _crossed_zero(values: list[float]) -> bool:
+    """True if the trailing window contains both a negative and a positive
+    value -- the underlying quantity crossed zero somewhere in it, not just
+    moved up or down while staying on one side of it.
+
+    This exists to separate two structurally different stories that
+    `_classify_direction` alone can't tell apart: a Carvana-shaped
+    [-0.20, 0.26, 0.48] and a steady [0.10, 0.20, 0.35] are BOTH
+    "increasing" (every delta is positive), but the first is a rebound off
+    a contraction and the second is clean acceleration off an already-
+    healthy base -- conflating them into identical "accelerating" copy
+    overstates the first (see VALIDATION_REPORT.md, Part 3 item 3). Only
+    changes wording, never `signal`: a rebound off a decline is still
+    genuinely positive news, just a different kind of positive news."""
+    has_negative = any(v < 0 for v in values)
+    has_positive = any(v > 0 for v in values)
+    return has_negative and has_positive
+
+
 # --- shared helpers for pulling a trailing window from calculated data ---
 
 def _trailing_metrics(
@@ -150,31 +169,62 @@ def _insufficient_history_reason(
 
 
 # --- Layer 2: copy lookup tables ----------------------------------------
+#
+# Keyed by (direction, crossed_zero) -- crossed_zero=True entries exist for
+# every direction so these stay total functions (no KeyError risk) even
+# though some combinations are structurally unreachable given how
+# `_classify_direction` and `_crossed_zero` are defined (e.g. "flat"
+# requires every value identical, so it can never also cross zero) --
+# those just reuse the crossed_zero=False copy since there's no distinct
+# story to tell. "increasing"/"decreasing" are where crossing zero changes
+# the honest headline: a rebound off a decline, or a decline into negative
+# territory, not the same as sustained direction on one side of zero.
 
 _GROWTH_TREND_COPY = {
-    "increasing": ("positive", "Revenue growth is accelerating"),
-    "decreasing": ("warning", "Revenue growth is decelerating"),
-    "flat": ("neutral", "Revenue growth is steady"),
-    "mixed": ("neutral", "Revenue growth trend is mixed"),
+    ("increasing", False): ("positive", "Revenue growth is accelerating"),
+    ("increasing", True): ("positive", "Revenue growth is recovering from a prior decline"),
+    ("decreasing", False): ("warning", "Revenue growth is decelerating"),
+    ("decreasing", True): ("warning", "Revenue growth has turned negative"),
+    ("flat", False): ("neutral", "Revenue growth is steady"),
+    ("flat", True): ("neutral", "Revenue growth is steady"),
+    ("mixed", False): ("neutral", "Revenue growth trend is mixed"),
+    ("mixed", True): ("neutral", "Revenue growth trend is mixed"),
 }
 
 _MARGIN_TREND_COPY = {
-    "increasing": ("positive", "Gross margin is expanding"),
-    "decreasing": ("warning", "Gross margin is compressing"),
-    "flat": ("neutral", "Gross margin is stable"),
-    "mixed": ("neutral", "Gross margin trend is mixed"),
+    ("increasing", False): ("positive", "Gross margin is expanding"),
+    ("increasing", True): ("positive", "Gross margin is recovering from a prior decline"),
+    ("decreasing", False): ("warning", "Gross margin is compressing"),
+    ("decreasing", True): ("warning", "Gross margin has turned negative"),
+    ("flat", False): ("neutral", "Gross margin is stable"),
+    ("flat", True): ("neutral", "Gross margin is stable"),
+    ("mixed", False): ("neutral", "Gross margin trend is mixed"),
+    ("mixed", True): ("neutral", "Gross margin trend is mixed"),
 }
 
-# Keyed by (is_healthy: current FCF >= 0, direction: _classify_direction result)
+# Keyed by (is_healthy: current FCF >= 0, direction, crossed_zero). Several
+# (is_healthy, direction, crossed_zero) combinations are structurally
+# unreachable -- e.g. (True, "decreasing", True) would need a monotonically
+# non-increasing sequence that ends non-negative after having been
+# negative, which is impossible -- included anyway for the same
+# total-function reason as above.
 _FCF_HEALTH_COPY = {
-    (True, "increasing"): ("positive", "Free cash flow is positive and growing"),
-    (True, "decreasing"): ("warning", "Free cash flow is positive but shrinking"),
-    (True, "flat"): ("positive", "Free cash flow is positive and stable"),
-    (True, "mixed"): ("neutral", "Free cash flow is positive but inconsistent"),
-    (False, "increasing"): ("warning", "Free cash flow is negative but improving"),
-    (False, "decreasing"): ("negative", "Free cash flow is negative and worsening"),
-    (False, "flat"): ("negative", "Free cash flow is negative and stable"),
-    (False, "mixed"): ("negative", "Free cash flow is negative and inconsistent"),
+    (True, "increasing", False): ("positive", "Free cash flow is positive and growing"),
+    (True, "increasing", True): ("positive", "Free cash flow has turned positive"),
+    (True, "decreasing", False): ("warning", "Free cash flow is positive but shrinking"),
+    (True, "decreasing", True): ("warning", "Free cash flow is positive but shrinking"),
+    (True, "flat", False): ("positive", "Free cash flow is positive and stable"),
+    (True, "flat", True): ("positive", "Free cash flow is positive and stable"),
+    (True, "mixed", False): ("neutral", "Free cash flow is positive but inconsistent"),
+    (True, "mixed", True): ("neutral", "Free cash flow is positive but inconsistent, including a dip into negative territory"),
+    (False, "increasing", False): ("warning", "Free cash flow is negative but improving"),
+    (False, "increasing", True): ("warning", "Free cash flow is negative but improving"),
+    (False, "decreasing", False): ("negative", "Free cash flow is negative and worsening"),
+    (False, "decreasing", True): ("negative", "Free cash flow has turned negative"),
+    (False, "flat", False): ("negative", "Free cash flow is negative and stable"),
+    (False, "flat", True): ("negative", "Free cash flow is negative and stable"),
+    (False, "mixed", False): ("negative", "Free cash flow is negative and inconsistent"),
+    (False, "mixed", True): ("negative", "Free cash flow is negative and inconsistent, including a period of positive cash flow"),
 }
 
 
@@ -189,8 +239,9 @@ def rule_revenue_growth_trend(
             calculated_by_metric, "revenue_yoy_growth", "revenue_growth", period_type
         )
 
-    direction = _classify_direction([f.value for f in trailing])
-    signal, headline = _GROWTH_TREND_COPY[direction]
+    values = [f.value for f in trailing]
+    direction = _classify_direction(values)
+    signal, headline = _GROWTH_TREND_COPY[(direction, _crossed_zero(values))]
     latest = trailing[-1]
 
     return Insight(
@@ -216,8 +267,9 @@ def rule_gross_margin_trend(
             calculated_by_metric, "gross_margin", "margin_trend", period_type
         )
 
-    direction = _classify_direction([f.value for f in trailing])
-    signal, headline = _MARGIN_TREND_COPY[direction]
+    values = [f.value for f in trailing]
+    direction = _classify_direction(values)
+    signal, headline = _MARGIN_TREND_COPY[(direction, _crossed_zero(values))]
     latest = trailing[-1]
 
     return Insight(
@@ -243,10 +295,11 @@ def rule_fcf_health(
             calculated_by_metric, "free_cash_flow", "cash_flow_health", period_type
         )
 
-    direction = _classify_direction([f.value for f in trailing])
+    values = [f.value for f in trailing]
+    direction = _classify_direction(values)
     latest = trailing[-1]
     is_healthy = latest.value >= 0
-    signal, headline = _FCF_HEALTH_COPY[(is_healthy, direction)]
+    signal, headline = _FCF_HEALTH_COPY[(is_healthy, direction, _crossed_zero(values))]
 
     return Insight(
         topic="cash_flow_health",

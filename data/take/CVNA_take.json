@@ -6,7 +6,7 @@
     "bull_case": [
       {
         "topic": "revenue_growth",
-        "headline": "Revenue growth is accelerating",
+        "headline": "Revenue growth is recovering from a prior decline",
         "signal": "positive",
         "weight": 1.5
       },
@@ -28,7 +28,10 @@
     ],
     "verdict_score": 0.75,
     "verdict_label": "Strong Fundamentals",
-    "basis": "revenue_growth: positive x1.5, margin_trend: neutral x1, cash_flow_health: positive x1.5 -> score +0.75 (Strong Fundamentals)"
+    "basis": "revenue_growth: positive x1.5, margin_trend: neutral x1, cash_flow_health: positive x1.5 -> score +0.75 (Strong Fundamentals)",
+    "dimensions_expected": 3,
+    "dimensions_available": 3,
+    "missing_dimensions": []
   },
   "Q": {
     "period_type": "Q",
@@ -59,6 +62,9 @@
     ],
     "verdict_score": -0.125,
     "verdict_label": "Mixed Fundamentals",
-    "basis": "revenue_growth: neutral x1.5, margin_trend: warning x1, cash_flow_health: neutral x1.5 -> score -0.12 (Mixed Fundamentals)"
+    "basis": "revenue_growth: neutral x1.5, margin_trend: warning x1, cash_flow_health: neutral x1.5 -> score -0.12 (Mixed Fundamentals)",
+    "dimensions_expected": 3,
+    "dimensions_available": 3,
+    "missing_dimensions": []
   }
 }

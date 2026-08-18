@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from src.context import (
     ContextSkipReason,
     _classify_direction,
+    _crossed_zero,
     _trailing_metrics,
     generate_insights,
     rule_fcf_health,
@@ -85,6 +86,34 @@ class ClassifyDirectionTests(unittest.TestCase):
         self.assertEqual(_classify_direction([]), "insufficient_data")
 
 
+class CrossedZeroTests(unittest.TestCase):
+
+    def test_carvana_shaped_sequence_crossed_zero(self):
+        self.assertTrue(_crossed_zero([-0.20, 0.26, 0.48]))
+
+    def test_consistently_positive_did_not_cross(self):
+        self.assertFalse(_crossed_zero([0.10, 0.20, 0.35]))
+
+    def test_consistently_negative_did_not_cross(self):
+        self.assertFalse(_crossed_zero([-0.35, -0.20, -0.10]))
+
+    def test_decline_into_negative_crossed_zero(self):
+        self.assertTrue(_crossed_zero([0.35, 0.10, -0.10]))
+
+    def test_zero_alone_does_not_count_as_crossing(self):
+        # A value of exactly zero is neither negative nor positive --
+        # touching zero without ever going to the other side isn't a
+        # "crossing" in the sense this exists to capture.
+        self.assertFalse(_crossed_zero([0.0, 0.0, 0.0]))
+        self.assertFalse(_crossed_zero([0.0, 0.10, 0.20]))
+
+    def test_single_value_cannot_cross(self):
+        self.assertFalse(_crossed_zero([5.0]))
+
+    def test_empty_cannot_cross(self):
+        self.assertFalse(_crossed_zero([]))
+
+
 class TrailingMetricsTests(unittest.TestCase):
 
     def test_returns_none_when_fewer_than_window(self):
@@ -142,6 +171,45 @@ class RevenueGrowthTrendRuleTests(unittest.TestCase):
         self.assertEqual(insight.fiscal_year, 2024)
         self.assertEqual(len(insight.evidence), 3)
 
+    def test_consistently_positive_sequence_still_says_accelerating(self):
+        # Explicit sanity check that Step 4 doesn't change the ordinary
+        # case: a sequence that never crosses zero keeps the plain
+        # "accelerating" headline, not the rebound wording.
+        calculated = {
+            "revenue_yoy_growth": [
+                _calc("revenue_yoy_growth", "FY", 2022, "2022-12-31", 0.10),
+                _calc("revenue_yoy_growth", "FY", 2023, "2023-12-31", 0.20),
+                _calc("revenue_yoy_growth", "FY", 2024, "2024-12-31", 0.35),
+            ]
+        }
+        insight, skip = rule_revenue_growth_trend(calculated, "FY")
+
+        self.assertIsNone(skip)
+        self.assertEqual(insight.signal, "positive")
+        self.assertIn("accelerating", insight.headline.lower())
+        self.assertNotIn("recovering", insight.headline.lower())
+
+    def test_carvana_shaped_rebound_says_recovering_not_accelerating(self):
+        # Carvana-like: contraction two periods back, then a recovery off
+        # a shrunken base -- VALIDATION_REPORT.md's finding #3. Every delta
+        # is still positive (so _classify_direction alone says
+        # "increasing"), but the sequence crosses zero, so the headline
+        # must distinguish this from clean acceleration. Signal stays
+        # "positive" -- this is genuinely good news, just a different kind.
+        calculated = {
+            "revenue_yoy_growth": [
+                _calc("revenue_yoy_growth", "FY", 2022, "2022-12-31", -0.20),
+                _calc("revenue_yoy_growth", "FY", 2023, "2023-12-31", 0.26),
+                _calc("revenue_yoy_growth", "FY", 2024, "2024-12-31", 0.48),
+            ]
+        }
+        insight, skip = rule_revenue_growth_trend(calculated, "FY")
+
+        self.assertIsNone(skip)
+        self.assertEqual(insight.signal, "positive")
+        self.assertIn("recovering", insight.headline.lower())
+        self.assertNotIn("accelerating", insight.headline.lower())
+
     def test_decelerating_growth_is_warning(self):
         calculated = {
             "revenue_yoy_growth": [
@@ -197,6 +265,25 @@ class GrossMarginTrendRuleTests(unittest.TestCase):
         self.assertEqual(insight.topic, "margin_trend")
         self.assertEqual(insight.signal, "positive")
         self.assertIn("expanding", insight.headline.lower())
+
+    def test_margin_recovering_from_negative_says_recovering_not_expanding(self):
+        # A margin sequence crossing zero (e.g. a company selling briefly
+        # below cost, then recovering) -- signal stays "positive", but the
+        # headline should not read the same as ordinary expansion off an
+        # already-healthy base.
+        calculated = {
+            "gross_margin": [
+                _calc("gross_margin", "FY", 2022, "2022-12-31", -0.05),
+                _calc("gross_margin", "FY", 2023, "2023-12-31", 0.10),
+                _calc("gross_margin", "FY", 2024, "2024-12-31", 0.22),
+            ]
+        }
+        insight, skip = rule_gross_margin_trend(calculated, "FY")
+
+        self.assertIsNone(skip)
+        self.assertEqual(insight.signal, "positive")
+        self.assertIn("recovering", insight.headline.lower())
+        self.assertNotIn("expanding", insight.headline.lower())
 
     def test_compressing_margin_is_warning(self):
         calculated = {
@@ -258,6 +345,25 @@ class FcfHealthRuleTests(unittest.TestCase):
         self.assertEqual(insight.topic, "cash_flow_health")
         self.assertEqual(insight.signal, "positive")
         self.assertIn("growing", insight.headline.lower())
+
+    def test_fcf_crossing_zero_says_turned_positive_not_growing(self):
+        # FCF sequence crossing zero -- signal stays "positive" (latest
+        # value is healthy and the trend is upward), but the headline
+        # should say it turned positive rather than implying it was
+        # already healthy and simply grew further.
+        calculated = {
+            "free_cash_flow": [
+                _calc("free_cash_flow", "FY", 2022, "2022-12-31", -100.0),
+                _calc("free_cash_flow", "FY", 2023, "2023-12-31", 50.0),
+                _calc("free_cash_flow", "FY", 2024, "2024-12-31", 300.0),
+            ]
+        }
+        insight, skip = rule_fcf_health(calculated, "FY")
+
+        self.assertIsNone(skip)
+        self.assertEqual(insight.signal, "positive")
+        self.assertIn("turned positive", insight.headline.lower())
+        self.assertNotIn("growing", insight.headline.lower())
 
     def test_positive_but_shrinking_is_warning(self):
         calculated = {
