@@ -29,7 +29,10 @@
     ],
     "verdict_score": 0.25,
     "verdict_label": "Mixed Fundamentals",
-    "basis": "revenue_growth: neutral x1.5, margin_trend: warning x1, cash_flow_health: positive x1.5 -> score +0.25 (Mixed Fundamentals)"
+    "basis": "revenue_growth: neutral x1.5, margin_trend: warning x1, cash_flow_health: positive x1.5 -> score +0.25 (Mixed Fundamentals)",
+    "dimensions_expected": 3,
+    "dimensions_available": 3,
+    "missing_dimensions": []
   },
   "Q": {
     "period_type": "Q",
@@ -60,6 +63,9 @@
     ],
     "verdict_score": 0.375,
     "verdict_label": "Mixed Fundamentals",
-    "basis": "revenue_growth: positive x1.5, margin_trend: neutral x1, cash_flow_health: neutral x1.5 -> score +0.38 (Mixed Fundamentals)"
+    "basis": "revenue_growth: positive x1.5, margin_trend: neutral x1, cash_flow_health: neutral x1.5 -> score +0.38 (Mixed Fundamentals)",
+    "dimensions_expected": 3,
+    "dimensions_available": 3,
+    "missing_dimensions": []
   }
 }

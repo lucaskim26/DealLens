@@ -176,6 +176,16 @@ class DealLensTake:
     verdict_label: str  # "Strong Fundamentals" | "Mixed Fundamentals" | "Weak Fundamentals"
     basis: str  # deterministic, human-readable trace of how verdict_score was computed
 
+    # Evidence coverage (robustness phase, Step 3) -- observability only:
+    # these do NOT feed verdict_score or verdict_label, which remain the
+    # same weighted average over whichever dimensions ARE available. They
+    # exist so "this verdict rests on all 3 dimensions" and "this verdict
+    # rests on 1 of 3, because 2 are missing" are no longer indistinguishable
+    # from the Take alone (see context.py's ContextSkipReason, Step 2).
+    dimensions_expected: int  # topics that produced either an Insight or a ContextSkipReason
+    dimensions_available: int  # topics that produced an Insight (== len(bull+bear+neutral))
+    missing_dimensions: tuple[str, ...]  # topic names that were skipped, e.g. ("margin_trend",)
+
     def to_dict(self) -> dict:
         return asdict(self)
 

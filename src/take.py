@@ -40,10 +40,22 @@ toward the LLM-shaped territory this milestone is deliberately avoiding.
 Instead both a populated bull_case and bear_case are surfaced side by
 side, weighted proportionally in the score; showing both *is* the honest
 handling of the conflict.
+
+Robustness phase, Step 3: `synthesize_take` also takes the `skipped` list
+(Step 2's `ContextSkipReason`s) alongside `insights`, purely to populate
+`DealLensTake.dimensions_expected/dimensions_available/missing_dimensions`
+-- observability, not a scoring change. The weighted-average formula above
+is unchanged and still runs over only the topics with an actual Insight;
+these fields exist so a verdict computed from 1 of 3 dimensions is
+visibly different from one computed from 3 of 3, which was previously
+indistinguishable from the Take alone (see VALIDATION_REPORT.md, Part 3
+item 3 -- AAPL's FY +0.40 "Strong Fundamentals" from only 2 of 3
+dimensions, silently).
 """
 
 from __future__ import annotations
 
+from .context import ContextSkipReason
 from .models import DealLensTake, Insight, TakeSignal
 
 _TOPIC_WEIGHTS = {
@@ -72,13 +84,19 @@ def _verdict_label(score: float) -> str:
     return "Mixed Fundamentals"
 
 
-def synthesize_take(insights: list[Insight], period_type: str) -> DealLensTake | None:
+def synthesize_take(
+    insights: list[Insight], skipped: list[ContextSkipReason], period_type: str
+) -> DealLensTake | None:
     """Synthesize one period_type's Insights into a DealLensTake. None if
     no Insights exist for that period_type -- never guess a verdict from
     nothing."""
     period_insights = [i for i in insights if i.period_type == period_type]
     if not period_insights:
         return None
+
+    missing_dimensions = tuple(s.topic for s in skipped if s.period_type == period_type)
+    dimensions_available = len(period_insights)
+    dimensions_expected = dimensions_available + len(missing_dimensions)
 
     anchor = max(period_insights, key=lambda i: i.end)
 
@@ -123,16 +141,19 @@ def synthesize_take(insights: list[Insight], period_type: str) -> DealLensTake |
         verdict_score=verdict_score,
         verdict_label=verdict_label,
         basis=basis,
+        dimensions_expected=dimensions_expected,
+        dimensions_available=dimensions_available,
+        missing_dimensions=missing_dimensions,
     )
 
 
-def synthesize_takes(insights: list[Insight]) -> dict[str, DealLensTake]:
+def synthesize_takes(insights: list[Insight], skipped: list[ContextSkipReason]) -> dict[str, DealLensTake]:
     """Synthesize takes for every period_type that has at least one
     Insight. Returns e.g. {"FY": DealLensTake, "Q": DealLensTake} -- a
     period_type with zero Insights is simply absent from the result."""
     takes: dict[str, DealLensTake] = {}
     for period_type in ("FY", "Q"):
-        take = synthesize_take(insights, period_type)
+        take = synthesize_take(insights, skipped, period_type)
         if take is not None:
             takes[period_type] = take
     return takes

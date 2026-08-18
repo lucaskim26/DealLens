@@ -80,6 +80,9 @@ def print_report(entity: str, takes: dict, json_path: Path) -> None:
 
         print(f"\n    Verdict: {take.verdict_label}  (score {take.verdict_score:+.2f})")
         print(f"    Basis:   {take.basis}")
+        print(f"    Coverage: {take.dimensions_available}/{take.dimensions_expected} dimensions available")
+        if take.missing_dimensions:
+            print(f"    Missing:  {', '.join(take.missing_dimensions)}")
 
     print("\n" + "=" * 72)
     print(f"Take JSON: {json_path.relative_to(ROOT)}")
@@ -106,8 +109,8 @@ def main() -> None:
     for r in results:
         calculated_by_metric[r.metric].append(r)
 
-    insights, _skipped = generate_insights(calculated_by_metric)
-    takes = synthesize_takes(insights)
+    insights, skipped = generate_insights(calculated_by_metric)
+    takes = synthesize_takes(insights, skipped)
     save_takes(takes, take_json_path)
     print_report(normalize_report["entity"], takes, take_json_path)
 
