@@ -29,7 +29,7 @@ ROOT = Path(__file__).parent
 
 CSV_FIELDS = [
     "metric", "label", "statement", "concept", "unit", "period_type",
-    "fiscal_year", "start", "end", "value", "form",
+    "fiscal_year", "fiscal_period", "start", "end", "value", "form",
     "filed", "accession_number", "filing_fiscal_year", "filing_fiscal_period",
     "revision_type", "original_value", "original_form", "original_filed",
     "original_accession_number",

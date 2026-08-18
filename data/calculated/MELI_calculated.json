@@ -9486,195 +9486,6 @@
     {
       "metric": "revenue_yoy_growth",
       "label": "Revenue YoY Growth",
-      "period_type": "FY",
-      "fiscal_year": 2009,
-      "end": "2009-12-31",
-      "value": 0.26142399700137103,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "FY",
-          "fiscal_year": 2009,
-          "end": "2009-12-31",
-          "value": 172843621,
-          "revision_type": "none"
-        },
-        {
-          "metric": "revenue",
-          "period_type": "FY",
-          "fiscal_year": 2008,
-          "end": "2008-12-31",
-          "value": 137022620,
-          "revision_type": "none"
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Revenue YoY Growth",
-      "period_type": "Q",
-      "fiscal_year": 2010,
-      "end": "2010-03-31",
-      "value": 0.4212320389440161,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2010,
-          "end": "2010-03-31",
-          "value": 45937774,
-          "revision_type": "none"
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2009,
-          "end": "2009-03-31",
-          "value": 32322501,
-          "revision_type": "none"
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Revenue YoY Growth",
-      "period_type": "Q",
-      "fiscal_year": 2010,
-      "end": "2010-06-30",
-      "value": 0.28381470458059804,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2010,
-          "end": "2010-06-30",
-          "value": 52510331,
-          "revision_type": "none"
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2009,
-          "end": "2009-06-30",
-          "value": 40901799,
-          "revision_type": "none"
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Revenue YoY Growth",
-      "period_type": "Q",
-      "fiscal_year": 2010,
-      "end": "2010-09-30",
-      "value": 0.10577428024859487,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2010,
-          "end": "2010-09-30",
-          "value": 55951378,
-          "revision_type": "none"
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2009,
-          "end": "2009-09-30",
-          "value": 50599276,
-          "revision_type": "none"
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Revenue YoY Growth",
-      "period_type": "FY",
-      "fiscal_year": 2010,
-      "end": "2010-12-31",
-      "value": 0.25382534655415484,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "FY",
-          "fiscal_year": 2010,
-          "end": "2010-12-31",
-          "value": 216715713,
-          "revision_type": "none"
-        },
-        {
-          "metric": "revenue",
-          "period_type": "FY",
-          "fiscal_year": 2009,
-          "end": "2009-12-31",
-          "value": 172843621,
-          "revision_type": "none"
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Revenue YoY Growth",
-      "period_type": "Q",
-      "fiscal_year": 2010,
-      "end": "2010-12-31",
-      "value": 0.27123975508386416,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2010,
-          "end": "2010-12-31",
-          "value": 62316230,
-          "revision_type": "none"
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2009,
-          "end": "2009-12-31",
-          "value": 49020045,
-          "revision_type": "none"
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Revenue YoY Growth",
-      "period_type": "Q",
-      "fiscal_year": 2011,
-      "end": "2011-03-31",
-      "value": 0.33788955468325477,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2011,
-          "end": "2011-03-31",
-          "value": 61459668,
-          "revision_type": "none"
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2010,
-          "end": "2010-03-31",
-          "value": 45937774,
-          "revision_type": "none"
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Revenue YoY Growth",
       "period_type": "Q",
       "fiscal_year": 2011,
       "end": "2011-06-30",
@@ -9749,33 +9560,6 @@
           "fiscal_year": 2010,
           "end": "2010-12-31",
           "value": 216715713,
-          "revision_type": "none"
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Revenue YoY Growth",
-      "period_type": "Q",
-      "fiscal_year": 2011,
-      "end": "2011-12-31",
-      "value": 0.38753023088848604,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2011,
-          "end": "2011-12-31",
-          "value": 86465653,
-          "revision_type": "none"
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2010,
-          "end": "2010-12-31",
-          "value": 62316230,
           "revision_type": "none"
         }
       ]
@@ -9864,33 +9648,6 @@
     {
       "metric": "revenue_yoy_growth",
       "label": "Revenue YoY Growth",
-      "period_type": "Q",
-      "fiscal_year": 2012,
-      "end": "2012-09-30",
-      "value": 0.1915839223295338,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2012,
-          "end": "2012-09-30",
-          "value": 97266784,
-          "revision_type": "none"
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2011,
-          "end": "2011-09-30",
-          "value": 81628144,
-          "revision_type": "none"
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Revenue YoY Growth",
       "period_type": "FY",
       "fiscal_year": 2012,
       "end": "2012-12-31",
@@ -9911,33 +9668,6 @@
           "fiscal_year": 2011,
           "end": "2011-12-31",
           "value": 298931625,
-          "revision_type": "none"
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Revenue YoY Growth",
-      "period_type": "Q",
-      "fiscal_year": 2012,
-      "end": "2012-12-31",
-      "value": 0.1999521359076534,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2012,
-          "end": "2012-12-31",
-          "value": 103754645,
-          "revision_type": "none"
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2011,
-          "end": "2011-12-31",
-          "value": 86465653,
           "revision_type": "none"
         }
       ]
@@ -10054,33 +9784,6 @@
       "metric": "revenue_yoy_growth",
       "label": "Revenue YoY Growth",
       "period_type": "Q",
-      "fiscal_year": 2013,
-      "end": "2013-12-31",
-      "value": 0.2975804601326524,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2013,
-          "end": "2013-12-31",
-          "value": 134630000,
-          "revision_type": "precision_change"
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2012,
-          "end": "2012-12-31",
-          "value": 103754645,
-          "revision_type": "none"
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Revenue YoY Growth",
-      "period_type": "Q",
       "fiscal_year": 2014,
       "end": "2014-03-31",
       "value": 0.12320152639059245,
@@ -10181,33 +9884,6 @@
           "fiscal_year": 2013,
           "end": "2013-12-31",
           "value": 472595000,
-          "revision_type": "precision_change"
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Revenue YoY Growth",
-      "period_type": "Q",
-      "fiscal_year": 2014,
-      "end": "2014-12-31",
-      "value": 0.19861843571269405,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2014,
-          "end": "2014-12-31",
-          "value": 161370000,
-          "revision_type": "precision_change"
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2013,
-          "end": "2013-12-31",
-          "value": 134630000,
           "revision_type": "precision_change"
         }
       ]
@@ -10324,33 +10000,6 @@
       "metric": "revenue_yoy_growth",
       "label": "Revenue YoY Growth",
       "period_type": "Q",
-      "fiscal_year": 2015,
-      "end": "2015-12-31",
-      "value": 0.11998512734709053,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2015,
-          "end": "2015-12-31",
-          "value": 180732000,
-          "revision_type": "none"
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2014,
-          "end": "2014-12-31",
-          "value": 161370000,
-          "revision_type": "precision_change"
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Revenue YoY Growth",
-      "period_type": "Q",
       "fiscal_year": 2016,
       "end": "2016-03-31",
       "value": 0.06432685360863723,
@@ -10451,33 +10100,6 @@
           "fiscal_year": 2015,
           "end": "2015-12-31",
           "value": 651790000,
-          "revision_type": "none"
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Revenue YoY Growth",
-      "period_type": "Q",
-      "fiscal_year": 2016,
-      "end": "2016-12-31",
-      "value": 0.41798353362990504,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2016,
-          "end": "2016-12-31",
-          "value": 256275000,
-          "revision_type": "none"
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2015,
-          "end": "2015-12-31",
-          "value": 180732000,
           "revision_type": "none"
         }
       ]
@@ -10594,33 +10216,6 @@
       "metric": "revenue_yoy_growth",
       "label": "Revenue YoY Growth",
       "period_type": "Q",
-      "fiscal_year": 2017,
-      "end": "2017-12-31",
-      "value": 0.3971866159399083,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2017,
-          "end": "2017-12-31",
-          "value": 358064000,
-          "revision_type": "none"
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2016,
-          "end": "2016-12-31",
-          "value": 256275000,
-          "revision_type": "none"
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Revenue YoY Growth",
-      "period_type": "Q",
       "fiscal_year": 2018,
       "end": "2018-03-31",
       "value": 0.190232687494206,
@@ -10721,33 +10316,6 @@
           "fiscal_year": 2017,
           "end": "2017-12-31",
           "value": 1216542000,
-          "revision_type": "none"
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Revenue YoY Growth",
-      "period_type": "Q",
-      "fiscal_year": 2018,
-      "end": "2018-12-31",
-      "value": 0.19537010143438044,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2018,
-          "end": "2018-12-31",
-          "value": 428019000,
-          "revision_type": "none"
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2017,
-          "end": "2017-12-31",
-          "value": 358064000,
           "revision_type": "none"
         }
       ]
@@ -10864,33 +10432,6 @@
       "metric": "revenue_yoy_growth",
       "label": "Revenue YoY Growth",
       "period_type": "Q",
-      "fiscal_year": 2019,
-      "end": "2019-12-31",
-      "value": 0.5753295998542121,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2019,
-          "end": "2019-12-31",
-          "value": 674271000,
-          "revision_type": "none"
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2018,
-          "end": "2018-12-31",
-          "value": 428019000,
-          "revision_type": "none"
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Revenue YoY Growth",
-      "period_type": "Q",
       "fiscal_year": 2020,
       "end": "2020-03-31",
       "value": 0.37619520020263,
@@ -10991,33 +10532,6 @@
           "fiscal_year": 2019,
           "end": "2019-12-31",
           "value": 2296314000,
-          "revision_type": "none"
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Revenue YoY Growth",
-      "period_type": "Q",
-      "fiscal_year": 2020,
-      "end": "2020-12-31",
-      "value": 0.9695345046724536,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2020,
-          "end": "2020-12-31",
-          "value": 1328000000,
-          "revision_type": "precision_change"
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2019,
-          "end": "2019-12-31",
-          "value": 674271000,
           "revision_type": "none"
         }
       ]
@@ -11134,33 +10648,6 @@
       "metric": "revenue_yoy_growth",
       "label": "Revenue YoY Growth",
       "period_type": "Q",
-      "fiscal_year": 2021,
-      "end": "2021-12-31",
-      "value": 0.6039156626506024,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2021,
-          "end": "2021-12-31",
-          "value": 2130000000,
-          "revision_type": "none"
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2020,
-          "end": "2020-12-31",
-          "value": 1328000000,
-          "revision_type": "precision_change"
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Revenue YoY Growth",
-      "period_type": "Q",
       "fiscal_year": 2022,
       "end": "2022-03-31",
       "value": 0.6313497822931785,
@@ -11261,33 +10748,6 @@
           "fiscal_year": 2021,
           "end": "2021-12-31",
           "value": 7069000000,
-          "revision_type": "none"
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Revenue YoY Growth",
-      "period_type": "Q",
-      "fiscal_year": 2022,
-      "end": "2022-12-31",
-      "value": 0.40938967136150234,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2022,
-          "end": "2022-12-31",
-          "value": 3002000000,
-          "revision_type": "none"
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2021,
-          "end": "2021-12-31",
-          "value": 2130000000,
           "revision_type": "none"
         }
       ]
@@ -11397,33 +10857,6 @@
           "end": "2022-12-31",
           "value": 10780000000,
           "revision_type": "material_restatement"
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Revenue YoY Growth",
-      "period_type": "Q",
-      "fiscal_year": 2023,
-      "end": "2023-12-31",
-      "value": 0.4686875416389074,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2023,
-          "end": "2023-12-31",
-          "value": 4409000000,
-          "revision_type": "material_restatement"
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2022,
-          "end": "2022-12-31",
-          "value": 3002000000,
-          "revision_type": "none"
         }
       ]
     },

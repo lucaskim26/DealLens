@@ -5,6 +5,12 @@
     "end": "2025-09-27",
     "bull_case": [
       {
+        "topic": "revenue_growth",
+        "headline": "Revenue growth is accelerating",
+        "signal": "positive",
+        "weight": 1.5
+      },
+      {
         "topic": "margin_trend",
         "headline": "Gross margin is expanding",
         "signal": "positive",
@@ -20,9 +26,9 @@
         "weight": 1.5
       }
     ],
-    "verdict_score": 0.4,
+    "verdict_score": 0.625,
     "verdict_label": "Strong Fundamentals",
-    "basis": "margin_trend: positive x1, cash_flow_health: neutral x1.5 -> score +0.40 (Strong Fundamentals)"
+    "basis": "revenue_growth: positive x1.5, margin_trend: positive x1, cash_flow_health: neutral x1.5 -> score +0.62 (Strong Fundamentals)"
   },
   "Q": {
     "period_type": "Q",
@@ -39,14 +45,20 @@
     "bear_case": [],
     "neutral_notes": [
       {
+        "topic": "revenue_growth",
+        "headline": "Revenue growth trend is mixed",
+        "signal": "neutral",
+        "weight": 1.5
+      },
+      {
         "topic": "cash_flow_health",
         "headline": "Free cash flow is positive but inconsistent",
         "signal": "neutral",
         "weight": 1.5
       }
     ],
-    "verdict_score": 0.4,
-    "verdict_label": "Strong Fundamentals",
-    "basis": "margin_trend: positive x1, cash_flow_health: neutral x1.5 -> score +0.40 (Strong Fundamentals)"
+    "verdict_score": 0.25,
+    "verdict_label": "Mixed Fundamentals",
+    "basis": "revenue_growth: neutral x1.5, margin_trend: positive x1, cash_flow_health: neutral x1.5 -> score +0.25 (Mixed Fundamentals)"
   }
 }

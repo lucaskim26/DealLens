@@ -21,6 +21,7 @@ def _fact(
     metric="revenue",
     period_type="FY",
     fiscal_year=2024,
+    fiscal_period="FY",
     start="2024-01-01",
     end="2024-12-31",
     value=1000.0,
@@ -35,6 +36,7 @@ def _fact(
         unit="USD",
         period_type=period_type,
         fiscal_year=fiscal_year,
+        fiscal_period=fiscal_period,
         start=start,
         end=end,
         value=value,
@@ -125,14 +127,18 @@ class ComputeYoyGrowthTests(unittest.TestCase):
     def test_quarter_matches_same_quarter_not_adjacent_quarter(self):
         facts_by_metric = {
             "revenue": [
-                _fact(period_type="Q", fiscal_year=2023, start="2023-01-01", end="2023-03-31", value=100.0),  # Q1 2023
-                _fact(period_type="Q", fiscal_year=2023, start="2023-04-01", end="2023-06-30", value=110.0),  # Q2 2023
-                _fact(period_type="Q", fiscal_year=2024, start="2024-01-01", end="2024-03-31", value=150.0),  # Q1 2024
+                _fact(period_type="Q", fiscal_period="Q1", fiscal_year=2023,
+                      start="2023-01-01", end="2023-03-31", value=100.0),  # Q1 2023
+                _fact(period_type="Q", fiscal_period="Q2", fiscal_year=2023,
+                      start="2023-04-01", end="2023-06-30", value=110.0),  # Q2 2023
+                _fact(period_type="Q", fiscal_period="Q1", fiscal_year=2024,
+                      start="2024-01-01", end="2024-03-31", value=150.0),  # Q1 2024
             ]
         }
         results, skipped = compute_yoy_growth(facts_by_metric, "revenue", "Revenue")
 
-        # Q1 2024 must match Q1 2023 (100.0), not Q2 2023 (110.0).
+        # Q1 2024 must match Q1 2023 (100.0), not Q2 2023 (110.0) -- by
+        # fiscal_period label, not by (month, day) of end.
         q1_2024_result = [r for r in results if r.end == "2024-03-31"]
         self.assertEqual(len(q1_2024_result), 1)
         self.assertAlmostEqual(q1_2024_result[0].value, 0.5)  # (150-100)/100
@@ -174,6 +180,43 @@ class ComputeYoyGrowthTests(unittest.TestCase):
         self.assertEqual(results, [])
         skip_2024 = next(s for s in skipped if s.period_label == "FY2024")
         self.assertIn("negative", skip_2024.reason)
+
+    def test_shifting_fiscal_dates_still_match_via_fiscal_period(self):
+        # Apple-shaped: fiscal quarter-end dates shift by a few days every
+        # year (52/53-week fiscal calendar) -- the (month, day) of `end`
+        # differs between the two facts below, but fiscal_period-based
+        # matching must still succeed. Validated against real Apple data:
+        # the old (month, day) matching produced 0 of 86 possible YoY
+        # periods across Apple's entire 19-year history.
+        facts_by_metric = {
+            "revenue": [
+                _fact(period_type="Q", fiscal_period="Q1", fiscal_year=2024,
+                      start="2023-09-25", end="2023-12-30", value=1000.0),
+                _fact(period_type="Q", fiscal_period="Q1", fiscal_year=2025,
+                      start="2024-09-29", end="2024-12-28", value=1200.0),
+            ]
+        }
+        results, skipped = compute_yoy_growth(facts_by_metric, "revenue", "Revenue")
+
+        self.assertEqual(len(results), 1)
+        self.assertAlmostEqual(results[0].value, 0.2)
+        self.assertEqual(results[0].fiscal_year, 2025)
+
+    def test_missing_fiscal_period_is_skipped_not_guessed(self):
+        # normalize.py sets fiscal_period=None when no occurrence could be
+        # trusted (see rule 5) -- such a fact must be excluded from YoY
+        # matching outright, with a stated reason, never matched on a guess.
+        facts_by_metric = {
+            "revenue": [
+                _fact(fiscal_year=2023, fiscal_period="FY", start="2023-01-01", end="2023-12-31", value=1000.0),
+                _fact(fiscal_year=2024, fiscal_period=None, start="2024-01-01", end="2024-12-31", value=1200.0),
+            ]
+        }
+        results, skipped = compute_yoy_growth(facts_by_metric, "revenue", "Revenue")
+
+        self.assertEqual(results, [])
+        skip_2024 = next(s for s in skipped if s.period_label == "FY2024")
+        self.assertIn("fiscal period label unavailable", skip_2024.reason)
 
 
 class ComputeFreeCashFlowTests(unittest.TestCase):

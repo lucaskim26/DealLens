@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from src.concept_map import METRICS_BY_KEY
 from src.normalize import (
     _classify_revision,
-    _derive_fiscal_year,
+    _derive_fiscal_labels,
     _implied_precision,
     _resolve_duplicates,
     extract_metric,
@@ -289,13 +289,67 @@ class ExtractMetricProvenanceTests(unittest.TestCase):
         self.assertEqual(fact.original_filed, "2024-02-23")
         self.assertEqual(fact.original_accession_number, "0001099590-24-000008")
 
+    def test_fiscal_period_uses_prompt_occurrence_from_a_lower_priority_concept(self):
+        # MELI-shaped: the higher-priority concept ("Revenues", first in
+        # revenue's fallback list) only ever reports this period as late
+        # comparative data (not prompt -- fp="FY" from the containing 10-K).
+        # The SAME period was tagged promptly under a lower-priority concept
+        # ("SalesRevenueServicesNet") years earlier, before this filer
+        # migrated tags. Value selection must still prefer "Revenues" (higher
+        # priority), but fiscal_period must be derived from the genuinely
+        # prompt "SalesRevenueServicesNet" occurrence, not left None just
+        # because that concept lost the value fallback.
+        spec = METRICS_BY_KEY["revenue"]
+        company_facts = {
+            "entityName": "Test Co",
+            "cik": 1,
+            "facts": {
+                "us-gaap": {
+                    "Revenues": {
+                        "units": {
+                            "USD": [
+                                {
+                                    "start": "2016-01-01", "end": "2016-03-31",
+                                    "val": 157630000, "accn": "0001562762-19-000047",
+                                    "fy": 2018, "fp": "FY", "form": "10-K",
+                                    "filed": "2019-02-28",
+                                },
+                            ]
+                        }
+                    },
+                    "SalesRevenueServicesNet": {
+                        "units": {
+                            "USD": [
+                                {
+                                    "start": "2016-01-01", "end": "2016-03-31",
+                                    "val": 157630000, "accn": "0001562762-16-000383",
+                                    "fy": 2016, "fp": "Q1", "form": "10-Q",
+                                    "filed": "2016-05-06",
+                                },
+                            ]
+                        }
+                    },
+                }
+            },
+        }
 
-class FiscalYearDerivationTests(unittest.TestCase):
-    """Milestone 06: fiscal_year prefers the original occurrence's own SEC
-    `fy` field over the calendar year of `end`, but only within a
-    structurally-plausible +-1-year bound -- see rule 5 in normalize.py's
-    module docstring, and test_implausible_original_fy_falls_back below
-    for the real bug this bound exists to catch."""
+        facts, *_ = extract_metric(company_facts, spec)
+
+        self.assertEqual(len(facts), 1)
+        fact = facts[0]
+        self.assertEqual(fact.concept, "Revenues")  # value selection unaffected
+        self.assertEqual(fact.value, 157630000)
+        self.assertEqual(fact.fiscal_year, 2016)
+        self.assertEqual(fact.fiscal_period, "Q1")  # from the prompt SalesRevenueServicesNet occurrence
+
+
+class FiscalLabelDerivationTests(unittest.TestCase):
+    """Milestone 06 + robustness phase step 1: fiscal_year and
+    fiscal_period both prefer the original occurrence's own SEC `fy`/`fp`
+    fields over anything computed from `end`, but only within a
+    structurally-plausible +-1-year bound on `fy` -- see rule 5 in
+    normalize.py's module docstring, and test_implausible_original_fy_falls_back
+    below for the real bug this bound exists to catch."""
 
     def test_calendar_fiscal_year_matches_end_year(self):
         # A calendar-FY filer (e.g. MELI): fy and end.year happen to agree.
@@ -303,8 +357,9 @@ class FiscalYearDerivationTests(unittest.TestCase):
             {"start": "2025-01-01", "end": "2025-12-31", "val": 100, "accn": "A",
              "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2026-02-25"},
         ]
-        fiscal_year, used_fallback = _derive_fiscal_year(raw_group, raw_group[0])
+        fiscal_year, fiscal_period, used_fallback = _derive_fiscal_labels(raw_group, raw_group[0], "FY")
         self.assertEqual(fiscal_year, 2025)
+        self.assertEqual(fiscal_period, "FY")
         self.assertFalse(used_fallback)
 
     def test_non_calendar_fiscal_year_uses_filers_own_label_not_end_year(self):
@@ -316,20 +371,46 @@ class FiscalYearDerivationTests(unittest.TestCase):
             {"start": "2024-02-01", "end": "2025-01-31", "val": 100, "accn": "A",
              "fy": 2024, "fp": "FY", "form": "10-K", "filed": "2025-03-15"},
         ]
-        fiscal_year, used_fallback = _derive_fiscal_year(raw_group, raw_group[0])
+        fiscal_year, fiscal_period, used_fallback = _derive_fiscal_labels(raw_group, raw_group[0], "FY")
         self.assertEqual(fiscal_year, 2024)
+        self.assertEqual(fiscal_period, "FY")
         self.assertFalse(used_fallback)
 
+    def test_apple_shaped_shifting_quarterly_dates_still_derive_reliably(self):
+        # Apple-shaped: fiscal quarter-end dates shift by a few days every
+        # year (52/53-week fiscal calendar) -- the whole point of this
+        # robustness-phase fix is that fiscal_period must NOT depend on
+        # (month, day) matching across years to be derived correctly for a
+        # single period. Two Q1s a year apart, different (month, day),
+        # both promptly filed -> both correctly labeled "Q1".
+        q1_2024 = [
+            {"start": "2023-09-25", "end": "2023-12-30", "val": 100, "accn": "A",
+             "fy": 2024, "fp": "Q1", "form": "10-Q", "filed": "2024-02-01"},
+        ]
+        q1_2025 = [
+            {"start": "2024-09-29", "end": "2024-12-28", "val": 120, "accn": "B",
+             "fy": 2025, "fp": "Q1", "form": "10-Q", "filed": "2025-01-31"},
+        ]
+        fy1, fp1, fb1 = _derive_fiscal_labels(q1_2024, q1_2024[0], "Q")
+        fy2, fp2, fb2 = _derive_fiscal_labels(q1_2025, q1_2025[0], "Q")
+        self.assertEqual((fy1, fp1, fb1), (2024, "Q1", False))
+        self.assertEqual((fy2, fp2, fb2), (2025, "Q1", False))
+
     def test_uses_original_occurrences_fy_not_a_later_comparative_filings_fy(self):
-        # The later occurrence's `fy` describes THAT filing's own fiscal
-        # year (a 2026 10-Q), not the fact's period -- must not be used,
-        # even though this occurrence is `chosen` (material_restatement).
+        # The later occurrence's `fy`/`fp` describe THAT filing's own
+        # fiscal period (a 2026 Q1 10-Q), not the fact's period -- must
+        # not be used, even though this occurrence is `chosen`
+        # (material_restatement).
         original = {"start": "2024-01-01", "end": "2024-12-31", "val": 100, "accn": "A",
                     "fy": 2024, "fp": "FY", "form": "10-K", "filed": "2025-02-20"}
         later_restated = {"start": "2024-01-01", "end": "2024-12-31", "val": 150, "accn": "B",
                            "fy": 2026, "fp": "Q1", "form": "10-Q", "filed": "2026-05-01"}
-        fiscal_year, used_fallback = _derive_fiscal_year([original, later_restated], later_restated)
-        self.assertEqual(fiscal_year, 2024)  # from `original`, not `chosen`/later_restated's fy=2026
+        fiscal_year, fiscal_period, used_fallback = _derive_fiscal_labels(
+            [original, later_restated], later_restated, "FY"
+        )
+        # from `original`, not `chosen`/later_restated's fy=2026/fp=Q1
+        self.assertEqual(fiscal_year, 2024)
+        self.assertEqual(fiscal_period, "FY")
         self.assertFalse(used_fallback)
 
     def test_implausible_original_fy_falls_back(self):
@@ -341,13 +422,16 @@ class FiscalYearDerivationTests(unittest.TestCase):
         # ITS OWN fiscal year (here, 2010), wildly implausible for a period
         # actually ending in 2008 -- naively trusting "earliest filed"
         # produced fiscal_year=2010 for FY2008 data. The +-1 bound catches
-        # this and falls back to the calendar year of `end` instead.
+        # this and falls back to the calendar year of `end` instead, with
+        # fiscal_period=None since there's no safe fallback for "which
+        # quarter" the way there is for "which year."
         raw_group = [
             {"start": "2008-01-01", "end": "2008-12-31", "val": 100, "accn": "A",
              "fy": 2010, "fp": "FY", "form": "10-K", "filed": "2011-03-01"},
         ]
-        fiscal_year, used_fallback = _derive_fiscal_year(raw_group, raw_group[0])
+        fiscal_year, fiscal_period, used_fallback = _derive_fiscal_labels(raw_group, raw_group[0], "FY")
         self.assertEqual(fiscal_year, 2008)  # fallback: calendar year of `end`, not the implausible fy=2010
+        self.assertIsNone(fiscal_period)
         self.assertTrue(used_fallback)
 
     def test_discrete_q4_via_next_years_q1_comparative_falls_back(self):
@@ -358,14 +442,36 @@ class FiscalYearDerivationTests(unittest.TestCase):
         # sequential comparative, filed ~124 days after Q4's own end
         # (Q1's own ~90-day end, plus Q1's own ~40-day filing deadline).
         # That's within a naive 150-day window but must NOT be trusted:
-        # its fy=2024 describes the Q1 2024 filing, not Q4 2023.
+        # its fy=2024/fp=Q1 describe the Q1 2024 filing, not Q4 2023.
         raw_group = [
             {"start": "2023-10-01", "end": "2023-12-31", "val": 335_000_000, "accn": "A",
              "fy": 2024, "fp": "Q1", "form": "10-Q", "filed": "2024-05-03"},  # 124 days after end
         ]
-        fiscal_year, used_fallback = _derive_fiscal_year(raw_group, raw_group[0])
+        fiscal_year, fiscal_period, used_fallback = _derive_fiscal_labels(raw_group, raw_group[0], "Q")
         self.assertEqual(fiscal_year, 2023)  # fallback: calendar year of `end`, not fy=2024
+        self.assertIsNone(fiscal_period)  # NOT "Q1" -- that's the Q1 2024 filing's own period
         self.assertTrue(used_fallback)
+
+    def test_discrete_q4_embedded_in_its_own_timely_10k_has_wrong_fp(self):
+        # A second, subtler way `fp` is unreliable, found via the MELI
+        # regression diff for THIS fix, not by construction: a 10-K's own
+        # `fp` is always "FY" -- so a discrete Q4 figure embedded in that
+        # same 10-K's "quarterly financial data" supplementary table also
+        # gets tagged fp="FY", even though the fact itself is a 90-day
+        # duration. This occurrence IS prompt (54 days after end) and IS
+        # the fact's true original filing -- unlike the case above, this
+        # isn't a comparative-table problem, it's a "fp describes the
+        # filing, not the fact" problem that survives the promptness
+        # filter. fy=2023 is still correct (the 10-K's own fiscal year
+        # genuinely is 2023); only fp must be rejected.
+        raw_group = [
+            {"start": "2023-10-01", "end": "2023-12-31", "val": 4_261_000_000, "accn": "A",
+             "fy": 2023, "fp": "FY", "form": "10-K", "filed": "2024-02-23"},  # 54 days after end
+        ]
+        fiscal_year, fiscal_period, used_fallback = _derive_fiscal_labels(raw_group, raw_group[0], "Q")
+        self.assertEqual(fiscal_year, 2023)  # fy is fine -- the 10-K's fiscal year really is 2023
+        self.assertIsNone(fiscal_period)  # fp="FY" is inconsistent with a 90-day-duration "Q" fact
+        self.assertFalse(used_fallback)  # NOT a fallback -- fy was trustworthy, only fp was rejected
 
     def test_fy_exactly_one_year_off_is_still_plausible(self):
         # Boundary case: offset of exactly 1 is within bound (this is what
@@ -376,8 +482,9 @@ class FiscalYearDerivationTests(unittest.TestCase):
             {"start": "2024-01-01", "end": "2024-12-31", "val": 100, "accn": "A",
              "fy": 2025, "fp": "FY", "form": "10-K", "filed": "2025-02-20"},
         ]
-        fiscal_year, used_fallback = _derive_fiscal_year(raw_group, raw_group[0])
+        fiscal_year, fiscal_period, used_fallback = _derive_fiscal_labels(raw_group, raw_group[0], "FY")
         self.assertEqual(fiscal_year, 2025)
+        self.assertEqual(fiscal_period, "FY")
         self.assertFalse(used_fallback)
 
     def test_missing_fy_falls_back_to_end_year_and_is_flagged(self):
@@ -385,8 +492,9 @@ class FiscalYearDerivationTests(unittest.TestCase):
             {"start": "2025-01-01", "end": "2025-12-31", "val": 100, "accn": "A",
              "form": "10-K", "filed": "2026-02-25"},  # no "fy" key at all
         ]
-        fiscal_year, used_fallback = _derive_fiscal_year(raw_group, raw_group[0])
+        fiscal_year, fiscal_period, used_fallback = _derive_fiscal_labels(raw_group, raw_group[0], "FY")
         self.assertEqual(fiscal_year, 2025)  # fallback: calendar year of `end`
+        self.assertIsNone(fiscal_period)
         self.assertTrue(used_fallback)
 
     def test_extract_metric_reports_fallback_count(self):
@@ -410,6 +518,7 @@ class FiscalYearDerivationTests(unittest.TestCase):
         facts, _avail, _used, _dup, _unclassified, fallback_count = extract_metric(company_facts, spec)
         self.assertEqual(fallback_count, 1)
         self.assertEqual(facts[0].fiscal_year, 2025)
+        self.assertIsNone(facts[0].fiscal_period)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,38 @@
 [
   {
+    "topic": "revenue_growth",
+    "metric": "revenue_yoy_growth",
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-09-27",
+    "signal": "positive",
+    "headline": "Revenue growth is accelerating",
+    "detail": "YoY revenue growth over the trailing 3 FY periods: -2.8% -> 2.0% -> 6.4%",
+    "evidence": [
+      {
+        "metric": "revenue_yoy_growth",
+        "period_type": "FY",
+        "fiscal_year": 2023,
+        "end": "2023-09-30",
+        "value": -0.028004605303199367
+      },
+      {
+        "metric": "revenue_yoy_growth",
+        "period_type": "FY",
+        "fiscal_year": 2024,
+        "end": "2024-09-28",
+        "value": 0.020219940775141214
+      },
+      {
+        "metric": "revenue_yoy_growth",
+        "period_type": "FY",
+        "fiscal_year": 2025,
+        "end": "2025-09-27",
+        "value": 0.0642551178283274
+      }
+    ]
+  },
+  {
     "topic": "margin_trend",
     "metric": "gross_margin",
     "period_type": "FY",
@@ -62,6 +95,39 @@
         "fiscal_year": 2025,
         "end": "2025-09-27",
         "value": 98767000000
+      }
+    ]
+  },
+  {
+    "topic": "revenue_growth",
+    "metric": "revenue_yoy_growth",
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-06-27",
+    "signal": "neutral",
+    "headline": "Revenue growth trend is mixed",
+    "detail": "YoY revenue growth over the trailing 3 Q periods: 15.7% -> 16.6% -> 16.4%",
+    "evidence": [
+      {
+        "metric": "revenue_yoy_growth",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2025-12-27",
+        "value": 0.15652453740949315
+      },
+      {
+        "metric": "revenue_yoy_growth",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-03-28",
+        "value": 0.16595182415922985
+      },
+      {
+        "metric": "revenue_yoy_growth",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-06-27",
+        "value": 0.1635650176528138
       }
     ]
   },

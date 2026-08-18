@@ -8,14 +8,21 @@ Note on `filing_fiscal_year` / `filing_fiscal_period`: SEC's `fy`/`fp`
 fields describe the fiscal year/period of the FILING that reported a fact,
 not of the fact's own period. A 2023 figure re-reported as a comparative in
 a 2025-filed 10-K carries fy=2025 in SEC's data. `NormalizedFact.fiscal_year`
-sidesteps this: it's read from the ORIGINAL (earliest-filed) occurrence's
-own `fy`, which is not subject to the comparative-re-report problem (see
-normalize.py rule 5) -- not from a calendar-date calculation, so it's
-correct for non-calendar fiscal years too. Use `fiscal_year`, `period_type`,
-`start`, and `end` to identify what period a record covers; treat the
-filing_* fields as raw-provenance-only, since they reflect the filing that
-supplied the *value*, which can differ from the filing that establishes the
-fiscal year label.
+and `fiscal_period` sidestep this: both are read from the ORIGINAL
+(promptly-filed) occurrence's own `fy`/`fp`, which is not subject to the
+comparative-re-report problem (see normalize.py rule 5) -- not from a
+calendar-date calculation, so they're correct for non-calendar fiscal years
+and shifting fiscal period-end dates too (Milestone 06 generalization work).
+Use `fiscal_year`, `fiscal_period`, `period_type`, `start`, and `end` to
+identify what period a record covers; treat the filing_* fields as
+raw-provenance-only, since they reflect the filing that supplied the
+*value*, which can differ from the filing that establishes the fiscal
+labels. `fiscal_period` is `None` when no occurrence could be trusted
+(same "never silently assume" fallback as `fiscal_year`, but there's no
+safe calendar-based fallback for *which quarter* the way there is for
+*which year* -- a fact with `fiscal_period is None` is correctly excluded
+from anything that needs to match "the same fiscal quarter a year apart"
+rather than matched on a guess (see calculations.py's YoY matching).
 
 Note on `revision_type` / `original_*`: see the provenance-vs-restatement
 rule documented at the top of normalize.py. `form`/`filed`/`accession_number`
@@ -48,6 +55,7 @@ class NormalizedFact:
     unit: str  # "USD" | "USD/shares"
     period_type: str  # "FY" | "Q" | "YTD-H1" | "YTD-9M" | "instant-FY" | "instant-Q"
     fiscal_year: int  # filer's own fiscal-year label (see normalize.py rule 5); not calendar-year-of-`end`
+    fiscal_period: str | None  # filer's own "FY"/"Q1"-"Q4" label; None if no occurrence could be trusted
     start: str | None  # ISO date, None for instant facts
     end: str  # ISO date
     value: float  # selected value: original, unless revision_type != "none"

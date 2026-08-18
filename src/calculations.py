@@ -13,8 +13,16 @@ Two rules apply throughout, both carried over from the ingestion milestone's
    recent of each," which could silently pair mismatched periods (e.g. FY
    revenue against a stray quarterly gross profit). YoY growth combines two
    facts of the same period_type exactly one fiscal year apart, matched by
-   the period's own (month, day) of `end` rather than a hardcoded quarter
-   number, so it works for both FY and any discrete quarter uniformly.
+   `fiscal_period` + `fiscal_year` (the filer's own labels, derived in
+   normalize.py rule 5) -- NOT by the period's own (month, day) of `end`.
+   An earlier version matched on (month, day), which works for a filer
+   whose period-end dates are fixed calendar dates but silently never
+   matches for any filer on a 52/53-week fiscal calendar (period-end dates
+   shift by a few days every year -- Apple, and many other large filers):
+   validated against Apple, that version produced zero YoY growth results
+   across its entire 19-year history. A fact with `fiscal_period is None`
+   (normalize.py couldn't determine it reliably) is excluded from matching
+   outright, with a stated reason, rather than matched on a guess.
    Whenever a match isn't available, the period is skipped and recorded
    with a reason -- nothing is estimated or interpolated.
 
@@ -37,7 +45,6 @@ warning rather than silently corrected without a trace.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date
 
 from .models import CalculatedMetric, CalculationInput, NormalizedFact
 
@@ -143,9 +150,14 @@ def compute_all_margins(
 _YOY_ELIGIBLE_PERIOD_TYPES = ("FY", "Q")
 
 
-def _yoy_anniversary_key(fact: NormalizedFact) -> tuple:
-    end_date = date.fromisoformat(fact.end)
-    return (fact.period_type, end_date.month, end_date.day, fact.fiscal_year)
+def _yoy_key(fact: NormalizedFact) -> tuple | None:
+    """(period_type, fiscal_period, fiscal_year) -- the filer's own labels,
+    not calendar dates. None if `fiscal_period` is unavailable (normalize.py
+    couldn't reliably determine it -- see rule 5), in which case the fact
+    is excluded from YoY matching entirely rather than matched on a guess."""
+    if fact.fiscal_period is None:
+        return None
+    return (fact.period_type, fact.fiscal_period, fact.fiscal_year)
 
 
 def compute_yoy_growth(
@@ -155,10 +167,15 @@ def compute_yoy_growth(
 ) -> tuple[list[CalculatedMetric], list[SkipReason]]:
     """YoY growth = (current - prior) / prior, matched by the SAME
     period_type exactly one fiscal year apart (FY vs FY, or the same
-    calendar quarter a year earlier) -- never FY vs Q."""
+    fiscal quarter a year earlier, by the filer's own label) -- never FY
+    vs Q."""
     facts = facts_by_metric.get(metric_key, [])
     eligible = [f for f in facts if f.period_type in _YOY_ELIGIBLE_PERIOD_TYPES]
-    index = {_yoy_anniversary_key(f): f for f in eligible}
+    index: dict[tuple, NormalizedFact] = {}
+    for f in eligible:
+        key = _yoy_key(f)
+        if key is not None:
+            index[key] = f
 
     result_metric = f"{metric_key}_yoy_growth"
     result_label = f"{label} YoY Growth"
@@ -167,8 +184,17 @@ def compute_yoy_growth(
     skipped: list[SkipReason] = []
 
     for current in sorted(eligible, key=lambda f: (f.end, f.period_type)):
-        period_type, month, day, fiscal_year = _yoy_anniversary_key(current)
-        prior = index.get((period_type, month, day, fiscal_year - 1))
+        key = _yoy_key(current)
+        if key is None:
+            skipped.append(SkipReason(
+                metric=result_metric,
+                period_label=_period_label(current),
+                reason="fiscal period label unavailable for this period; cannot reliably match a prior-year comparable",
+            ))
+            continue
+
+        period_type, fiscal_period, fiscal_year = key
+        prior = index.get((period_type, fiscal_period, fiscal_year - 1))
 
         if prior is None:
             skipped.append(SkipReason(

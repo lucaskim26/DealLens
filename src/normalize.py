@@ -146,6 +146,43 @@ Four rules are implemented here, each documented where it's applied:
    fiscal year end, needs no per-company configuration, and reduces to the
    old calendar-year answer for every calendar-fiscal-year filer already
    tested.
+
+   Robustness phase, step 1: the same prompt-occurrence's `fp` field gives
+   a `fiscal_period` label ("FY"/"Q1"-"Q4") with exactly the same
+   trustworthiness argument as `fy` -- it comes from the identical
+   occurrence, so there's no new heuristic to justify. This mattered
+   beyond just labeling: `calculations.py`'s YoY matching used to key on
+   `end`'s exact (month, day), which silently never matches for any filer
+   whose period-end dates shift year to year (a 52/53-week fiscal
+   calendar -- Apple, and many other large filers). `fiscal_period` +
+   `fiscal_year` replaces that with a date-free match on the filer's own
+   labels. When no occurrence is prompt (the same case that falls back
+   `fiscal_year` to calendar-year), `fiscal_period` is `None` rather than
+   guessed -- there is no safe calendar-based fallback for "which quarter"
+   the way there is for "which year," so a fact with an unreliable label
+   is excluded from YoY matching outright, with a stated reason, rather
+   than silently mismatched or estimated.
+
+   The promptness check above needs to see EVERY tagged occurrence of a
+   period, but `extract_metric`'s concept fallback (rule elsewhere in this
+   module) only keeps occurrences under whichever single concept won that
+   period -- lower-priority concepts' occurrences of the same period are
+   discarded once a higher-priority concept claims it. That's the right
+   behavior for choosing a VALUE (prefer the filer's current tag), but it
+   silently hid the truly prompt occurrence when a filer migrated XBRL
+   tags over time: MELI reported Q1 2016 revenue promptly under
+   `SalesRevenueServicesNet` (filed 36 days after period end, fp="Q1"),
+   then years later re-reported that same period as comparative data
+   under `Revenues` after adopting ASC 606 tags (filed >2 years later,
+   fp="FY" from the containing 10-K). `Revenues` outranks
+   `SalesRevenueServicesNet` in the concept fallback list, so it claimed
+   the period and the prompt occurrence never reached this function --
+   directly caused fiscal_period to fall back to None for roughly a
+   third of MELI's revenue history. Fixed by having `extract_metric`
+   accumulate occurrences per period key across ALL candidate concepts
+   (not just the winning one) for this function's purposes, while still
+   using only the winning concept's occurrences to select the reported
+   value.
 """
 
 from __future__ import annotations
@@ -206,30 +243,72 @@ _MAX_PROMPT_FILING_DAYS = 105
 _MAX_PLAUSIBLE_FY_OFFSET = 1
 
 
-def _derive_fiscal_year(raw_group: list[dict], chosen: dict) -> tuple[int, bool]:
-    """Fiscal year label per rule 5 in the module docstring.
+# What `fp` values are structurally consistent with a fact's own
+# elapsed-duration-derived period_type. Guards against a second, subtler
+# way `fp` can be unreliable even on a prompt, original occurrence: `fp`
+# describes the FILING's own designated period, not necessarily the
+# individual fact's -- a 10-K's own fp is always "FY", so a discrete Q4
+# figure embedded in that 10-K's "quarterly financial data" supplementary
+# table also gets tagged fp="FY", even though the fact itself is a 90-day
+# duration. Found by direct comparison against the pre-fix MELI baseline
+# (see tests/test_normalize.py); fy is unaffected -- 2023 is genuinely
+# correct for a Q4 2023 fact filed in the FY2023 10-K, only fp is wrong.
+_EXPECTED_FISCAL_PERIODS: dict[str, frozenset[str]] = {
+    "FY": frozenset({"FY"}),
+    "instant-FY": frozenset({"FY"}),
+    "Q": frozenset({"Q1", "Q2", "Q3", "Q4"}),
+    "instant-Q": frozenset({"Q1", "Q2", "Q3", "Q4"}),
+    "YTD-H1": frozenset({"Q2"}),
+    "YTD-9M": frozenset({"Q3"}),
+}
 
-    Prefers the `fy` field of whichever occurrence was filed PROMPTLY
-    after this fact's own `end` date (see _MAX_PROMPT_FILING_DAYS) -- i.e.
-    an occurrence that plausibly *is* the filing primarily reporting this
-    period, not a later filing repeating it as historical comparative
-    data. "Earliest filed" alone isn't a reliable proxy for that: a period
-    from before a filer's XBRL mandate can have its EARLIEST-ever-tagged
-    occurrence be a much later filing's comparative table, and that
-    filing's `fy` describes its own fiscal year, not this fact's period.
-    Filing promptness (was this filed within a normal SEC deadline window
-    of the period it covers) is what actually distinguishes "this filing's
-    own period" from "a comparative footnote" -- an earlier version of
-    this function used only a +-1-year plausibility check on `fy`, which
-    missed cases where a comparative table's filing year happened to land
-    exactly one year after the fact's true period (see test coverage in
-    tests/test_normalize.py for the real case this caught against MELI).
 
-    Returns (fiscal_year, used_fallback); used_fallback is True whenever no
-    occurrence was filed promptly, or the resulting `fy` still fails the
-    +-1-year plausibility check, or `fy` is missing -- in which case the
-    calendar year of `chosen`'s `end` is used instead (correct only for a
-    calendar-fiscal-year filer) and the caller is expected to count it.
+def _derive_fiscal_labels(raw_group: list[dict], chosen: dict, period_type: str) -> tuple[int, str | None, bool]:
+    """Fiscal year AND fiscal period labels per rule 5 in the module
+    docstring. Both start from the same occurrence, so there's a single
+    trust decision for *which occurrence*, not two independent ones -- but
+    `fp` gets a second, independent consistency check (see
+    _EXPECTED_FISCAL_PERIODS) that `fy` doesn't need.
+
+    Prefers the `fy`/`fp` fields of whichever occurrence was filed
+    PROMPTLY after this fact's own `end` date (see _MAX_PROMPT_FILING_DAYS)
+    -- i.e. an occurrence that plausibly *is* the filing primarily
+    reporting this period, not a later filing repeating it as historical
+    comparative data. "Earliest filed" alone isn't a reliable proxy for
+    that: a period from before a filer's XBRL mandate can have its
+    EARLIEST-ever-tagged occurrence be a much later filing's comparative
+    table, and that filing's `fy`/`fp` describe its own fiscal period, not
+    this fact's. Filing promptness (was this filed within a normal SEC
+    deadline window of the period it covers) is what actually
+    distinguishes "this filing's own period" from "a comparative
+    footnote" -- an earlier version of this function used only a +-1-year
+    plausibility check on `fy`, which missed cases where a comparative
+    table's filing year happened to land exactly one year after the
+    fact's true period (see test coverage in tests/test_normalize.py for
+    the real case this caught against MELI).
+
+    Even a prompt, original occurrence's `fp` can still be wrong, though,
+    in a different way `fy` isn't: `fp` is the FILING's own designated
+    period, and a filing can embed facts for periods other than its own
+    (a 10-K's own fp is "FY," but it can still tag a discrete Q4 figure in
+    a supplementary table -- fp="FY" on a 90-day-duration fact). So `fp`
+    is only accepted if it's structurally consistent with `period_type`
+    (already independently derived from the fact's own elapsed days,
+    before this function is called) -- e.g. only "Q1"-"Q4" is accepted
+    for a `period_type` of "Q". An inconsistent `fp` is treated the same
+    as a missing one: dropped to None, not guessed at or coerced.
+
+    Returns (fiscal_year, fiscal_period, used_fallback). used_fallback is
+    True whenever no occurrence was filed promptly, or the resulting `fy`
+    still fails the +-1-year plausibility check, or `fy` is missing -- in
+    which case fiscal_year falls back to the calendar year of `chosen`'s
+    `end` (correct only for a calendar-fiscal-year filer, and the caller
+    is expected to count it) and fiscal_period is None. There is no safe
+    calendar-based fallback for "which quarter" the way there is for
+    "which year," so a fact with used_fallback=True always has
+    fiscal_period=None -- never a guess. Note `fiscal_period` can also be
+    None with used_fallback=False: `fy` was trustworthy but `fp` failed
+    its own consistency check.
     """
     end_date = date.fromisoformat(chosen["end"])
     end_year = end_date.year
@@ -242,9 +321,12 @@ def _derive_fiscal_year(raw_group: list[dict], chosen: dict) -> tuple[int, bool]
         original = min(prompt_occurrences, key=lambda f: (f["filed"], f["accn"]))
         fy = original.get("fy")
         if fy is not None and abs(fy - end_year) <= _MAX_PLAUSIBLE_FY_OFFSET:
-            return fy, False
+            fp = original.get("fp")
+            if fp not in _EXPECTED_FISCAL_PERIODS.get(period_type, frozenset()):
+                fp = None
+            return fy, fp, False
 
-    return end_year, True
+    return end_year, None, True
 
 
 def _implied_precision(val: float) -> int | None:
@@ -315,6 +397,16 @@ def extract_metric(company_facts: dict, spec: MetricSpec):
 
     # period_key -> (concept_that_claimed_it, [raw facts for that period])
     period_to_group: dict[tuple, tuple[str, list[dict]]] = {}
+    # period_key -> [raw facts for that period across EVERY candidate concept]
+    # (not just the concept that ultimately claimed the value). A filer that
+    # migrates XBRL tags over time (e.g. MELI: SalesRevenueServicesNet ->
+    # Revenues) can have its true prompt/original occurrence of a period
+    # tagged under an OLD concept, while a HIGHER-priority concept only
+    # re-reports that same period much later as comparative data. Value
+    # selection must still prefer the higher-priority concept (unchanged
+    # below), but fiscal-label derivation needs to see occurrences from every
+    # concept variant to find the genuinely prompt filing.
+    period_to_all_occurrences: dict[tuple, list[dict]] = {}
     concepts_available: list[str] = []
 
     for concept in spec.concepts:  # priority order = fallback order
@@ -332,6 +424,7 @@ def extract_metric(company_facts: dict, spec: MetricSpec):
             if spec.period_type == "duration" and "start" not in rf:
                 continue  # malformed for a duration concept; skip defensively
             key = _period_key(rf, spec.period_type)
+            period_to_all_occurrences.setdefault(key, []).append(rf)
             existing = period_to_group.get(key)
             if existing is not None and existing[0] != concept:
                 continue  # already claimed by a higher-priority concept
@@ -376,7 +469,9 @@ def extract_metric(company_facts: dict, spec: MetricSpec):
                 continue
             start = chosen["start"]
 
-        fiscal_year, used_fallback = _derive_fiscal_year(raw_group, chosen)
+        fiscal_year, fiscal_period, used_fallback = _derive_fiscal_labels(
+            period_to_all_occurrences[key], chosen, period_type
+        )
         if used_fallback:
             fiscal_year_fallback_count += 1
 
@@ -389,6 +484,7 @@ def extract_metric(company_facts: dict, spec: MetricSpec):
                 unit=spec.unit,
                 period_type=period_type,
                 fiscal_year=fiscal_year,
+                fiscal_period=fiscal_period,
                 start=start,
                 end=chosen["end"],
                 value=chosen["val"],
