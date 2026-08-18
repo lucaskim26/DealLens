@@ -29,13 +29,23 @@
     ],
     "verdict_score": 0.0625,
     "verdict_label": "Mixed Fundamentals",
-    "basis": "revenue_growth: warning x1.5, margin_trend: positive x1, cash_flow_health: neutral x1.5 -> score +0.06 (Mixed Fundamentals)"
+    "basis": "revenue_growth: warning x1.5, margin_trend: positive x1, cash_flow_health: neutral x1.5 -> score +0.06 (Mixed Fundamentals)",
+    "dimensions_expected": 3,
+    "dimensions_available": 3,
+    "missing_dimensions": []
   },
   "Q": {
     "period_type": "Q",
     "fiscal_year": 2026,
     "end": "2026-04-03",
-    "bull_case": [],
+    "bull_case": [
+      {
+        "topic": "revenue_growth",
+        "headline": "Revenue growth is accelerating",
+        "signal": "positive",
+        "weight": 1.5
+      }
+    ],
     "bear_case": [],
     "neutral_notes": [
       {
@@ -46,13 +56,16 @@
       },
       {
         "topic": "cash_flow_health",
-        "headline": "Free cash flow is positive but inconsistent",
+        "headline": "Free cash flow is positive but inconsistent, including a dip into negative territory",
         "signal": "neutral",
         "weight": 1.5
       }
     ],
-    "verdict_score": 0.0,
+    "verdict_score": 0.375,
     "verdict_label": "Mixed Fundamentals",
-    "basis": "margin_trend: neutral x1, cash_flow_health: neutral x1.5 -> score +0.00 (Mixed Fundamentals)"
+    "basis": "revenue_growth: positive x1.5, margin_trend: neutral x1, cash_flow_health: neutral x1.5 -> score +0.38 (Mixed Fundamentals)",
+    "dimensions_expected": 3,
+    "dimensions_available": 3,
+    "missing_dimensions": []
   }
 }

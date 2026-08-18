@@ -52,6 +52,16 @@ METRIC_SPECS: tuple[MetricSpec, ...] = (
             # last so it only fills periods the newer concepts don't cover,
             # never overrides them where both exist (see README rule 1).
             "SalesRevenueServicesNet",
+            # KO (The Coca-Cola Company) reported revenue under this concept
+            # 2007-2018, before switching to `Revenues`/ASC 606 tags -- a
+            # different element name from `SalesRevenueNet` above (goods vs.
+            # net, one word off), which is why it was missing from this list
+            # entirely rather than just being deprioritized (VALIDATION_REPORT.md
+            # Part 2, KO section: 53 of the expected periods retrieved before
+            # this fix). Kept last for the same reason as
+            # SalesRevenueServicesNet: only fills gaps, never overrides a
+            # higher-priority concept where both exist for the same period.
+            "SalesRevenueGoodsNet",
         ),
     ),
     MetricSpec(

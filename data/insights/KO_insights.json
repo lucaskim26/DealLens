@@ -99,6 +99,39 @@
     ]
   },
   {
+    "topic": "revenue_growth",
+    "metric": "revenue_yoy_growth",
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-04-03",
+    "signal": "positive",
+    "headline": "Revenue growth is accelerating",
+    "detail": "YoY revenue growth over the trailing 3 Q periods: 1.4% -> 5.1% -> 12.1%",
+    "evidence": [
+      {
+        "metric": "revenue_yoy_growth",
+        "period_type": "Q",
+        "fiscal_year": 2025,
+        "end": "2025-06-27",
+        "value": 0.013912480789452399
+      },
+      {
+        "metric": "revenue_yoy_growth",
+        "period_type": "Q",
+        "fiscal_year": 2025,
+        "end": "2025-09-26",
+        "value": 0.050700185591361566
+      },
+      {
+        "metric": "revenue_yoy_growth",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-04-03",
+        "value": 0.12067571210351334
+      }
+    ]
+  },
+  {
     "topic": "margin_trend",
     "metric": "gross_margin",
     "period_type": "Q",
@@ -138,7 +171,7 @@
     "fiscal_year": 2026,
     "end": "2026-04-03",
     "signal": "neutral",
-    "headline": "Free cash flow is positive but inconsistent",
+    "headline": "Free cash flow is positive but inconsistent, including a dip into negative territory",
     "detail": "Free cash flow over the trailing 3 Q periods: $158,000,000 -> $-5,511,000,000 -> $1,755,000,000",
     "evidence": [
       {

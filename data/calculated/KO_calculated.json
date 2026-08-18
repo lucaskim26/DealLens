@@ -4,6 +4,1491 @@
       "metric": "gross_margin",
       "label": "Gross Margin",
       "period_type": "FY",
+      "fiscal_year": 2007,
+      "end": "2007-12-31",
+      "value": 0.6393942544270022,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "FY",
+          "fiscal_year": 2007,
+          "end": "2007-12-31",
+          "value": 18451000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2007,
+          "end": "2007-12-31",
+          "value": 28857000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2008,
+      "end": "2008-06-27",
+      "value": 0.6504532390006633,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2008,
+          "end": "2008-06-27",
+          "value": 5884000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2008,
+          "end": "2008-06-27",
+          "value": 9046000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2008,
+      "end": "2008-06-27",
+      "value": 0.6477321156773211,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2008,
+          "end": "2008-06-27",
+          "value": 10639000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2008,
+          "end": "2008-06-27",
+          "value": 16425000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2008,
+      "end": "2008-09-26",
+      "value": 0.6401763374240439,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2008,
+          "end": "2008-09-26",
+          "value": 5373000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2008,
+          "end": "2008-09-26",
+          "value": 8393000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2008,
+      "end": "2008-09-26",
+      "value": 0.6451768877427674,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2008,
+          "end": "2008-09-26",
+          "value": 16012000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2008,
+          "end": "2008-09-26",
+          "value": 24818000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "FY",
+      "fiscal_year": 2008,
+      "end": "2008-12-31",
+      "value": 0.6439393939393939,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "FY",
+          "fiscal_year": 2008,
+          "end": "2008-12-31",
+          "value": 20570000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2008,
+          "end": "2008-12-31",
+          "value": 31944000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2009,
+      "end": "2009-04-03",
+      "value": 0.6387222764681266,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-04-03",
+          "value": 4579000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-04-03",
+          "value": 7169000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2009,
+      "end": "2009-07-03",
+      "value": 0.6476351760009676,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-07-03",
+          "value": 5354000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-07-03",
+          "value": 8267000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2009,
+      "end": "2009-07-03",
+      "value": 0.6434957242809017,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2009,
+          "end": "2009-07-03",
+          "value": 9933000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2009,
+          "end": "2009-07-03",
+          "value": 15436000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2009,
+      "end": "2009-10-02",
+      "value": 0.6352560914967678,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-10-02",
+          "value": 5110000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-10-02",
+          "value": 8044000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2009,
+      "end": "2009-10-02",
+      "value": 0.6406729131175468,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2009,
+          "end": "2009-10-02",
+          "value": 15043000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2009,
+          "end": "2009-10-02",
+          "value": 23480000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "FY",
+      "fiscal_year": 2009,
+      "end": "2009-12-31",
+      "value": 0.6422071636011617,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "FY",
+          "fiscal_year": 2009,
+          "end": "2009-12-31",
+          "value": 19902000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2009,
+          "end": "2009-12-31",
+          "value": 30990000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "end": "2010-04-02",
+      "value": 0.6623255813953488,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-04-02",
+          "value": 4984000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-04-02",
+          "value": 7525000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "end": "2010-07-02",
+      "value": 0.6593267235416186,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-07-02",
+          "value": 5719000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-07-02",
+          "value": 8674000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2010,
+      "end": "2010-07-02",
+      "value": 0.6607197975183653,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2010,
+          "end": "2010-07-02",
+          "value": 10703000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2010,
+          "end": "2010-07-02",
+          "value": 16199000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "end": "2010-10-01",
+      "value": 0.6536909565630192,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-10-01",
+          "value": 5508000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-10-01",
+          "value": 8426000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "end": "2010-10-01",
+      "value": 0.6536909565630192,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-10-01",
+          "value": 5508000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-10-01",
+          "value": 8426000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2010,
+      "end": "2010-10-01",
+      "value": 0.6583147208121828,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2010,
+          "end": "2010-10-01",
+          "value": 16211000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2010,
+          "end": "2010-10-01",
+          "value": 24625000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "FY",
+      "fiscal_year": 2010,
+      "end": "2010-12-31",
+      "value": 0.6385717133175773,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "FY",
+          "fiscal_year": 2010,
+          "end": "2010-12-31",
+          "value": 22426000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2010,
+          "end": "2010-12-31",
+          "value": 35119000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "end": "2011-04-01",
+      "value": 0.6246077778834268,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-04-01",
+          "value": 6569000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-04-01",
+          "value": 10517000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "end": "2011-07-01",
+      "value": 0.6083065085970009,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-07-01",
+          "value": 7748000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-07-01",
+          "value": 12737000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "end": "2011-07-01",
+      "value": 0.6083065085970009,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-07-01",
+          "value": 7748000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-07-01",
+          "value": 12737000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2011,
+      "end": "2011-07-01",
+      "value": 0.6156790229637912,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2011,
+          "end": "2011-07-01",
+          "value": 14317000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2011,
+          "end": "2011-07-01",
+          "value": 23254000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "end": "2011-09-30",
+      "value": 0.6019758327890268,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-09-30",
+          "value": 7373000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-09-30",
+          "value": 12248000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2011,
+      "end": "2011-09-30",
+      "value": 0.6109514956903837,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2011,
+          "end": "2011-09-30",
+          "value": 21690000000,
+          "revision_type": "precision_change"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2011,
+          "end": "2011-09-30",
+          "value": 35502000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "FY",
+      "fiscal_year": 2011,
+      "end": "2011-12-31",
+      "value": 0.6086330626101156,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "FY",
+          "fiscal_year": 2011,
+          "end": "2011-12-31",
+          "value": 28327000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2011,
+          "end": "2011-12-31",
+          "value": 46542000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "end": "2012-03-30",
+      "value": 0.609589656101284,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-03-30",
+          "value": 6789000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-03-30",
+          "value": 11137000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "end": "2012-06-29",
+      "value": 0.6007642338555598,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-06-29",
+          "value": 7861000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-06-29",
+          "value": 13085000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2012,
+      "end": "2012-06-29",
+      "value": 0.6048220625877302,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2012,
+          "end": "2012-06-29",
+          "value": 14650000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2012,
+          "end": "2012-06-29",
+          "value": 24222000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "end": "2012-09-28",
+      "value": 0.6067260940032415,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-09-28",
+          "value": 7487000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-09-28",
+          "value": 12340000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2012,
+      "end": "2012-09-28",
+      "value": 0.6054646901154204,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2012,
+          "end": "2012-09-28",
+          "value": 22137000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2012,
+          "end": "2012-09-28",
+          "value": 36562000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "FY",
+      "fiscal_year": 2012,
+      "end": "2012-12-31",
+      "value": 0.6032030322594081,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "FY",
+          "fiscal_year": 2012,
+          "end": "2012-12-31",
+          "value": 28964000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2012,
+          "end": "2012-12-31",
+          "value": 48017000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2013-03-29",
+      "value": 0.6081558676937019,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-03-29",
+          "value": 6711000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-03-29",
+          "value": 11035000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2013-06-28",
+      "value": 0.6086751902109969,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-06-28",
+          "value": 7760000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-06-28",
+          "value": 12749000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2013,
+      "end": "2013-06-28",
+      "value": 0.6084342415068954,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2013,
+          "end": "2013-06-28",
+          "value": 14471000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2013,
+          "end": "2013-06-28",
+          "value": 23784000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2013-09-27",
+      "value": 0.6015793848711555,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-09-27",
+          "value": 7237000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-09-27",
+          "value": 12030000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2013,
+      "end": "2013-09-27",
+      "value": 0.6061316803484671,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2013,
+          "end": "2013-09-27",
+          "value": 21708000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2013,
+          "end": "2013-09-27",
+          "value": 35814000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "FY",
+      "fiscal_year": 2013,
+      "end": "2013-12-31",
+      "value": 0.6068425321210569,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "FY",
+          "fiscal_year": 2013,
+          "end": "2013-12-31",
+          "value": 28433000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2013,
+          "end": "2013-12-31",
+          "value": 46854000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "end": "2014-03-28",
+      "value": 0.6139372163388804,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-03-28",
+          "value": 6493000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-03-28",
+          "value": 10576000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "end": "2014-06-27",
+      "value": 0.6167488468267854,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-06-27",
+          "value": 7755000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-06-27",
+          "value": 12574000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2014,
+      "end": "2014-06-27",
+      "value": 0.615464362850972,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2014,
+          "end": "2014-06-27",
+          "value": 14248000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2014,
+          "end": "2014-06-27",
+          "value": 23150000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "end": "2014-09-26",
+      "value": 0.6133934535738143,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-09-26",
+          "value": 7346000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-09-26",
+          "value": 11976000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2014,
+      "end": "2014-09-26",
+      "value": 0.6147582986961225,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2014,
+          "end": "2014-09-26",
+          "value": 21594000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2014,
+          "end": "2014-09-26",
+          "value": 35126000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "FY",
+      "fiscal_year": 2014,
+      "end": "2014-12-31",
+      "value": 0.6110917865994173,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "FY",
+          "fiscal_year": 2014,
+          "end": "2014-12-31",
+          "value": 28109000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2014,
+          "end": "2014-12-31",
+          "value": 45998000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "end": "2015-04-03",
+      "value": 0.6169358603305014,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-04-03",
+          "value": 6608000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-04-03",
+          "value": 10711000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "end": "2015-07-03",
+      "value": 0.6094109904573873,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-07-03",
+          "value": 7408000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-07-03",
+          "value": 12156000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2015,
+      "end": "2015-07-03",
+      "value": 0.6129356714916692,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2015,
+          "end": "2015-07-03",
+          "value": 14016000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2015,
+          "end": "2015-07-03",
+          "value": 22867000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "end": "2015-10-02",
+      "value": 0.5994574253959919,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-10-02",
+          "value": 6850000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-10-02",
+          "value": 11427000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2015,
+      "end": "2015-10-02",
+      "value": 0.6084446258820785,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2015,
+          "end": "2015-10-02",
+          "value": 20866000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2015,
+          "end": "2015-10-02",
+          "value": 34294000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "FY",
+      "fiscal_year": 2015,
+      "end": "2015-12-31",
+      "value": 0.6053190048313541,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "FY",
+          "fiscal_year": 2015,
+          "end": "2015-12-31",
+          "value": 26812000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2015,
+          "end": "2015-12-31",
+          "value": 44294000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "end": "2016-04-01",
+      "value": 0.6042598716203074,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-04-01",
+          "value": 6213000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-04-01",
+          "value": 10282000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "end": "2016-07-01",
+      "value": 0.6125314152006239,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-07-01",
+          "value": 7068000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-07-01",
+          "value": 11539000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2016,
+      "end": "2016-07-01",
+      "value": 0.6086338847898813,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2016,
+          "end": "2016-07-01",
+          "value": 13281000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2016,
+          "end": "2016-07-01",
+          "value": 21821000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "end": "2016-09-30",
+      "value": 0.6114925232765918,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-09-30",
+          "value": 6502000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-09-30",
+          "value": 10633000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2016,
+      "end": "2016-09-30",
+      "value": 0.6095704689714673,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2016,
+          "end": "2016-09-30",
+          "value": 19783000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2016,
+          "end": "2016-09-30",
+          "value": 32454000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "FY",
       "fiscal_year": 2016,
       "end": "2016-12-31",
       "value": 0.606693261352507,
@@ -23,6 +1508,87 @@
           "fiscal_year": 2016,
           "end": "2016-12-31",
           "value": 41863000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "end": "2017-03-31",
+      "value": 0.61471813994297,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-03-31",
+          "value": 5605000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-03-31",
+          "value": 9118000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "end": "2017-06-30",
+      "value": 0.6228612657184086,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-06-30",
+          "value": 6043000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-06-30",
+          "value": 9702000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "gross_margin",
+      "label": "Gross Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2017,
+      "end": "2017-06-30",
+      "value": 0.6189160467587673,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "gross_profit",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2017,
+          "end": "2017-06-30",
+          "value": 11648000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2017,
+          "end": "2017-06-30",
+          "value": 18820000000,
           "revision_type": "none"
         }
       ]
@@ -1437,6 +3003,1491 @@
       "metric": "operating_margin",
       "label": "Operating Margin",
       "period_type": "FY",
+      "fiscal_year": 2007,
+      "end": "2007-12-31",
+      "value": 0.25130817479294454,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "FY",
+          "fiscal_year": 2007,
+          "end": "2007-12-31",
+          "value": 7252000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2007,
+          "end": "2007-12-31",
+          "value": 28857000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2008,
+      "end": "2008-06-27",
+      "value": 0.2961529957992483,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2008,
+          "end": "2008-06-27",
+          "value": 2679000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2008,
+          "end": "2008-06-27",
+          "value": 9046000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2008,
+      "end": "2008-06-27",
+      "value": 0.27719939117199394,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2008,
+          "end": "2008-06-27",
+          "value": 4553000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2008,
+          "end": "2008-06-27",
+          "value": 16425000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2008,
+      "end": "2008-09-26",
+      "value": 0.2605742880972239,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2008,
+          "end": "2008-09-26",
+          "value": 2187000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2008,
+          "end": "2008-09-26",
+          "value": 8393000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2008,
+      "end": "2008-09-26",
+      "value": 0.27157708115077767,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2008,
+          "end": "2008-09-26",
+          "value": 6740000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2008,
+          "end": "2008-09-26",
+          "value": 24818000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "FY",
+      "fiscal_year": 2008,
+      "end": "2008-12-31",
+      "value": 0.26440020035061357,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "FY",
+          "fiscal_year": 2008,
+          "end": "2008-12-31",
+          "value": 8446000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2008,
+          "end": "2008-12-31",
+          "value": 31944000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2009,
+      "end": "2009-04-03",
+      "value": 0.2598688798995676,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-04-03",
+          "value": 1863000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-04-03",
+          "value": 7169000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2009,
+      "end": "2009-07-03",
+      "value": 0.29490746340873353,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-07-03",
+          "value": 2438000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-07-03",
+          "value": 8267000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2009,
+      "end": "2009-07-03",
+      "value": 0.2786343612334802,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2009,
+          "end": "2009-07-03",
+          "value": 4301000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2009,
+          "end": "2009-07-03",
+          "value": 15436000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2009,
+      "end": "2009-10-02",
+      "value": 0.26727996021879663,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-10-02",
+          "value": 2150000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-10-02",
+          "value": 8044000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2009,
+      "end": "2009-10-02",
+      "value": 0.2747444633730835,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2009,
+          "end": "2009-10-02",
+          "value": 6451000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2009,
+          "end": "2009-10-02",
+          "value": 23480000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "FY",
+      "fiscal_year": 2009,
+      "end": "2009-12-31",
+      "value": 0.2656018070345273,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "FY",
+          "fiscal_year": 2009,
+          "end": "2009-12-31",
+          "value": 8231000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2009,
+          "end": "2009-12-31",
+          "value": 30990000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "end": "2010-04-02",
+      "value": 0.29009966777408636,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-04-02",
+          "value": 2183000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-04-02",
+          "value": 7525000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "end": "2010-07-02",
+      "value": 0.3185381600184459,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-07-02",
+          "value": 2763000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-07-02",
+          "value": 8674000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2010,
+      "end": "2010-07-02",
+      "value": 0.3053274893511945,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2010,
+          "end": "2010-07-02",
+          "value": 4946000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2010,
+          "end": "2010-07-02",
+          "value": 16199000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "end": "2010-10-01",
+      "value": 0.2781865653928317,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-10-01",
+          "value": 2344000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-10-01",
+          "value": 8426000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "end": "2010-10-01",
+      "value": 0.2781865653928317,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-10-01",
+          "value": 2344000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-10-01",
+          "value": 8426000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2010,
+      "end": "2010-10-01",
+      "value": 0.2960406091370558,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2010,
+          "end": "2010-10-01",
+          "value": 7290000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2010,
+          "end": "2010-10-01",
+          "value": 24625000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "FY",
+      "fiscal_year": 2010,
+      "end": "2010-12-31",
+      "value": 0.23955693499245423,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "FY",
+          "fiscal_year": 2010,
+          "end": "2010-12-31",
+          "value": 8413000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2010,
+          "end": "2010-12-31",
+          "value": 35119000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "end": "2011-04-01",
+      "value": 0.21717219739469432,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-04-01",
+          "value": 2284000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-04-01",
+          "value": 10517000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "end": "2011-07-01",
+      "value": 0.24919525791002592,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-07-01",
+          "value": 3174000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-07-01",
+          "value": 12737000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "end": "2011-07-01",
+      "value": 0.24958781502708643,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-07-01",
+          "value": 3179000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-07-01",
+          "value": 12737000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2011,
+      "end": "2011-07-01",
+      "value": 0.23492732433129784,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2011,
+          "end": "2011-07-01",
+          "value": 5463000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2011,
+          "end": "2011-07-01",
+          "value": 23254000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "end": "2011-09-30",
+      "value": 0.22485303723056826,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-09-30",
+          "value": 2754000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-09-30",
+          "value": 12248000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2011,
+      "end": "2011-09-30",
+      "value": 0.23145174919722833,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2011,
+          "end": "2011-09-30",
+          "value": 8217000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2011,
+          "end": "2011-09-30",
+          "value": 35502000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "FY",
+      "fiscal_year": 2011,
+      "end": "2011-12-31",
+      "value": 0.21857676936960166,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "FY",
+          "fiscal_year": 2011,
+          "end": "2011-12-31",
+          "value": 10173000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2011,
+          "end": "2011-12-31",
+          "value": 46542000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "end": "2012-03-30",
+      "value": 0.22528508575020204,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-03-30",
+          "value": 2509000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-03-30",
+          "value": 11137000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "end": "2012-06-29",
+      "value": 0.25173863202139857,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-06-29",
+          "value": 3294000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-06-29",
+          "value": 13085000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2012,
+      "end": "2012-06-29",
+      "value": 0.23957559243662785,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2012,
+          "end": "2012-06-29",
+          "value": 5803000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2012,
+          "end": "2012-06-29",
+          "value": 24222000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "end": "2012-09-28",
+      "value": 0.22633711507293355,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-09-28",
+          "value": 2793000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-09-28",
+          "value": 12340000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2012,
+      "end": "2012-09-28",
+      "value": 0.23510748864941744,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2012,
+          "end": "2012-09-28",
+          "value": 8596000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2012,
+          "end": "2012-09-28",
+          "value": 36562000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "FY",
+      "fiscal_year": 2012,
+      "end": "2012-12-31",
+      "value": 0.22448299560572296,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "FY",
+          "fiscal_year": 2012,
+          "end": "2012-12-31",
+          "value": 10779000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2012,
+          "end": "2012-12-31",
+          "value": 48017000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2013-03-29",
+      "value": 0.21821477118260083,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-03-29",
+          "value": 2408000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-03-29",
+          "value": 11035000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2013-06-28",
+      "value": 0.25437289199152874,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-06-28",
+          "value": 3243000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-06-28",
+          "value": 12749000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2013,
+      "end": "2013-06-28",
+      "value": 0.23759670366633032,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2013,
+          "end": "2013-06-28",
+          "value": 5651000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2013,
+          "end": "2013-06-28",
+          "value": 23784000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2013-09-27",
+      "value": 0.20548628428927682,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-09-27",
+          "value": 2472000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-09-27",
+          "value": 12030000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2013,
+      "end": "2013-09-27",
+      "value": 0.22681074440163065,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2013,
+          "end": "2013-09-27",
+          "value": 8123000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2013,
+          "end": "2013-09-27",
+          "value": 35814000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "FY",
+      "fiscal_year": 2013,
+      "end": "2013-12-31",
+      "value": 0.21829512955137234,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "FY",
+          "fiscal_year": 2013,
+          "end": "2013-12-31",
+          "value": 10228000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2013,
+          "end": "2013-12-31",
+          "value": 46854000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "end": "2014-03-28",
+      "value": 0.22465960665658094,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-03-28",
+          "value": 2376000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-03-28",
+          "value": 10576000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "end": "2014-06-27",
+      "value": 0.2521075234611102,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-06-27",
+          "value": 3170000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-06-27",
+          "value": 12574000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2014,
+      "end": "2014-06-27",
+      "value": 0.2395680345572354,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2014,
+          "end": "2014-06-27",
+          "value": 5546000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2014,
+          "end": "2014-06-27",
+          "value": 23150000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "end": "2014-09-26",
+      "value": 0.2263694054776219,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-09-26",
+          "value": 2711000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-09-26",
+          "value": 11976000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2014,
+      "end": "2014-09-26",
+      "value": 0.23506804076752263,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2014,
+          "end": "2014-09-26",
+          "value": 8257000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2014,
+          "end": "2014-09-26",
+          "value": 35126000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "FY",
+      "fiscal_year": 2014,
+      "end": "2014-12-31",
+      "value": 0.21105265446323754,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "FY",
+          "fiscal_year": 2014,
+          "end": "2014-12-31",
+          "value": 9708000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2014,
+          "end": "2014-12-31",
+          "value": 45998000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "end": "2015-04-03",
+      "value": 0.2143590701148352,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-04-03",
+          "value": 2296000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-04-03",
+          "value": 10711000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "end": "2015-07-03",
+      "value": 0.20853899308983218,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-07-03",
+          "value": 2535000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-07-03",
+          "value": 12156000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2015,
+      "end": "2015-07-03",
+      "value": 0.21126514190755236,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2015,
+          "end": "2015-07-03",
+          "value": 4831000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2015,
+          "end": "2015-07-03",
+          "value": 22867000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "end": "2015-10-02",
+      "value": 0.20819112627986347,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-10-02",
+          "value": 2379000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-10-02",
+          "value": 11427000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2015,
+      "end": "2015-10-02",
+      "value": 0.2102408584592057,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2015,
+          "end": "2015-10-02",
+          "value": 7210000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2015,
+          "end": "2015-10-02",
+          "value": 34294000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "FY",
+      "fiscal_year": 2015,
+      "end": "2015-12-31",
+      "value": 0.19704700410890866,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "FY",
+          "fiscal_year": 2015,
+          "end": "2015-12-31",
+          "value": 8728000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2015,
+          "end": "2015-12-31",
+          "value": 44294000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "end": "2016-04-01",
+      "value": 0.20822797121182648,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-04-01",
+          "value": 2141000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-04-01",
+          "value": 10282000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "end": "2016-07-01",
+      "value": 0.24776843747291794,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-07-01",
+          "value": 2859000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-07-01",
+          "value": 11539000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2016,
+      "end": "2016-07-01",
+      "value": 0.22913706979515147,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2016,
+          "end": "2016-07-01",
+          "value": 5000000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2016,
+          "end": "2016-07-01",
+          "value": 21821000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "end": "2016-09-30",
+      "value": 0.21358036302078434,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-09-30",
+          "value": 2271000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-09-30",
+          "value": 10633000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2016,
+      "end": "2016-09-30",
+      "value": 0.2240401799470019,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2016,
+          "end": "2016-09-30",
+          "value": 7271000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2016,
+          "end": "2016-09-30",
+          "value": 32454000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "FY",
       "fiscal_year": 2016,
       "end": "2016-12-31",
       "value": 0.20679358861046748,
@@ -1456,6 +4507,87 @@
           "fiscal_year": 2016,
           "end": "2016-12-31",
           "value": 41863000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "end": "2017-03-31",
+      "value": 0.21528844044746656,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-03-31",
+          "value": 1963000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-03-31",
+          "value": 9118000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "end": "2017-06-30",
+      "value": 0.20995670995670995,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-06-30",
+          "value": 2037000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-06-30",
+          "value": 9702000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "operating_margin",
+      "label": "Operating Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2017,
+      "end": "2017-06-30",
+      "value": 0.21253985122210414,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "operating_income",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2017,
+          "end": "2017-06-30",
+          "value": 4000000000,
+          "revision_type": "precision_change"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2017,
+          "end": "2017-06-30",
+          "value": 18820000000,
           "revision_type": "none"
         }
       ]
@@ -2870,6 +6002,1491 @@
       "metric": "net_income_margin",
       "label": "Net Income Margin",
       "period_type": "FY",
+      "fiscal_year": 2007,
+      "end": "2007-12-31",
+      "value": 0.20726340229407075,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "FY",
+          "fiscal_year": 2007,
+          "end": "2007-12-31",
+          "value": 5981000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2007,
+          "end": "2007-12-31",
+          "value": 28857000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2008,
+      "end": "2008-06-27",
+      "value": 0.15719655096175106,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2008,
+          "end": "2008-06-27",
+          "value": 1422000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2008,
+          "end": "2008-06-27",
+          "value": 9046000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2008,
+      "end": "2008-06-27",
+      "value": 0.17789954337899544,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2008,
+          "end": "2008-06-27",
+          "value": 2922000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2008,
+          "end": "2008-06-27",
+          "value": 16425000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2008,
+      "end": "2008-09-26",
+      "value": 0.22518765638031693,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2008,
+          "end": "2008-09-26",
+          "value": 1890000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2008,
+          "end": "2008-09-26",
+          "value": 8393000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2008,
+      "end": "2008-09-26",
+      "value": 0.1938915303408816,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2008,
+          "end": "2008-09-26",
+          "value": 4812000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2008,
+          "end": "2008-09-26",
+          "value": 24818000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "FY",
+      "fiscal_year": 2008,
+      "end": "2008-12-31",
+      "value": 0.18178687703481092,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "FY",
+          "fiscal_year": 2008,
+          "end": "2008-12-31",
+          "value": 5807000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2008,
+          "end": "2008-12-31",
+          "value": 31944000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2009,
+      "end": "2009-04-03",
+      "value": 0.1880318035988283,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-04-03",
+          "value": 1348000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-04-03",
+          "value": 7169000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2009,
+      "end": "2009-07-03",
+      "value": 0.2464013547840813,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-07-03",
+          "value": 2037000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-07-03",
+          "value": 8267000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2009,
+      "end": "2009-07-03",
+      "value": 0.21929256284011403,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2009,
+          "end": "2009-07-03",
+          "value": 3385000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2009,
+          "end": "2009-07-03",
+          "value": 15436000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2009,
+      "end": "2009-10-02",
+      "value": 0.23570363003480854,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-10-02",
+          "value": 1896000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-10-02",
+          "value": 8044000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2009,
+      "end": "2009-10-02",
+      "value": 0.22491482112436115,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2009,
+          "end": "2009-10-02",
+          "value": 5281000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2009,
+          "end": "2009-10-02",
+          "value": 23480000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "FY",
+      "fiscal_year": 2009,
+      "end": "2009-12-31",
+      "value": 0.2202000645369474,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "FY",
+          "fiscal_year": 2009,
+          "end": "2009-12-31",
+          "value": 6824000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2009,
+          "end": "2009-12-31",
+          "value": 30990000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "end": "2010-04-02",
+      "value": 0.21448504983388705,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-04-02",
+          "value": 1614000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-04-02",
+          "value": 7525000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "end": "2010-07-02",
+      "value": 0.27311505649066176,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-07-02",
+          "value": 2369000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-07-02",
+          "value": 8674000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2010,
+      "end": "2010-07-02",
+      "value": 0.2458793752700784,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2010,
+          "end": "2010-07-02",
+          "value": 3983000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2010,
+          "end": "2010-07-02",
+          "value": 16199000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "end": "2010-10-01",
+      "value": 0.2438879658200807,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-10-01",
+          "value": 2055000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-10-01",
+          "value": 8426000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "end": "2010-10-01",
+      "value": 0.2438879658200807,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-10-01",
+          "value": 2055000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-10-01",
+          "value": 8426000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2010,
+      "end": "2010-10-01",
+      "value": 0.2451979695431472,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2010,
+          "end": "2010-10-01",
+          "value": 6038000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2010,
+          "end": "2010-10-01",
+          "value": 24625000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "FY",
+      "fiscal_year": 2010,
+      "end": "2010-12-31",
+      "value": 0.33563028560038727,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "FY",
+          "fiscal_year": 2010,
+          "end": "2010-12-31",
+          "value": 11787000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2010,
+          "end": "2010-12-31",
+          "value": 35119000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "end": "2011-04-01",
+      "value": 0.1809451364457545,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-04-01",
+          "value": 1903000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-04-01",
+          "value": 10517000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "end": "2011-07-01",
+      "value": 0.2195964512836618,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-07-01",
+          "value": 2797000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-07-01",
+          "value": 12737000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "end": "2011-07-01",
+      "value": 0.2198319855538981,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-07-01",
+          "value": 2800000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-07-01",
+          "value": 12737000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2011,
+      "end": "2011-07-01",
+      "value": 0.20224477509245722,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2011,
+          "end": "2011-07-01",
+          "value": 4703000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2011,
+          "end": "2011-07-01",
+          "value": 23254000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "end": "2011-09-30",
+      "value": 0.18158066623122143,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-09-30",
+          "value": 2224000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-09-30",
+          "value": 12248000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2011,
+      "end": "2011-09-30",
+      "value": 0.19511576812573939,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2011,
+          "end": "2011-09-30",
+          "value": 6927000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2011,
+          "end": "2011-09-30",
+          "value": 35502000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "FY",
+      "fiscal_year": 2011,
+      "end": "2011-12-31",
+      "value": 0.18443556357698423,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "FY",
+          "fiscal_year": 2011,
+          "end": "2011-12-31",
+          "value": 8584000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2011,
+          "end": "2011-12-31",
+          "value": 46542000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "end": "2012-03-30",
+      "value": 0.18443027745353327,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-03-30",
+          "value": 2054000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-03-30",
+          "value": 11137000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "end": "2012-06-29",
+      "value": 0.2130683989300726,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-06-29",
+          "value": 2788000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-06-29",
+          "value": 13085000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2012,
+      "end": "2012-06-29",
+      "value": 0.19990091652216993,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2012,
+          "end": "2012-06-29",
+          "value": 4842000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2012,
+          "end": "2012-06-29",
+          "value": 24222000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "end": "2012-09-28",
+      "value": 0.1872771474878444,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-09-28",
+          "value": 2311000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-09-28",
+          "value": 12340000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2012,
+      "end": "2012-09-28",
+      "value": 0.19564028226027022,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2012,
+          "end": "2012-09-28",
+          "value": 7153000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2012,
+          "end": "2012-09-28",
+          "value": 36562000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "FY",
+      "fiscal_year": 2012,
+      "end": "2012-12-31",
+      "value": 0.18782931045254805,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "FY",
+          "fiscal_year": 2012,
+          "end": "2012-12-31",
+          "value": 9019000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2012,
+          "end": "2012-12-31",
+          "value": 48017000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2013-03-29",
+      "value": 0.15867693701857724,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-03-29",
+          "value": 1751000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-03-29",
+          "value": 11035000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2013-06-28",
+      "value": 0.20989881559337986,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-06-28",
+          "value": 2676000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-06-28",
+          "value": 12749000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2013,
+      "end": "2013-06-28",
+      "value": 0.18613353514968045,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2013,
+          "end": "2013-06-28",
+          "value": 4427000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2013,
+          "end": "2013-06-28",
+          "value": 23784000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2013-09-27",
+      "value": 0.2034081463009144,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-09-27",
+          "value": 2447000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-09-27",
+          "value": 12030000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2013,
+      "end": "2013-09-27",
+      "value": 0.19193611436868263,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2013,
+          "end": "2013-09-27",
+          "value": 6874000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2013,
+          "end": "2013-09-27",
+          "value": 35814000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "FY",
+      "fiscal_year": 2013,
+      "end": "2013-12-31",
+      "value": 0.18320741025312673,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "FY",
+          "fiscal_year": 2013,
+          "end": "2013-12-31",
+          "value": 8584000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2013,
+          "end": "2013-12-31",
+          "value": 46854000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "end": "2014-03-28",
+      "value": 0.15308245083207261,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-03-28",
+          "value": 1619000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-03-28",
+          "value": 10576000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "end": "2014-06-27",
+      "value": 0.2063782408143789,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-06-27",
+          "value": 2595000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-06-27",
+          "value": 12574000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2014,
+      "end": "2014-06-27",
+      "value": 0.18203023758099351,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2014,
+          "end": "2014-06-27",
+          "value": 4214000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2014,
+          "end": "2014-06-27",
+          "value": 23150000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "end": "2014-09-26",
+      "value": 0.1765197060788243,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-09-26",
+          "value": 2114000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-09-26",
+          "value": 11976000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2014,
+      "end": "2014-09-26",
+      "value": 0.1801514547628537,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2014,
+          "end": "2014-09-26",
+          "value": 6328000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2014,
+          "end": "2014-09-26",
+          "value": 35126000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "FY",
+      "fiscal_year": 2014,
+      "end": "2014-12-31",
+      "value": 0.15431105700247838,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "FY",
+          "fiscal_year": 2014,
+          "end": "2014-12-31",
+          "value": 7098000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2014,
+          "end": "2014-12-31",
+          "value": 45998000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "end": "2015-04-03",
+      "value": 0.14536457847073103,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-04-03",
+          "value": 1557000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-04-03",
+          "value": 10711000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "end": "2015-07-03",
+      "value": 0.25567620927936824,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-07-03",
+          "value": 3108000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-07-03",
+          "value": 12156000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2015,
+      "end": "2015-07-03",
+      "value": 0.2040057725106048,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2015,
+          "end": "2015-07-03",
+          "value": 4665000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2015,
+          "end": "2015-07-03",
+          "value": 22867000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "end": "2015-10-02",
+      "value": 0.1268049356786558,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-10-02",
+          "value": 1449000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-10-02",
+          "value": 11427000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2015,
+      "end": "2015-10-02",
+      "value": 0.17828191520382575,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2015,
+          "end": "2015-10-02",
+          "value": 6114000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2015,
+          "end": "2015-10-02",
+          "value": 34294000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "FY",
+      "fiscal_year": 2015,
+      "end": "2015-12-31",
+      "value": 0.16595927213618097,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "FY",
+          "fiscal_year": 2015,
+          "end": "2015-12-31",
+          "value": 7351000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2015,
+          "end": "2015-12-31",
+          "value": 44294000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "end": "2016-04-01",
+      "value": 0.1442326395642871,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-04-01",
+          "value": 1483000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-04-01",
+          "value": 10282000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "end": "2016-07-01",
+      "value": 0.29881272207296994,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-07-01",
+          "value": 3448000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-07-01",
+          "value": 11539000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2016,
+      "end": "2016-07-01",
+      "value": 0.22597497823197837,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2016,
+          "end": "2016-07-01",
+          "value": 4931000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2016,
+          "end": "2016-07-01",
+          "value": 21821000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "end": "2016-09-30",
+      "value": 0.09837298974889495,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-09-30",
+          "value": 1046000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-09-30",
+          "value": 10633000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "YTD-9M",
+      "fiscal_year": 2016,
+      "end": "2016-09-30",
+      "value": 0.18416836137302028,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2016,
+          "end": "2016-09-30",
+          "value": 5977000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2016,
+          "end": "2016-09-30",
+          "value": 32454000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "FY",
       "fiscal_year": 2016,
       "end": "2016-12-31",
       "value": 0.15591333635907603,
@@ -2889,6 +7506,87 @@
           "fiscal_year": 2016,
           "end": "2016-12-31",
           "value": 41863000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "end": "2017-03-31",
+      "value": 0.12963369159903487,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-03-31",
+          "value": 1182000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-03-31",
+          "value": 9118000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "end": "2017-06-30",
+      "value": 0.14131106988249845,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-06-30",
+          "value": 1371000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-06-30",
+          "value": 9702000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "net_income_margin",
+      "label": "Net Income Margin",
+      "period_type": "YTD-H1",
+      "fiscal_year": 2017,
+      "end": "2017-06-30",
+      "value": 0.13565356004250798,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "net_income",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2017,
+          "end": "2017-06-30",
+          "value": 2553000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2017,
+          "end": "2017-06-30",
+          "value": 18820000000,
           "revision_type": "none"
         }
       ]
@@ -4302,6 +9000,816 @@
     {
       "metric": "revenue_yoy_growth",
       "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "end": "2010-07-02",
+      "value": 0.049231885811056,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-07-02",
+          "value": 8674000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-07-03",
+          "value": 8267000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "end": "2010-10-01",
+      "value": 0.04748881153654898,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-10-01",
+          "value": 8426000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-10-02",
+          "value": 8044000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "FY",
+      "fiscal_year": 2010,
+      "end": "2010-12-31",
+      "value": 0.13323652791222976,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2010,
+          "end": "2010-12-31",
+          "value": 35119000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2009,
+          "end": "2009-12-31",
+          "value": 30990000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "end": "2011-04-01",
+      "value": 0.3976079734219269,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-04-01",
+          "value": 10517000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-04-02",
+          "value": 7525000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "end": "2011-07-01",
+      "value": 0.46841134424717545,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-07-01",
+          "value": 12737000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-07-02",
+          "value": 8674000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "end": "2011-09-30",
+      "value": 0.45359601234274866,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-09-30",
+          "value": 12248000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-10-01",
+          "value": 8426000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "FY",
+      "fiscal_year": 2011,
+      "end": "2011-12-31",
+      "value": 0.3252655257837638,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2011,
+          "end": "2011-12-31",
+          "value": 46542000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2010,
+          "end": "2010-12-31",
+          "value": 35119000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "end": "2012-03-30",
+      "value": 0.05895217267281544,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-03-30",
+          "value": 11137000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-04-01",
+          "value": 10517000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "end": "2012-06-29",
+      "value": 0.027321975347413048,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-06-29",
+          "value": 13085000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-07-01",
+          "value": 12737000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "end": "2012-09-28",
+      "value": 0.007511430437622469,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-09-28",
+          "value": 12340000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-09-30",
+          "value": 12248000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "FY",
+      "fiscal_year": 2012,
+      "end": "2012-12-31",
+      "value": 0.03169180525117098,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2012,
+          "end": "2012-12-31",
+          "value": 48017000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2011,
+          "end": "2011-12-31",
+          "value": 46542000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2013-03-29",
+      "value": -0.00915866032145102,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-03-29",
+          "value": 11035000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-03-30",
+          "value": 11137000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2013-06-28",
+      "value": -0.025678257546809323,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-06-28",
+          "value": 12749000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-06-29",
+          "value": 13085000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2013-09-27",
+      "value": -0.025121555915721232,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-09-27",
+          "value": 12030000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-09-28",
+          "value": 12340000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "FY",
+      "fiscal_year": 2013,
+      "end": "2013-12-31",
+      "value": -0.0242205885415582,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2013,
+          "end": "2013-12-31",
+          "value": 46854000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2012,
+          "end": "2012-12-31",
+          "value": 48017000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "end": "2014-03-28",
+      "value": -0.04159492523787947,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-03-28",
+          "value": 10576000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-03-29",
+          "value": 11035000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "end": "2014-06-27",
+      "value": -0.013726566789552122,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-06-27",
+          "value": 12574000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-06-28",
+          "value": 12749000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "end": "2014-09-26",
+      "value": -0.004488778054862843,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-09-26",
+          "value": 11976000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-09-27",
+          "value": 12030000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "FY",
+      "fiscal_year": 2014,
+      "end": "2014-12-31",
+      "value": -0.018269518077432025,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2014,
+          "end": "2014-12-31",
+          "value": 45998000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2013,
+          "end": "2013-12-31",
+          "value": 46854000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "end": "2015-04-03",
+      "value": 0.012764750378214826,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-04-03",
+          "value": 10711000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-03-28",
+          "value": 10576000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "end": "2015-07-03",
+      "value": -0.0332432002544934,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-07-03",
+          "value": 12156000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-06-27",
+          "value": 12574000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "end": "2015-10-02",
+      "value": -0.045841683366733464,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-10-02",
+          "value": 11427000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-09-26",
+          "value": 11976000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "FY",
+      "fiscal_year": 2015,
+      "end": "2015-12-31",
+      "value": -0.037045088916909434,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2015,
+          "end": "2015-12-31",
+          "value": 44294000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2014,
+          "end": "2014-12-31",
+          "value": 45998000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "end": "2016-04-01",
+      "value": -0.04005228270002801,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-04-01",
+          "value": 10282000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-04-03",
+          "value": 10711000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "end": "2016-07-01",
+      "value": -0.05075682790391576,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-07-01",
+          "value": 11539000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-07-03",
+          "value": 12156000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "end": "2016-09-30",
+      "value": -0.06948455412619235,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-09-30",
+          "value": 10633000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-10-02",
+          "value": 11427000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "FY",
+      "fiscal_year": 2016,
+      "end": "2016-12-31",
+      "value": -0.05488327990246986,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2016,
+          "end": "2016-12-31",
+          "value": 41863000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "FY",
+          "fiscal_year": 2015,
+          "end": "2015-12-31",
+          "value": 44294000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "end": "2017-03-31",
+      "value": -0.11320754716981132,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-03-31",
+          "value": 9118000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-04-01",
+          "value": 10282000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "end": "2017-06-30",
+      "value": -0.15919923736892277,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-06-30",
+          "value": 9702000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-07-01",
+          "value": 11539000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "end": "2017-09-29",
+      "value": -0.14624282892880655,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-09-29",
+          "value": 9078000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-09-30",
+          "value": 10633000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
       "period_type": "FY",
       "fiscal_year": 2017,
       "end": "2017-12-31",
@@ -4322,6 +9830,87 @@
           "fiscal_year": 2016,
           "end": "2016-12-31",
           "value": 41863000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "end": "2018-03-30",
+      "value": -0.1636323755209476,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2018-03-30",
+          "value": 7626000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-03-31",
+          "value": 9118000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "end": "2018-06-29",
+      "value": -0.02896310039167182,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2018-06-29",
+          "value": 9421000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-06-30",
+          "value": 9702000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "end": "2018-09-28",
+      "value": -0.0333773959021811,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2018-09-28",
+          "value": 8775000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-09-29",
+          "value": 9078000000,
           "revision_type": "none"
         }
       ]
@@ -4356,6 +9945,87 @@
     {
       "metric": "revenue_yoy_growth",
       "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "end": "2019-03-29",
+      "value": 0.14004720692368214,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2019-03-29",
+          "value": 8694000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2018-03-30",
+          "value": 7626000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "end": "2019-06-28",
+      "value": 0.061140006368750666,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2019-06-28",
+          "value": 9997000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2018-06-29",
+          "value": 9421000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "end": "2019-09-27",
+      "value": 0.08341880341880342,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2019-09-27",
+          "value": 9507000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2018-09-28",
+          "value": 8775000000,
+          "revision_type": "material_restatement"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
       "period_type": "FY",
       "fiscal_year": 2019,
       "end": "2019-12-31",
@@ -4383,6 +10053,87 @@
     {
       "metric": "revenue_yoy_growth",
       "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "end": "2020-03-27",
+      "value": -0.01069703243616287,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2020-03-27",
+          "value": 8601000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2019-03-29",
+          "value": 8694000000,
+          "revision_type": "material_restatement"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "end": "2020-06-26",
+      "value": -0.2847854356306892,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2020-06-26",
+          "value": 7150000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2019-06-28",
+          "value": 9997000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "end": "2020-09-25",
+      "value": -0.08993373303881351,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2020-09-25",
+          "value": 8652000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2019-09-27",
+          "value": 9507000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
       "period_type": "FY",
       "fiscal_year": 2020,
       "end": "2020-12-31",
@@ -4403,6 +10154,87 @@
           "fiscal_year": 2019,
           "end": "2019-12-31",
           "value": 37266000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2021,
+      "end": "2021-04-02",
+      "value": 0.048715265666782935,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2021,
+          "end": "2021-04-02",
+          "value": 9020000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2020-03-27",
+          "value": 8601000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2021,
+      "end": "2021-07-02",
+      "value": 0.41664335664335667,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2021,
+          "end": "2021-07-02",
+          "value": 10129000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2020-06-26",
+          "value": 7150000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2021,
+      "end": "2021-10-01",
+      "value": 0.16065649560795192,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2021,
+          "end": "2021-10-01",
+          "value": 10042000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2020-09-25",
+          "value": 8652000000,
           "revision_type": "none"
         }
       ]
@@ -4437,6 +10269,87 @@
     {
       "metric": "revenue_yoy_growth",
       "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2022,
+      "end": "2022-04-01",
+      "value": 0.1630820399113082,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2022-04-01",
+          "value": 10491000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2021,
+          "end": "2021-04-02",
+          "value": 9020000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2022,
+      "end": "2022-07-01",
+      "value": 0.11807680916181262,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2022-07-01",
+          "value": 11325000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2021,
+          "end": "2021-07-02",
+          "value": 10129000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2022,
+      "end": "2022-09-30",
+      "value": 0.10167297351125273,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2022-09-30",
+          "value": 11063000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2021,
+          "end": "2021-10-01",
+          "value": 10042000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
       "period_type": "FY",
       "fiscal_year": 2022,
       "end": "2022-12-31",
@@ -4457,6 +10370,87 @@
           "fiscal_year": 2021,
           "end": "2021-12-31",
           "value": 38655000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2023,
+      "end": "2023-03-31",
+      "value": 0.04661138118387189,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2023,
+          "end": "2023-03-31",
+          "value": 10980000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2022-04-01",
+          "value": 10491000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2023,
+      "end": "2023-06-30",
+      "value": 0.05713024282560707,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2023,
+          "end": "2023-06-30",
+          "value": 11972000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2022-07-01",
+          "value": 11325000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2023,
+      "end": "2023-09-29",
+      "value": 0.08044834131790654,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2023,
+          "end": "2023-09-29",
+          "value": 11953000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2022-09-30",
+          "value": 11063000000,
           "revision_type": "none"
         }
       ]
@@ -4491,6 +10485,87 @@
     {
       "metric": "revenue_yoy_growth",
       "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2024,
+      "end": "2024-03-29",
+      "value": 0.029143897996357013,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2024,
+          "end": "2024-03-29",
+          "value": 11300000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2023,
+          "end": "2023-03-31",
+          "value": 10980000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2024,
+      "end": "2024-06-28",
+      "value": 0.032659538924156364,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2024,
+          "end": "2024-06-28",
+          "value": 12363000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2023,
+          "end": "2023-06-30",
+          "value": 11972000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2024,
+      "end": "2024-09-27",
+      "value": -0.00828243955492345,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2024,
+          "end": "2024-09-27",
+          "value": 11854000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2023,
+          "end": "2023-09-29",
+          "value": 11953000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
       "period_type": "FY",
       "fiscal_year": 2024,
       "end": "2024-12-31",
@@ -4518,6 +10593,87 @@
     {
       "metric": "revenue_yoy_growth",
       "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2025,
+      "end": "2025-03-28",
+      "value": -0.015132743362831859,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2025-03-28",
+          "value": 11129000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2024,
+          "end": "2024-03-29",
+          "value": 11300000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2025,
+      "end": "2025-06-27",
+      "value": 0.013912480789452399,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2025-06-27",
+          "value": 12535000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2024,
+          "end": "2024-06-28",
+          "value": 12363000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2025,
+      "end": "2025-09-26",
+      "value": 0.050700185591361566,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2025-09-26",
+          "value": 12455000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2024,
+          "end": "2024-09-27",
+          "value": 11854000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
       "period_type": "FY",
       "fiscal_year": 2025,
       "end": "2025-12-31",
@@ -4538,6 +10694,33 @@
           "fiscal_year": 2024,
           "end": "2024-12-31",
           "value": 47061000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "revenue_yoy_growth",
+      "label": "Revenue YoY Growth",
+      "period_type": "Q",
+      "fiscal_year": 2026,
+      "end": "2026-04-03",
+      "value": 0.12067571210351334,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2026-04-03",
+          "value": 12472000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "revenue",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2025-03-28",
+          "value": 11129000000,
           "revision_type": "none"
         }
       ]
