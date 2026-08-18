@@ -13,7 +13,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from src.calculations import compute_free_cash_flow, compute_margin, compute_yoy_growth
+from src.calculations import (
+    compute_all_balance_sheet_ratios,
+    compute_free_cash_flow,
+    compute_margin,
+    compute_yoy_growth,
+)
 from src.models import NormalizedFact
 
 
@@ -260,6 +265,58 @@ class ComputeFreeCashFlowTests(unittest.TestCase):
         self.assertEqual(results, [])
         self.assertEqual(len(skipped), 1)
         self.assertEqual(skipped[0].period_label, "FY2016")
+
+
+class ComputeAllBalanceSheetRatiosTests(unittest.TestCase):
+    """Milestone 07: Current Ratio and Leverage Ratio, computed by reusing
+    compute_margin directly against instant (balance-sheet) facts."""
+
+    def test_current_ratio_and_leverage_ratio_computed_from_instant_facts(self):
+        facts_by_metric = {
+            "current_assets": [_fact(metric="current_assets", period_type="instant-FY",
+                                      start=None, end="2024-12-31", value=500.0)],
+            "current_liabilities": [_fact(metric="current_liabilities", period_type="instant-FY",
+                                           start=None, end="2024-12-31", value=250.0)],
+            "total_liabilities": [_fact(metric="total_liabilities", period_type="instant-FY",
+                                         start=None, end="2024-12-31", value=600.0)],
+            "total_assets": [_fact(metric="total_assets", period_type="instant-FY",
+                                    start=None, end="2024-12-31", value=1000.0)],
+        }
+        results, skipped = compute_all_balance_sheet_ratios(facts_by_metric)
+
+        by_metric = {r.metric: r for r in results}
+        self.assertEqual(skipped, [])
+        self.assertAlmostEqual(by_metric["current_ratio"].value, 2.0)  # 500 / 250
+        self.assertEqual(by_metric["current_ratio"].label, "Current Ratio")
+        self.assertAlmostEqual(by_metric["leverage_ratio"].value, 0.6)  # 600 / 1000
+        self.assertEqual(by_metric["leverage_ratio"].label, "Leverage Ratio")
+
+    def test_zero_current_liabilities_is_skipped_not_divided(self):
+        facts_by_metric = {
+            "current_assets": [_fact(metric="current_assets", period_type="instant-FY",
+                                      start=None, end="2024-12-31", value=500.0)],
+            "current_liabilities": [_fact(metric="current_liabilities", period_type="instant-FY",
+                                           start=None, end="2024-12-31", value=0.0)],
+        }
+        results, skipped = compute_all_balance_sheet_ratios(facts_by_metric)
+
+        self.assertEqual([r for r in results if r.metric == "current_ratio"], [])
+        current_ratio_skips = [s for s in skipped if s.metric == "current_ratio"]
+        self.assertEqual(len(current_ratio_skips), 1)
+        self.assertIn("zero", current_ratio_skips[0].reason)
+
+    def test_missing_total_assets_period_is_skipped_not_estimated(self):
+        facts_by_metric = {
+            "total_liabilities": [_fact(metric="total_liabilities", period_type="instant-FY",
+                                         start=None, fiscal_year=2016, end="2016-12-31", value=600.0)],
+            "total_assets": [],
+        }
+        results, skipped = compute_all_balance_sheet_ratios(facts_by_metric)
+
+        self.assertEqual([r for r in results if r.metric == "leverage_ratio"], [])
+        leverage_skips = [s for s in skipped if s.metric == "leverage_ratio"]
+        self.assertEqual(len(leverage_skips), 1)
+        self.assertEqual(leverage_skips[0].period_label, "FY2016")
 
 
 if __name__ == "__main__":

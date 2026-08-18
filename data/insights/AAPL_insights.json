@@ -6,7 +6,7 @@
     "fiscal_year": 2025,
     "end": "2025-09-27",
     "signal": "positive",
-    "headline": "Revenue growth is accelerating",
+    "headline": "Revenue growth is recovering from a prior decline",
     "detail": "YoY revenue growth over the trailing 3 FY periods: -2.8% -> 2.0% -> 6.4%",
     "evidence": [
       {
@@ -95,6 +95,72 @@
         "fiscal_year": 2025,
         "end": "2025-09-27",
         "value": 98767000000
+      }
+    ]
+  },
+  {
+    "topic": "current_ratio_health",
+    "metric": "current_ratio",
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-09-27",
+    "signal": "negative",
+    "headline": "Current ratio is below 1.0 and inconsistent",
+    "detail": "Current ratio over the trailing 3 FY periods: 0.99x -> 0.87x -> 0.89x",
+    "evidence": [
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-FY",
+        "fiscal_year": 2023,
+        "end": "2023-09-30",
+        "value": 0.9880116717592975
+      },
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-FY",
+        "fiscal_year": 2024,
+        "end": "2024-09-28",
+        "value": 0.8673125765340832
+      },
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-FY",
+        "fiscal_year": 2025,
+        "end": "2025-09-27",
+        "value": 0.8932929222186667
+      }
+    ]
+  },
+  {
+    "topic": "leverage_trend",
+    "metric": "leverage_ratio",
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-09-27",
+    "signal": "neutral",
+    "headline": "Leverage trend is mixed",
+    "detail": "Leverage ratio (liabilities / assets) over the trailing 3 FY periods: 0.82x -> 0.84x -> 0.79x",
+    "evidence": [
+      {
+        "metric": "leverage_ratio",
+        "period_type": "instant-FY",
+        "fiscal_year": 2023,
+        "end": "2023-09-30",
+        "value": 0.8237407929480435
+      },
+      {
+        "metric": "leverage_ratio",
+        "period_type": "instant-FY",
+        "fiscal_year": 2024,
+        "end": "2024-09-28",
+        "value": 0.8439640528248123
+      },
+      {
+        "metric": "leverage_ratio",
+        "period_type": "instant-FY",
+        "fiscal_year": 2025,
+        "end": "2025-09-27",
+        "value": 0.7947533828265705
       }
     ]
   },
@@ -194,6 +260,72 @@
         "fiscal_year": 2026,
         "end": "2025-12-27",
         "value": 51552000000
+      }
+    ]
+  },
+  {
+    "topic": "current_ratio_health",
+    "metric": "current_ratio",
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-06-27",
+    "signal": "neutral",
+    "headline": "Current ratio is healthy but inconsistent",
+    "detail": "Current ratio over the trailing 3 Q periods: 0.97x -> 1.07x -> 1.00x",
+    "evidence": [
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-Q",
+        "fiscal_year": 2026,
+        "end": "2025-12-27",
+        "value": 0.9737446648641658
+      },
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-Q",
+        "fiscal_year": 2026,
+        "end": "2026-03-28",
+        "value": 1.07035746912159
+      },
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-Q",
+        "fiscal_year": 2026,
+        "end": "2026-06-27",
+        "value": 1.0032948046555858
+      }
+    ]
+  },
+  {
+    "topic": "leverage_trend",
+    "metric": "leverage_ratio",
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-06-27",
+    "signal": "neutral",
+    "headline": "Leverage trend is mixed",
+    "detail": "Leverage ratio (liabilities / assets) over the trailing 3 Q periods: 0.77x -> 0.71x -> 0.72x",
+    "evidence": [
+      {
+        "metric": "leverage_ratio",
+        "period_type": "instant-Q",
+        "fiscal_year": 2026,
+        "end": "2025-12-27",
+        "value": 0.7674909108165896
+      },
+      {
+        "metric": "leverage_ratio",
+        "period_type": "instant-Q",
+        "fiscal_year": 2026,
+        "end": "2026-03-28",
+        "value": 0.7130256924345563
+      },
+      {
+        "metric": "leverage_ratio",
+        "period_type": "instant-Q",
+        "fiscal_year": 2026,
+        "end": "2026-06-27",
+        "value": 0.7194637666790167
       }
     ]
   }

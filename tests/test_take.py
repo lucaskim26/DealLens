@@ -208,6 +208,21 @@ class BasisAndWeightTests(unittest.TestCase):
         self.assertEqual(take.bull_case[0].weight, 1.0)
         self.assertAlmostEqual(take.verdict_score, 1.0)
 
+    def test_financial_health_topics_are_weighted_one(self):
+        # Milestone 07: current_ratio_health and leverage_trend are
+        # explicitly configured at weight 1.0 (same tier as margin_trend),
+        # not just falling through to the unknown-topic default -- this
+        # locks in that deliberate choice.
+        insights = [
+            _insight("current_ratio_health", "positive"),
+            _insight("leverage_trend", "warning"),
+        ]
+        take = synthesize_take(insights, [], "FY")
+
+        weights = {s.topic: s.weight for s in take.bull_case + take.bear_case + take.neutral_notes}
+        self.assertEqual(weights["current_ratio_health"], 1.0)
+        self.assertEqual(weights["leverage_trend"], 1.0)
+
     def test_anchor_period_uses_latest_end_date(self):
         insights = [
             _insight("margin_trend", "positive", fiscal_year=2023, end="2023-12-31"),

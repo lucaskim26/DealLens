@@ -143,6 +143,28 @@ def compute_all_margins(
     return results, skipped
 
 
+def compute_all_balance_sheet_ratios(
+    facts_by_metric: dict[str, list[NormalizedFact]],
+) -> tuple[list[CalculatedMetric], list[SkipReason]]:
+    """Milestone 07: Current Ratio and Leverage Ratio -- both instant
+    (balance-sheet) facts divided by another instant fact from the same
+    period, so `compute_margin`'s exact-period-match + zero-denominator
+    guard applies unchanged despite the name; kept as a separate function
+    from compute_all_margins purely for naming clarity (these aren't
+    income-statement margins)."""
+    specs = [
+        ("current_assets", "current_liabilities", "current_ratio", "Current Ratio"),
+        ("total_liabilities", "total_assets", "leverage_ratio", "Leverage Ratio"),
+    ]
+    results: list[CalculatedMetric] = []
+    skipped: list[SkipReason] = []
+    for numerator_key, denominator_key, metric_key, label in specs:
+        r, s = compute_margin(facts_by_metric, numerator_key, denominator_key, metric_key, label)
+        results.extend(r)
+        skipped.extend(s)
+    return results, skipped
+
+
 # YoY growth is only computed for these period types -- FY and discrete
 # quarters. YTD-cumulative periods are intentionally excluded: comparing
 # e.g. YTD-9M growth is still meaningful in principle, but wasn't asked
@@ -291,6 +313,10 @@ def calculate_all(
     margin_results, margin_skipped = compute_all_margins(facts_by_metric)
     results.extend(margin_results)
     skipped.extend(margin_skipped)
+
+    ratio_results, ratio_skipped = compute_all_balance_sheet_ratios(facts_by_metric)
+    results.extend(ratio_results)
+    skipped.extend(ratio_skipped)
 
     yoy_results, yoy_skipped = compute_yoy_growth(facts_by_metric, "revenue", "Revenue")
     results.extend(yoy_results)

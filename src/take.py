@@ -62,6 +62,14 @@ _TOPIC_WEIGHTS = {
     "cash_flow_health": 1.5,
     "revenue_growth": 1.5,
     "margin_trend": 1.0,
+    # Milestone 07 -- entered at the same conservative tier as margin_trend,
+    # below growth/FCF's 1.5: new, unvalidated across companies yet (unlike
+    # growth/margin/FCF, which the robustness phase just spent 5 steps
+    # hardening). Explicit here rather than relying on the 1.0 default so
+    # the decision is visible and doesn't silently drift if the default
+    # ever changes.
+    "current_ratio_health": 1.0,
+    "leverage_trend": 1.0,
 }
 _DEFAULT_TOPIC_WEIGHT = 1.0
 

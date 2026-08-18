@@ -37,6 +37,16 @@ vs Q2 2024). The trend rules here instead take the last N SEQUENTIAL data
 points of a given period_type (e.g. the last 3 quarters in a row, whatever
 calendar quarters they are) to answer "is the recent trajectory improving
 or worsening" -- a different, complementary question.
+
+Milestone 07 adds a Financial Health dimension (`rule_current_ratio_health`,
+`rule_leverage_trend`) reading calculations.py's new balance-sheet ratios.
+These are "instant" facts (CalculatedMetric.period_type is
+"instant-FY"/"instant-Q", not "FY"/"Q" -- see `_INSTANT_PERIOD_TYPE`), so
+the two rules translate internally; everything else downstream still only
+ever sees plain "FY"/"Q". Leverage deliberately has no absolute "healthy"
+threshold (acceptable leverage is industry-dependent) except one
+industry-agnostic case handled as a distress override rather than folded
+into the trend copy: liabilities exceeding assets outright.
 """
 
 from __future__ import annotations
@@ -153,19 +163,43 @@ def _format_usd_sequence(facts: list[CalculatedMetric]) -> str:
     return " -> ".join(f"${f.value:,.0f}" for f in facts)
 
 
+def _format_multiple_sequence(facts: list[CalculatedMetric]) -> str:
+    return " -> ".join(f"{f.value:.2f}x" for f in facts)
+
+
 def _insufficient_history_reason(
     calculated_by_metric: dict[str, list[CalculatedMetric]],
     metric_key: str,
     topic: str,
     period_type: str,
     window: int = TRAILING_WINDOW,
+    count_period_type: str | None = None,
 ) -> ContextSkipReason:
-    found = len([f for f in calculated_by_metric.get(metric_key, []) if f.period_type == period_type])
+    """`period_type` is always what's reported on the ContextSkipReason --
+    the outer "FY"/"Q" the rest of the system (Take coverage counting,
+    generate_insights) expects. `count_period_type` is what's matched
+    against CalculatedMetric.period_type when counting how many periods
+    were actually found; these differ for balance-sheet-derived ratios,
+    whose CalculatedMetric.period_type is "instant-FY"/"instant-Q" rather
+    than "FY"/"Q" (see _INSTANT_PERIOD_TYPE). Defaults to `period_type`,
+    preserving existing callers' behavior exactly."""
+    match_period_type = count_period_type if count_period_type is not None else period_type
+    found = len([f for f in calculated_by_metric.get(metric_key, []) if f.period_type == match_period_type])
     return ContextSkipReason(
         topic=topic,
         period_type=period_type,
         reason=f"insufficient trailing history for {metric_key}: found {found} of {window} required {period_type} periods",
     )
+
+
+# Balance-sheet metrics are "instant" facts (a point-in-time snapshot, not
+# a duration) -- normalize.py tags them "instant-FY"/"instant-Q" rather
+# than plain "FY"/"Q" (see normalize.py's instant-vs-duration period
+# classification). The two balance-sheet rules below translate through
+# this map internally so the rest of the module (Insight.period_type,
+# ContextSkipReason.period_type, generate_insights' "FY"/"Q" loop) never
+# has to know the difference.
+_INSTANT_PERIOD_TYPE = {"FY": "instant-FY", "Q": "instant-Q"}
 
 
 # --- Layer 2: copy lookup tables ----------------------------------------
@@ -225,6 +259,41 @@ _FCF_HEALTH_COPY = {
     (False, "flat", True): ("negative", "Free cash flow is negative and stable"),
     (False, "mixed", False): ("negative", "Free cash flow is negative and inconsistent"),
     (False, "mixed", True): ("negative", "Free cash flow is negative and inconsistent, including a period of positive cash flow"),
+}
+
+# Milestone 07. Keyed by (is_healthy: current ratio >= 1.0, direction) --
+# no crossed_zero dimension: a ratio of two typically-positive balance
+# sheet quantities doesn't flip sign the way growth rates or FCF can.
+# Same shape as _FCF_HEALTH_COPY otherwise, including the same
+# structurally-unreachable-but-included-anyway entries (e.g.
+# (True, "decreasing") can't literally repeat FCF's crossed_zero
+# unreachability argument, but is kept as a total function regardless).
+_CURRENT_RATIO_HEALTH_COPY = {
+    (True, "increasing"): ("positive", "Current ratio is healthy and improving"),
+    (True, "decreasing"): ("warning", "Current ratio is healthy but weakening"),
+    (True, "flat"): ("positive", "Current ratio is healthy and stable"),
+    (True, "mixed"): ("neutral", "Current ratio is healthy but inconsistent"),
+    (False, "increasing"): ("warning", "Current ratio is below 1.0 but improving"),
+    (False, "decreasing"): ("negative", "Current ratio is below 1.0 and worsening"),
+    (False, "flat"): ("negative", "Current ratio is below 1.0 and stable"),
+    (False, "mixed"): ("negative", "Current ratio is below 1.0 and inconsistent"),
+}
+
+# Milestone 07. Keyed by direction only -- deliberately NO absolute
+# "healthy" threshold here (unlike current ratio's >= 1.0): how much
+# leverage is acceptable varies enormously by industry (a utility running
+# 70% liabilities-financed is normal; most other industries at 70% is not),
+# and asserting a fixed cutoff without evidence would be exactly the kind
+# of overclaim DealLens's "never give a stronger conclusion than the
+# evidence supports" principle rules out. The one absolute case that IS
+# industry-agnostic -- liabilities exceeding assets entirely, i.e. negative
+# book equity -- is handled separately in rule_leverage_trend as a distress
+# override, not folded into this table.
+_LEVERAGE_TREND_COPY = {
+    "increasing": ("warning", "Leverage is rising"),
+    "decreasing": ("positive", "Leverage is declining"),
+    "flat": ("neutral", "Leverage is stable"),
+    "mixed": ("neutral", "Leverage trend is mixed"),
 }
 
 
@@ -315,12 +384,84 @@ def rule_fcf_health(
     ), None
 
 
+def rule_current_ratio_health(
+    calculated_by_metric: dict[str, list[CalculatedMetric]], period_type: str
+) -> tuple[Insight | None, ContextSkipReason | None]:
+    instant_period_type = _INSTANT_PERIOD_TYPE[period_type]
+    trailing = _trailing_metrics(calculated_by_metric, "current_ratio", instant_period_type)
+    if trailing is None:
+        return None, _insufficient_history_reason(
+            calculated_by_metric, "current_ratio", "current_ratio_health", period_type,
+            count_period_type=instant_period_type,
+        )
+
+    values = [f.value for f in trailing]
+    direction = _classify_direction(values)
+    latest = trailing[-1]
+    is_healthy = latest.value >= 1.0
+    signal, headline = _CURRENT_RATIO_HEALTH_COPY[(is_healthy, direction)]
+
+    return Insight(
+        topic="current_ratio_health",
+        metric="current_ratio",
+        period_type=period_type,
+        fiscal_year=latest.fiscal_year,
+        end=latest.end,
+        signal=signal,
+        headline=headline,
+        detail=f"Current ratio over the trailing {TRAILING_WINDOW} {period_type} periods: "
+                f"{_format_multiple_sequence(trailing)}",
+        evidence=_make_evidence(trailing),
+    ), None
+
+
+def rule_leverage_trend(
+    calculated_by_metric: dict[str, list[CalculatedMetric]], period_type: str
+) -> tuple[Insight | None, ContextSkipReason | None]:
+    instant_period_type = _INSTANT_PERIOD_TYPE[period_type]
+    trailing = _trailing_metrics(calculated_by_metric, "leverage_ratio", instant_period_type)
+    if trailing is None:
+        return None, _insufficient_history_reason(
+            calculated_by_metric, "leverage_ratio", "leverage_trend", period_type,
+            count_period_type=instant_period_type,
+        )
+
+    latest = trailing[-1]
+
+    if latest.value > 1.0:
+        # Liabilities exceed assets -- negative book equity. The one
+        # absolute, industry-agnostic distress threshold for this
+        # dimension (see _LEVERAGE_TREND_COPY's comment): overrides trend
+        # entirely, the same way is_healthy gates FCF's signal, because
+        # "the company owes more than it owns" isn't a judgment call.
+        signal = "negative"
+        headline = "Liabilities exceed assets -- shareholders' equity is negative"
+    else:
+        direction = _classify_direction([f.value for f in trailing])
+        signal, headline = _LEVERAGE_TREND_COPY[direction]
+
+    return Insight(
+        topic="leverage_trend",
+        metric="leverage_ratio",
+        period_type=period_type,
+        fiscal_year=latest.fiscal_year,
+        end=latest.end,
+        signal=signal,
+        headline=headline,
+        detail=f"Leverage ratio (liabilities / assets) over the trailing {TRAILING_WINDOW} {period_type} periods: "
+                f"{_format_multiple_sequence(trailing)}",
+        evidence=_make_evidence(trailing),
+    ), None
+
+
 RuleFn = Callable[[dict[str, list[CalculatedMetric]], str], "tuple[Insight | None, ContextSkipReason | None]"]
 
 RULES: tuple[RuleFn, ...] = (
     rule_revenue_growth_trend,
     rule_gross_margin_trend,
     rule_fcf_health,
+    rule_current_ratio_health,
+    rule_leverage_trend,
 )
 
 # Insights are generated for the most recent period of each of these types.

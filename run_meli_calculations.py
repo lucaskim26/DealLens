@@ -40,6 +40,7 @@ CSV_FIELDS = [
 METRIC_ORDER = [
     "gross_margin", "operating_margin", "net_income_margin",
     "revenue_yoy_growth", "free_cash_flow",
+    "current_ratio", "leverage_ratio",
 ]
 
 
@@ -74,6 +75,8 @@ def save_calculated(results, json_path: Path, csv_path: Path) -> None:
 def format_value(metric: str, value: float) -> str:
     if metric == "free_cash_flow":
         return f"${value:,.0f}"
+    if metric in ("current_ratio", "leverage_ratio"):
+        return f"{value:.2f}x"
     return f"{value:+.2%}" if "growth" in metric else f"{value:.2%}"
 
 
@@ -97,8 +100,8 @@ def print_report(entity: str, results, skipped, warnings, json_path: Path, csv_p
         if not rows:
             print("    no periods could be calculated")
         else:
-            fy_rows = [r for r in rows if r.period_type == "FY"]
-            q_rows = [r for r in rows if r.period_type == "Q"]
+            fy_rows = [r for r in rows if r.period_type in ("FY", "instant-FY")]
+            q_rows = [r for r in rows if r.period_type in ("Q", "instant-Q")]
             print(f"    periods calculated: {len(rows)}  (FY={len(fy_rows)}, Q={len(q_rows)})")
             if fy_rows:
                 latest = fy_rows[-1]

@@ -19,8 +19,10 @@ from src.context import (
     _crossed_zero,
     _trailing_metrics,
     generate_insights,
+    rule_current_ratio_health,
     rule_fcf_health,
     rule_gross_margin_trend,
+    rule_leverage_trend,
     rule_revenue_growth_trend,
 )
 from src.models import CalculatedMetric
@@ -441,6 +443,194 @@ class FcfHealthRuleTests(unittest.TestCase):
         self.assertIn("found 2 of 3", skip.reason)
 
 
+class CurrentRatioHealthRuleTests(unittest.TestCase):
+    """Milestone 07. Note the CalculatedMetric period_type is
+    "instant-FY"/"instant-Q" (balance-sheet facts), while the rule is
+    still called with plain "FY"/"Q" like every other rule -- exercises
+    the _INSTANT_PERIOD_TYPE translation."""
+
+    def test_healthy_and_improving(self):
+        calculated = {
+            "current_ratio": [
+                _calc("current_ratio", "instant-FY", 2022, "2022-12-31", 1.5),
+                _calc("current_ratio", "instant-FY", 2023, "2023-12-31", 1.8),
+                _calc("current_ratio", "instant-FY", 2024, "2024-12-31", 2.2),
+            ]
+        }
+        insight, skip = rule_current_ratio_health(calculated, "FY")
+
+        self.assertIsNone(skip)
+        self.assertEqual(insight.topic, "current_ratio_health")
+        self.assertEqual(insight.period_type, "FY")  # outer label, not "instant-FY"
+        self.assertEqual(insight.signal, "positive")
+        self.assertIn("healthy", insight.headline.lower())
+        self.assertIn("improving", insight.headline.lower())
+
+    def test_below_one_and_worsening_is_negative(self):
+        calculated = {
+            "current_ratio": [
+                _calc("current_ratio", "instant-FY", 2022, "2022-12-31", 0.95),
+                _calc("current_ratio", "instant-FY", 2023, "2023-12-31", 0.80),
+                _calc("current_ratio", "instant-FY", 2024, "2024-12-31", 0.60),
+            ]
+        }
+        insight, skip = rule_current_ratio_health(calculated, "FY")
+
+        self.assertIsNone(skip)
+        self.assertEqual(insight.signal, "negative")
+        self.assertIn("below 1.0", insight.headline)
+        self.assertIn("worsening", insight.headline.lower())
+
+    def test_exactly_one_is_treated_as_healthy_boundary(self):
+        calculated = {
+            "current_ratio": [
+                _calc("current_ratio", "instant-FY", 2022, "2022-12-31", 0.80),
+                _calc("current_ratio", "instant-FY", 2023, "2023-12-31", 0.90),
+                _calc("current_ratio", "instant-FY", 2024, "2024-12-31", 1.0),
+            ]
+        }
+        insight, skip = rule_current_ratio_health(calculated, "FY")
+
+        self.assertIsNone(skip)
+        self.assertEqual(insight.signal, "positive")
+        self.assertIn("healthy", insight.headline.lower())
+
+    def test_insufficient_history_produces_explicit_skip_reason_not_none(self):
+        calculated = {
+            "current_ratio": [
+                _calc("current_ratio", "instant-FY", 2023, "2023-12-31", 1.5),
+                _calc("current_ratio", "instant-FY", 2024, "2024-12-31", 1.8),
+            ]
+        }
+        insight, skip = rule_current_ratio_health(calculated, "FY")
+
+        self.assertIsNone(insight)
+        self.assertIsInstance(skip, ContextSkipReason)
+        self.assertEqual(skip.topic, "current_ratio_health")
+        self.assertEqual(skip.period_type, "FY")  # outer label, not "instant-FY"
+        self.assertIn("insufficient trailing history", skip.reason)
+        self.assertIn("found 2 of 3", skip.reason)
+        self.assertIn("FY periods", skip.reason)  # human-readable text uses the outer label too
+
+    def test_quarterly_period_type_translates_to_instant_q(self):
+        calculated = {
+            "current_ratio": [
+                _calc("current_ratio", "instant-Q", 2024, "2024-03-31", 1.5),
+                _calc("current_ratio", "instant-Q", 2024, "2024-06-30", 1.6),
+                _calc("current_ratio", "instant-Q", 2024, "2024-09-30", 1.7),
+            ]
+        }
+        insight, skip = rule_current_ratio_health(calculated, "Q")
+
+        self.assertIsNone(skip)
+        self.assertIsNotNone(insight)
+        self.assertEqual(insight.period_type, "Q")
+
+
+class LeverageTrendRuleTests(unittest.TestCase):
+
+    def test_declining_leverage_is_positive(self):
+        calculated = {
+            "leverage_ratio": [
+                _calc("leverage_ratio", "instant-FY", 2022, "2022-12-31", 0.70),
+                _calc("leverage_ratio", "instant-FY", 2023, "2023-12-31", 0.60),
+                _calc("leverage_ratio", "instant-FY", 2024, "2024-12-31", 0.50),
+            ]
+        }
+        insight, skip = rule_leverage_trend(calculated, "FY")
+
+        self.assertIsNone(skip)
+        self.assertEqual(insight.topic, "leverage_trend")
+        self.assertEqual(insight.signal, "positive")
+        self.assertIn("declining", insight.headline.lower())
+
+    def test_rising_leverage_is_warning_not_negative(self):
+        # Rising leverage alone (still < 1.0, i.e. still solvent) is a
+        # warning, not a hard negative -- how much leverage is too much is
+        # industry-dependent, so this dimension doesn't assert a severity
+        # beyond "worth watching" unless the distress threshold is crossed.
+        calculated = {
+            "leverage_ratio": [
+                _calc("leverage_ratio", "instant-FY", 2022, "2022-12-31", 0.40),
+                _calc("leverage_ratio", "instant-FY", 2023, "2023-12-31", 0.55),
+                _calc("leverage_ratio", "instant-FY", 2024, "2024-12-31", 0.70),
+            ]
+        }
+        insight, skip = rule_leverage_trend(calculated, "FY")
+
+        self.assertIsNone(skip)
+        self.assertEqual(insight.signal, "warning")
+        self.assertIn("rising", insight.headline.lower())
+
+    def test_liabilities_exceeding_assets_is_distress_override(self):
+        # The deferred Equity Ratio's logic, folded directly into leverage:
+        # leverage > 1.0 means liabilities > assets, i.e. negative book
+        # equity -- flagged as severe regardless of trend.
+        calculated = {
+            "leverage_ratio": [
+                _calc("leverage_ratio", "instant-FY", 2022, "2022-12-31", 0.85),
+                _calc("leverage_ratio", "instant-FY", 2023, "2023-12-31", 0.95),
+                _calc("leverage_ratio", "instant-FY", 2024, "2024-12-31", 1.15),
+            ]
+        }
+        insight, skip = rule_leverage_trend(calculated, "FY")
+
+        self.assertIsNone(skip)
+        self.assertEqual(insight.signal, "negative")
+        self.assertIn("liabilities exceed assets", insight.headline.lower())
+
+    def test_distress_override_fires_even_when_trend_is_improving(self):
+        # "Regardless of the trend" per the approved design: even though
+        # leverage is DECREASING (improving) period over period, the
+        # latest value is still > 1.0 -- still negative equity right now,
+        # so the distress override must win, not the "declining" copy.
+        calculated = {
+            "leverage_ratio": [
+                _calc("leverage_ratio", "instant-FY", 2022, "2022-12-31", 1.40),
+                _calc("leverage_ratio", "instant-FY", 2023, "2023-12-31", 1.25),
+                _calc("leverage_ratio", "instant-FY", 2024, "2024-12-31", 1.10),
+            ]
+        }
+        insight, skip = rule_leverage_trend(calculated, "FY")
+
+        self.assertIsNone(skip)
+        self.assertEqual(insight.signal, "negative")
+        self.assertIn("liabilities exceed assets", insight.headline.lower())
+        self.assertNotIn("declining", insight.headline.lower())
+
+    def test_exactly_one_is_not_yet_distress(self):
+        # latest == 1.0 exactly: liabilities == assets, equity == 0 --
+        # not YET negative, so the override (latest > 1.0, strict) should
+        # not fire; falls through to ordinary trend copy.
+        calculated = {
+            "leverage_ratio": [
+                _calc("leverage_ratio", "instant-FY", 2022, "2022-12-31", 0.80),
+                _calc("leverage_ratio", "instant-FY", 2023, "2023-12-31", 0.90),
+                _calc("leverage_ratio", "instant-FY", 2024, "2024-12-31", 1.0),
+            ]
+        }
+        insight, skip = rule_leverage_trend(calculated, "FY")
+
+        self.assertIsNone(skip)
+        self.assertNotEqual(insight.signal, "negative")
+        self.assertIn("rising", insight.headline.lower())
+
+    def test_insufficient_history_produces_explicit_skip_reason_not_none(self):
+        calculated = {
+            "leverage_ratio": [
+                _calc("leverage_ratio", "instant-FY", 2023, "2023-12-31", 0.5),
+                _calc("leverage_ratio", "instant-FY", 2024, "2024-12-31", 0.6),
+            ]
+        }
+        insight, skip = rule_leverage_trend(calculated, "FY")
+
+        self.assertIsNone(insight)
+        self.assertIsInstance(skip, ContextSkipReason)
+        self.assertEqual(skip.topic, "leverage_trend")
+        self.assertEqual(skip.period_type, "FY")
+        self.assertIn("found 2 of 3", skip.reason)
+
+
 class GenerateInsightsTests(unittest.TestCase):
     """generate_insights returns (insights, skipped) -- missing evidence
     must show up as an explicit ContextSkipReason, not just be absent from
@@ -463,12 +653,22 @@ class GenerateInsightsTests(unittest.TestCase):
                 _calc("free_cash_flow", "FY", 2023, "2023-12-31", 700.0),
                 _calc("free_cash_flow", "FY", 2024, "2024-12-31", 1000.0),
             ],
+            "current_ratio": [
+                _calc("current_ratio", "instant-FY", 2022, "2022-12-31", 1.5),
+                _calc("current_ratio", "instant-FY", 2023, "2023-12-31", 1.8),
+                _calc("current_ratio", "instant-FY", 2024, "2024-12-31", 2.0),
+            ],
+            "leverage_ratio": [
+                _calc("leverage_ratio", "instant-FY", 2022, "2022-12-31", 0.60),
+                _calc("leverage_ratio", "instant-FY", 2023, "2023-12-31", 0.55),
+                _calc("leverage_ratio", "instant-FY", 2024, "2024-12-31", 0.50),
+            ],
         }
         insights, skipped = generate_insights(calculated)
 
-        # 3 rules x FY only (no Q data at all) -- Q contributes 3 skips.
-        self.assertEqual(len(insights), 3)
-        self.assertEqual(len(skipped), 3)
+        # 5 rules x FY only (no Q data at all) -- Q contributes 5 skips.
+        self.assertEqual(len(insights), 5)
+        self.assertEqual(len(skipped), 5)
         self.assertTrue(all(s.period_type == "Q" for s in skipped))
 
     def test_missing_metric_produces_skip_not_silent_omission(self):
