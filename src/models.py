@@ -148,6 +148,37 @@ class Insight:
 
 
 @dataclass(frozen=True)
+class ValuationInsight:
+    """A rule-based observation about whether a valuation multiple is
+    currently high, fair, or low relative to the company's OWN historical
+    range -- Milestone 08.
+
+    Deliberately NOT an Insight: valuation has no universal "good" level (a
+    P/E of 30 is cheap for one company and expensive for another), so
+    `level` describes where the multiple's own value sits relative to its
+    own trailing history, not a judgment fed into DealLensTake.verdict_score.
+    This is a structural guarantee, not just a convention -- a
+    ValuationInsight cannot be passed to take.synthesize_take (which
+    expects Insight objects; it's a type mismatch), so Valuation cannot
+    silently leak into the Fundamentals score the way an untracked Insight
+    topic could (see take.py's _DEFAULT_TOPIC_WEIGHT fallback).
+    """
+
+    topic: str  # "pe_valuation" | "pb_valuation" | "fcf_yield_valuation"
+    metric: str  # underlying CalculatedMetric.metric, e.g. "pe_ratio"
+    period_type: str  # "FY" | "Q"
+    fiscal_year: int
+    end: str
+    level: str  # "high" | "fair" | "low" -- relative to the company's OWN history, not a universal benchmark
+    headline: str
+    detail: str
+    evidence: tuple[InsightEvidence, ...]
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
 class TakeSignal:
     """One Insight folded into a DealLensTake -- just enough to render a
     bullet in the bull/bear/neutral lists, plus the weight it contributed

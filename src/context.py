@@ -47,14 +47,29 @@ ever sees plain "FY"/"Q". Leverage deliberately has no absolute "healthy"
 threshold (acceptable leverage is industry-dependent) except one
 industry-agnostic case handled as a distress override rather than folded
 into the trend copy: liabilities exceeding assets outright.
+
+Milestone 08 adds a Valuation dimension (`rule_pe_valuation`,
+`rule_pb_valuation`, `rule_fcf_yield_valuation`, reading src/valuation.py's
+multiples) that is architecturally separate from everything above it, not
+just a 6th/7th/8th entry in `RULES`. Valuation has no universal "good"
+level the way Current Ratio >= 1.0 does -- a P/E of 30 is cheap for one
+company and expensive for another -- so the only evidence-grounded
+comparison available is a company against its OWN trading history:
+`generate_valuation_insights` and `VALUATION_RULES` are a fully separate
+registry/entry-point pair, producing `ValuationInsight` objects (a `level`
+of "high"/"fair"/"low" relative to the company's own trailing median, not
+a `signal` of "positive"/"negative") that cannot be passed to
+take.synthesize_take at all -- a type mismatch, not just an unweighted
+topic. See `models.ValuationInsight`'s docstring for the full reasoning.
 """
 
 from __future__ import annotations
 
+import statistics
 from dataclasses import dataclass
 from typing import Callable
 
-from .models import CalculatedMetric, Insight, InsightEvidence
+from .models import CalculatedMetric, Insight, InsightEvidence, ValuationInsight
 
 TRAILING_WINDOW = 3
 
@@ -478,6 +493,151 @@ def generate_insights(
     skipped: list[ContextSkipReason] = []
     for period_type in _INSIGHT_PERIOD_TYPES:
         for rule in RULES:
+            insight, skip = rule(calculated_by_metric, period_type)
+            if insight is not None:
+                insights.append(insight)
+            if skip is not None:
+                skipped.append(skip)
+    return insights, skipped
+
+
+# --- Milestone 08: Valuation dimension (architecturally separate) --------
+#
+# ~3 years of history either track: 12 trailing quarters, or 3 trailing
+# fiscal years. Reuses TRAILING_WINDOW's mechanism (_trailing_metrics
+# already accepts an explicit `window` override) with a much longer window
+# than the 3-period trend window above -- a valuation baseline needs more
+# history than "is this quarter better than the last two" does.
+_VALUATION_BASELINE_WINDOW = {"FY": 3, "Q": 12}
+
+# A disclosed, adjustable parameter, not a claim about what multiple is
+# "right" -- see _classify_valuation_level's docstring.
+_VALUATION_DEVIATION_BAND = 0.15
+
+_VALUATION_LEVEL_COPY = {
+    "pe_ratio": {
+        "high": "P/E is elevated relative to its own history",
+        "fair": "P/E is in line with its own history",
+        "low": "P/E is depressed relative to its own history",
+    },
+    "price_to_book": {
+        "high": "Price-to-book is elevated relative to its own history",
+        "fair": "Price-to-book is in line with its own history",
+        "low": "Price-to-book is depressed relative to its own history",
+    },
+    "fcf_yield": {
+        "high": "FCF yield is elevated relative to its own history",
+        "fair": "FCF yield is in line with its own history",
+        "low": "FCF yield is depressed relative to its own history",
+    },
+}
+
+
+def _classify_valuation_level(latest: float, baseline_median: float) -> str:
+    """"high"/"fair"/"low" describes where the RATIO'S OWN VALUE sits
+    relative to its own trailing median -- deliberately not "cheap"/
+    "expensive". Those words would need per-metric inversion: a high P/E is
+    rich, but a high FCF yield is CHEAP (FCF yield is fundamental/price;
+    P/E and Price-to-Book are price/fundamental) -- exactly the kind of
+    asymmetric, easy-to-get-backwards-for-one-of-three formula this project
+    has spent this whole phase hunting down elsewhere (Leverage Ratio vs.
+    Debt-to-Equity's sign flip, is a direct precedent). Keeping this
+    function purely about the number, and letting each metric's own copy
+    table (_VALUATION_LEVEL_COPY) supply the interpretation, means there is
+    nothing here that can be backwards for one specific metric.
+
+    `_VALUATION_DEVIATION_BAND` (15%) is a disclosed, adjustable parameter,
+    not a claim about what multiple is objectively "right" for this
+    company -- the whole point of comparing to the company's OWN history
+    is to avoid asserting a universal, cross-company threshold (see
+    Milestone 08's design discussion: DealLens is not a licensed investment
+    adviser)."""
+    if baseline_median == 0:
+        return "fair"
+    deviation = (latest - baseline_median) / baseline_median
+    if deviation > _VALUATION_DEVIATION_BAND:
+        return "high"
+    if deviation < -_VALUATION_DEVIATION_BAND:
+        return "low"
+    return "fair"
+
+
+def _valuation_rule(
+    calculated_by_metric: dict[str, list[CalculatedMetric]],
+    period_type: str,
+    metric_key: str,
+    topic: str,
+) -> tuple[ValuationInsight | None, ContextSkipReason | None]:
+    window = _VALUATION_BASELINE_WINDOW[period_type]
+    trailing = _trailing_metrics(calculated_by_metric, metric_key, period_type, window=window)
+    if trailing is None:
+        return None, _insufficient_history_reason(calculated_by_metric, metric_key, topic, period_type, window=window)
+
+    values = [f.value for f in trailing]
+    latest = trailing[-1]
+    baseline_median = statistics.median(values)
+    level = _classify_valuation_level(latest.value, baseline_median)
+    headline = _VALUATION_LEVEL_COPY[metric_key][level]
+    detail = f"{latest.label}: {latest.value:.2f}x vs. {window}-period median of {baseline_median:.2f}x"
+    if metric_key == "fcf_yield":
+        detail += " (a higher FCF yield generally reflects a lower relative price, unlike P/E or Price-to-Book)"
+
+    return ValuationInsight(
+        topic=topic,
+        metric=metric_key,
+        period_type=period_type,
+        fiscal_year=latest.fiscal_year,
+        end=latest.end,
+        level=level,
+        headline=headline,
+        detail=detail,
+        evidence=_make_evidence(trailing),
+    ), None
+
+
+def rule_pe_valuation(
+    calculated_by_metric: dict[str, list[CalculatedMetric]], period_type: str
+) -> tuple[ValuationInsight | None, ContextSkipReason | None]:
+    return _valuation_rule(calculated_by_metric, period_type, "pe_ratio", "pe_valuation")
+
+
+def rule_pb_valuation(
+    calculated_by_metric: dict[str, list[CalculatedMetric]], period_type: str
+) -> tuple[ValuationInsight | None, ContextSkipReason | None]:
+    return _valuation_rule(calculated_by_metric, period_type, "price_to_book", "pb_valuation")
+
+
+def rule_fcf_yield_valuation(
+    calculated_by_metric: dict[str, list[CalculatedMetric]], period_type: str
+) -> tuple[ValuationInsight | None, ContextSkipReason | None]:
+    return _valuation_rule(calculated_by_metric, period_type, "fcf_yield", "fcf_yield_valuation")
+
+
+ValuationRuleFn = Callable[
+    [dict[str, list[CalculatedMetric]], str], "tuple[ValuationInsight | None, ContextSkipReason | None]"
+]
+
+VALUATION_RULES: tuple[ValuationRuleFn, ...] = (
+    rule_pe_valuation,
+    rule_pb_valuation,
+    rule_fcf_yield_valuation,
+)
+
+
+def generate_valuation_insights(
+    calculated_by_metric: dict[str, list[CalculatedMetric]],
+) -> tuple[list[ValuationInsight], list[ContextSkipReason]]:
+    """Run every valuation rule for every period type. Architecturally
+    separate from generate_insights on purpose (see module docstring,
+    Milestone 08): Valuation is an independent analytical dimension, not
+    folded into Fundamentals. Returns ValuationInsight objects, which
+    cannot be passed to take.synthesize_take -- a type mismatch, not just a
+    convention, makes it structurally impossible for Valuation to leak
+    into verdict_score."""
+    insights: list[ValuationInsight] = []
+    skipped: list[ContextSkipReason] = []
+    for period_type in _INSIGHT_PERIOD_TYPES:
+        for rule in VALUATION_RULES:
             insight, skip = rule(calculated_by_metric, period_type)
             if insight is not None:
                 insights.append(insight)

@@ -1,0 +1,332 @@
+"""Milestone 08: the Valuation dimension -- P/E, Price-to-Book, and FCF
+Yield, computed by pairing SEC fundamentals with market price history.
+
+Deliberately a separate module from calculations.py, not an extension of
+it: that module's docstring is explicit that it performs no I/O and
+depends on nothing but SEC XBRL data, consumed as `NormalizedFact`s.
+Valuation depends on a second, unrelated data source (market prices from
+src/market_data.py), so it gets its own module rather than compromising
+calculations.py's contract.
+
+Time alignment (the hard part -- see the Milestone 08 design discussion):
+a fundamentals period is paired with the market's closing price on the
+first available close ON OR AFTER that period's SEC FILING date, not the
+period's own `end` date (see src/market_data.py: this is a weekly close,
+not daily -- Alpha Vantage's free tier doesn't support full daily history).
+Pairing period-end price with fundamentals not yet public on that date
+would be look-ahead bias -- the market didn't know a quarter's EPS on the
+day the quarter ended, only once the 10-Q/10-K was filed, often 30-90 days
+later.
+
+P/E and FCF Yield need a TRAILING TWELVE MONTH (TTM) figure for their
+quarterly track: a single quarter's EPS or FCF isn't annualized, and
+dividing an annualized price multiple by an unannualized quarterly figure
+would produce a distorted number. The FY track doesn't need this -- a
+fiscal year's own EPS/FCF is already annual.
+
+Guards, matching calculations.py's "never compute a nonsensical number"
+principle:
+  - P/E is skipped when TTM EPS <= 0 -- a negative P/E isn't "cheap," it's
+    undefined, the same sign-flip category as compute_yoy_growth's
+    negative-prior-year guard.
+  - Price-to-Book is skipped when book equity <= 0 -- mirrors Milestone
+    07's leverage-ratio distress reasoning: negative equity makes a
+    price-to-book ratio meaningless, not just small.
+  - FCF Yield has NO sign guard on FCF itself -- unlike P/E, a negative FCF
+    Yield is a perfectly interpretable number (more negative = burning
+    more cash relative to market cap); only a zero-or-negative market cap
+    (which shouldn't happen with a positive price and positive share
+    count, but is guarded defensively) is skipped.
+
+Market Cap = price x diluted_shares_outstanding, using SEC's own
+weighted-average diluted share count (the same denominator filers use for
+their own reported diluted_eps) rather than a live/current share count
+applied uniformly across history -- a company's share count changes via
+buybacks, dilution, and splits, so using today's count for a 2015 filing
+would silently misstate that period's market cap.
+
+All three metrics' output CalculatedMetric.period_type is plain "FY"/"Q",
+never "instant-FY"/"instant-Q" -- even though Price-to-Book is built from
+an instant balance-sheet fact (shareholders_equity). A valuation multiple
+isn't itself an instant-vs-duration fact the way its inputs are;
+normalizing here keeps context.py's valuation rules simple, with no
+translation needed the way Milestone 07's current_ratio/leverage_ratio
+rules required (see context.py's _INSTANT_PERIOD_TYPE).
+"""
+
+from __future__ import annotations
+
+from .calculations import SkipReason
+from .market_data import MarketPrice, find_price_on_or_after
+from .models import CalculatedMetric, CalculationInput, NormalizedFact
+
+_TTM_QUARTERS = 4
+
+
+def _price_input(price: MarketPrice) -> CalculationInput:
+    """A market price observation, represented as a CalculationInput so
+    CalculatedMetric.inputs stays a single, homogeneous shape -- no new
+    dataclass needed. revision_type "none" since market prices, unlike SEC
+    filings, have no restatement concept."""
+    return CalculationInput(
+        metric="market_price",
+        period_type="weekly",
+        fiscal_year=int(price.date[:4]),
+        end=price.date,
+        value=price.close,
+        revision_type="none",
+    )
+
+
+def _fact_input(fact: NormalizedFact) -> CalculationInput:
+    return CalculationInput(
+        metric=fact.metric,
+        period_type=fact.period_type,
+        fiscal_year=fact.fiscal_year,
+        end=fact.end,
+        value=fact.value,
+        revision_type=fact.revision_type,
+    )
+
+
+def _period_label(fiscal_year: int, period_type: str, end: str) -> str:
+    return f"FY{fiscal_year}" if period_type == "FY" else f"Q {end}"
+
+
+def _shares_index(facts_by_metric: dict[str, list[NormalizedFact]]) -> dict[tuple[int, str], NormalizedFact]:
+    """(fiscal_year, fiscal_period) -> diluted_shares_outstanding fact.
+
+    Matched by fiscal_period label rather than exact `end` date, reusing
+    the same trustworthy-label infrastructure Step 1 built for YoY
+    matching: diluted_shares_outstanding (a duration/weighted-average fact)
+    and the instant balance-sheet fact it gets paired with for
+    Price-to-Book don't necessarily share an exact `end` date, but do share
+    the same (fiscal_year, fiscal_period) when both labels are trustworthy.
+    A fact whose own fiscal_period is None (unreliable, see normalize.py
+    rule 5) is excluded -- never matched on a guess."""
+    index: dict[tuple[int, str], NormalizedFact] = {}
+    for f in facts_by_metric.get("diluted_shares_outstanding", []):
+        if f.fiscal_period is None:
+            continue
+        index[(f.fiscal_year, f.fiscal_period)] = f
+    return index
+
+
+def _emit_pe(
+    end: str, fiscal_year: int, period_type: str, eps_value: float, filed: str,
+    source_facts: tuple[NormalizedFact, ...],
+    results: list[CalculatedMetric], skipped: list[SkipReason], prices: list[MarketPrice],
+) -> None:
+    label = _period_label(fiscal_year, period_type, end)
+    if eps_value <= 0:
+        skipped.append(SkipReason(
+            metric="pe_ratio", period_label=label,
+            reason=f"TTM diluted EPS is {'zero' if eps_value == 0 else 'negative'} ({eps_value:.2f}); P/E undefined",
+        ))
+        return
+    price = find_price_on_or_after(prices, filed)
+    if price is None:
+        skipped.append(SkipReason(
+            metric="pe_ratio", period_label=label,
+            reason=f"no cached market price on or after the filing date ({filed})",
+        ))
+        return
+    results.append(CalculatedMetric(
+        metric="pe_ratio", label="P/E Ratio", period_type=period_type,
+        fiscal_year=fiscal_year, end=end, value=price.close / eps_value, unit="ratio",
+        inputs=tuple(_fact_input(f) for f in source_facts) + (_price_input(price),),
+    ))
+
+
+def compute_pe_ratio(
+    facts_by_metric: dict[str, list[NormalizedFact]],
+    prices: list[MarketPrice],
+) -> tuple[list[CalculatedMetric], list[SkipReason]]:
+    """P/E = price / TTM diluted EPS. FY track uses that fiscal year's own
+    (already annual) diluted EPS directly; Q track sums the trailing 4
+    quarters' diluted EPS first."""
+    results: list[CalculatedMetric] = []
+    skipped: list[SkipReason] = []
+
+    fy_facts = sorted(
+        (f for f in facts_by_metric.get("diluted_eps", []) if f.period_type == "FY"),
+        key=lambda f: f.end,
+    )
+    for f in fy_facts:
+        _emit_pe(f.end, f.fiscal_year, "FY", f.value, f.filed, (f,), results, skipped, prices)
+
+    q_facts = sorted(
+        (f for f in facts_by_metric.get("diluted_eps", []) if f.period_type == "Q"),
+        key=lambda f: f.end,
+    )
+    for i in range(_TTM_QUARTERS - 1, len(q_facts)):
+        window = tuple(q_facts[i - _TTM_QUARTERS + 1: i + 1])
+        anchor = window[-1]
+        ttm_eps = sum(f.value for f in window)
+        _emit_pe(anchor.end, anchor.fiscal_year, "Q", ttm_eps, anchor.filed, window, results, skipped, prices)
+
+    return results, skipped
+
+
+def compute_price_to_book(
+    facts_by_metric: dict[str, list[NormalizedFact]],
+    prices: list[MarketPrice],
+) -> tuple[list[CalculatedMetric], list[SkipReason]]:
+    """Price-to-Book = Market Cap / Shareholders' Equity, where
+    Market Cap = price x diluted shares outstanding (matched to the equity
+    fact's own fiscal year/period -- see _shares_index)."""
+    results: list[CalculatedMetric] = []
+    skipped: list[SkipReason] = []
+    shares_index = _shares_index(facts_by_metric)
+
+    equity_facts = sorted(
+        (f for f in facts_by_metric.get("shareholders_equity", []) if f.period_type in ("instant-FY", "instant-Q")),
+        key=lambda f: f.end,
+    )
+    for equity in equity_facts:
+        period_type = "FY" if equity.period_type == "instant-FY" else "Q"
+        label = _period_label(equity.fiscal_year, period_type, equity.end)
+
+        if equity.value <= 0:
+            skipped.append(SkipReason(
+                metric="price_to_book", period_label=label,
+                reason=f"shareholders' equity is {'zero' if equity.value == 0 else 'negative'} "
+                       f"({equity.value:,.0f}); price-to-book undefined",
+            ))
+            continue
+        if equity.fiscal_period is None:
+            skipped.append(SkipReason(
+                metric="price_to_book", period_label=label,
+                reason="fiscal period label unavailable for this period; cannot reliably match diluted shares outstanding",
+            ))
+            continue
+        shares = shares_index.get((equity.fiscal_year, equity.fiscal_period))
+        if shares is None:
+            skipped.append(SkipReason(
+                metric="price_to_book", period_label=label,
+                reason="no matching diluted_shares_outstanding for this period",
+            ))
+            continue
+        price = find_price_on_or_after(prices, equity.filed)
+        if price is None:
+            skipped.append(SkipReason(
+                metric="price_to_book", period_label=label,
+                reason=f"no cached market price on or after the filing date ({equity.filed})",
+            ))
+            continue
+
+        market_cap = price.close * shares.value
+        results.append(CalculatedMetric(
+            metric="price_to_book", label="Price-to-Book", period_type=period_type,
+            fiscal_year=equity.fiscal_year, end=equity.end, value=market_cap / equity.value, unit="ratio",
+            inputs=(_fact_input(equity), _fact_input(shares), _price_input(price)),
+        ))
+
+    return results, skipped
+
+
+def _emit_fcf_yield(
+    end: str, fiscal_year: int, period_type: str, fcf_value: float,
+    cfo_index: dict[tuple[str, str], NormalizedFact],
+    shares_index: dict[tuple[int, str], NormalizedFact],
+    prices: list[MarketPrice],
+    results: list[CalculatedMetric], skipped: list[SkipReason],
+) -> None:
+    label = _period_label(fiscal_year, period_type, end)
+    cfo = cfo_index.get((period_type, end))
+    if cfo is None:
+        skipped.append(SkipReason(
+            metric="fcf_yield", period_label=label,
+            reason="no matching cash_flow_from_operations fact for this period (needed for filing date)",
+        ))
+        return
+    if cfo.fiscal_period is None:
+        skipped.append(SkipReason(
+            metric="fcf_yield", period_label=label,
+            reason="fiscal period label unavailable for this period; cannot reliably match diluted shares outstanding",
+        ))
+        return
+    shares = shares_index.get((cfo.fiscal_year, cfo.fiscal_period))
+    if shares is None:
+        skipped.append(SkipReason(
+            metric="fcf_yield", period_label=label,
+            reason="no matching diluted_shares_outstanding for this period",
+        ))
+        return
+    price = find_price_on_or_after(prices, cfo.filed)
+    if price is None:
+        skipped.append(SkipReason(
+            metric="fcf_yield", period_label=label,
+            reason=f"no cached market price on or after the filing date ({cfo.filed})",
+        ))
+        return
+
+    market_cap = price.close * shares.value
+    if market_cap <= 0:
+        skipped.append(SkipReason(
+            metric="fcf_yield", period_label=label,
+            reason="market cap is zero or negative; FCF yield undefined",
+        ))
+        return
+
+    results.append(CalculatedMetric(
+        metric="fcf_yield", label="FCF Yield", period_type=period_type,
+        fiscal_year=fiscal_year, end=end, value=fcf_value / market_cap, unit="ratio",
+        inputs=(_fact_input(cfo), _fact_input(shares), _price_input(price)),
+    ))
+
+
+def compute_fcf_yield(
+    facts_by_metric: dict[str, list[NormalizedFact]],
+    calculated_by_metric: dict[str, list[CalculatedMetric]],
+    prices: list[MarketPrice],
+) -> tuple[list[CalculatedMetric], list[SkipReason]]:
+    """FCF Yield = TTM Free Cash Flow / Market Cap. FY track uses that
+    fiscal year's own FCF directly; Q track sums the trailing 4 quarters.
+    Filing date and fiscal_period (for market-price alignment and
+    shares-outstanding matching) are read from cash_flow_from_operations --
+    one of free_cash_flow's own inputs, reported in the same filing --
+    since CalculatedMetric itself doesn't carry a `filed` field."""
+    results: list[CalculatedMetric] = []
+    skipped: list[SkipReason] = []
+    shares_index = _shares_index(facts_by_metric)
+    cfo_index = {(f.period_type, f.end): f for f in facts_by_metric.get("cash_flow_from_operations", [])}
+
+    fy_fcf = sorted(
+        (f for f in calculated_by_metric.get("free_cash_flow", []) if f.period_type == "FY"),
+        key=lambda f: f.end,
+    )
+    for f in fy_fcf:
+        _emit_fcf_yield(f.end, f.fiscal_year, "FY", f.value, cfo_index, shares_index, prices, results, skipped)
+
+    q_fcf = sorted(
+        (f for f in calculated_by_metric.get("free_cash_flow", []) if f.period_type == "Q"),
+        key=lambda f: f.end,
+    )
+    for i in range(_TTM_QUARTERS - 1, len(q_fcf)):
+        window = q_fcf[i - _TTM_QUARTERS + 1: i + 1]
+        anchor = window[-1]
+        ttm_fcf = sum(f.value for f in window)
+        _emit_fcf_yield(anchor.end, anchor.fiscal_year, "Q", ttm_fcf, cfo_index, shares_index, prices, results, skipped)
+
+    return results, skipped
+
+
+def calculate_all_valuation_metrics(
+    facts_by_metric: dict[str, list[NormalizedFact]],
+    calculated_by_metric: dict[str, list[CalculatedMetric]],
+    prices: list[MarketPrice],
+) -> tuple[list[CalculatedMetric], list[SkipReason]]:
+    """Run every valuation calculation. Returns (results, skipped)."""
+    results: list[CalculatedMetric] = []
+    skipped: list[SkipReason] = []
+
+    for fn_results, fn_skipped in (
+        compute_pe_ratio(facts_by_metric, prices),
+        compute_price_to_book(facts_by_metric, prices),
+        compute_fcf_yield(facts_by_metric, calculated_by_metric, prices),
+    ):
+        results.extend(fn_results)
+        skipped.extend(fn_skipped)
+
+    return results, skipped

@@ -96,6 +96,19 @@ METRIC_SPECS: tuple[MetricSpec, ...] = (
         unit="USD/shares",
         concepts=("EarningsPerShareDiluted",),
     ),
+    MetricSpec(
+        key="diluted_shares_outstanding",
+        label="Diluted Shares Outstanding",
+        statement="income_statement",
+        period_type="duration",
+        unit="shares",
+        # Milestone 08: the same weighted-average share count filers use to
+        # compute their own reported diluted_eps -- reused here (rather
+        # than a live market-data share count) so Market Cap = price x
+        # shares is built from a historically accurate, period-matched
+        # share count, not today's count applied uniformly across history.
+        concepts=("WeightedAverageNumberOfDilutedSharesOutstanding",),
+    ),
     # --- Balance sheet ---------------------------------------------------
     MetricSpec(
         key="total_assets",
