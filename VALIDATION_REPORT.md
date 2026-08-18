@@ -1,41 +1,62 @@
 # Milestone 06 — Generalization & Validation Report
 
-> **Update — Robustness phase, Step 1 (resolved).** The YoY Exact Date
-> Matching bug documented throughout this report (Part 2's AAPL/KO
-> findings, Part 3 items 2 and 5) is **fixed** as of commit `ceaa1ee`.
-> Root cause and fix:
+> **Update — Robustness & Generalization phase, Steps 1-5 (all resolved).**
+> Every finding in this report has been remediated. The phase is complete;
+> the rest of this report is preserved unedited as the original diagnostic
+> record, with inline `[RESOLVED]` notes pointing back to this summary
+> wherever a finding it affects appears.
 >
-> 1. `calculations.py`'s `compute_yoy_growth` (formerly keyed on exact
+> 1. **YoY Exact Date Matching (Step 1, commit `ceaa1ee`).**
+>    `calculations.py`'s `compute_yoy_growth` (formerly keyed on exact
 >    `(month, day)` of `end`) now matches periods by `(period_type,
 >    fiscal_period, fiscal_year)` — the filer's own SEC-reported labels,
 >    sourced in `normalize.py` from whichever raw occurrence was filed
->    within 105 days of the fact's own `end` date (a genuinely prompt,
->    original filing), with a structural check rejecting `fp` values that
->    describe the *containing filing's* period rather than the individual
->    fact's (e.g. a discrete Q4 fact embedded in an FY 10-K, which SEC
->    tags `fp="FY"`).
-> 2. A second, deeper bug surfaced via the mandatory MELI regression diff:
->    `extract_metric`'s concept fallback discarded occurrences from every
->    concept except whichever one won a given period, which hid the true
->    prompt filing whenever a filer migrated XBRL tags over time (MELI:
->    `SalesRevenueServicesNet` → `Revenues` around 2018). Fixed by
->    accumulating occurrences across *all* candidate concepts for
+>    within 105 days of the fact's own `end` date, with a structural check
+>    rejecting `fp` values that describe the *containing filing's* period
+>    rather than the individual fact's. A second, deeper bug surfaced via
+>    the mandatory MELI regression diff: concept fallback discarded
+>    occurrences from every concept except whichever one won a period,
+>    hiding the true prompt filing whenever a filer migrated XBRL tags
+>    over time (MELI: `SalesRevenueServicesNet` → `Revenues`). Fixed by
+>    accumulating occurrences across all candidate concepts for
 >    fiscal-label derivation, while still using only the winning concept's
->    value.
+>    value. Validated: MELI byte-identical; **AAPL 0/86 → 65/86**; **KO
+>    quarterly YoY growth 0/26 → 48 of the now-expanded 111-period base**
+>    (see Step 5 below — KO's revenue gap and YoY bug compound, so the
+>    quarterly count is only meaningful after both fixes).
+> 2. **Explicit missing-data semantics (Step 2, commit `2d06444`).** Every
+>    Context Engine rule that can't produce an Insight now returns a
+>    `ContextSkipReason` instead of a bare `None`; `generate_insights`
+>    returns `(insights, skipped)` rather than silently dropping the
+>    skipped ones.
+> 3. **Take evidence coverage (Step 3, commit `688aba1`).** `DealLensTake`
+>    gained `dimensions_expected`/`dimensions_available`/`missing_dimensions`,
+>    threaded from Step 2's skip list — observability only, the
+>    weighted-average `verdict_score`/`verdict_label` formula is untouched.
+>    Directly closes Part 3 item 3's second bullet below: AAPL's FY verdict
+>    is now visibly 3/3 (it was silently 2/3).
+> 4. **Growth interpretation (Step 4, commit `4f835a5`).** A new
+>    `_crossed_zero` helper distinguishes a rebound/recovery from sustained
+>    acceleration; copy tables re-keyed by `(direction, crossed_zero)`.
+>    Signal is never changed, only wording. Directly closes Part 3 item 3's
+>    first bullet below: CVNA's FY revenue growth now reads "recovering
+>    from a prior decline" instead of "accelerating."
+> 5. **XBRL concept coverage (Step 5, commit `2d5c345`).** Added
+>    `SalesRevenueGoodsNet` to revenue's fallback list. **KO's revenue
+>    coverage went from 53 to 111 periods** — now matching Gross Profit's
+>    coverage exactly, closing the cascading Gross Margin gap (53/111 →
+>    111/111) documented below. Added `check_concept_coverage.py`, a
+>    standalone read-only diagnostic for finding the next gap without
+>    another ad hoc investigation. `Total Liabilities` was deliberately
+>    **left unresolved** — still reported unavailable rather than derived
+>    from Assets − Equity, per the explicit decision not to introduce
+>    DealLens's first non-XBRL-sourced number without deciding that
+>    separately and deliberately (see Part 3 item 5 below, now decided:
+>    the answer is "not yet, and not silently").
 >
-> **Validated:** MELI's calculated values, insights, and Take output are
-> byte-identical to the pre-fix baseline (coverage-only changes to
-> `revenue_yoy_growth`, all attributable to genuinely unreliable
-> pre-XBRL-mandate or Q4-only-in-FY-10-K periods). **AAPL's
-> `revenue_yoy_growth` went from 0 of 86 possible periods (documented
-> below) to 65 of 86** — the concrete proof the fix is structurally
-> correct, not just theoretically motivated. CVNA and KO were not
-> re-validated in this pass; their diagnostics below reflect the pre-fix
-> state and are expected to improve similarly (KO's quarterly YoY growth
-> in particular, per its own `(month, day)`-drift finding), but that has
-> not been confirmed. The rest of this report is preserved unedited as
-> the original diagnostic record — inline notes below point back to this
-> update wherever a finding it affects appears.
+> All companies re-validated end-to-end after Step 5: MELI unaffected
+> (byte-identical), AAPL/CVNA/KO all now produce 3/3 Take dimension
+> coverage on both FY and Q. 106/106 tests pass.
 
 Companies tested: **AAPL** (Apple Inc., CIK 320193 — non-calendar fiscal year),
 **CVNA** (Carvana Co., CIK 1690820 — loss-making/high-growth with dramatic
@@ -135,7 +156,12 @@ Q; `revenue_growth` missing from both). The two Insights that did fire read
 sensibly: "Gross margin is expanding" (44.1% → 46.2% → 46.9%), "Free cash
 flow is positive but inconsistent."
 
-**Take — the failure becomes invisible at the product layer.** FY verdict:
+**Take — the failure becomes invisible at the product layer. [RESOLVED — see
+"Update" note at the top of this report, items 1 and 3. Revenue growth is no
+longer missing (65/86 periods), and even a genuinely missing dimension is
+now visible via `dimensions_expected`/`dimensions_available`/
+`missing_dimensions` rather than indistinguishable from a full read.]** FY
+verdict:
 **Strong Fundamentals, score +0.40**, computed from `margin_trend
 (weight 1) + cash_flow_health (weight 1.5)` — total weight 2.5, `revenue_growth`
 (weight 1.5, the single highest-weighted dimension in the whole scoring
@@ -178,7 +204,10 @@ concept exists in CVNA's own filings for that gap (checked every
 in CVNA's early-stage income statement structure, not a concept-mapping
 fix waiting to happen.
 
-**Context — a real interpretive concern, not a bug.**
+**Context — a real interpretive concern, not a bug. [RESOLVED — see
+"Update" note at the top of this report, item 4. This exact sequence is
+now the regression test for `_crossed_zero`; the headline reads
+"Revenue growth is recovering from a prior decline," signal unchanged.]**
 FY `revenue_growth`: trailing values **-20.8% → 26.9% → 48.6%**, classified
 `"increasing"` → signal `positive` → headline **"Revenue growth is
 accelerating."** Mechanically correct per `_classify_direction`'s own
@@ -212,16 +241,24 @@ searching every `*Liabilit*` concept in the raw response. KO only tags
 `LiabilitiesAndStockholdersEquity` (the balance-sheet total), not a
 standalone total-liabilities line; the value is structurally *derivable*
 (Assets − Stockholders' Equity) but not *directly reported* anywhere in
-KO's own XBRL. Separately, **Revenue coverage was thin** (53 periods vs.
+KO's own XBRL. **[DELIBERATELY LEFT UNRESOLVED — see "Update" note at the
+top of this report, item 5. Still reported unavailable; deriving it from
+Assets − Equity was explicitly decided against for now, not overlooked.]**
+Separately, **Revenue coverage was thin** (53 periods vs.
 Gross Profit's 111): KO tagged revenue as `SalesRevenueGoodsNet` from
 2007–2018 — a concept absent from `concept_map.py`'s fallback list (which
 has `SalesRevenueNet`, a *different* element name, one word off). This is
 the same class of gap Milestone 02 found and fixed for MELI
 (`SalesRevenueServicesNet`) — confirming that gap-hunting is a recurring,
 expected cost of onboarding each new filer, not a one-time fluke.
+**[RESOLVED — see "Update" note at the top of this report, item 5.
+Revenue coverage 53 → 111 periods, now matching Gross Profit exactly.]**
 
 **Calculations — cascading damage from the revenue gap, plus a second
-YoY-matching failure.** Gross Margin: 58 of 111 possible periods skipped,
+YoY-matching failure. [RESOLVED — see "Update" note at the top of this
+report, items 1 and 5. Gross Margin is now 111/111 (was 58/111 skipped);
+Revenue YoY Growth now computes 48 quarterly periods (was 0/26).]** Gross
+Margin: 58 of 111 possible periods skipped,
 100% attributable to the missing pre-2016 revenue (identical failure shape
 to MELI's Milestone-02 finding). Separately and more interestingly: **Revenue
 YoY Growth produced 0 of 26 possible quarterly periods** — but *all 9*
@@ -239,7 +276,10 @@ degrade just one period type while looking healthy in the other.
 mature-company profile — "Revenue growth is decelerating" (6.4% → 2.9% →
 1.9%, warning), "Gross margin is expanding" (59.5% → 61.6%, positive), "FCF
 positive but inconsistent" (neutral). Quarterly: only 2 of 3 Insights
-generated (`revenue_growth` missing, per the bug above).
+generated (`revenue_growth` missing, per the bug above). **[RESOLVED — all
+6 Insights now generate for KO, including quarterly revenue_growth; a Q1
+FCF dip into negative territory is now correctly worded per Step 4's
+crossed-zero handling rather than reading as ordinary inconsistency.]**
 
 **Take.** FY: Bear = revenue_growth (decelerating); Bull = margin_trend
 (expanding); Neutral = cash_flow_health → **Mixed Fundamentals, +0.06** —
@@ -252,6 +292,8 @@ the data feeding them is complete*. Quarterly: **Mixed Fundamentals, exactly
 absent. A verdict of exactly `0.00` is itself a useful smell: it's the kind
 of suspiciously round, uninformative result that a future "how many of the
 3 dimensions actually fired" indicator on the Take could flag automatically.
+**[RESOLVED — KO now shows 3/3 dimensions available on both FY and Q; that
+indicator from Step 3 exists now.]**
 
 One data point verified rather than assumed: KO's Q1-2025 Free Cash Flow
 of **-$5.2B** looked alarming in isolation. Traced directly to the raw
@@ -297,18 +339,22 @@ directly.
 - KO's `Total Liabilities` could not be retrieved under the current
   single-candidate concept mapping, because the value doesn't exist as a
   directly-tagged fact in KO's filings at all (only derivable).
+  **[DECIDED, not fixed — see "Update" note item 5. Remains unavailable
+  by deliberate choice.]**
 
 ### 3. What worked technically but produced questionable financial interpretation
 
 - CVNA's FY revenue growth (-20.8% → 26.9% → 48.6%) reads as "accelerating"
   — technically correct under `_classify_direction`'s monotonic-increasing
   rule, but it flattens a real revenue *contraction* two periods back into
-  indistinguishable "steady acceleration" language.
+  indistinguishable "steady acceleration" language. **[RESOLVED — see
+  "Update" note item 4.]**
 - Any Take verdict computed from fewer than 3 dimensions (AAPL's FY +0.40
   "Strong," KO's Q exactly +0.00 "Mixed") is presented with the same
   confidence and format as a verdict computed from all 3 — there is
   currently no way to tell, from the Take alone, that a dimension is
-  silently missing rather than genuinely neutral.
+  silently missing rather than genuinely neutral. **[RESOLVED — see
+  "Update" note item 3.]**
 
 ### 4. Which assumptions are still MELI-specific
 
@@ -335,13 +381,17 @@ directly.
 - **Whether "Total Liabilities" should ever be a derived value** (Assets −
   Equity) when no direct tag exists is a real design decision — it would
   be DealLens's first non-XBRL-sourced number, worth deciding deliberately
-  rather than adding quietly.
+  rather than adding quietly. **[DECIDED in Step 5 — see "Update" note
+  item 5. The answer, for now, is no: it stays unavailable rather than
+  derived, and that's a deliberate choice, not a gap.]**
 
 ### 6. Which issues can be solved with better concept mappings or company configuration
 
 - KO's revenue gap (`SalesRevenueGoodsNet` missing from the fallback list)
   — directly analogous to, and as mechanically simple to fix as, the
-  Milestone 02 MELI finding.
+  Milestone 02 MELI finding. **[RESOLVED — see "Update" note item 5.
+  `check_concept_coverage.py` also now exists to find the next one without
+  another ad hoc investigation.]**
 - Any future company's inevitable "first onboarding" concept gaps — this
   is now an expected, recurring, low-risk category of work, not a surprise.
 
@@ -349,17 +399,32 @@ directly.
 
 - CVNA's pre-2022 missing Operating Margin: no operating-income concept
   exists in CVNA's own early filings at all. Nothing to fix; worth stating
-  plainly rather than leaving as an unexplained gap in the UI.
+  plainly rather than leaving as an unexplained gap in the UI. Still an
+  open MVP limitation — out of scope for the robustness phase, which
+  addressed silent failures and interpretation risk, not genuine data
+  absence.
 - The Take's inability to distinguish "dimension missing" from "dimension
   neutral" is arguably acceptable to *ship* as a known limitation for now,
   but should be documented as one rather than discovered by a user.
+  **[RESOLVED — see "Update" note item 3.]**
 
 ---
 
 ## Not done in this pass (by instruction)
 
-- ~~The YoY anniversary-matching bug is diagnosed, not fixed.~~ **Fixed in
-  Robustness phase Step 1 — see "Update" note at the top of this report.**
-- No changes to `src/context.py` or `src/take.py` rules or weights.
-- `concept_map.py` fallback lists unchanged (KO's gaps documented, not patched).
-- Not proceeding to Milestone 07.
+Original Milestone 06 scope, all since addressed by the Robustness &
+Generalization phase (see "Update" note at the top of this report):
+
+- ~~The YoY anniversary-matching bug is diagnosed, not fixed.~~ **Fixed —
+  Step 1.**
+- ~~No changes to `src/context.py` or `src/take.py` rules or weights.~~
+  **Both were changed, deliberately and incrementally — Steps 2-4 added
+  explicit skip semantics and evidence coverage (observability only) and
+  rebound/recovery wording (copy only); the `verdict_score`/`verdict_label`
+  weighted-average formula and topic weights were never touched, per
+  explicit instruction throughout.**
+- ~~`concept_map.py` fallback lists unchanged (KO's gaps documented, not
+  patched).~~ **Patched — Step 5.**
+- ~~Not proceeding to Milestone 07.~~ **The Robustness & Generalization
+  phase (Steps 1-5) is now complete. Milestone 07 (Balance Sheet /
+  Financial Health) is next.**
