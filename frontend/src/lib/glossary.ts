@@ -13,6 +13,10 @@ export const GLOSSARY: Record<string, string> = {
     "The percentage of every dollar in sales that turns into actual bottom-line profit, after every single expense is paid.",
   free_cash_flow:
     "The actual cash left over after the company pays for its operations and investments. It's the money that can be used to grow, pay dividends, or survive bad times.",
+  current_ratio:
+    "Measures if the company has enough short-term assets (like cash and inventory) to pay off its short-term debts. A ratio above 1.0 is generally considered healthy.",
+  leverage_ratio:
+    "Shows how much of the company's assets are financed by debt. A rising trend means the company is taking on more risk.",
 };
 
 export function getDefinition(metric: string): string | undefined {

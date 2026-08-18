@@ -1,10 +1,13 @@
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { CalculatedMetric } from "../types";
-import { formatRatioAsPercent, formatUsdCompact } from "../lib/format";
+import { formatMetricValue } from "../lib/format";
 import { GlossaryNote } from "./GlossaryNote";
 
-function formatByUnit(unit: "ratio" | "USD", value: number): string {
-  return unit === "USD" ? formatUsdCompact(value) : formatRatioAsPercent(value);
+// Balance-sheet-derived metrics (current_ratio, leverage_ratio) carry
+// period_type "instant-FY"/"instant-Q", not "FY"/"Q" (see types.ts) --
+// both count as the annual point for axis-label purposes here.
+function isFiscalYearPeriod(periodType: CalculatedMetric["period_type"]): boolean {
+  return periodType === "FY" || periodType === "instant-FY";
 }
 
 export function MetricChart({ series }: { series: CalculatedMetric[] }) {
@@ -14,7 +17,7 @@ export function MetricChart({ series }: { series: CalculatedMetric[] }) {
   const metric = series[0].metric;
 
   const data = series.map((m) => ({
-    label: m.period_type === "FY" ? String(m.fiscal_year) : m.end.slice(0, 7),
+    label: isFiscalYearPeriod(m.period_type) ? String(m.fiscal_year) : m.end.slice(0, 7),
     value: m.value,
   }));
 
@@ -37,7 +40,7 @@ export function MetricChart({ series }: { series: CalculatedMetric[] }) {
               axisLine={false}
               tickLine={false}
               width={56}
-              tickFormatter={(v: number) => formatByUnit(unit, v)}
+              tickFormatter={(v: number) => formatMetricValue(metric, unit, v)}
             />
             <Tooltip
               contentStyle={{
@@ -49,7 +52,7 @@ export function MetricChart({ series }: { series: CalculatedMetric[] }) {
               }}
               labelStyle={{ color: "#64748b" }}
               itemStyle={{ color: "#0f172a" }}
-              formatter={(value) => [formatByUnit(unit, Number(value)), label]}
+              formatter={(value) => [formatMetricValue(metric, unit, Number(value)), label]}
             />
             <Line type="monotone" dataKey="value" stroke="#2563eb" strokeWidth={2} dot={false} />
           </LineChart>

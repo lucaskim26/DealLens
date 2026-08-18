@@ -56,6 +56,12 @@ export function VerdictHero({ take }: { take: DealLensTake }) {
           {take.verdict_score.toFixed(2)}
         </span>
       </div>
+      <p className="mt-3 text-xs text-slate-400">
+        Based on {take.dimensions_available} of {take.dimensions_expected} available dimensions
+        {take.missing_dimensions.length > 0 && (
+          <> &mdash; missing: {take.missing_dimensions.join(", ")}</>
+        )}
+      </p>
     </section>
   );
 }

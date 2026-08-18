@@ -75,6 +75,13 @@ export interface DealLensTake {
   verdict_score: number;
   verdict_label: string;
   basis: string;
+  // Evidence coverage (backend robustness phase, Step 3) -- observability
+  // only, doesn't feed verdict_score/verdict_label. dimensions_expected is
+  // topics with either an Insight or a skip; dimensions_available is
+  // topics that actually produced an Insight.
+  dimensions_expected: number;
+  dimensions_available: number;
+  missing_dimensions: string[];
 }
 
 // take.json: {"FY": DealLensTake, "Q": DealLensTake} -- a period_type

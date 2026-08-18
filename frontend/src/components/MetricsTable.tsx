@@ -1,4 +1,4 @@
-import { formatRatioAsPercent, formatUsdCompact } from "../lib/format";
+import { formatMetricValue } from "../lib/format";
 import { getDefinition } from "../lib/glossary";
 
 export interface MetricsTableRow {
@@ -13,11 +13,13 @@ const COLUMNS: { key: string; label: string; unit: "ratio" | "USD" }[] = [
   { key: "operating_margin", label: "Operating Margin", unit: "ratio" },
   { key: "net_income_margin", label: "Net Income Margin", unit: "ratio" },
   { key: "free_cash_flow", label: "Free Cash Flow", unit: "USD" },
+  { key: "current_ratio", label: "Current Ratio", unit: "ratio" },
+  { key: "leverage_ratio", label: "Leverage Ratio", unit: "ratio" },
 ];
 
-function formatCell(unit: "ratio" | "USD", value: number | undefined): string {
+function formatCell(key: string, unit: "ratio" | "USD", value: number | undefined): string {
   if (value === undefined) return "—";
-  return unit === "USD" ? formatUsdCompact(value) : formatRatioAsPercent(value, true);
+  return formatMetricValue(key, unit, value, true);
 }
 
 export function MetricsTable({ rows, periodType }: { rows: MetricsTableRow[]; periodType: "FY" | "Q" }) {
@@ -46,7 +48,7 @@ export function MetricsTable({ rows, periodType }: { rows: MetricsTableRow[]; pe
               </td>
               {COLUMNS.map((col) => (
                 <td key={col.key} className="px-4 py-2.5 text-right font-mono text-slate-600">
-                  {formatCell(col.unit, row.values[col.key])}
+                  {formatCell(col.key, col.unit, row.values[col.key])}
                 </td>
               ))}
             </tr>

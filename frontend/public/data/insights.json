@@ -99,6 +99,72 @@
     ]
   },
   {
+    "topic": "current_ratio_health",
+    "metric": "current_ratio",
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-12-31",
+    "signal": "warning",
+    "headline": "Current ratio is healthy but weakening",
+    "detail": "Current ratio over the trailing 3 FY periods: 1.27x -> 1.21x -> 1.17x",
+    "evidence": [
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-FY",
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 1.2660925153156353
+      },
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-FY",
+        "fiscal_year": 2024,
+        "end": "2024-12-31",
+        "value": 1.2131542492320664
+      },
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-FY",
+        "fiscal_year": 2025,
+        "end": "2025-12-31",
+        "value": 1.172528201725282
+      }
+    ]
+  },
+  {
+    "topic": "leverage_trend",
+    "metric": "leverage_ratio",
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-12-31",
+    "signal": "warning",
+    "headline": "Leverage is rising",
+    "detail": "Leverage ratio (liabilities / assets) over the trailing 3 FY periods: 0.83x -> 0.83x -> 0.84x",
+    "evidence": [
+      {
+        "metric": "leverage_ratio",
+        "period_type": "instant-FY",
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 0.8256302521008403
+      },
+      {
+        "metric": "leverage_ratio",
+        "period_type": "instant-FY",
+        "fiscal_year": 2024,
+        "end": "2024-12-31",
+        "value": 0.8273138593427528
+      },
+      {
+        "metric": "leverage_ratio",
+        "period_type": "instant-FY",
+        "fiscal_year": 2025,
+        "end": "2025-12-31",
+        "value": 0.8418449855860501
+      }
+    ]
+  },
+  {
     "topic": "revenue_growth",
     "metric": "revenue_yoy_growth",
     "period_type": "Q",
@@ -194,6 +260,72 @@
         "fiscal_year": 2026,
         "end": "2026-03-31",
         "value": 1804000000
+      }
+    ]
+  },
+  {
+    "topic": "current_ratio_health",
+    "metric": "current_ratio",
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-06-30",
+    "signal": "warning",
+    "headline": "Current ratio is healthy but weakening",
+    "detail": "Current ratio over the trailing 3 Q periods: 1.17x -> 1.16x -> 1.12x",
+    "evidence": [
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-Q",
+        "fiscal_year": 2025,
+        "end": "2025-09-30",
+        "value": 1.1742516923578827
+      },
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-Q",
+        "fiscal_year": 2026,
+        "end": "2026-03-31",
+        "value": 1.161218680596828
+      },
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-Q",
+        "fiscal_year": 2026,
+        "end": "2026-06-30",
+        "value": 1.1212471131639723
+      }
+    ]
+  },
+  {
+    "topic": "leverage_trend",
+    "metric": "leverage_ratio",
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-06-30",
+    "signal": "warning",
+    "headline": "Leverage is rising",
+    "detail": "Leverage ratio (liabilities / assets) over the trailing 3 Q periods: 0.83x -> 0.84x -> 0.85x",
+    "evidence": [
+      {
+        "metric": "leverage_ratio",
+        "period_type": "instant-Q",
+        "fiscal_year": 2025,
+        "end": "2025-09-30",
+        "value": 0.8305306478427953
+      },
+      {
+        "metric": "leverage_ratio",
+        "period_type": "instant-Q",
+        "fiscal_year": 2026,
+        "end": "2026-03-31",
+        "value": 0.8448672604082328
+      },
+      {
+        "metric": "leverage_ratio",
+        "period_type": "instant-Q",
+        "fiscal_year": 2026,
+        "end": "2026-06-30",
+        "value": 0.8474569670535088
       }
     ]
   }

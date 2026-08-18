@@ -1,19 +1,35 @@
 import { useMemo } from "react";
-import type { CalculatedByMetric } from "../types";
+import type { CalculatedByMetric, PeriodType } from "../types";
 import { useDealLensData } from "../data/DealLensDataContext";
 import { MetricChart } from "./MetricChart";
 import { MetricsTable, type MetricsTableRow } from "./MetricsTable";
 
-const CHART_METRICS = ["revenue_yoy_growth", "gross_margin", "free_cash_flow"];
-const TABLE_METRICS = ["revenue_yoy_growth", "gross_margin", "operating_margin", "net_income_margin", "free_cash_flow"];
+const CHART_METRICS = ["revenue_yoy_growth", "gross_margin", "free_cash_flow", "current_ratio", "leverage_ratio"];
+const TABLE_METRICS = [
+  "revenue_yoy_growth", "gross_margin", "operating_margin", "net_income_margin", "free_cash_flow",
+  "current_ratio", "leverage_ratio",
+];
 const TABLE_ROW_LIMIT = 8;
+
+// Balance-sheet-derived metrics are "instant" facts -- their
+// CalculatedMetric.period_type is "instant-FY"/"instant-Q", not "FY"/"Q"
+// (see types.ts, and src/context.py's _INSTANT_PERIOD_TYPE on the backend
+// for the same mapping). Every other metric here matches the toggle's
+// period_type directly.
+const INSTANT_METRICS = new Set(["current_ratio", "leverage_ratio"]);
+const INSTANT_PERIOD_TYPE: Record<"FY" | "Q", PeriodType> = { FY: "instant-FY", Q: "instant-Q" };
+
+function periodTypeFor(key: string, periodType: "FY" | "Q"): PeriodType {
+  return INSTANT_METRICS.has(key) ? INSTANT_PERIOD_TYPE[periodType] : periodType;
+}
 
 function buildTableRows(calculated: CalculatedByMetric, periodType: "FY" | "Q"): MetricsTableRow[] {
   const byEnd = new Map<string, MetricsTableRow>();
 
   for (const key of TABLE_METRICS) {
+    const wantedPeriodType = periodTypeFor(key, periodType);
     for (const m of calculated[key] ?? []) {
-      if (m.period_type !== periodType) continue;
+      if (m.period_type !== wantedPeriodType) continue;
       if (!byEnd.has(m.end)) {
         byEnd.set(m.end, { fiscal_year: m.fiscal_year, end: m.end, values: {} });
       }
@@ -36,7 +52,7 @@ export function MetricsExplorer({ calculated, periodType }: { calculated: Calcul
       CHART_METRICS.map((key) => ({
         key,
         series: (calculated[key] ?? [])
-          .filter((m) => m.period_type === periodType)
+          .filter((m) => m.period_type === periodTypeFor(key, periodType))
           .sort((a, b) => a.end.localeCompare(b.end)),
       })).filter((c) => c.series.length > 0),
     [calculated, periodType],

@@ -4,6 +4,26 @@ export function formatRatioAsPercent(value: number, withSign = false): string {
   return `${sign}${pct.toFixed(1)}%`;
 }
 
+export function formatRatioAsMultiple(value: number): string {
+  return `${value.toFixed(2)}x`;
+}
+
+// current_ratio/leverage_ratio share CalculatedMetric.unit === "ratio" with
+// margins/growth (see src/models.py), but read as a multiple ("1.17x"),
+// not a percent -- this is a metric-level display override, not a change
+// to the stored unit, which stays "ratio" to match the backend.
+const MULTIPLE_METRICS = new Set(["current_ratio", "leverage_ratio"]);
+
+export function formatMetricValue(
+  metric: string,
+  unit: "ratio" | "USD",
+  value: number,
+  withSign = false,
+): string {
+  if (MULTIPLE_METRICS.has(metric)) return formatRatioAsMultiple(value);
+  return unit === "USD" ? formatUsdCompact(value) : formatRatioAsPercent(value, withSign);
+}
+
 export function formatUsdCompact(value: number): string {
   const abs = Math.abs(value);
   const sign = value < 0 ? "-" : "";
