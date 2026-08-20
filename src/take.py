@@ -84,12 +84,22 @@ _STRONG_THRESHOLD = 0.4
 _WEAK_THRESHOLD = -0.4
 
 
-def _verdict_label(score: float) -> str:
+def verdict_category(score: float) -> str:
+    """"strong" | "mixed" | "weak" -- the same thresholds and formula
+    `_verdict_label` has always used, extracted so a downstream consumer
+    (Milestone 09's synthesis layer) can classify a score without
+    reverse-engineering it from the display string or duplicating the
+    threshold constants. Purely a refactor: thresholds, scoring, and
+    `_verdict_label`'s output are all unchanged."""
     if score >= _STRONG_THRESHOLD:
-        return "Strong Fundamentals"
+        return "strong"
     if score <= _WEAK_THRESHOLD:
-        return "Weak Fundamentals"
-    return "Mixed Fundamentals"
+        return "weak"
+    return "mixed"
+
+
+def _verdict_label(score: float) -> str:
+    return f"{verdict_category(score).capitalize()} Fundamentals"
 
 
 def synthesize_take(

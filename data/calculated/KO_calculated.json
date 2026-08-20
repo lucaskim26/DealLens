@@ -8996,6 +8996,1871 @@
       ]
     }
   ],
+  "current_ratio": [
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-FY",
+      "fiscal_year": 2008,
+      "end": "2008-12-31",
+      "value": 0.9374807514628888,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-FY",
+          "fiscal_year": 2008,
+          "end": "2008-12-31",
+          "value": 12176000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-FY",
+          "fiscal_year": 2008,
+          "end": "2008-12-31",
+          "value": 12988000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2009,
+      "end": "2009-07-03",
+      "value": 1.2067516768629762,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2009,
+          "end": "2009-07-03",
+          "value": 16372000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2009,
+          "end": "2009-07-03",
+          "value": 13567000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2009,
+      "end": "2009-10-02",
+      "value": 1.2671140939597316,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2009,
+          "end": "2009-10-02",
+          "value": 16992000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2009,
+          "end": "2009-10-02",
+          "value": 13410000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-FY",
+      "fiscal_year": 2009,
+      "end": "2009-12-31",
+      "value": 1.279134173894031,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-FY",
+          "fiscal_year": 2009,
+          "end": "2009-12-31",
+          "value": 17551000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-FY",
+          "fiscal_year": 2009,
+          "end": "2009-12-31",
+          "value": 13721000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2010,
+      "end": "2010-04-02",
+      "value": 1.266877714790547,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2010,
+          "end": "2010-04-02",
+          "value": 17208000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2010,
+          "end": "2010-04-02",
+          "value": 13583000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2010,
+      "end": "2010-07-02",
+      "value": 1.3329984211281758,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2010,
+          "end": "2010-07-02",
+          "value": 18574000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2010,
+          "end": "2010-07-02",
+          "value": 13934000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2010,
+      "end": "2010-10-01",
+      "value": 1.3377916739042326,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2010,
+          "end": "2010-10-01",
+          "value": 23105000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2010,
+          "end": "2010-10-01",
+          "value": 17271000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-FY",
+      "fiscal_year": 2010,
+      "end": "2010-12-31",
+      "value": 1.1659282472444348,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-FY",
+          "fiscal_year": 2010,
+          "end": "2010-12-31",
+          "value": 21579000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-FY",
+          "fiscal_year": 2010,
+          "end": "2010-12-31",
+          "value": 18508000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2011,
+      "end": "2011-04-01",
+      "value": 1.0738493819276558,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2011,
+          "end": "2011-04-01",
+          "value": 23542000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2011,
+          "end": "2011-04-01",
+          "value": 21923000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2011,
+      "end": "2011-07-01",
+      "value": 1.0969248574026618,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2011,
+          "end": "2011-07-01",
+          "value": 26539000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2011,
+          "end": "2011-07-01",
+          "value": 24194000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2011,
+      "end": "2011-09-30",
+      "value": 1.1020288495367656,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2011,
+          "end": "2011-09-30",
+          "value": 28191000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2011,
+          "end": "2011-09-30",
+          "value": 25581000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-FY",
+      "fiscal_year": 2011,
+      "end": "2011-12-31",
+      "value": 1.049993822839023,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-FY",
+          "fiscal_year": 2011,
+          "end": "2011-12-31",
+          "value": 25497000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-FY",
+          "fiscal_year": 2011,
+          "end": "2011-12-31",
+          "value": 24283000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2012,
+      "end": "2012-03-30",
+      "value": 1.127867664815262,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2012,
+          "end": "2012-03-30",
+          "value": 28023000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2012,
+          "end": "2012-03-30",
+          "value": 24846000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2012,
+      "end": "2012-06-29",
+      "value": 1.1073559398836945,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2012,
+          "end": "2012-06-29",
+          "value": 29325000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2012,
+          "end": "2012-06-29",
+          "value": 26482000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2012,
+      "end": "2012-09-28",
+      "value": 1.1001184834123223,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2012,
+          "end": "2012-09-28",
+          "value": 29712000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2012,
+          "end": "2012-09-28",
+          "value": 27008000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-FY",
+      "fiscal_year": 2012,
+      "end": "2012-12-31",
+      "value": 1.0901117860608893,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-FY",
+          "fiscal_year": 2012,
+          "end": "2012-12-31",
+          "value": 30328000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-FY",
+          "fiscal_year": 2012,
+          "end": "2012-12-31",
+          "value": 27821000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2013,
+      "end": "2013-03-29",
+      "value": 1.0134074979101022,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2013,
+          "end": "2013-03-29",
+          "value": 31519000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2013,
+          "end": "2013-03-29",
+          "value": 31102000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2013,
+      "end": "2013-06-28",
+      "value": 1.0031722566140011,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2013,
+          "end": "2013-06-28",
+          "value": 32572000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2013,
+          "end": "2013-06-28",
+          "value": 32469000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2013,
+      "end": "2013-09-27",
+      "value": 0.9556322256522002,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2013,
+          "end": "2013-09-27",
+          "value": 31576000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2013,
+          "end": "2013-09-27",
+          "value": 33042000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-FY",
+      "fiscal_year": 2013,
+      "end": "2013-12-31",
+      "value": 1.1255977850490813,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-FY",
+          "fiscal_year": 2013,
+          "end": "2013-12-31",
+          "value": 31304000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-FY",
+          "fiscal_year": 2013,
+          "end": "2013-12-31",
+          "value": 27811000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2014,
+      "end": "2014-03-28",
+      "value": 1.033138142134682,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2014,
+          "end": "2014-03-28",
+          "value": 31052000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2014,
+          "end": "2014-03-28",
+          "value": 30056000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2014,
+      "end": "2014-06-27",
+      "value": 1.038064298630053,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2014,
+          "end": "2014-06-27",
+          "value": 33871000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2014,
+          "end": "2014-06-27",
+          "value": 32629000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2014,
+      "end": "2014-09-26",
+      "value": 1.082173382173382,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2014,
+          "end": "2014-09-26",
+          "value": 35452000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2014,
+          "end": "2014-09-26",
+          "value": 32760000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-FY",
+      "fiscal_year": 2014,
+      "end": "2014-12-31",
+      "value": 1.0189040588126275,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-FY",
+          "fiscal_year": 2014,
+          "end": "2014-12-31",
+          "value": 32986000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-FY",
+          "fiscal_year": 2014,
+          "end": "2014-12-31",
+          "value": 32374000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2015,
+      "end": "2015-04-03",
+      "value": 1.2295295333614056,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2015,
+          "end": "2015-04-03",
+          "value": 32119000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2015,
+          "end": "2015-04-03",
+          "value": 26123000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2015,
+      "end": "2015-07-03",
+      "value": 1.1369402467766532,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2015,
+          "end": "2015-07-03",
+          "value": 32803000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2015,
+          "end": "2015-07-03",
+          "value": 28852000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2015,
+      "end": "2015-10-02",
+      "value": 1.1600570613409416,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2015,
+          "end": "2015-10-02",
+          "value": 36594000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2015,
+          "end": "2015-10-02",
+          "value": 31545000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-FY",
+      "fiscal_year": 2015,
+      "end": "2015-12-31",
+      "value": 1.2401128894500353,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-FY",
+          "fiscal_year": 2015,
+          "end": "2015-12-31",
+          "value": 33395000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-FY",
+          "fiscal_year": 2015,
+          "end": "2015-12-31",
+          "value": 26929000000,
+          "revision_type": "material_restatement"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2016,
+      "end": "2016-04-01",
+      "value": 1.1782360344660665,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2016,
+          "end": "2016-04-01",
+          "value": 36510000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2016,
+          "end": "2016-04-01",
+          "value": 30987000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2016,
+      "end": "2016-07-01",
+      "value": 1.2142228540481992,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2016,
+          "end": "2016-07-01",
+          "value": 35873000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2016,
+          "end": "2016-07-01",
+          "value": 29544000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2016,
+      "end": "2016-09-30",
+      "value": 1.3657167530224525,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2016,
+          "end": "2016-09-30",
+          "value": 37956000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2016,
+          "end": "2016-09-30",
+          "value": 27792000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-FY",
+      "fiscal_year": 2016,
+      "end": "2016-12-31",
+      "value": 1.28184833408714,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-FY",
+          "fiscal_year": 2016,
+          "end": "2016-12-31",
+          "value": 34010000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-FY",
+          "fiscal_year": 2016,
+          "end": "2016-12-31",
+          "value": 26532000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2017,
+      "end": "2017-03-31",
+      "value": 1.4046273031825796,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2017,
+          "end": "2017-03-31",
+          "value": 40251000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2017,
+          "end": "2017-03-31",
+          "value": 28656000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2017,
+      "end": "2017-06-30",
+      "value": 1.3514047866805412,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2017,
+          "end": "2017-06-30",
+          "value": 38961000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2017,
+          "end": "2017-06-30",
+          "value": 28830000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2017,
+      "end": "2017-09-29",
+      "value": 1.3897875728295879,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2017,
+          "end": "2017-09-29",
+          "value": 38404000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2017,
+          "end": "2017-09-29",
+          "value": 27633000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-FY",
+      "fiscal_year": 2017,
+      "end": "2017-12-31",
+      "value": 1.3438626167536956,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-FY",
+          "fiscal_year": 2017,
+          "end": "2017-12-31",
+          "value": 36545000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-FY",
+          "fiscal_year": 2017,
+          "end": "2017-12-31",
+          "value": 27194000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2018,
+      "end": "2018-03-30",
+      "value": 1.2084498094027953,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2018,
+          "end": "2018-03-30",
+          "value": 38042000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2018,
+          "end": "2018-03-30",
+          "value": 31480000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2018,
+      "end": "2018-06-29",
+      "value": 1.1473342251098797,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2018,
+          "end": "2018-06-29",
+          "value": 36024000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2018,
+          "end": "2018-06-29",
+          "value": 31398000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2018,
+      "end": "2018-09-28",
+      "value": 1.0630925867006045,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2018,
+          "end": "2018-09-28",
+          "value": 33413000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2018,
+          "end": "2018-09-28",
+          "value": 31430000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-FY",
+      "fiscal_year": 2018,
+      "end": "2018-12-31",
+      "value": 0.866166353971232,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-FY",
+          "fiscal_year": 2018,
+          "end": "2018-12-31",
+          "value": 24930000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-FY",
+          "fiscal_year": 2018,
+          "end": "2018-12-31",
+          "value": 28782000000,
+          "revision_type": "material_restatement"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2019,
+      "end": "2019-03-29",
+      "value": 1.0213649214472318,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2019,
+          "end": "2019-03-29",
+          "value": 28540000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2019,
+          "end": "2019-03-29",
+          "value": 27943000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2019,
+      "end": "2019-06-28",
+      "value": 0.829079027976312,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2019,
+          "end": "2019-06-28",
+          "value": 24360000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2019,
+          "end": "2019-06-28",
+          "value": 29382000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2019,
+      "end": "2019-09-27",
+      "value": 0.920996015936255,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2019,
+          "end": "2019-09-27",
+          "value": 23117000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2019,
+          "end": "2019-09-27",
+          "value": 25100000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-FY",
+      "fiscal_year": 2019,
+      "end": "2019-12-31",
+      "value": 0.7567196826456086,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-FY",
+          "fiscal_year": 2019,
+          "end": "2019-12-31",
+          "value": 20411000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-FY",
+          "fiscal_year": 2019,
+          "end": "2019-12-31",
+          "value": 26973000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2020,
+      "end": "2020-03-27",
+      "value": 0.871500447572306,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2020,
+          "end": "2020-03-27",
+          "value": 28234000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2020,
+          "end": "2020-03-27",
+          "value": 32397000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2020,
+      "end": "2020-06-26",
+      "value": 1.0939734803337307,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2020,
+          "end": "2020-06-26",
+          "value": 29371000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2020,
+          "end": "2020-06-26",
+          "value": 26848000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2020,
+      "end": "2020-09-25",
+      "value": 1.1308616265665092,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2020,
+          "end": "2020-09-25",
+          "value": 30410000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2020,
+          "end": "2020-09-25",
+          "value": 26891000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-FY",
+      "fiscal_year": 2020,
+      "end": "2020-12-31",
+      "value": 1.317717964522978,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-FY",
+          "fiscal_year": 2020,
+          "end": "2020-12-31",
+          "value": 19240000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-FY",
+          "fiscal_year": 2020,
+          "end": "2020-12-31",
+          "value": 14601000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2021,
+      "end": "2021-04-02",
+      "value": 1.3303408953051075,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2021,
+          "end": "2021-04-02",
+          "value": 21932000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2021,
+          "end": "2021-04-02",
+          "value": 16486000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2021,
+      "end": "2021-07-02",
+      "value": 1.4694424472187724,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2021,
+          "end": "2021-07-02",
+          "value": 22481000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2021,
+          "end": "2021-07-02",
+          "value": 15299000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2021,
+      "end": "2021-10-01",
+      "value": 1.5159474671669793,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2021,
+          "end": "2021-10-01",
+          "value": 24240000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2021,
+          "end": "2021-10-01",
+          "value": 15990000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-FY",
+      "fiscal_year": 2021,
+      "end": "2021-12-31",
+      "value": 1.130075187969925,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-FY",
+          "fiscal_year": 2021,
+          "end": "2021-12-31",
+          "value": 22545000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-FY",
+          "fiscal_year": 2021,
+          "end": "2021-12-31",
+          "value": 19950000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2022,
+      "end": "2022-04-01",
+      "value": 1.1793261297705862,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2022,
+          "end": "2022-04-01",
+          "value": 22156000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2022,
+          "end": "2022-04-01",
+          "value": 18787000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2022,
+      "end": "2022-07-01",
+      "value": 1.1271248356144368,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2022,
+          "end": "2022-07-01",
+          "value": 23141000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2022,
+          "end": "2022-07-01",
+          "value": 20531000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2022,
+      "end": "2022-09-30",
+      "value": 1.1259387098278837,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2022,
+          "end": "2022-09-30",
+          "value": 24139000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2022,
+          "end": "2022-09-30",
+          "value": 21439000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-FY",
+      "fiscal_year": 2022,
+      "end": "2022-12-31",
+      "value": 1.1453559115798013,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-FY",
+          "fiscal_year": 2022,
+          "end": "2022-12-31",
+          "value": 22591000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-FY",
+          "fiscal_year": 2022,
+          "end": "2022-12-31",
+          "value": 19724000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2023,
+      "end": "2023-03-31",
+      "value": 1.1508327268056686,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2023,
+          "end": "2023-03-31",
+          "value": 26880000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2023,
+          "end": "2023-03-31",
+          "value": 23357000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2023,
+      "end": "2023-06-30",
+      "value": 1.1441426498030272,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2023,
+          "end": "2023-06-30",
+          "value": 27591000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2023,
+          "end": "2023-06-30",
+          "value": 24115000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2023,
+      "end": "2023-09-29",
+      "value": 1.141669056495555,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2023,
+          "end": "2023-09-29",
+          "value": 27867000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2023,
+          "end": "2023-09-29",
+          "value": 24409000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-FY",
+      "fiscal_year": 2023,
+      "end": "2023-12-31",
+      "value": 1.1341054685842773,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-FY",
+          "fiscal_year": 2023,
+          "end": "2023-12-31",
+          "value": 26732000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-FY",
+          "fiscal_year": 2023,
+          "end": "2023-12-31",
+          "value": 23571000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2024,
+      "end": "2024-03-29",
+      "value": 1.0390040908449711,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2024,
+          "end": "2024-03-29",
+          "value": 29462000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2024,
+          "end": "2024-03-29",
+          "value": 28356000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2024,
+      "end": "2024-06-28",
+      "value": 1.0798277688548679,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2024,
+          "end": "2024-06-28",
+          "value": 31599000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2024,
+          "end": "2024-06-28",
+          "value": 29263000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2024,
+      "end": "2024-09-27",
+      "value": 1.060170114459729,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2024,
+          "end": "2024-09-27",
+          "value": 30288000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2024,
+          "end": "2024-09-27",
+          "value": 28569000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-FY",
+      "fiscal_year": 2024,
+      "end": "2024-12-31",
+      "value": 1.0296249356410154,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-FY",
+          "fiscal_year": 2024,
+          "end": "2024-12-31",
+          "value": 25997000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-FY",
+          "fiscal_year": 2024,
+          "end": "2024-12-31",
+          "value": 25249000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2025,
+      "end": "2025-03-28",
+      "value": 1.099546370967742,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2025,
+          "end": "2025-03-28",
+          "value": 26178000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2025,
+          "end": "2025-03-28",
+          "value": 23808000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2025,
+      "end": "2025-06-27",
+      "value": 1.2125865840320817,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2025,
+          "end": "2025-06-27",
+          "value": 26609000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2025,
+          "end": "2025-06-27",
+          "value": 21944000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2025,
+      "end": "2025-09-26",
+      "value": 1.2110316014045068,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2025,
+          "end": "2025-09-26",
+          "value": 27247000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2025,
+          "end": "2025-09-26",
+          "value": 22499000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-FY",
+      "fiscal_year": 2025,
+      "end": "2025-12-31",
+      "value": 1.4587660354306657,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-FY",
+          "fiscal_year": 2025,
+          "end": "2025-12-31",
+          "value": 31044000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-FY",
+          "fiscal_year": 2025,
+          "end": "2025-12-31",
+          "value": 21281000000,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "current_ratio",
+      "label": "Current Ratio",
+      "period_type": "instant-Q",
+      "fiscal_year": 2026,
+      "end": "2026-04-03",
+      "value": 1.358030208240236,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "current_assets",
+          "period_type": "instant-Q",
+          "fiscal_year": 2026,
+          "end": "2026-04-03",
+          "value": 30390000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "current_liabilities",
+          "period_type": "instant-Q",
+          "fiscal_year": 2026,
+          "end": "2026-04-03",
+          "value": 22378000000,
+          "revision_type": "none"
+        }
+      ]
+    }
+  ],
   "revenue_yoy_growth": [
     {
       "metric": "revenue_yoy_growth",

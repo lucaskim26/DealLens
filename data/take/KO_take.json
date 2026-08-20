@@ -25,14 +25,22 @@
         "headline": "Free cash flow is positive but inconsistent",
         "signal": "neutral",
         "weight": 1.5
+      },
+      {
+        "topic": "current_ratio_health",
+        "headline": "Current ratio is healthy but inconsistent",
+        "signal": "neutral",
+        "weight": 1.0
       }
     ],
-    "verdict_score": 0.0625,
+    "verdict_score": 0.05,
     "verdict_label": "Mixed Fundamentals",
-    "basis": "revenue_growth: warning x1.5, margin_trend: positive x1, cash_flow_health: neutral x1.5 -> score +0.06 (Mixed Fundamentals)",
-    "dimensions_expected": 3,
-    "dimensions_available": 3,
-    "missing_dimensions": []
+    "basis": "revenue_growth: warning x1.5, margin_trend: positive x1, cash_flow_health: neutral x1.5, current_ratio_health: neutral x1 -> score +0.05 (Mixed Fundamentals)",
+    "dimensions_expected": 5,
+    "dimensions_available": 4,
+    "missing_dimensions": [
+      "leverage_trend"
+    ]
   },
   "Q": {
     "period_type": "Q",
@@ -59,13 +67,21 @@
         "headline": "Free cash flow is positive but inconsistent, including a dip into negative territory",
         "signal": "neutral",
         "weight": 1.5
+      },
+      {
+        "topic": "current_ratio_health",
+        "headline": "Current ratio is healthy but inconsistent",
+        "signal": "neutral",
+        "weight": 1.0
       }
     ],
-    "verdict_score": 0.375,
+    "verdict_score": 0.3,
     "verdict_label": "Mixed Fundamentals",
-    "basis": "revenue_growth: positive x1.5, margin_trend: neutral x1, cash_flow_health: neutral x1.5 -> score +0.38 (Mixed Fundamentals)",
-    "dimensions_expected": 3,
-    "dimensions_available": 3,
-    "missing_dimensions": []
+    "basis": "revenue_growth: positive x1.5, margin_trend: neutral x1, cash_flow_health: neutral x1.5, current_ratio_health: neutral x1 -> score +0.30 (Mixed Fundamentals)",
+    "dimensions_expected": 5,
+    "dimensions_available": 4,
+    "missing_dimensions": [
+      "leverage_trend"
+    ]
   }
 }

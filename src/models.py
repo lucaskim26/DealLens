@@ -222,6 +222,72 @@ class DealLensTake:
 
 
 @dataclass(frozen=True)
+class BusinessQualityRead:
+    """Milestone 09A: a read-only re-classification of an already-computed
+    DealLensTake -- never a new computation. `quality` is derived from
+    `verdict_score` via take.py's own `verdict_category()` (same
+    thresholds, same formula); this dataclass adds nothing to Fundamentals'
+    scoring, it only carries the category alongside its own coverage
+    numbers so a downstream reader never has to re-parse `verdict_label`'s
+    display string or lose track of how much evidence backed it.
+    """
+
+    period_type: str  # "FY" | "Q"
+    fiscal_year: int
+    end: str
+    quality: str  # "strong" | "mixed" | "weak"
+    dimensions_available: int  # carried through from DealLensTake, unmodified
+    dimensions_expected: int  # carried through from DealLensTake, unmodified
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
+class ValuationRead:
+    """Milestone 09A: translates each available ValuationInsight's
+    metric-relative "high"/"fair"/"low" level into a cheap/rich/fair/mixed
+    reading (src/synthesis.py) -- no numeric valuation score exists here or
+    anywhere in this dataclass; `direction` is purely categorical.
+    "unavailable" is represented by the ABSENCE of a ValuationRead (None),
+    not a value inside one -- see synthesis.classify_valuation.
+    """
+
+    period_type: str  # "FY" | "Q"
+    fiscal_year: int
+    end: str
+    direction: str  # "cheap" | "rich" | "fair" | "mixed"
+    metrics_available: int
+    metrics_expected: int
+    missing_metrics: tuple[str, ...]  # e.g. ("pe_ratio",) when TTM EPS <= 0
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
+class SynthesisResult:
+    """Milestone 09A: describes the RELATIONSHIP between Business Quality
+    and Valuation for one period -- never a combined investment score.
+    Both axes are independently optional (None means that axis has no
+    evidence for this period, not a degenerate "neutral" reading); `label`
+    is plain text mechanically composed from each axis's own small
+    category-to-phrase table (src/synthesis.py's `_compose_label`), never
+    selected from a hand-written table of axis combinations.
+    """
+
+    period_type: str  # "FY" | "Q"
+    fiscal_year: int
+    end: str
+    business_quality: BusinessQualityRead | None
+    valuation: ValuationRead | None
+    label: str  # e.g. "Strong business quality · Trading cheap relative to its own history"
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
 class CompanyInfo:
     """Identifies which company a pipeline run's output belongs to.
 

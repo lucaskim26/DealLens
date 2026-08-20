@@ -99,6 +99,39 @@
     ]
   },
   {
+    "topic": "current_ratio_health",
+    "metric": "current_ratio",
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-12-31",
+    "signal": "neutral",
+    "headline": "Current ratio is healthy but inconsistent",
+    "detail": "Current ratio over the trailing 3 FY periods: 1.13x -> 1.03x -> 1.46x",
+    "evidence": [
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-FY",
+        "fiscal_year": 2023,
+        "end": "2023-12-31",
+        "value": 1.1341054685842773
+      },
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-FY",
+        "fiscal_year": 2024,
+        "end": "2024-12-31",
+        "value": 1.0296249356410154
+      },
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-FY",
+        "fiscal_year": 2025,
+        "end": "2025-12-31",
+        "value": 1.4587660354306657
+      }
+    ]
+  },
+  {
     "topic": "revenue_growth",
     "metric": "revenue_yoy_growth",
     "period_type": "Q",
@@ -194,6 +227,39 @@
         "fiscal_year": 2026,
         "end": "2026-04-03",
         "value": 1755000000
+      }
+    ]
+  },
+  {
+    "topic": "current_ratio_health",
+    "metric": "current_ratio",
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-04-03",
+    "signal": "neutral",
+    "headline": "Current ratio is healthy but inconsistent",
+    "detail": "Current ratio over the trailing 3 Q periods: 1.21x -> 1.21x -> 1.36x",
+    "evidence": [
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-Q",
+        "fiscal_year": 2025,
+        "end": "2025-06-27",
+        "value": 1.2125865840320817
+      },
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-Q",
+        "fiscal_year": 2025,
+        "end": "2025-09-26",
+        "value": 1.2110316014045068
+      },
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-Q",
+        "fiscal_year": 2026,
+        "end": "2026-04-03",
+        "value": 1.358030208240236
       }
     ]
   }

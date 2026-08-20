@@ -15,6 +15,18 @@
         "headline": "Free cash flow is positive and growing",
         "signal": "positive",
         "weight": 1.5
+      },
+      {
+        "topic": "current_ratio_health",
+        "headline": "Current ratio is healthy and improving",
+        "signal": "positive",
+        "weight": 1.0
+      },
+      {
+        "topic": "leverage_trend",
+        "headline": "Leverage is declining",
+        "signal": "positive",
+        "weight": 1.0
       }
     ],
     "bear_case": [],
@@ -26,18 +38,25 @@
         "weight": 1.0
       }
     ],
-    "verdict_score": 0.75,
+    "verdict_score": 0.8333333333333334,
     "verdict_label": "Strong Fundamentals",
-    "basis": "revenue_growth: positive x1.5, margin_trend: neutral x1, cash_flow_health: positive x1.5 -> score +0.75 (Strong Fundamentals)",
-    "dimensions_expected": 3,
-    "dimensions_available": 3,
+    "basis": "revenue_growth: positive x1.5, margin_trend: neutral x1, cash_flow_health: positive x1.5, current_ratio_health: positive x1, leverage_trend: positive x1 -> score +0.83 (Strong Fundamentals)",
+    "dimensions_expected": 5,
+    "dimensions_available": 5,
     "missing_dimensions": []
   },
   "Q": {
     "period_type": "Q",
     "fiscal_year": 2026,
     "end": "2026-06-30",
-    "bull_case": [],
+    "bull_case": [
+      {
+        "topic": "leverage_trend",
+        "headline": "Leverage is declining",
+        "signal": "positive",
+        "weight": 1.0
+      }
+    ],
     "bear_case": [
       {
         "topic": "margin_trend",
@@ -58,13 +77,19 @@
         "headline": "Free cash flow is positive but inconsistent",
         "signal": "neutral",
         "weight": 1.5
+      },
+      {
+        "topic": "current_ratio_health",
+        "headline": "Current ratio is healthy but inconsistent",
+        "signal": "neutral",
+        "weight": 1.0
       }
     ],
-    "verdict_score": -0.125,
+    "verdict_score": 0.08333333333333333,
     "verdict_label": "Mixed Fundamentals",
-    "basis": "revenue_growth: neutral x1.5, margin_trend: warning x1, cash_flow_health: neutral x1.5 -> score -0.12 (Mixed Fundamentals)",
-    "dimensions_expected": 3,
-    "dimensions_available": 3,
+    "basis": "revenue_growth: neutral x1.5, margin_trend: warning x1, cash_flow_health: neutral x1.5, current_ratio_health: neutral x1, leverage_trend: positive x1 -> score +0.08 (Mixed Fundamentals)",
+    "dimensions_expected": 5,
+    "dimensions_available": 5,
     "missing_dimensions": []
   }
 }
