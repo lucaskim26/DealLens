@@ -1,5 +1,12 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import type { CalculatedByMetric, CompanyInfo, Insight, TakesByPeriod, ValuationInsight } from "../types";
+import type {
+  CalculatedByMetric,
+  CompanyInfo,
+  Insight,
+  SynthesisByPeriod,
+  TakesByPeriod,
+  ValuationInsight,
+} from "../types";
 
 interface DealLensData {
   company: CompanyInfo;
@@ -13,6 +20,11 @@ interface DealLensData {
   // loading, consistent with Valuation being architecturally independent.
   valuation: CalculatedByMetric | null;
   valuationInsights: ValuationInsight[] | null;
+  // Milestone 09B: synthesis.json is a required backend artifact now (every
+  // company that has a Take can produce one -- see sync_data.py), but the
+  // frontend fetch still uses the tolerant, optional pattern so a missing
+  // or out-of-sync file degrades gracefully instead of crashing the page.
+  synthesis: SynthesisByPeriod | null;
 }
 
 type LoadState =
@@ -64,10 +76,14 @@ export function DealLensDataProvider({ children }: { children: ReactNode }) {
       fetchJson<CalculatedByMetric>("/data/calculated.json"),
       fetchJsonOptional<CalculatedByMetric>("/data/valuation.json"),
       fetchJsonOptional<ValuationInsight[]>("/data/valuation_insights.json"),
+      fetchJsonOptional<SynthesisByPeriod>("/data/synthesis.json"),
     ])
-      .then(([company, takes, insights, calculated, valuation, valuationInsights]) => {
+      .then(([company, takes, insights, calculated, valuation, valuationInsights, synthesis]) => {
         if (cancelled) return;
-        setState({ status: "ready", data: { company, takes, insights, calculated, valuation, valuationInsights } });
+        setState({
+          status: "ready",
+          data: { company, takes, insights, calculated, valuation, valuationInsights, synthesis },
+        });
         // Default to FY if it exists; otherwise fall back to whatever is available.
         if (!takes.FY && takes.Q) {
           setPeriod("Q");

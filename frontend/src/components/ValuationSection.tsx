@@ -29,25 +29,38 @@ function summarizeDirection(insights: ValuationInsight[]): string | null {
 }
 
 export function ValuationSection({ insights }: { insights: ValuationInsight[] }) {
-  if (insights.length === 0) return null;
-
-  const summary = summarizeDirection(insights);
+  // Deliberately never returns null: a company without a market-data run
+  // yet (AAPL/CVNA/KO today) should still read as a complete, intentional
+  // page -- an explicit "not available" state, not a silent gap where this
+  // whole section used to just be missing.
+  const summary = insights.length > 0 ? summarizeDirection(insights) : null;
 
   return (
     <section className="mx-auto mt-12 max-w-5xl px-6">
       <h2 className="text-sm font-semibold uppercase tracking-wide text-indigo-600">
         Valuation Context
       </h2>
-      {summary && <p className="mt-1 text-lg font-medium text-slate-900">{summary}</p>}
-      <p className="mt-1 text-xs text-slate-400">
-        How each valuation multiple compares to this company's own 3-year trailing median --
-        not a universal benchmark, and kept separate from the Fundamentals verdict above.
-      </p>
-      <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-3">
-        {insights.map((insight) => (
-          <ValuationInsightCard key={insight.topic} insight={insight} />
-        ))}
-      </div>
+
+      {insights.length === 0 ? (
+        <p className="mt-2 text-sm text-slate-400">
+          Valuation data is not currently available for this company. This requires a separate
+          market-price data run in addition to SEC fundamentals, and does not affect the Business
+          Quality read above.
+        </p>
+      ) : (
+        <>
+          {summary && <p className="mt-1 text-lg font-medium text-slate-900">{summary}</p>}
+          <p className="mt-1 text-xs text-slate-400">
+            How each valuation multiple compares to this company's own 3-year trailing median --
+            not a universal benchmark, and kept separate from the Fundamentals verdict above.
+          </p>
+          <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-3">
+            {insights.map((insight) => (
+              <ValuationInsightCard key={insight.topic} insight={insight} />
+            ))}
+          </div>
+        </>
+      )}
     </section>
   );
 }

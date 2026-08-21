@@ -106,3 +106,51 @@ export interface DealLensTake {
 // take.json: {"FY": DealLensTake, "Q": DealLensTake} -- a period_type
 // absent from the object means no take was generated for it.
 export type TakesByPeriod = Partial<Record<"FY" | "Q", DealLensTake>>;
+
+// Milestone 09A/09B. Business Quality is a straight re-classification of an
+// already-computed DealLensTake.verdict_score (same thresholds, same
+// formula -- see src/take.py's verdict_category); this never changes
+// Fundamentals scoring, it only carries the category alongside its own
+// coverage numbers.
+export type BusinessQuality = "strong" | "mixed" | "weak";
+
+export interface BusinessQualityRead {
+  period_type: "FY" | "Q";
+  fiscal_year: number;
+  end: string;
+  quality: BusinessQuality;
+  dimensions_available: number;
+  dimensions_expected: number;
+}
+
+// direction is metric-agnostic and already corrects for FCF Yield's
+// inversion (see src/synthesis.py) -- "cheap"/"rich" here always means
+// the same thing regardless of which metrics produced it.
+export type ValuationDirection = "cheap" | "rich" | "fair" | "mixed";
+
+export interface ValuationRead {
+  period_type: "FY" | "Q";
+  fiscal_year: number;
+  end: string;
+  direction: ValuationDirection;
+  metrics_available: number;
+  metrics_expected: number;
+  missing_metrics: string[];
+}
+
+// Milestone 09: describes the RELATIONSHIP between Business Quality and
+// Valuation for one period -- never a combined investment score. Both axes
+// are independently optional; `label` is plain text mechanically composed
+// from each axis's own category, never a hand-written combination table.
+export interface SynthesisResult {
+  period_type: "FY" | "Q";
+  fiscal_year: number;
+  end: string;
+  business_quality: BusinessQualityRead | null;
+  valuation: ValuationRead | null;
+  label: string;
+}
+
+// synthesis.json: {"FY": SynthesisResult, "Q": SynthesisResult} -- a
+// period_type with no evidence on either axis is simply absent.
+export type SynthesisByPeriod = Partial<Record<"FY" | "Q", SynthesisResult>>;

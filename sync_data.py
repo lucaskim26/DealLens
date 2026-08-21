@@ -33,6 +33,12 @@ def sources_for(ticker: str) -> list[tuple[Path, str]]:
         (ROOT / "data" / "take" / f"{ticker}_take.json", "take.json"),
         (ROOT / "data" / "insights" / f"{ticker}_insights.json", "insights.json"),
         (ROOT / "data" / "calculated" / f"{ticker}_calculated.json", "calculated.json"),
+        # Milestone 09B: synthesis is a normal required artifact now -- any
+        # company with a Take can produce one (Fundamentals-only synthesis
+        # is a valid, expected result, not a degraded state), unlike
+        # valuation.json below, which genuinely doesn't exist until a
+        # market-data run has happened for that company.
+        (ROOT / "data" / "synthesis" / f"{ticker}_synthesis.json", "synthesis.json"),
     ]
 
 
@@ -47,30 +53,62 @@ def optional_sources_for(ticker: str) -> list[tuple[Path, str]]:
     ]
 
 
-def main() -> None:
-    ticker = (sys.argv[1] if len(sys.argv) > 1 else "MELI").upper()
-    DEST.mkdir(parents=True, exist_ok=True)
+def _fmt(path: Path) -> str:
+    """Relative-to-ROOT for nicer console output when possible (always true
+    in normal usage, where dest_dir is DEST); falls back to the path as-is
+    so this never raises for a caller (e.g. a test) using a directory
+    outside ROOT."""
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
 
-    for source, dest_name in sources_for(ticker):
+
+def sync_required(sources: list[tuple[Path, str]], dest_dir: Path, ticker: str) -> None:
+    """Copies every required source; raises if one is missing."""
+    for source, dest_name in sources:
         if not source.exists():
             raise FileNotFoundError(
                 f"{source} does not exist -- run the corresponding run_meli_*.py "
                 f"{ticker} script first to generate it."
             )
-        dest_path = DEST / dest_name
+        dest_path = dest_dir / dest_name
         shutil.copyfile(source, dest_path)
-        print(f"copied {source.relative_to(ROOT)} -> {dest_path.relative_to(ROOT)}")
+        print(f"copied {_fmt(source)} -> {_fmt(dest_path)}")
 
-    for source, dest_name in optional_sources_for(ticker):
+
+def sync_optional(sources: list[tuple[Path, str]], dest_dir: Path, ticker: str) -> None:
+    """Copies each optional source that exists. For one that doesn't,
+    removes any stale destination file left over from a previous sync of a
+    DIFFERENT ticker -- e.g. syncing AAPL (no valuation data yet) after
+    MELI (which has it) must not leave MELI's valuation.json being served
+    as if it were AAPL's. "Not generated for this company" has to be
+    reflected on disk, not just in a printed message."""
+    for source, dest_name in sources:
+        dest_path = dest_dir / dest_name
         if not source.exists():
-            print(
-                f"skipped {source.relative_to(ROOT)} (not generated yet -- run "
-                f"fetch_market_data.py and run_meli_valuation.py {ticker} first)"
-            )
+            if dest_path.exists():
+                dest_path.unlink()
+                print(
+                    f"removed stale {_fmt(dest_path)} ({_fmt(source)} does not exist for "
+                    f"{ticker} -- run fetch_market_data.py and run_meli_valuation.py {ticker} "
+                    f"first to regenerate it)"
+                )
+            else:
+                print(
+                    f"skipped {_fmt(source)} (not generated yet -- run "
+                    f"fetch_market_data.py and run_meli_valuation.py {ticker} first)"
+                )
             continue
-        dest_path = DEST / dest_name
         shutil.copyfile(source, dest_path)
-        print(f"copied {source.relative_to(ROOT)} -> {dest_path.relative_to(ROOT)}")
+        print(f"copied {_fmt(source)} -> {_fmt(dest_path)}")
+
+
+def main() -> None:
+    ticker = (sys.argv[1] if len(sys.argv) > 1 else "MELI").upper()
+    DEST.mkdir(parents=True, exist_ok=True)
+    sync_required(sources_for(ticker), DEST, ticker)
+    sync_optional(optional_sources_for(ticker), DEST, ticker)
 
 
 if __name__ == "__main__":

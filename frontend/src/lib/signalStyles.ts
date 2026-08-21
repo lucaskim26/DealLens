@@ -1,4 +1,4 @@
-import type { Signal, ValuationLevel } from "../types";
+import type { BusinessQuality, Signal, ValuationDirection, ValuationLevel } from "../types";
 
 interface SignalStyle {
   text: string;
@@ -94,4 +94,52 @@ export const VALUATION_LEVEL_HEX: Record<ValuationLevel, string> = {
   high: "#4338ca", // indigo-700
   low: "#0369a1", // sky-700
   fair: "#94a3b8", // slate-400
+};
+
+// Milestone 09B: Business Quality's category ("strong"/"mixed"/"weak") is
+// literally the same classification verdictStyle() reads off
+// verdict_label's leading word -- same color language, just keyed by the
+// lowercase category string SynthesisResult carries directly instead of
+// parsing it back out of a display label.
+export function businessQualityStyle(quality: BusinessQuality): SignalStyle {
+  if (quality === "strong") return SIGNAL_STYLES.positive;
+  if (quality === "weak") return SIGNAL_STYLES.negative;
+  return SIGNAL_STYLES.warning;
+}
+
+// Milestone 09B: ValuationRead.direction ("cheap"/"rich"/"fair"/"mixed") is
+// a DIFFERENT axis from VALUATION_LEVEL_STYLES' metric-relative "high"/
+// "fair"/"low" above, so it gets its own map -- but deliberately stays in
+// the same cool indigo/sky family, never green/red. "Cheap" is not "good"
+// and "rich" is not "bad": borrowing Fundamentals' positive/negative color
+// language here would visually imply a judgment the data doesn't make.
+export const VALUATION_DIRECTION_STYLES: Record<ValuationDirection, SignalStyle> = {
+  cheap: {
+    text: "text-sky-700",
+    bg: "bg-sky-50",
+    border: "border-sky-200",
+    dot: "bg-sky-500",
+    label: "Cheap",
+  },
+  rich: {
+    text: "text-indigo-700",
+    bg: "bg-indigo-50",
+    border: "border-indigo-200",
+    dot: "bg-indigo-500",
+    label: "Rich",
+  },
+  fair: {
+    text: "text-slate-600",
+    bg: "bg-slate-100",
+    border: "border-slate-200",
+    dot: "bg-slate-400",
+    label: "Fair",
+  },
+  mixed: {
+    text: "text-violet-700",
+    bg: "bg-violet-50",
+    border: "border-violet-200",
+    dot: "bg-violet-500",
+    label: "Mixed",
+  },
 };
