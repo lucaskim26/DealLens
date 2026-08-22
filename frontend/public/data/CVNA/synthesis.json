@@ -11,8 +11,16 @@
       "dimensions_available": 5,
       "dimensions_expected": 5
     },
-    "valuation": null,
-    "label": "Strong business quality \u00b7 Insufficient valuation evidence"
+    "valuation": {
+      "period_type": "FY",
+      "fiscal_year": 2025,
+      "end": "2025-12-31",
+      "direction": "mixed",
+      "metrics_available": 3,
+      "metrics_expected": 3,
+      "missing_metrics": []
+    },
+    "label": "Strong business quality \u00b7 Mixed valuation evidence"
   },
   "Q": {
     "period_type": "Q",

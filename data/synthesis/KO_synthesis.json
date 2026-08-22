@@ -11,8 +11,16 @@
       "dimensions_available": 4,
       "dimensions_expected": 5
     },
-    "valuation": null,
-    "label": "Mixed business quality \u00b7 Insufficient valuation evidence"
+    "valuation": {
+      "period_type": "FY",
+      "fiscal_year": 2025,
+      "end": "2025-12-31",
+      "direction": "fair",
+      "metrics_available": 3,
+      "metrics_expected": 3,
+      "missing_metrics": []
+    },
+    "label": "Mixed business quality \u00b7 Valuation in line with its own history"
   },
   "Q": {
     "period_type": "Q",
@@ -26,7 +34,15 @@
       "dimensions_available": 4,
       "dimensions_expected": 5
     },
-    "valuation": null,
-    "label": "Mixed business quality \u00b7 Insufficient valuation evidence"
+    "valuation": {
+      "period_type": "Q",
+      "fiscal_year": 2026,
+      "end": "2026-04-03",
+      "direction": "mixed",
+      "metrics_available": 3,
+      "metrics_expected": 3,
+      "missing_metrics": []
+    },
+    "label": "Mixed business quality \u00b7 Mixed valuation evidence"
   }
 }

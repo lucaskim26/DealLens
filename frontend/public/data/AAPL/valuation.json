@@ -1,0 +1,7320 @@
+{
+  "pe_ratio": [
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "FY",
+      "fiscal_year": 2007,
+      "end": "2007-09-29",
+      "value": 47.96437659033079,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "FY",
+          "fiscal_year": 2007,
+          "end": "2007-09-29",
+          "value": 3.93,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2009,
+          "end": "2009-10-30",
+          "value": 188.5,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "FY",
+      "fiscal_year": 2008,
+      "end": "2008-09-27",
+      "value": 44.392330383480825,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "FY",
+          "fiscal_year": 2008,
+          "end": "2008-09-27",
+          "value": 6.78,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2010,
+          "end": "2010-10-29",
+          "value": 300.98,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "FY",
+      "fiscal_year": 2009,
+      "end": "2009-09-26",
+      "value": 44.598017621145374,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "FY",
+          "fiscal_year": 2009,
+          "end": "2009-09-26",
+          "value": 9.08,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2011,
+          "end": "2011-10-28",
+          "value": 404.95,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "FY",
+      "fiscal_year": 2010,
+      "end": "2010-09-25",
+      "value": 19.866666666666667,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "FY",
+          "fiscal_year": 2010,
+          "end": "2010-09-25",
+          "value": 15.15,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2010,
+          "end": "2010-10-29",
+          "value": 300.98,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "FY",
+      "fiscal_year": 2011,
+      "end": "2011-09-24",
+      "value": 14.629696531791907,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "FY",
+          "fiscal_year": 2011,
+          "end": "2011-09-24",
+          "value": 27.68,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2011,
+          "end": "2011-10-28",
+          "value": 404.95,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "FY",
+      "fiscal_year": 2012,
+      "end": "2012-09-29",
+      "value": 17.11568938193344,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "FY",
+          "fiscal_year": 2012,
+          "end": "2012-09-29",
+          "value": 6.31,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2014,
+          "end": "2014-10-31",
+          "value": 108.0,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "FY",
+      "fiscal_year": 2013,
+      "end": "2013-09-28",
+      "value": 21.0387323943662,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "FY",
+          "fiscal_year": 2013,
+          "end": "2013-09-28",
+          "value": 5.68,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2015,
+          "end": "2015-10-30",
+          "value": 119.5,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "FY",
+      "fiscal_year": 2014,
+      "end": "2014-09-27",
+      "value": 16.744186046511626,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "FY",
+          "fiscal_year": 2014,
+          "end": "2014-09-27",
+          "value": 6.45,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2014,
+          "end": "2014-10-31",
+          "value": 108.0,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "FY",
+      "fiscal_year": 2015,
+      "end": "2015-09-26",
+      "value": 12.960954446854663,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "FY",
+          "fiscal_year": 2015,
+          "end": "2015-09-26",
+          "value": 9.22,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2015,
+          "end": "2015-10-30",
+          "value": 119.5,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "FY",
+      "fiscal_year": 2016,
+      "end": "2016-09-24",
+      "value": 13.684717208182912,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "FY",
+          "fiscal_year": 2016,
+          "end": "2016-09-24",
+          "value": 8.31,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2016,
+          "end": "2016-10-28",
+          "value": 113.72,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "FY",
+      "fiscal_year": 2017,
+      "end": "2017-09-30",
+      "value": 18.72964169381107,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "FY",
+          "fiscal_year": 2017,
+          "end": "2017-09-30",
+          "value": 9.21,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2017,
+          "end": "2017-11-03",
+          "value": 172.5,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "FY",
+      "fiscal_year": 2018,
+      "end": "2018-09-29",
+      "value": 36.53020134228188,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "FY",
+          "fiscal_year": 2018,
+          "end": "2018-09-29",
+          "value": 2.98,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2020,
+          "end": "2020-10-30",
+          "value": 108.86,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "FY",
+      "fiscal_year": 2019,
+      "end": "2019-09-28",
+      "value": 50.437710437710436,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "FY",
+          "fiscal_year": 2019,
+          "end": "2019-09-28",
+          "value": 2.97,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2021,
+          "end": "2021-10-29",
+          "value": 149.8,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "FY",
+      "fiscal_year": 2020,
+      "end": "2020-09-26",
+      "value": 33.1890243902439,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "FY",
+          "fiscal_year": 2020,
+          "end": "2020-09-26",
+          "value": 3.28,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2020,
+          "end": "2020-10-30",
+          "value": 108.86,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "FY",
+      "fiscal_year": 2021,
+      "end": "2021-09-25",
+      "value": 26.702317290552585,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "FY",
+          "fiscal_year": 2021,
+          "end": "2021-09-25",
+          "value": 5.61,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2021,
+          "end": "2021-10-29",
+          "value": 149.8,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "FY",
+      "fiscal_year": 2022,
+      "end": "2022-09-24",
+      "value": 25.48936170212766,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "FY",
+          "fiscal_year": 2022,
+          "end": "2022-09-24",
+          "value": 6.11,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2022,
+          "end": "2022-10-28",
+          "value": 155.74,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "FY",
+      "fiscal_year": 2023,
+      "end": "2023-09-30",
+      "value": 28.817292006525285,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "FY",
+          "fiscal_year": 2023,
+          "end": "2023-09-30",
+          "value": 6.13,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2023,
+          "end": "2023-11-03",
+          "value": 176.65,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "FY",
+      "fiscal_year": 2024,
+      "end": "2024-09-28",
+      "value": 36.66282894736842,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "FY",
+          "fiscal_year": 2024,
+          "end": "2024-09-28",
+          "value": 6.08,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2024,
+          "end": "2024-11-01",
+          "value": 222.91,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "FY",
+      "fiscal_year": 2025,
+      "end": "2025-09-27",
+      "value": 36.242627345844504,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "FY",
+          "fiscal_year": 2025,
+          "end": "2025-09-27",
+          "value": 7.46,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2025,
+          "end": "2025-10-31",
+          "value": 270.37,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2009,
+      "end": "2009-06-27",
+      "value": 40.184245660881174,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2008,
+          "end": "2008-06-28",
+          "value": 1.19,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2008,
+          "end": "2008-12-27",
+          "value": 2.5,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-03-28",
+          "value": 1.79,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-06-27",
+          "value": 2.01,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2010,
+          "end": "2010-10-29",
+          "value": 300.98,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2009,
+      "end": "2009-09-26",
+      "value": 33.184123484013234,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2008,
+          "end": "2008-12-27",
+          "value": 2.5,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-03-28",
+          "value": 1.79,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-06-27",
+          "value": 2.01,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-09-26",
+          "value": 2.77,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2010,
+          "end": "2010-10-29",
+          "value": 300.98,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "end": "2009-12-26",
+      "value": 18.75615234375,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-03-28",
+          "value": 1.79,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-06-27",
+          "value": 2.01,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-09-26",
+          "value": 2.77,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2009-12-26",
+          "value": 3.67,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2010,
+          "end": "2010-01-29",
+          "value": 192.063,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "end": "2010-03-27",
+      "value": 22.990662139219015,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-06-27",
+          "value": 2.01,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-09-26",
+          "value": 2.77,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2009-12-26",
+          "value": 3.67,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-03-27",
+          "value": 3.33,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2010,
+          "end": "2010-04-23",
+          "value": 270.83,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "end": "2010-06-26",
+      "value": 19.573795180722893,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2009,
+          "end": "2009-09-26",
+          "value": 2.77,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2009-12-26",
+          "value": 3.67,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-03-27",
+          "value": 3.33,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-06-26",
+          "value": 3.51,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2010,
+          "end": "2010-07-23",
+          "value": 259.94,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "end": "2010-09-25",
+      "value": 19.86666666666667,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2009-12-26",
+          "value": 3.67,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-03-27",
+          "value": 3.33,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-06-26",
+          "value": 3.51,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-09-25",
+          "value": 4.64,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2010,
+          "end": "2010-10-29",
+          "value": 300.98,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "end": "2010-12-25",
+      "value": 18.242322724734787,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-03-27",
+          "value": 3.33,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-06-26",
+          "value": 3.51,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-09-25",
+          "value": 4.64,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2010-12-25",
+          "value": 6.43,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2011,
+          "end": "2011-01-21",
+          "value": 326.72,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "end": "2011-03-26",
+      "value": 16.715729265967592,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-06-26",
+          "value": 3.51,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-09-25",
+          "value": 4.64,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2010-12-25",
+          "value": 6.43,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-03-26",
+          "value": 6.4,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2011,
+          "end": "2011-04-21",
+          "value": 350.696,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "end": "2011-06-25",
+      "value": 15.570071258907365,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2010-09-25",
+          "value": 4.64,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2010-12-25",
+          "value": 6.43,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-03-26",
+          "value": 6.4,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-06-25",
+          "value": 7.79,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2011,
+          "end": "2011-07-22",
+          "value": 393.3,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "end": "2011-09-24",
+      "value": 14.634983736899168,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2010-12-25",
+          "value": 6.43,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-03-26",
+          "value": 6.4,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-06-25",
+          "value": 7.79,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-09-24",
+          "value": 7.05,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2011,
+          "end": "2011-10-28",
+          "value": 404.95,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "end": "2011-12-31",
+      "value": 12.739390487040728,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-03-26",
+          "value": 6.4,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-06-25",
+          "value": 7.79,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-09-24",
+          "value": 7.05,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2011-12-31",
+          "value": 13.87,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2012,
+          "end": "2012-01-27",
+          "value": 447.28,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "end": "2012-03-31",
+      "value": 14.703730797366495,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-06-25",
+          "value": 7.79,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-09-24",
+          "value": 7.05,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2011-12-31",
+          "value": 13.87,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-03-31",
+          "value": 12.3,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2012,
+          "end": "2012-04-27",
+          "value": 603.0,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "end": "2012-06-30",
+      "value": 13.755524212505877,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2011-09-24",
+          "value": 7.05,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2011-12-31",
+          "value": 13.87,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-03-31",
+          "value": 12.3,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-06-30",
+          "value": 9.32,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2012,
+          "end": "2012-07-27",
+          "value": 585.16,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "end": "2012-09-29",
+      "value": 13.061594202898549,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2011-12-31",
+          "value": 13.87,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-03-31",
+          "value": 12.3,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-06-30",
+          "value": 9.32,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-09-29",
+          "value": 8.67,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2012,
+          "end": "2012-11-02",
+          "value": 576.8,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2012-12-29",
+      "value": 3.347799132052077,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-03-31",
+          "value": 12.3,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-06-30",
+          "value": 9.32,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-09-29",
+          "value": 8.67,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2012-12-29",
+          "value": 1.97,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2014,
+          "end": "2014-10-31",
+          "value": 108.0,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2013-03-30",
+      "value": 5.046728971962616,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-06-30",
+          "value": 9.32,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-09-29",
+          "value": 8.67,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2012-12-29",
+          "value": 1.97,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-03-30",
+          "value": 1.44,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2014,
+          "end": "2014-10-31",
+          "value": 108.0,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2013-06-29",
+      "value": 8.212927756653992,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-09-29",
+          "value": 8.67,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2012-12-29",
+          "value": 1.97,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-03-30",
+          "value": 1.44,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-06-29",
+          "value": 1.07,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2014,
+          "end": "2014-10-31",
+          "value": 108.0,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2013-09-28",
+      "value": 19.081272084805654,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2012-12-29",
+          "value": 1.97,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-03-30",
+          "value": 1.44,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-06-29",
+          "value": 1.07,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-09-28",
+          "value": 1.18,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2014,
+          "end": "2014-10-31",
+          "value": 108.0,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "end": "2013-12-28",
+      "value": 20.74652777777778,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-03-30",
+          "value": 1.44,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-06-29",
+          "value": 1.07,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-09-28",
+          "value": 1.18,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2013-12-28",
+          "value": 2.07,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2015,
+          "end": "2015-10-30",
+          "value": 119.5,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "end": "2014-03-29",
+      "value": 19.98327759197324,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-06-29",
+          "value": 1.07,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-09-28",
+          "value": 1.18,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2013-12-28",
+          "value": 2.07,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-03-29",
+          "value": 1.66,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2015,
+          "end": "2015-10-30",
+          "value": 119.5,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "end": "2014-06-28",
+      "value": 15.778836833602584,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-09-28",
+          "value": 1.18,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2013-12-28",
+          "value": 2.07,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-03-29",
+          "value": 1.66,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-06-28",
+          "value": 1.28,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2014,
+          "end": "2014-07-25",
+          "value": 97.671,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "end": "2014-09-27",
+      "value": 16.796267496111977,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2013-12-28",
+          "value": 2.07,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-03-29",
+          "value": 1.66,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-06-28",
+          "value": 1.28,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-09-27",
+          "value": 1.42,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2014,
+          "end": "2014-10-31",
+          "value": 108.0,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "end": "2014-12-27",
+      "value": 15.789757412398922,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-03-29",
+          "value": 1.66,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-06-28",
+          "value": 1.28,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-09-27",
+          "value": 1.42,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2014-12-27",
+          "value": 3.06,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2015,
+          "end": "2015-01-30",
+          "value": 117.16,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "end": "2015-03-28",
+      "value": 15.939431396786155,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-06-28",
+          "value": 1.28,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-09-27",
+          "value": 1.42,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2014-12-27",
+          "value": 3.06,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-03-28",
+          "value": 2.33,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2015,
+          "end": "2015-05-01",
+          "value": 128.95,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "end": "2015-06-27",
+      "value": 14.376443418013857,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2014-09-27",
+          "value": 1.42,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2014-12-27",
+          "value": 3.06,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-03-28",
+          "value": 2.33,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-06-27",
+          "value": 1.85,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2015,
+          "end": "2015-07-24",
+          "value": 124.5,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "end": "2015-09-26",
+      "value": 12.98913043478261,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2014-12-27",
+          "value": 3.06,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-03-28",
+          "value": 2.33,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-06-27",
+          "value": 1.85,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-09-26",
+          "value": 1.96,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2015,
+          "end": "2015-10-30",
+          "value": 119.5,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "end": "2015-12-26",
+      "value": 10.333333333333334,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-03-28",
+          "value": 2.33,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-06-27",
+          "value": 1.85,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-09-26",
+          "value": 1.96,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2015-12-26",
+          "value": 3.28,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2016,
+          "end": "2016-01-29",
+          "value": 97.34,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "end": "2016-03-26",
+      "value": 10.427141268075639,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-06-27",
+          "value": 1.85,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-09-26",
+          "value": 1.96,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2015-12-26",
+          "value": 3.28,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-03-26",
+          "value": 1.9,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2016,
+          "end": "2016-04-29",
+          "value": 93.74,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "end": "2016-06-25",
+      "value": 12.174065420560746,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2015-09-26",
+          "value": 1.96,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2015-12-26",
+          "value": 3.28,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-03-26",
+          "value": 1.9,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-06-25",
+          "value": 1.42,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2016,
+          "end": "2016-07-29",
+          "value": 104.21,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "end": "2016-09-24",
+      "value": 13.750906892382105,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2015-12-26",
+          "value": 3.28,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-03-26",
+          "value": 1.9,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-06-25",
+          "value": 1.42,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-09-24",
+          "value": 1.67,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2016,
+          "end": "2016-10-28",
+          "value": 113.72,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "end": "2016-12-31",
+      "value": 15.458682634730541,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-03-26",
+          "value": 1.9,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-06-25",
+          "value": 1.42,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-09-24",
+          "value": 1.67,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2016-12-31",
+          "value": 3.36,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2017,
+          "end": "2017-02-03",
+          "value": 129.08,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "end": "2017-04-01",
+      "value": 17.422222222222224,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-06-25",
+          "value": 1.42,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-09-24",
+          "value": 1.67,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2016-12-31",
+          "value": 3.36,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-04-01",
+          "value": 2.1,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2017,
+          "end": "2017-05-05",
+          "value": 148.96,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "end": "2017-07-01",
+      "value": 17.77159090909091,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2016-09-24",
+          "value": 1.67,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2016-12-31",
+          "value": 3.36,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-04-01",
+          "value": 2.1,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-07-01",
+          "value": 1.67,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2017,
+          "end": "2017-08-04",
+          "value": 156.39,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "end": "2017-09-30",
+      "value": 18.75,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2016-12-31",
+          "value": 3.36,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-04-01",
+          "value": 2.1,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-07-01",
+          "value": 1.67,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-09-30",
+          "value": 2.07,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2017,
+          "end": "2017-11-03",
+          "value": 172.5,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "end": "2017-12-30",
+      "value": 16.495375128468652,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-04-01",
+          "value": 2.1,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-07-01",
+          "value": 1.67,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-09-30",
+          "value": 2.07,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2017-12-30",
+          "value": 3.89,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2018,
+          "end": "2018-02-02",
+          "value": 160.5,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "end": "2018-03-31",
+      "value": 17.744208494208497,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-07-01",
+          "value": 1.67,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-09-30",
+          "value": 2.07,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2017-12-30",
+          "value": 3.89,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2018-03-31",
+          "value": 2.73,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2018,
+          "end": "2018-05-04",
+          "value": 183.83,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "end": "2018-06-30",
+      "value": 18.856754306436994,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2017-09-30",
+          "value": 2.07,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2017-12-30",
+          "value": 3.89,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2018-03-31",
+          "value": 2.73,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2018-06-30",
+          "value": 2.34,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2018,
+          "end": "2018-08-03",
+          "value": 207.99,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "end": "2018-09-29",
+      "value": 17.225779275484413,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2017-12-30",
+          "value": 3.89,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2018-03-31",
+          "value": 2.73,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2018-06-30",
+          "value": 2.34,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2018-09-29",
+          "value": 2.91,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2018,
+          "end": "2018-11-09",
+          "value": 204.47,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "end": "2018-12-29",
+      "value": 12.055370985603542,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2018-03-31",
+          "value": 2.73,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2018-06-30",
+          "value": 2.34,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2018-09-29",
+          "value": 2.91,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2018-12-29",
+          "value": 1.05,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2020,
+          "end": "2020-10-30",
+          "value": 108.86,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "end": "2019-03-30",
+      "value": 15.75397973950796,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2018-06-30",
+          "value": 2.34,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2018-09-29",
+          "value": 2.91,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2018-12-29",
+          "value": 1.05,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2019-03-30",
+          "value": 0.61,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2020,
+          "end": "2020-10-30",
+          "value": 108.86,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "end": "2019-06-29",
+      "value": 21.26171875,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2018-09-29",
+          "value": 2.91,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2018-12-29",
+          "value": 1.05,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2019-03-30",
+          "value": 0.61,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2019-06-29",
+          "value": 0.55,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2020,
+          "end": "2020-10-30",
+          "value": 108.86,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "end": "2019-09-28",
+      "value": 36.65319865319866,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2018-12-29",
+          "value": 1.05,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2019-03-30",
+          "value": 0.61,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2019-06-29",
+          "value": 0.55,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2019-09-28",
+          "value": 0.76,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2020,
+          "end": "2020-10-30",
+          "value": 108.86,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "end": "2019-12-28",
+      "value": 41.62776025236593,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2019-03-30",
+          "value": 0.61,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2019-06-29",
+          "value": 0.55,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2019-09-28",
+          "value": 0.76,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2019-12-28",
+          "value": 1.25,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2021,
+          "end": "2021-01-29",
+          "value": 131.96,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "end": "2020-03-28",
+      "value": 41.08125,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2019-06-29",
+          "value": 0.55,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2019-09-28",
+          "value": 0.76,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2019-12-28",
+          "value": 1.25,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2020-03-28",
+          "value": 0.64,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2021,
+          "end": "2021-04-30",
+          "value": 131.46,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "end": "2020-06-27",
+      "value": 44.20000000000001,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2019-09-28",
+          "value": 0.76,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2019-12-28",
+          "value": 1.25,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2020-03-28",
+          "value": 0.64,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2020-06-27",
+          "value": 0.65,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2021,
+          "end": "2021-07-30",
+          "value": 145.86,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "end": "2020-09-26",
+      "value": 33.29051987767584,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2019-12-28",
+          "value": 1.25,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2020-03-28",
+          "value": 0.64,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2020-06-27",
+          "value": 0.65,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2020-09-26",
+          "value": 0.73,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2020,
+          "end": "2020-10-30",
+          "value": 108.86,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2021,
+      "end": "2020-12-26",
+      "value": 35.66486486486487,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2020-03-28",
+          "value": 0.64,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2020-06-27",
+          "value": 0.65,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2020-09-26",
+          "value": 0.73,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2021,
+          "end": "2020-12-26",
+          "value": 1.68,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2021,
+          "end": "2021-01-29",
+          "value": 131.96,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2021,
+      "end": "2021-03-27",
+      "value": 29.475336322869964,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2020-06-27",
+          "value": 0.65,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2020-09-26",
+          "value": 0.73,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2021,
+          "end": "2020-12-26",
+          "value": 1.68,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2021,
+          "end": "2021-03-27",
+          "value": 1.4,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2021,
+          "end": "2021-04-30",
+          "value": 131.46,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2021,
+      "end": "2021-06-26",
+      "value": 28.5440313111546,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2020-09-26",
+          "value": 0.73,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2021,
+          "end": "2020-12-26",
+          "value": 1.68,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2021,
+          "end": "2021-03-27",
+          "value": 1.4,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2021,
+          "end": "2021-06-26",
+          "value": 1.3,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2021,
+          "end": "2021-07-30",
+          "value": 145.86,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2022,
+      "end": "2021-12-25",
+      "value": 26.285493827160494,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2021,
+          "end": "2020-12-26",
+          "value": 1.68,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2021,
+          "end": "2021-03-27",
+          "value": 1.4,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2021,
+          "end": "2021-06-26",
+          "value": 1.3,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2021-12-25",
+          "value": 2.1,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2022,
+          "end": "2022-01-28",
+          "value": 170.33,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2022,
+      "end": "2022-03-26",
+      "value": 24.944620253164558,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2021,
+          "end": "2021-03-27",
+          "value": 1.4,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2021,
+          "end": "2021-06-26",
+          "value": 1.3,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2021-12-25",
+          "value": 2.1,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2022-03-26",
+          "value": 1.52,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2022,
+          "end": "2022-04-29",
+          "value": 157.65,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2022,
+      "end": "2022-06-25",
+      "value": 26.553921568627448,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2021,
+          "end": "2021-06-26",
+          "value": 1.3,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2021-12-25",
+          "value": 2.1,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2022-03-26",
+          "value": 1.52,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2022-06-25",
+          "value": 1.2,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2022,
+          "end": "2022-07-29",
+          "value": 162.51,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2023,
+      "end": "2022-12-31",
+      "value": 23.059701492537314,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2021-12-25",
+          "value": 2.1,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2022-03-26",
+          "value": 1.52,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2022-06-25",
+          "value": 1.2,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2023,
+          "end": "2022-12-31",
+          "value": 1.88,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2023,
+          "end": "2023-02-03",
+          "value": 154.5,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2023,
+      "end": "2023-04-01",
+      "value": 28.361111111111114,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2022-03-26",
+          "value": 1.52,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2022-06-25",
+          "value": 1.2,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2023,
+          "end": "2022-12-31",
+          "value": 1.88,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2023,
+          "end": "2023-04-01",
+          "value": 1.52,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2023,
+          "end": "2023-05-05",
+          "value": 173.57,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2023,
+      "end": "2023-07-01",
+      "value": 31.056313993174065,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2022-06-25",
+          "value": 1.2,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2023,
+          "end": "2022-12-31",
+          "value": 1.88,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2023,
+          "end": "2023-04-01",
+          "value": 1.52,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2023,
+          "end": "2023-07-01",
+          "value": 1.26,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2023,
+          "end": "2023-08-04",
+          "value": 181.99,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2024,
+      "end": "2023-12-30",
+      "value": 27.17105263157895,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2023,
+          "end": "2022-12-31",
+          "value": 1.88,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2023,
+          "end": "2023-04-01",
+          "value": 1.52,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2023,
+          "end": "2023-07-01",
+          "value": 1.26,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2024,
+          "end": "2023-12-30",
+          "value": 2.18,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2024,
+          "end": "2024-02-02",
+          "value": 185.85,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2024,
+      "end": "2024-03-30",
+      "value": 28.255778120184896,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2023,
+          "end": "2023-04-01",
+          "value": 1.52,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2023,
+          "end": "2023-07-01",
+          "value": 1.26,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2024,
+          "end": "2023-12-30",
+          "value": 2.18,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2024,
+          "end": "2024-03-30",
+          "value": 1.53,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2024,
+          "end": "2024-05-03",
+          "value": 183.38,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2024,
+      "end": "2024-06-29",
+      "value": 34.5149136577708,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2023,
+          "end": "2023-07-01",
+          "value": 1.26,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2024,
+          "end": "2023-12-30",
+          "value": 2.18,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2024,
+          "end": "2024-03-30",
+          "value": 1.53,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2024,
+          "end": "2024-06-29",
+          "value": 1.4,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2024,
+          "end": "2024-08-02",
+          "value": 219.86,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2025,
+      "end": "2024-12-28",
+      "value": 31.424766977363515,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2024,
+          "end": "2023-12-30",
+          "value": 2.18,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2024,
+          "end": "2024-03-30",
+          "value": 1.53,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2024,
+          "end": "2024-06-29",
+          "value": 1.4,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2024-12-28",
+          "value": 2.4,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2025,
+          "end": "2025-01-31",
+          "value": 236.0,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2025,
+      "end": "2025-03-29",
+      "value": 29.419770773638966,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2024,
+          "end": "2024-03-30",
+          "value": 1.53,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2024,
+          "end": "2024-06-29",
+          "value": 1.4,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2024-12-28",
+          "value": 2.4,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2025-03-29",
+          "value": 1.65,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2025,
+          "end": "2025-05-02",
+          "value": 205.35,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2025,
+      "end": "2025-06-28",
+      "value": 28.82905982905983,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2024,
+          "end": "2024-06-29",
+          "value": 1.4,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2024-12-28",
+          "value": 2.4,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2025-03-29",
+          "value": 1.65,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2025-06-28",
+          "value": 1.57,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2025,
+          "end": "2025-08-01",
+          "value": 202.38,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2026,
+      "end": "2025-12-27",
+      "value": 30.671394799054372,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2024-12-28",
+          "value": 2.4,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2025-03-29",
+          "value": 1.65,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2025-06-28",
+          "value": 1.57,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2025-12-27",
+          "value": 2.84,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2026,
+          "end": "2026-01-30",
+          "value": 259.48,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2026,
+      "end": "2026-03-28",
+      "value": 34.713754646840144,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2025-03-29",
+          "value": 1.65,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2025-06-28",
+          "value": 1.57,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2025-12-27",
+          "value": 2.84,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2026-03-28",
+          "value": 2.01,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2026,
+          "end": "2026-05-01",
+          "value": 280.14,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "pe_ratio",
+      "label": "P/E Ratio",
+      "period_type": "Q",
+      "fiscal_year": 2026,
+      "end": "2026-06-27",
+      "value": 36.60071090047394,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2025-06-28",
+          "value": 1.57,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2025-12-27",
+          "value": 2.84,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2026-03-28",
+          "value": 2.01,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_eps",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2026-06-27",
+          "value": 2.02,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2026,
+          "end": "2026-07-31",
+          "value": 308.91,
+          "revision_type": "none"
+        }
+      ]
+    }
+  ],
+  "price_to_book": [
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2009,
+      "end": "2009-06-27",
+      "value": 5.59004852881644,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2009,
+          "end": "2009-06-27",
+          "value": 25888000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2009,
+          "end": "2009-06-27",
+          "value": 904549000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2009,
+          "end": "2009-07-24",
+          "value": 159.986,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "FY",
+      "fiscal_year": 2009,
+      "end": "2009-09-26",
+      "value": 16.534781415929203,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-FY",
+          "fiscal_year": 2009,
+          "end": "2009-09-26",
+          "value": 31640000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2009,
+          "end": "2009-09-26",
+          "value": 907005000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2012,
+          "end": "2012-11-02",
+          "value": 576.8,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "end": "2009-12-26",
+      "value": 4.938947727829345,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2010,
+          "end": "2009-12-26",
+          "value": 35768000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2010,
+          "end": "2009-12-26",
+          "value": 919783000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2010,
+          "end": "2010-01-29",
+          "value": 192.063,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "end": "2010-03-27",
+      "value": 6.341467793280471,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2010,
+          "end": "2010-03-27",
+          "value": 39348000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2010,
+          "end": "2010-03-27",
+          "value": 921331000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2010,
+          "end": "2010-04-23",
+          "value": 270.83,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "end": "2010-06-26",
+      "value": 5.567332224722229,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2010,
+          "end": "2010-06-26",
+          "value": 43111000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2010,
+          "end": "2010-06-26",
+          "value": 923341000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2010,
+          "end": "2010-07-23",
+          "value": 259.94,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "FY",
+      "fiscal_year": 2010,
+      "end": "2010-09-25",
+      "value": 5.823686839781549,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-FY",
+          "fiscal_year": 2010,
+          "end": "2010-09-25",
+          "value": 47791000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2010,
+          "end": "2010-09-25",
+          "value": 924712000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2010,
+          "end": "2010-10-29",
+          "value": 300.98,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "end": "2010-12-25",
+      "value": 5.577142554421395,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2011,
+          "end": "2010-12-25",
+          "value": 54666000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2011,
+          "end": "2010-12-25",
+          "value": 933154000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2011,
+          "end": "2011-01-21",
+          "value": 326.72,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "end": "2011-03-26",
+      "value": 5.331141664427347,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2011,
+          "end": "2011-03-26",
+          "value": 61477000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2011,
+          "end": "2011-03-26",
+          "value": 934549000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2011,
+          "end": "2011-04-21",
+          "value": 350.696,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "end": "2011-06-25",
+      "value": 5.30704022612232,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2011,
+          "end": "2011-06-25",
+          "value": 69343000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2011,
+          "end": "2011-06-25",
+          "value": 935688000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2011,
+          "end": "2011-07-22",
+          "value": 393.3,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "FY",
+      "fiscal_year": 2011,
+      "end": "2011-09-24",
+      "value": 4.950654476930105,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-FY",
+          "fiscal_year": 2011,
+          "end": "2011-09-24",
+          "value": 76615000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2011,
+          "end": "2011-09-24",
+          "value": 936645000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2011,
+          "end": "2011-10-28",
+          "value": 404.95,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "end": "2011-12-31",
+      "value": 4.6765976431918626,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2012,
+          "end": "2011-12-31",
+          "value": 90054000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2011-12-31",
+          "value": 941572000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2012,
+          "end": "2012-01-27",
+          "value": 447.28,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "end": "2012-03-31",
+      "value": 5.548796610665574,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2012,
+          "end": "2012-03-31",
+          "value": 102498000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2012,
+          "end": "2012-03-31",
+          "value": 943185000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2012,
+          "end": "2012-04-27",
+          "value": 603.0,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "end": "2012-06-30",
+      "value": 4.945577563402717,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2012,
+          "end": "2012-06-30",
+          "value": 111746000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2012,
+          "end": "2012-06-30",
+          "value": 944440000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2012,
+          "end": "2012-07-27",
+          "value": 585.16,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "FY",
+      "fiscal_year": 2012,
+      "end": "2012-09-29",
+      "value": 32.28968948819897,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-FY",
+          "fiscal_year": 2012,
+          "end": "2012-09-29",
+          "value": 118210000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2012,
+          "end": "2012-09-29",
+          "value": 6617483000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2012,
+          "end": "2012-11-02",
+          "value": 576.8,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2012-12-29",
+      "value": 3.2718877228966754,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2013,
+          "end": "2012-12-29",
+          "value": 127346000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2012-12-29",
+          "value": 947217000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2013,
+          "end": "2013-01-25",
+          "value": 439.88,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2013-03-30",
+      "value": 2.914880067385047,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2013,
+          "end": "2013-03-30",
+          "value": 135490000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2013,
+          "end": "2013-03-30",
+          "value": 946626000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2013,
+          "end": "2013-04-26",
+          "value": 417.205,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2013-06-29",
+      "value": 23.502753562511145,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2013,
+          "end": "2013-06-29",
+          "value": 123354000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2013,
+          "end": "2013-06-29",
+          "value": 6574205000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2013,
+          "end": "2013-07-26",
+          "value": 440.99,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "FY",
+      "fiscal_year": 2013,
+      "end": "2013-09-28",
+      "value": 27.450204607240853,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-FY",
+          "fiscal_year": 2013,
+          "end": "2013-09-28",
+          "value": 123549000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2013,
+          "end": "2013-09-28",
+          "value": 6521634000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2013,
+          "end": "2013-11-01",
+          "value": 520.03,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "end": "2013-12-28",
+      "value": 24.35818294161192,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2014,
+          "end": "2013-12-28",
+          "value": 129684000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2013-12-28",
+          "value": 6310161000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2014,
+          "end": "2014-01-31",
+          "value": 500.6,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "end": "2014-03-29",
+      "value": 29.665315522678675,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2014,
+          "end": "2014-03-29",
+          "value": 120179000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2014,
+          "end": "2014-03-29",
+          "value": 6233430000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2014,
+          "end": "2014-04-25",
+          "value": 571.94,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "end": "2014-06-28",
+      "value": 4.985191963345461,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2014,
+          "end": "2014-06-28",
+          "value": 120940000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2014,
+          "end": "2014-06-28",
+          "value": 6172857000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2014,
+          "end": "2014-07-25",
+          "value": 97.671,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "FY",
+      "fiscal_year": 2014,
+      "end": "2014-09-27",
+      "value": 5.927972997929124,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-FY",
+          "fiscal_year": 2014,
+          "end": "2014-09-27",
+          "value": 111547000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2014,
+          "end": "2014-09-27",
+          "value": 6122663000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2014,
+          "end": "2014-10-31",
+          "value": 108.0,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "end": "2014-12-27",
+      "value": 5.587636542228853,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2015,
+          "end": "2014-12-27",
+          "value": 123328000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2014-12-27",
+          "value": 5881803000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2015,
+          "end": "2015-01-30",
+          "value": 117.16,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "end": "2015-03-28",
+      "value": 5.855786967272839,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2015,
+          "end": "2015-03-28",
+          "value": 129006000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2015,
+          "end": "2015-03-28",
+          "value": 5858330000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2015,
+          "end": "2015-05-01",
+          "value": 128.95,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "end": "2015-06-27",
+      "value": 5.775321180486485,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2015,
+          "end": "2015-06-27",
+          "value": 125677000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2015,
+          "end": "2015-06-27",
+          "value": 5829920000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2015,
+          "end": "2015-07-24",
+          "value": 124.5,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "FY",
+      "fiscal_year": 2015,
+      "end": "2015-09-26",
+      "value": 5.800106786477316,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-FY",
+          "fiscal_year": 2015,
+          "end": "2015-09-26",
+          "value": 119355000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2015,
+          "end": "2015-09-26",
+          "value": 5793069000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2015,
+          "end": "2015-10-30",
+          "value": 119.5,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "end": "2015-12-26",
+      "value": 4.245303329617127,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2016,
+          "end": "2015-12-26",
+          "value": 128267000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2015-12-26",
+          "value": 5594127000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2016,
+          "end": "2016-01-29",
+          "value": 97.34,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "end": "2016-03-26",
+      "value": 4.0005366706271035,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2016,
+          "end": "2016-03-26",
+          "value": 130457000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2016,
+          "end": "2016-03-26",
+          "value": 5567506000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2016,
+          "end": "2016-04-29",
+          "value": 93.74,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "end": "2016-06-25",
+      "value": 4.5589917063244325,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2016,
+          "end": "2016-06-25",
+          "value": 126541000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2016,
+          "end": "2016-06-25",
+          "value": 5535931000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2016,
+          "end": "2016-07-29",
+          "value": 104.21,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "FY",
+      "fiscal_year": 2016,
+      "end": "2016-09-24",
+      "value": 4.877168284509041,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-FY",
+          "fiscal_year": 2016,
+          "end": "2016-09-24",
+          "value": 128249000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2016,
+          "end": "2016-09-24",
+          "value": 5500281000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2016,
+          "end": "2016-10-28",
+          "value": 113.72,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "end": "2016-12-31",
+      "value": 5.194785063826574,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2017,
+          "end": "2016-12-31",
+          "value": 132390000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2016-12-31",
+          "value": 5327995000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2017,
+          "end": "2017-02-03",
+          "value": 129.08,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "end": "2017-04-01",
+      "value": 5.882366875195776,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2017,
+          "end": "2017-04-01",
+          "value": 134082000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2017,
+          "end": "2017-04-01",
+          "value": 5294841000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2017,
+          "end": "2017-05-05",
+          "value": 148.96,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "end": "2017-07-01",
+      "value": 6.228902984028695,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2017,
+          "end": "2017-07-01",
+          "value": 132425000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2017,
+          "end": "2017-07-01",
+          "value": 5274394000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2017,
+          "end": "2017-08-04",
+          "value": 156.39,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "FY",
+      "fiscal_year": 2017,
+      "end": "2017-09-30",
+      "value": 6.758203242146411,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-FY",
+          "fiscal_year": 2017,
+          "end": "2017-09-30",
+          "value": 134047000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2017,
+          "end": "2017-09-30",
+          "value": 5251692000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2017,
+          "end": "2017-11-03",
+          "value": 172.5,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "end": "2017-12-30",
+      "value": 5.904641356215095,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2018,
+          "end": "2017-12-30",
+          "value": 140199000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2017-12-30",
+          "value": 5157787000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2018,
+          "end": "2018-02-02",
+          "value": 160.5,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "end": "2018-03-31",
+      "value": 7.408286118948912,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2018,
+          "end": "2018-03-31",
+          "value": 126878000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2018,
+          "end": "2018-03-31",
+          "value": 5113140000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2018,
+          "end": "2018-05-04",
+          "value": 183.83,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "end": "2018-06-30",
+      "value": 9.139268670192868,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2018,
+          "end": "2018-06-30",
+          "value": 114949000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2018,
+          "end": "2018-06-30",
+          "value": 5050963000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2018,
+          "end": "2018-08-03",
+          "value": 207.99,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "FY",
+      "fiscal_year": 2018,
+      "end": "2018-09-29",
+      "value": 38.167087687476084,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-FY",
+          "fiscal_year": 2018,
+          "end": "2018-09-29",
+          "value": 107147000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2018,
+          "end": "2018-09-29",
+          "value": 20000435000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2018,
+          "end": "2018-11-09",
+          "value": 204.47,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "end": "2018-12-29",
+      "value": 6.7421192535541,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2019,
+          "end": "2018-12-29",
+          "value": 117892000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2018-12-29",
+          "value": 4773252000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2019,
+          "end": "2019-02-01",
+          "value": 166.52,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "end": "2019-03-30",
+      "value": 9.475240418949555,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2019,
+          "end": "2019-03-30",
+          "value": 105860000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2019,
+          "end": "2019-03-30",
+          "value": 4736949000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2019,
+          "end": "2019-05-03",
+          "value": 211.75,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "end": "2019-06-29",
+      "value": 9.923827145848884,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2019,
+          "end": "2019-06-29",
+          "value": 96456000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2019,
+          "end": "2019-06-29",
+          "value": 4691759000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2019,
+          "end": "2019-08-02",
+          "value": 204.02,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "FY",
+      "fiscal_year": 2019,
+      "end": "2019-09-28",
+      "value": 52.57204755127752,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-FY",
+          "fiscal_year": 2019,
+          "end": "2019-09-28",
+          "value": 90488000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2019,
+          "end": "2019-09-28",
+          "value": 18595651000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2019,
+          "end": "2019-11-01",
+          "value": 255.82,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "end": "2019-12-28",
+      "value": 61.59853286202544,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2020,
+          "end": "2019-12-28",
+          "value": 89531000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2019-12-28",
+          "value": 17818417000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2020,
+          "end": "2020-01-31",
+          "value": 309.51,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "end": "2020-03-28",
+      "value": 65.30969844271597,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2020,
+          "end": "2020-03-28",
+          "value": 78425000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2020,
+          "end": "2020-03-28",
+          "value": 17718591000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2020,
+          "end": "2020-05-01",
+          "value": 289.07,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "end": "2020-06-27",
+      "value": 103.60373815223707,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2020,
+          "end": "2020-06-27",
+          "value": 72282000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2020,
+          "end": "2020-06-27",
+          "value": 17618778000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2020,
+          "end": "2020-07-31",
+          "value": 425.04,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "FY",
+      "fiscal_year": 2020,
+      "end": "2020-09-26",
+      "value": 29.20340648066239,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-FY",
+          "fiscal_year": 2020,
+          "end": "2020-09-26",
+          "value": 65339000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2020,
+          "end": "2020-09-26",
+          "value": 17528214000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2020,
+          "end": "2020-10-30",
+          "value": 108.86,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2021,
+      "end": "2020-12-26",
+      "value": 34.101266436337276,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2021,
+          "end": "2020-12-26",
+          "value": 66224000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2021,
+          "end": "2020-12-26",
+          "value": 17113688000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2021,
+          "end": "2021-01-29",
+          "value": 131.96,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2021,
+      "end": "2021-03-27",
+      "value": 32.34606764549423,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2021,
+          "end": "2021-03-27",
+          "value": 69178000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2021,
+          "end": "2021-03-27",
+          "value": 17021423000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2021,
+          "end": "2021-04-30",
+          "value": 131.46,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2021,
+      "end": "2021-06-26",
+      "value": 38.44261244897324,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2021,
+          "end": "2021-06-26",
+          "value": 64280000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2021,
+          "end": "2021-06-26",
+          "value": 16941527000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2021,
+          "end": "2021-07-30",
+          "value": 145.86,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "FY",
+      "fiscal_year": 2021,
+      "end": "2021-09-25",
+      "value": 40.04382415913774,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-FY",
+          "fiscal_year": 2021,
+          "end": "2021-09-25",
+          "value": 63090000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2021,
+          "end": "2021-09-25",
+          "value": 16864919000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2021,
+          "end": "2021-10-29",
+          "value": 149.8,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2022,
+      "end": "2021-12-25",
+      "value": 39.116538342184285,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2022,
+          "end": "2021-12-25",
+          "value": 71932000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2021-12-25",
+          "value": 16519291000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2022,
+          "end": "2022-01-28",
+          "value": 170.33,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2022,
+      "end": "2022-03-26",
+      "value": 38.503903256724875,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2022,
+          "end": "2022-03-26",
+          "value": 67399000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2022,
+          "end": "2022-03-26",
+          "value": 16461304000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2022,
+          "end": "2022-04-29",
+          "value": 157.65,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2022,
+      "end": "2022-06-25",
+      "value": 45.85232780680469,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2022,
+          "end": "2022-06-25",
+          "value": 58107000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2022,
+          "end": "2022-06-25",
+          "value": 16394937000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2022,
+          "end": "2022-07-29",
+          "value": 162.51,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "FY",
+      "fiscal_year": 2022,
+      "end": "2022-09-24",
+      "value": 50.17727839951058,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-FY",
+          "fiscal_year": 2022,
+          "end": "2022-09-24",
+          "value": 50672000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2022,
+          "end": "2022-09-24",
+          "value": 16325819000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2022,
+          "end": "2022-10-28",
+          "value": 155.74,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2023,
+      "end": "2022-12-31",
+      "value": 43.45652742080491,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2023,
+          "end": "2022-12-31",
+          "value": 56727000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2023,
+          "end": "2022-12-31",
+          "value": 15955718000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2023,
+          "end": "2023-02-03",
+          "value": 154.5,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2023,
+      "end": "2023-04-01",
+      "value": 44.403024886257604,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2023,
+          "end": "2023-04-01",
+          "value": 62158000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2023,
+          "end": "2023-04-01",
+          "value": 15901384000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2023,
+          "end": "2023-05-05",
+          "value": 173.57,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2023,
+      "end": "2023-07-01",
+      "value": 47.885112542223844,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2023,
+          "end": "2023-07-01",
+          "value": 60274000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2023,
+          "end": "2023-07-01",
+          "value": 15859263000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2023,
+          "end": "2023-08-04",
+          "value": 181.99,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "FY",
+      "fiscal_year": 2023,
+      "end": "2023-09-30",
+      "value": 44.947163575290446,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-FY",
+          "fiscal_year": 2023,
+          "end": "2023-09-30",
+          "value": 62146000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2023,
+          "end": "2023-09-30",
+          "value": 15812547000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2023,
+          "end": "2023-11-03",
+          "value": 176.65,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2024,
+      "end": "2023-12-30",
+      "value": 39.06772914777328,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2024,
+          "end": "2023-12-30",
+          "value": 74100000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2024,
+          "end": "2023-12-30",
+          "value": 15576641000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2024,
+          "end": "2024-02-02",
+          "value": 185.85,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2024,
+      "end": "2024-03-30",
+      "value": 38.36134163813785,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2024,
+          "end": "2024-03-30",
+          "value": 74194000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2024,
+          "end": "2024-03-30",
+          "value": 15520675000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2024,
+          "end": "2024-05-03",
+          "value": 183.38,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2024,
+      "end": "2024-06-29",
+      "value": 50.96440690022186,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2024,
+          "end": "2024-06-29",
+          "value": 66708000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2024,
+          "end": "2024-06-29",
+          "value": 15463175000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2024,
+          "end": "2024-08-02",
+          "value": 219.86,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "FY",
+      "fiscal_year": 2024,
+      "end": "2024-09-28",
+      "value": 60.30936710184372,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-FY",
+          "fiscal_year": 2024,
+          "end": "2024-09-28",
+          "value": 56950000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2024,
+          "end": "2024-09-28",
+          "value": 15408095000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2024,
+          "end": "2024-11-01",
+          "value": 222.91,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2025,
+      "end": "2024-12-28",
+      "value": 53.56068396297073,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2025,
+          "end": "2024-12-28",
+          "value": 66758000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2024-12-28",
+          "value": 15150865000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2025,
+          "end": "2025-01-31",
+          "value": 236.0,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2025,
+      "end": "2025-03-29",
+      "value": 46.43247379558656,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2025,
+          "end": "2025-03-29",
+          "value": 66796000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2025,
+          "end": "2025-03-29",
+          "value": 15103499000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2025,
+          "end": "2025-05-02",
+          "value": 205.35,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2025,
+      "end": "2025-06-28",
+      "value": 46.27325395533951,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2025,
+          "end": "2025-06-28",
+          "value": 65830000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2025,
+          "end": "2025-06-28",
+          "value": 15051726000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2025,
+          "end": "2025-08-01",
+          "value": 202.38,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "FY",
+      "fiscal_year": 2025,
+      "end": "2025-09-27",
+      "value": 55.02041050669307,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-FY",
+          "fiscal_year": 2025,
+          "end": "2025-09-27",
+          "value": 73733000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2025,
+          "end": "2025-09-27",
+          "value": 15004697000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2025,
+          "end": "2025-10-31",
+          "value": 270.37,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2026,
+      "end": "2025-12-27",
+      "value": 43.57626913346185,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2026,
+          "end": "2025-12-27",
+          "value": 88190000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2025-12-27",
+          "value": 14810356000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2026,
+          "end": "2026-01-30",
+          "value": 259.48,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2026,
+      "end": "2026-03-28",
+      "value": 38.84966556892132,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2026,
+          "end": "2026-03-28",
+          "value": 106491000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2026,
+          "end": "2026-03-28",
+          "value": 14768115000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2026,
+          "end": "2026-05-01",
+          "value": 280.14,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "price_to_book",
+      "label": "Price-to-Book",
+      "period_type": "Q",
+      "fiscal_year": 2026,
+      "end": "2026-06-27",
+      "value": 42.37830906640625,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "shareholders_equity",
+          "period_type": "instant-Q",
+          "fiscal_year": 2026,
+          "end": "2026-06-27",
+          "value": 107520000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2026,
+          "end": "2026-06-27",
+          "value": 14750302000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2026,
+          "end": "2026-07-31",
+          "value": 308.91,
+          "revision_type": "none"
+        }
+      ]
+    }
+  ],
+  "fcf_yield": [
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "FY",
+      "fiscal_year": 2009,
+      "end": "2009-09-26",
+      "value": 0.052728412397950015,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "FY",
+          "fiscal_year": 2009,
+          "end": "2009-09-26",
+          "value": 10159000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2009,
+          "end": "2009-09-26",
+          "value": 907005000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2009,
+          "end": "2009-10-30",
+          "value": 188.5,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "FY",
+      "fiscal_year": 2010,
+      "end": "2010-09-25",
+      "value": 0.05960768490552061,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "FY",
+          "fiscal_year": 2010,
+          "end": "2010-09-25",
+          "value": 18595000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2010,
+          "end": "2010-09-25",
+          "value": 924712000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2010,
+          "end": "2010-10-29",
+          "value": 300.98,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "FY",
+      "fiscal_year": 2011,
+      "end": "2011-09-24",
+      "value": 0.0877128706248189,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "FY",
+          "fiscal_year": 2011,
+          "end": "2011-09-24",
+          "value": 37529000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2011,
+          "end": "2011-09-24",
+          "value": 936645000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2011,
+          "end": "2011-10-28",
+          "value": 404.95,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "FY",
+      "fiscal_year": 2012,
+      "end": "2012-09-29",
+      "value": 0.011150484477282422,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "FY",
+          "fiscal_year": 2012,
+          "end": "2012-09-29",
+          "value": 50856000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2012,
+          "end": "2012-09-29",
+          "value": 6617483000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2012,
+          "end": "2012-11-02",
+          "value": 576.8,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "FY",
+      "fiscal_year": 2013,
+      "end": "2013-09-28",
+      "value": 0.013416403800071893,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "FY",
+          "fiscal_year": 2013,
+          "end": "2013-09-28",
+          "value": 53666000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2013,
+          "end": "2013-09-28",
+          "value": 6521634000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2013,
+          "end": "2013-11-01",
+          "value": 520.03,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "FY",
+      "fiscal_year": 2014,
+      "end": "2014-09-27",
+      "value": 0.0758293862944568,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "FY",
+          "fiscal_year": 2014,
+          "end": "2014-09-27",
+          "value": 59713000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2014,
+          "end": "2014-09-27",
+          "value": 6122663000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2014,
+          "end": "2014-10-31",
+          "value": 108.0,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "FY",
+      "fiscal_year": 2015,
+      "end": "2015-09-26",
+      "value": 0.07006773894404013,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "FY",
+          "fiscal_year": 2015,
+          "end": "2015-09-26",
+          "value": 81266000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2015,
+          "end": "2015-09-26",
+          "value": 5793069000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2017,
+          "end": "2017-11-03",
+          "value": 172.5,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "FY",
+      "fiscal_year": 2016,
+      "end": "2016-09-24",
+      "value": 0.04756800680186152,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "FY",
+          "fiscal_year": 2016,
+          "end": "2016-09-24",
+          "value": 66231000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2016,
+          "end": "2016-09-24",
+          "value": 5500281000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2018,
+          "end": "2018-11-09",
+          "value": 204.47,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "FY",
+      "fiscal_year": 2017,
+      "end": "2017-09-30",
+      "value": 0.038537006567387073,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "FY",
+          "fiscal_year": 2017,
+          "end": "2017-09-30",
+          "value": 64225000000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2017,
+          "end": "2017-09-30",
+          "value": 5251692000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2019,
+          "end": "2019-11-01",
+          "value": 255.82,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "FY",
+      "fiscal_year": 2018,
+      "end": "2018-09-29",
+      "value": 0.015679465300186476,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "FY",
+          "fiscal_year": 2018,
+          "end": "2018-09-29",
+          "value": 77434000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2018,
+          "end": "2018-09-29",
+          "value": 20000435000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2018,
+          "end": "2018-11-09",
+          "value": 204.47,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "FY",
+      "fiscal_year": 2019,
+      "end": "2019-09-28",
+      "value": 0.012380549436786964,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "FY",
+          "fiscal_year": 2019,
+          "end": "2019-09-28",
+          "value": 69391000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2019,
+          "end": "2019-09-28",
+          "value": 18595651000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2019,
+          "end": "2019-11-01",
+          "value": 255.82,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "FY",
+      "fiscal_year": 2020,
+      "end": "2020-09-26",
+      "value": 0.03844881196827075,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "FY",
+          "fiscal_year": 2020,
+          "end": "2020-09-26",
+          "value": 80674000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2020,
+          "end": "2020-09-26",
+          "value": 17528214000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2020,
+          "end": "2020-10-30",
+          "value": 108.86,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "FY",
+      "fiscal_year": 2021,
+      "end": "2021-09-25",
+      "value": 0.0367931810814857,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "FY",
+          "fiscal_year": 2021,
+          "end": "2021-09-25",
+          "value": 104038000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2021,
+          "end": "2021-09-25",
+          "value": 16864919000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2021,
+          "end": "2021-10-29",
+          "value": 149.8,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "FY",
+      "fiscal_year": 2022,
+      "end": "2022-09-24",
+      "value": 0.043830623331473695,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "FY",
+          "fiscal_year": 2022,
+          "end": "2022-09-24",
+          "value": 122151000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2022,
+          "end": "2022-09-24",
+          "value": 16325819000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2022,
+          "end": "2022-10-28",
+          "value": 155.74,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "FY",
+      "fiscal_year": 2023,
+      "end": "2023-09-30",
+      "value": 0.035651195315242135,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "FY",
+          "fiscal_year": 2023,
+          "end": "2023-09-30",
+          "value": 110543000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2023,
+          "end": "2023-09-30",
+          "value": 15812547000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2023,
+          "end": "2023-11-03",
+          "value": 176.65,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "FY",
+      "fiscal_year": 2024,
+      "end": "2024-09-28",
+      "value": 0.03167950134189351,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "FY",
+          "fiscal_year": 2024,
+          "end": "2024-09-28",
+          "value": 118254000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2024,
+          "end": "2024-09-28",
+          "value": 15408095000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2024,
+          "end": "2024-11-01",
+          "value": 222.91,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "FY",
+      "fiscal_year": 2025,
+      "end": "2025-09-27",
+      "value": 0.024345916692282147,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "FY",
+          "fiscal_year": 2025,
+          "end": "2025-09-27",
+          "value": 111482000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "FY",
+          "fiscal_year": 2025,
+          "end": "2025-09-27",
+          "value": 15004697000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2025,
+          "end": "2025-10-31",
+          "value": 270.37,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "end": "2011-12-31",
+      "value": 0.0802476433040417,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2011-12-31",
+          "value": 17554000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2011-12-31",
+          "value": 941572000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2012,
+          "end": "2012-01-27",
+          "value": 447.28,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2012-12-29",
+      "value": 0.12313583410099932,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2012-12-29",
+          "value": 23426000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2012-12-29",
+          "value": 947217000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2013,
+          "end": "2013-01-25",
+          "value": 439.88,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "end": "2013-12-28",
+      "value": 0.02107907946213014,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2013-12-28",
+          "value": 22670000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2014,
+          "end": "2013-12-28",
+          "value": 6310161000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2014,
+          "end": "2014-01-31",
+          "value": 500.6,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "end": "2014-12-27",
+      "value": 0.12847257764761408,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2014-12-27",
+          "value": 33722000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2014-12-27",
+          "value": 5881803000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2015,
+          "end": "2015-01-30",
+          "value": 117.16,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "end": "2015-12-26",
+      "value": 0.17657354041917966,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2015-12-26",
+          "value": 27463000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2015-12-26",
+          "value": 5594127000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2016,
+          "end": "2016-01-29",
+          "value": 97.34,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "end": "2016-12-31",
+      "value": 0.11570108993353713,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2016-12-31",
+          "value": 27234000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2017,
+          "end": "2016-12-31",
+          "value": 5327995000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2018,
+          "end": "2018-02-02",
+          "value": 160.5,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "end": "2017-12-30",
+      "value": 0.1253151612614714,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2017-12-30",
+          "value": 28293000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2017-12-30",
+          "value": 5157787000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2018,
+          "end": "2018-02-02",
+          "value": 160.5,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "end": "2018-12-29",
+      "value": 0.12149459810908869,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2018-12-29",
+          "value": 26690000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2018-12-29",
+          "value": 4773252000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2019,
+          "end": "2019-02-01",
+          "value": 166.52,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "end": "2019-12-28",
+      "value": 0.018336790372545587,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2019-12-28",
+          "value": 30516000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2019-12-28",
+          "value": 17818417000,
+          "revision_type": "material_restatement"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2020,
+          "end": "2020-01-31",
+          "value": 309.51,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "Q",
+      "fiscal_year": 2021,
+      "end": "2020-12-26",
+      "value": 0.04981131416452498,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2021,
+          "end": "2020-12-26",
+          "value": 38763000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2021,
+          "end": "2020-12-26",
+          "value": 17113688000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2021,
+          "end": "2021-01-29",
+          "value": 131.96,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "Q",
+      "fiscal_year": 2022,
+      "end": "2021-12-25",
+      "value": 0.046617820837856955,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2021-12-25",
+          "value": 46966000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2021-12-25",
+          "value": 16519291000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2022,
+          "end": "2022-01-28",
+          "value": 170.33,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "Q",
+      "fiscal_year": 2023,
+      "end": "2022-12-31",
+      "value": 0.056001674482235336,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2023,
+          "end": "2022-12-31",
+          "value": 34005000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2023,
+          "end": "2022-12-31",
+          "value": 15955718000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2023,
+          "end": "2023-02-03",
+          "value": 154.5,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "Q",
+      "fiscal_year": 2024,
+      "end": "2023-12-30",
+      "value": 0.05082940618772549,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2024,
+          "end": "2023-12-30",
+          "value": 39895000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2024,
+          "end": "2023-12-30",
+          "value": 15576641000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2024,
+          "end": "2024-02-02",
+          "value": 185.85,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "Q",
+      "fiscal_year": 2025,
+      "end": "2024-12-28",
+      "value": 0.038840709027705735,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2024-12-28",
+          "value": 29935000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2024-12-28",
+          "value": 15150865000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2025,
+          "end": "2025-01-31",
+          "value": 236.0,
+          "revision_type": "none"
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "FCF Yield",
+      "period_type": "Q",
+      "fiscal_year": 2026,
+      "end": "2025-12-27",
+      "value": 0.03806097733351347,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2025-12-27",
+          "value": 53925000000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2025-12-27",
+          "value": 14810356000,
+          "revision_type": "none"
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2026,
+          "end": "2026-01-30",
+          "value": 259.48,
+          "revision_type": "none"
+        }
+      ]
+    }
+  ]
+}
