@@ -37,6 +37,12 @@ interface DealLensDataContextValue {
   period: "FY" | "Q";
   setPeriod: (period: "FY" | "Q") => void;
   availablePeriods: ("FY" | "Q")[];
+  // Milestone: multi-company frontend. Top-level (not nested in state.data)
+  // because Header -- and the CompanyPicker it hosts -- renders regardless
+  // of whether the per-ticker fetch below is loading, errored, or ready.
+  ticker: string;
+  setTicker: (ticker: string) => void;
+  companies: CompanyInfo[];
 }
 
 const DealLensDataContext = createContext<DealLensDataContextValue | null>(null);
@@ -65,18 +71,37 @@ async function fetchJsonOptional<T>(path: string): Promise<T | null> {
 export function DealLensDataProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<LoadState>({ status: "loading" });
   const [period, setPeriod] = useState<"FY" | "Q">("FY");
+  const [ticker, setTicker] = useState<string>("MELI");
+  const [companies, setCompanies] = useState<CompanyInfo[]>([]);
+
+  // Mount-only: the list of switchable companies doesn't depend on which
+  // one is currently selected.
+  useEffect(() => {
+    let cancelled = false;
+    fetchJsonOptional<CompanyInfo[]>("/data/companies.json").then((result) => {
+      if (cancelled || !result) return;
+      setCompanies(result);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
 
+    // Reset to loading immediately on ticker change so the previous
+    // company's data is never shown while the new company's is in flight.
+    setState({ status: "loading" });
+
     Promise.all([
-      fetchJson<CompanyInfo>("/data/company.json"),
-      fetchJson<TakesByPeriod>("/data/take.json"),
-      fetchJson<Insight[]>("/data/insights.json"),
-      fetchJson<CalculatedByMetric>("/data/calculated.json"),
-      fetchJsonOptional<CalculatedByMetric>("/data/valuation.json"),
-      fetchJsonOptional<ValuationInsight[]>("/data/valuation_insights.json"),
-      fetchJsonOptional<SynthesisByPeriod>("/data/synthesis.json"),
+      fetchJson<CompanyInfo>(`/data/${ticker}/company.json`),
+      fetchJson<TakesByPeriod>(`/data/${ticker}/take.json`),
+      fetchJson<Insight[]>(`/data/${ticker}/insights.json`),
+      fetchJson<CalculatedByMetric>(`/data/${ticker}/calculated.json`),
+      fetchJsonOptional<CalculatedByMetric>(`/data/${ticker}/valuation.json`),
+      fetchJsonOptional<ValuationInsight[]>(`/data/${ticker}/valuation_insights.json`),
+      fetchJsonOptional<SynthesisByPeriod>(`/data/${ticker}/synthesis.json`),
     ])
       .then(([company, takes, insights, calculated, valuation, valuationInsights, synthesis]) => {
         if (cancelled) return;
@@ -84,10 +109,10 @@ export function DealLensDataProvider({ children }: { children: ReactNode }) {
           status: "ready",
           data: { company, takes, insights, calculated, valuation, valuationInsights, synthesis },
         });
-        // Default to FY if it exists; otherwise fall back to whatever is available.
-        if (!takes.FY && takes.Q) {
-          setPeriod("Q");
-        }
+        // Keep the current period if the new company has data for it
+        // (preserves the user's FY/Q choice across a company switch);
+        // otherwise fall back to FY, or Q if that's all this company has.
+        setPeriod((prev) => (takes[prev] ? prev : takes.FY ? "FY" : "Q"));
       })
       .catch((err: Error) => {
         if (cancelled) return;
@@ -97,14 +122,22 @@ export function DealLensDataProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [ticker]);
 
   const availablePeriods = useMemo<("FY" | "Q")[]>(() => {
     if (state.status !== "ready") return [];
     return (["FY", "Q"] as const).filter((p) => state.data.takes[p] !== undefined);
   }, [state]);
 
-  const value: DealLensDataContextValue = { state, period, setPeriod, availablePeriods };
+  const value: DealLensDataContextValue = {
+    state,
+    period,
+    setPeriod,
+    availablePeriods,
+    ticker,
+    setTicker,
+    companies,
+  };
 
   return <DealLensDataContext.Provider value={value}>{children}</DealLensDataContext.Provider>;
 }

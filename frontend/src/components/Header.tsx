@@ -1,4 +1,5 @@
 import { useDealLensData } from "../data/DealLensDataContext";
+import { CompanyPicker } from "./CompanyPicker";
 
 export function Header() {
   const { state } = useDealLensData();
@@ -13,11 +14,14 @@ export function Header() {
             financial intelligence for retail investors
           </span>
         </div>
-        <div className="flex items-baseline gap-2 text-sm">
-          <span className="font-mono font-semibold text-slate-700">{company?.ticker ?? "—"}</span>
-          <span className="text-slate-400">
-            {company ? `${company.name} · CIK ${company.cik}` : "Loading…"}
-          </span>
+        <div className="flex items-center gap-3">
+          <CompanyPicker />
+          <div className="flex items-baseline gap-2 text-sm">
+            <span className="font-mono font-semibold text-slate-700">{company?.ticker ?? "—"}</span>
+            <span className="hidden text-slate-400 sm:inline">
+              {company ? `${company.name} · CIK ${company.cik}` : "Loading…"}
+            </span>
+          </div>
         </div>
       </div>
     </header>

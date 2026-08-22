@@ -1,0 +1,95 @@
+{
+  "FY": {
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-09-27",
+    "bull_case": [
+      {
+        "topic": "revenue_growth",
+        "headline": "Revenue growth is recovering from a prior decline",
+        "signal": "positive",
+        "weight": 1.5
+      },
+      {
+        "topic": "margin_trend",
+        "headline": "Gross margin is expanding",
+        "signal": "positive",
+        "weight": 1.0
+      }
+    ],
+    "bear_case": [
+      {
+        "topic": "current_ratio_health",
+        "headline": "Current ratio is below 1.0 and inconsistent",
+        "signal": "negative",
+        "weight": 1.0
+      }
+    ],
+    "neutral_notes": [
+      {
+        "topic": "cash_flow_health",
+        "headline": "Free cash flow is positive but inconsistent",
+        "signal": "neutral",
+        "weight": 1.5
+      },
+      {
+        "topic": "leverage_trend",
+        "headline": "Leverage trend is mixed",
+        "signal": "neutral",
+        "weight": 1.0
+      }
+    ],
+    "verdict_score": 0.25,
+    "verdict_label": "Mixed Fundamentals",
+    "basis": "revenue_growth: positive x1.5, margin_trend: positive x1, cash_flow_health: neutral x1.5, current_ratio_health: negative x1, leverage_trend: neutral x1 -> score +0.25 (Mixed Fundamentals)",
+    "dimensions_expected": 5,
+    "dimensions_available": 5,
+    "missing_dimensions": []
+  },
+  "Q": {
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-06-27",
+    "bull_case": [
+      {
+        "topic": "margin_trend",
+        "headline": "Gross margin is expanding",
+        "signal": "positive",
+        "weight": 1.0
+      }
+    ],
+    "bear_case": [],
+    "neutral_notes": [
+      {
+        "topic": "revenue_growth",
+        "headline": "Revenue growth trend is mixed",
+        "signal": "neutral",
+        "weight": 1.5
+      },
+      {
+        "topic": "cash_flow_health",
+        "headline": "Free cash flow is positive but inconsistent",
+        "signal": "neutral",
+        "weight": 1.5
+      },
+      {
+        "topic": "current_ratio_health",
+        "headline": "Current ratio is healthy but inconsistent",
+        "signal": "neutral",
+        "weight": 1.0
+      },
+      {
+        "topic": "leverage_trend",
+        "headline": "Leverage trend is mixed",
+        "signal": "neutral",
+        "weight": 1.0
+      }
+    ],
+    "verdict_score": 0.16666666666666666,
+    "verdict_label": "Mixed Fundamentals",
+    "basis": "revenue_growth: neutral x1.5, margin_trend: positive x1, cash_flow_health: neutral x1.5, current_ratio_health: neutral x1, leverage_trend: neutral x1 -> score +0.17 (Mixed Fundamentals)",
+    "dimensions_expected": 5,
+    "dimensions_available": 5,
+    "missing_dimensions": []
+  }
+}

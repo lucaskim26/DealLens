@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Copy one company's generated backend JSON into frontend/public/data/ for
-the frontend to fetch as static assets.
+"""Copy generated backend JSON into frontend/public/data/{TICKER}/ for the
+frontend to fetch as static assets, one subfolder per company.
 
 The frontend never reads the backend's data/ directory directly (it's a
 Vite dev/build server, not a Python process) -- this script is the one
@@ -8,16 +8,23 @@ explicit, inspectable sync step between the two. Re-run it after any
 backend pipeline run to refresh what the frontend serves.
 
 Usage:
-    python3 sync_data.py [TICKER]
+    python3 sync_data.py [TICKER]   # sync one company (default MELI)
+    python3 sync_data.py --all      # sync every company in TICKER_TO_CIK
 
-TICKER defaults to MELI (backward compatible with Milestones 01-05).
+Either form also regenerates companies.json, the manifest the frontend's
+company picker reads -- built from TICKER_TO_CIK (src/companies.py), the
+same registry every run_meli_*.py script already uses, so there is no
+second hardcoded company list.
 """
 
 from __future__ import annotations
 
+import json
 import shutil
 import sys
 from pathlib import Path
+
+from src.companies import TICKER_TO_CIK
 
 ROOT = Path(__file__).parent
 DEST = ROOT / "frontend" / "public" / "data"
@@ -104,11 +111,44 @@ def sync_optional(sources: list[tuple[Path, str]], dest_dir: Path, ticker: str) 
         print(f"copied {_fmt(source)} -> {_fmt(dest_path)}")
 
 
+def sync_ticker(ticker: str, dest_root: Path) -> None:
+    """Syncs one company into its own dest_root/{TICKER}/ subfolder."""
+    ticker_dest = dest_root / ticker
+    ticker_dest.mkdir(parents=True, exist_ok=True)
+    sync_required(sources_for(ticker), ticker_dest, ticker)
+    sync_optional(optional_sources_for(ticker), ticker_dest, ticker)
+
+
+def write_manifest(dest_root: Path, tickers: list[str]) -> None:
+    """Regenerates companies.json from every registered ticker that has
+    already been synced (has a dest_root/{TICKER}/company.json on disk) --
+    not just the ticker(s) synced in this invocation, so e.g. running this
+    for MELI alone doesn't drop AAPL/CVNA/KO from the manifest. Each entry
+    is read back from its own synced company.json, so the manifest always
+    matches exactly what's being served, never a separate source of truth."""
+    manifest = []
+    for ticker in tickers:
+        company_path = dest_root / ticker / "company.json"
+        if not company_path.exists():
+            continue
+        manifest.append(json.loads(company_path.read_text()))
+    manifest_path = dest_root / "companies.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2))
+    print(f"wrote {_fmt(manifest_path)} ({len(manifest)} companies)")
+
+
 def main() -> None:
-    ticker = (sys.argv[1] if len(sys.argv) > 1 else "MELI").upper()
+    args = sys.argv[1:]
+    if args and args[0] == "--all":
+        tickers = sorted(TICKER_TO_CIK)
+    else:
+        tickers = [(args[0] if args else "MELI").upper()]
+
     DEST.mkdir(parents=True, exist_ok=True)
-    sync_required(sources_for(ticker), DEST, ticker)
-    sync_optional(optional_sources_for(ticker), DEST, ticker)
+    for ticker in tickers:
+        sync_ticker(ticker, DEST)
+
+    write_manifest(DEST, sorted(TICKER_TO_CIK))
 
 
 if __name__ == "__main__":

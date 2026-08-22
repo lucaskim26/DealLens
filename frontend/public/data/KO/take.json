@@ -1,0 +1,87 @@
+{
+  "FY": {
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-12-31",
+    "bull_case": [
+      {
+        "topic": "margin_trend",
+        "headline": "Gross margin is expanding",
+        "signal": "positive",
+        "weight": 1.0
+      }
+    ],
+    "bear_case": [
+      {
+        "topic": "revenue_growth",
+        "headline": "Revenue growth is decelerating",
+        "signal": "warning",
+        "weight": 1.5
+      }
+    ],
+    "neutral_notes": [
+      {
+        "topic": "cash_flow_health",
+        "headline": "Free cash flow is positive but inconsistent",
+        "signal": "neutral",
+        "weight": 1.5
+      },
+      {
+        "topic": "current_ratio_health",
+        "headline": "Current ratio is healthy but inconsistent",
+        "signal": "neutral",
+        "weight": 1.0
+      }
+    ],
+    "verdict_score": 0.05,
+    "verdict_label": "Mixed Fundamentals",
+    "basis": "revenue_growth: warning x1.5, margin_trend: positive x1, cash_flow_health: neutral x1.5, current_ratio_health: neutral x1 -> score +0.05 (Mixed Fundamentals)",
+    "dimensions_expected": 5,
+    "dimensions_available": 4,
+    "missing_dimensions": [
+      "leverage_trend"
+    ]
+  },
+  "Q": {
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-04-03",
+    "bull_case": [
+      {
+        "topic": "revenue_growth",
+        "headline": "Revenue growth is accelerating",
+        "signal": "positive",
+        "weight": 1.5
+      }
+    ],
+    "bear_case": [],
+    "neutral_notes": [
+      {
+        "topic": "margin_trend",
+        "headline": "Gross margin trend is mixed",
+        "signal": "neutral",
+        "weight": 1.0
+      },
+      {
+        "topic": "cash_flow_health",
+        "headline": "Free cash flow is positive but inconsistent, including a dip into negative territory",
+        "signal": "neutral",
+        "weight": 1.5
+      },
+      {
+        "topic": "current_ratio_health",
+        "headline": "Current ratio is healthy but inconsistent",
+        "signal": "neutral",
+        "weight": 1.0
+      }
+    ],
+    "verdict_score": 0.3,
+    "verdict_label": "Mixed Fundamentals",
+    "basis": "revenue_growth: positive x1.5, margin_trend: neutral x1, cash_flow_health: neutral x1.5, current_ratio_health: neutral x1 -> score +0.30 (Mixed Fundamentals)",
+    "dimensions_expected": 5,
+    "dimensions_available": 4,
+    "missing_dimensions": [
+      "leverage_trend"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "FY": {
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-09-27",
+    "business_quality": {
+      "period_type": "FY",
+      "fiscal_year": 2025,
+      "end": "2025-09-27",
+      "quality": "mixed",
+      "dimensions_available": 5,
+      "dimensions_expected": 5
+    },
+    "valuation": null,
+    "label": "Mixed business quality \u00b7 Insufficient valuation evidence"
+  },
+  "Q": {
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-06-27",
+    "business_quality": {
+      "period_type": "Q",
+      "fiscal_year": 2026,
+      "end": "2026-06-27",
+      "quality": "mixed",
+      "dimensions_available": 5,
+      "dimensions_expected": 5
+    },
+    "valuation": null,
+    "label": "Mixed business quality \u00b7 Insufficient valuation evidence"
+  }
+}
