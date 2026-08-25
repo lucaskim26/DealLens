@@ -1,0 +1,32 @@
+[
+  {
+    "metric": "leverage_ratio",
+    "period_type": "FY",
+    "reason_code": "insufficient_history",
+    "detail": "insufficient trailing history for leverage_ratio: found 0 of 3 required FY periods",
+    "topic": "leverage_trend",
+    "period_label": null,
+    "source_system": null,
+    "missing_input": null,
+    "available_observations": 0,
+    "required_observations": 3,
+    "observed_value": null,
+    "condition": null,
+    "available_alternative": null
+  },
+  {
+    "metric": "leverage_ratio",
+    "period_type": "Q",
+    "reason_code": "insufficient_history",
+    "detail": "insufficient trailing history for leverage_ratio: found 0 of 3 required Q periods",
+    "topic": "leverage_trend",
+    "period_label": null,
+    "source_system": null,
+    "missing_input": null,
+    "available_observations": 0,
+    "required_observations": 3,
+    "observed_value": null,
+    "condition": null,
+    "available_alternative": null
+  }
+]

@@ -46,20 +46,62 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .models import CalculatedMetric, CalculationInput, NormalizedFact
+from .models import CalculatedMetric, CalculationInput, EvidenceGap, NormalizedFact
 
 
 @dataclass(frozen=True)
 class SkipReason:
+    """Why one attempted calculation, for one specific period, produced no
+    CalculatedMetric. `reason`/`metric`/`period_label` are the original
+    Milestone 02 fields, unchanged. `reason_code` and the fields below are
+    Milestone 12.1 additions carrying the same cause in structured form --
+    see `EvidenceGap`'s docstring for what each `reason_code` means and
+    which fields it populates. Every call site sets `reason_code` and
+    `period_type` explicitly; they have no default because every one of
+    this class's ~18 real construction sites already knows both precisely
+    -- there's no case where "unknown" would be honest here."""
+
     metric: str  # the CalculatedMetric key being attempted, e.g. "gross_margin"
     period_label: str  # human-readable period, e.g. "FY2016" or "Q 2020-06-30"
     reason: str
+    reason_code: str
+    period_type: str  # "FY" | "Q" -- translated from instant-FY/instant-Q, see _skip_period_type
+
+    source_system: str | None = None
+    missing_input: str | None = None
+    observed_value: float | None = None
+    condition: str | None = None
+
+    def to_evidence_gap(self) -> EvidenceGap:
+        return EvidenceGap(
+            metric=self.metric,
+            period_type=self.period_type,
+            reason_code=self.reason_code,
+            detail=self.reason,
+            period_label=self.period_label,
+            source_system=self.source_system,
+            missing_input=self.missing_input,
+            observed_value=self.observed_value,
+            condition=self.condition,
+        )
 
 
 def _period_label(fact: NormalizedFact) -> str:
     if fact.period_type in ("FY", "instant-FY"):
         return f"FY{fact.fiscal_year}"
     return f"{fact.period_type} {fact.end}"
+
+
+def _skip_period_type(period_type: str) -> str:
+    """Translates instant-FY/instant-Q (balance-sheet facts) to plain
+    FY/Q for EvidenceGap.period_type -- the same translation context.py's
+    rules already apply for everything downstream of here (see
+    context._INSTANT_PERIOD_TYPE), kept consistent rather than leaking the
+    instant/duration distinction into a field other layers assume is only
+    ever "FY" or "Q"."""
+    if period_type in ("FY", "instant-FY"):
+        return "FY"
+    return "Q"
 
 
 def _make_input(fact: NormalizedFact) -> CalculationInput:
@@ -102,6 +144,9 @@ def compute_margin(
                 metric=metric_key,
                 period_label=_period_label(num_fact),
                 reason=f"no matching {denominator_key} for this exact period",
+                reason_code="missing_dependency",
+                period_type=_skip_period_type(num_fact.period_type),
+                missing_input=denominator_key,
             ))
             continue
         if den_fact.value == 0:
@@ -109,6 +154,10 @@ def compute_margin(
                 metric=metric_key,
                 period_label=_period_label(num_fact),
                 reason=f"{denominator_key} is zero; margin undefined",
+                reason_code="invalid_metric_condition",
+                period_type=_skip_period_type(num_fact.period_type),
+                condition="zero_denominator",
+                observed_value=den_fact.value,
             ))
             continue
 
@@ -212,6 +261,9 @@ def compute_yoy_growth(
                 metric=result_metric,
                 period_label=_period_label(current),
                 reason="fiscal period label unavailable for this period; cannot reliably match a prior-year comparable",
+                reason_code="missing_dependency",
+                period_type=_skip_period_type(current.period_type),
+                missing_input="trustworthy_fiscal_period_label",
             ))
             continue
 
@@ -223,6 +275,10 @@ def compute_yoy_growth(
                 metric=result_metric,
                 period_label=_period_label(current),
                 reason=f"no comparable {period_type} period found for {fiscal_year - 1}",
+                reason_code="source_data_missing",
+                period_type=_skip_period_type(current.period_type),
+                source_system="sec_xbrl",
+                missing_input=metric_key,
             ))
             continue
         if prior.value == 0:
@@ -230,6 +286,10 @@ def compute_yoy_growth(
                 metric=result_metric,
                 period_label=_period_label(current),
                 reason="prior-year value is zero; growth undefined",
+                reason_code="invalid_metric_condition",
+                period_type=_skip_period_type(current.period_type),
+                condition="zero_prior_value",
+                observed_value=prior.value,
             ))
             continue
         if prior.value < 0:
@@ -237,6 +297,10 @@ def compute_yoy_growth(
                 metric=result_metric,
                 period_label=_period_label(current),
                 reason="prior-year value is negative; percentage growth not meaningful",
+                reason_code="invalid_metric_condition",
+                period_type=_skip_period_type(current.period_type),
+                condition="negative_prior_value",
+                observed_value=prior.value,
             ))
             continue
 
@@ -277,6 +341,9 @@ def compute_free_cash_flow(
                 metric="free_cash_flow",
                 period_label=_period_label(cfo_fact),
                 reason="no matching capital_expenditures for this exact period",
+                reason_code="missing_dependency",
+                period_type=_skip_period_type(cfo_fact.period_type),
+                missing_input="capital_expenditures",
             ))
             continue
 

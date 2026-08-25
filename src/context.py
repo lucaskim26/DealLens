@@ -69,7 +69,7 @@ import statistics
 from dataclasses import dataclass
 from typing import Callable
 
-from .models import CalculatedMetric, Insight, InsightEvidence, ValuationInsight
+from .models import CalculatedMetric, EvidenceGap, Insight, InsightEvidence, ValuationInsight
 
 TRAILING_WINDOW = 3
 
@@ -80,11 +80,34 @@ class ContextSkipReason:
     mirrors calculations.py's SkipReason (same "never silently become
     neutral" principle, one layer up: missing evidence must be as visible
     as a missing calculation, not indistinguishable from a rule that ran
-    and concluded nothing noteworthy)."""
+    and concluded nothing noteworthy).
+
+    `reason_code`/`metric`/`available_observations`/`required_observations`
+    are Milestone 12.1 additions. They default because this class has one
+    real construction site today (`_insufficient_history_reason`, always
+    "insufficient_history") plus existing test fixtures that construct it
+    with only (topic, period_type, reason) -- the defaults describe that
+    one real case honestly, not a placeholder for an unknown one."""
 
     topic: str  # "revenue_growth" | "margin_trend" | "cash_flow_health"
     period_type: str  # "FY" | "Q"
     reason: str
+
+    reason_code: str = "insufficient_history"
+    metric: str = ""
+    available_observations: int | None = None
+    required_observations: int | None = None
+
+    def to_evidence_gap(self) -> EvidenceGap:
+        return EvidenceGap(
+            metric=self.metric,
+            period_type=self.period_type,
+            reason_code=self.reason_code,
+            detail=self.reason,
+            topic=self.topic,
+            available_observations=self.available_observations,
+            required_observations=self.required_observations,
+        )
 
 
 # --- Layer 1: pure math helpers -----------------------------------------
@@ -204,6 +227,10 @@ def _insufficient_history_reason(
         topic=topic,
         period_type=period_type,
         reason=f"insufficient trailing history for {metric_key}: found {found} of {window} required {period_type} periods",
+        reason_code="insufficient_history",
+        metric=metric_key,
+        available_observations=found,
+        required_observations=window,
     )
 
 

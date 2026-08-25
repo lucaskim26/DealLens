@@ -49,6 +49,13 @@ def save_takes(takes: dict, json_path: Path) -> None:
     json_path.write_text(json.dumps({k: v.to_dict() for k, v in takes.items()}, indent=2))
 
 
+def save_gaps(skipped, json_path: Path) -> None:
+    """Milestone 12.1: persists the structured reason behind each of
+    DealLensTake.missing_dimensions -- see src.models.EvidenceGap."""
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.write_text(json.dumps([s.to_evidence_gap().to_dict() for s in skipped], indent=2))
+
+
 def _print_signal_list(title: str, signals) -> None:
     print(f"    {title}:")
     if not signals:
@@ -95,6 +102,7 @@ def main() -> None:
 
     raw_path = ROOT / "data" / "raw" / f"CIK{cik:010d}.json"
     take_json_path = ROOT / "data" / "take" / f"{ticker}_take.json"
+    take_gaps_json_path = ROOT / "data" / "take" / f"{ticker}_take_gaps.json"
     company_json_path = ROOT / "data" / "company" / f"{ticker}_company.json"
 
     company_facts = fetch_company_facts(cik, raw_path, force_refresh=args.refresh)
@@ -112,7 +120,9 @@ def main() -> None:
     insights, skipped = generate_insights(calculated_by_metric)
     takes = synthesize_takes(insights, skipped)
     save_takes(takes, take_json_path)
+    save_gaps(skipped, take_gaps_json_path)
     print_report(normalize_report["entity"], takes, take_json_path)
+    print(f"Take gaps JSON: {take_gaps_json_path.relative_to(ROOT)} ({len(skipped)} gaps)")
 
 
 if __name__ == "__main__":

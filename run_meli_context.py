@@ -52,6 +52,13 @@ def save_insights(insights, json_path: Path) -> None:
     json_path.write_text(json.dumps([i.to_dict() for i in insights], indent=2))
 
 
+def save_gaps(skipped, json_path: Path) -> None:
+    """Milestone 12.1: persists the structured, topic-level reason each
+    rule couldn't produce an Insight -- see src.models.EvidenceGap."""
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.write_text(json.dumps([s.to_evidence_gap().to_dict() for s in skipped], indent=2))
+
+
 def print_report(entity: str, insights, skipped, json_path: Path) -> None:
     print(f"\nEntity: {entity}")
     print("=" * 72)
@@ -93,6 +100,7 @@ def main() -> None:
 
     raw_path = ROOT / "data" / "raw" / f"CIK{cik:010d}.json"
     insights_json_path = ROOT / "data" / "insights" / f"{ticker}_insights.json"
+    insights_gaps_json_path = ROOT / "data" / "insights" / f"{ticker}_insights_gaps.json"
     company_json_path = ROOT / "data" / "company" / f"{ticker}_company.json"
 
     company_facts = fetch_company_facts(cik, raw_path, force_refresh=args.refresh)
@@ -109,7 +117,9 @@ def main() -> None:
 
     insights, skipped = generate_insights(calculated_by_metric)
     save_insights(insights, insights_json_path)
+    save_gaps(skipped, insights_gaps_json_path)
     print_report(normalize_report["entity"], insights, skipped, insights_json_path)
+    print(f"Insights gaps JSON: {insights_gaps_json_path.relative_to(ROOT)} ({len(skipped)} gaps)")
 
 
 if __name__ == "__main__":

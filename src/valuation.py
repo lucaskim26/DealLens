@@ -122,6 +122,8 @@ def _emit_pe(
         skipped.append(SkipReason(
             metric="pe_ratio", period_label=label,
             reason=f"TTM diluted EPS is {'zero' if eps_value == 0 else 'negative'} ({eps_value:.2f}); P/E undefined",
+            reason_code="invalid_metric_condition", period_type=period_type,
+            condition="non_positive_ttm_eps", observed_value=eps_value,
         ))
         return
     price = find_price_on_or_after(prices, filed)
@@ -129,6 +131,8 @@ def _emit_pe(
         skipped.append(SkipReason(
             metric="pe_ratio", period_label=label,
             reason=f"no cached market price on or after the filing date ({filed})",
+            reason_code="source_data_missing", period_type=period_type,
+            source_system="market_data", missing_input="market_price",
         ))
         return
     results.append(CalculatedMetric(
@@ -192,12 +196,16 @@ def compute_price_to_book(
                 metric="price_to_book", period_label=label,
                 reason=f"shareholders' equity is {'zero' if equity.value == 0 else 'negative'} "
                        f"({equity.value:,.0f}); price-to-book undefined",
+                reason_code="invalid_metric_condition", period_type=period_type,
+                condition="non_positive_equity", observed_value=equity.value,
             ))
             continue
         if equity.fiscal_period is None:
             skipped.append(SkipReason(
                 metric="price_to_book", period_label=label,
                 reason="fiscal period label unavailable for this period; cannot reliably match diluted shares outstanding",
+                reason_code="missing_dependency", period_type=period_type,
+                missing_input="trustworthy_fiscal_period_label",
             ))
             continue
         shares = shares_index.get((equity.fiscal_year, equity.fiscal_period))
@@ -205,6 +213,8 @@ def compute_price_to_book(
             skipped.append(SkipReason(
                 metric="price_to_book", period_label=label,
                 reason="no matching diluted_shares_outstanding for this period",
+                reason_code="missing_dependency", period_type=period_type,
+                missing_input="diluted_shares_outstanding",
             ))
             continue
         price = find_price_on_or_after(prices, equity.filed)
@@ -212,6 +222,8 @@ def compute_price_to_book(
             skipped.append(SkipReason(
                 metric="price_to_book", period_label=label,
                 reason=f"no cached market price on or after the filing date ({equity.filed})",
+                reason_code="source_data_missing", period_type=period_type,
+                source_system="market_data", missing_input="market_price",
             ))
             continue
 
@@ -238,12 +250,16 @@ def _emit_fcf_yield(
         skipped.append(SkipReason(
             metric="fcf_yield", period_label=label,
             reason="no matching cash_flow_from_operations fact for this period (needed for filing date)",
+            reason_code="missing_dependency", period_type=period_type,
+            missing_input="cash_flow_from_operations",
         ))
         return
     if cfo.fiscal_period is None:
         skipped.append(SkipReason(
             metric="fcf_yield", period_label=label,
             reason="fiscal period label unavailable for this period; cannot reliably match diluted shares outstanding",
+            reason_code="missing_dependency", period_type=period_type,
+            missing_input="trustworthy_fiscal_period_label",
         ))
         return
     shares = shares_index.get((cfo.fiscal_year, cfo.fiscal_period))
@@ -251,6 +267,8 @@ def _emit_fcf_yield(
         skipped.append(SkipReason(
             metric="fcf_yield", period_label=label,
             reason="no matching diluted_shares_outstanding for this period",
+            reason_code="missing_dependency", period_type=period_type,
+            missing_input="diluted_shares_outstanding",
         ))
         return
     price = find_price_on_or_after(prices, cfo.filed)
@@ -258,6 +276,8 @@ def _emit_fcf_yield(
         skipped.append(SkipReason(
             metric="fcf_yield", period_label=label,
             reason=f"no cached market price on or after the filing date ({cfo.filed})",
+            reason_code="source_data_missing", period_type=period_type,
+            source_system="market_data", missing_input="market_price",
         ))
         return
 
@@ -266,6 +286,8 @@ def _emit_fcf_yield(
         skipped.append(SkipReason(
             metric="fcf_yield", period_label=label,
             reason="market cap is zero or negative; FCF yield undefined",
+            reason_code="invalid_metric_condition", period_type=period_type,
+            condition="non_positive_market_cap", observed_value=market_cap,
         ))
         return
 

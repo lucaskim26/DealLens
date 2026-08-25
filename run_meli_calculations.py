@@ -51,6 +51,14 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def save_gaps(skipped, json_path: Path) -> None:
+    """Milestone 12.1: persists the structured reason each skipped period
+    couldn't be calculated -- previously computed but only ever printed
+    (see print_report) and then discarded. See src.models.EvidenceGap."""
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.write_text(json.dumps([s.to_evidence_gap().to_dict() for s in skipped], indent=2))
+
+
 def save_calculated(results, json_path: Path, csv_path: Path) -> None:
     json_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -137,6 +145,7 @@ def main() -> None:
     raw_path = ROOT / "data" / "raw" / f"CIK{cik:010d}.json"
     calculated_json_path = ROOT / "data" / "calculated" / f"{ticker}_calculated.json"
     calculated_csv_path = ROOT / "data" / "calculated" / f"{ticker}_calculated.csv"
+    calculated_gaps_json_path = ROOT / "data" / "calculated" / f"{ticker}_calculated_gaps.json"
     company_json_path = ROOT / "data" / "company" / f"{ticker}_company.json"
 
     company_facts = fetch_company_facts(cik, raw_path, force_refresh=args.refresh)
@@ -147,7 +156,9 @@ def main() -> None:
     facts_by_metric, normalize_report = normalize_all(company_facts)
     results, skipped, warnings = calculate_all(facts_by_metric)
     save_calculated(results, calculated_json_path, calculated_csv_path)
+    save_gaps(skipped, calculated_gaps_json_path)
     print_report(normalize_report["entity"], results, skipped, warnings, calculated_json_path, calculated_csv_path)
+    print(f"Calculated gaps JSON: {calculated_gaps_json_path.relative_to(ROOT)} ({len(skipped)} gaps)")
 
 
 if __name__ == "__main__":

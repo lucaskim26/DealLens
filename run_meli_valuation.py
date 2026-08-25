@@ -65,6 +65,21 @@ def save_valuation_insights(insights, json_path: Path) -> None:
     json_path.write_text(json.dumps([i.to_dict() for i in insights], indent=2))
 
 
+def save_gaps(period_level_skipped, topic_level_skipped, json_path: Path) -> None:
+    """Milestone 12.1: persists both levels of structured valuation gap --
+    kept as two separate lists in one file rather than merged, preserving
+    the same period-level/topic-level distinction the rest of the pipeline
+    keeps decoupled (see src.models.EvidenceGap's docstring). period_level
+    is why one specific period's multiple couldn't be computed (e.g. "TTM
+    EPS negative"); topic_level is why a whole period_type has no
+    ValuationInsight at all (e.g. "found 2 of 12 required Q periods")."""
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.write_text(json.dumps({
+        "period_level": [s.to_evidence_gap().to_dict() for s in period_level_skipped],
+        "topic_level": [s.to_evidence_gap().to_dict() for s in topic_level_skipped],
+    }, indent=2))
+
+
 def format_value(metric: str, value: float) -> str:
     return f"{value:.2f}x"
 
@@ -147,6 +162,7 @@ def main() -> None:
     prices_path = ROOT / "data" / "market" / f"{ticker}_prices.json"
     valuation_json_path = ROOT / "data" / "valuation" / f"{ticker}_valuation.json"
     valuation_insights_path = ROOT / "data" / "valuation" / f"{ticker}_valuation_insights.json"
+    valuation_gaps_path = ROOT / "data" / "valuation" / f"{ticker}_valuation_gaps.json"
 
     if not prices_path.exists():
         print(f"Error: {prices_path.relative_to(ROOT)} not found.", file=sys.stderr)
@@ -172,12 +188,15 @@ def main() -> None:
         valuation_by_metric[r.metric].append(r)
     insights, skipped_insights = generate_valuation_insights(valuation_by_metric)
     save_valuation_insights(insights, valuation_insights_path)
+    save_gaps(skipped, skipped_insights, valuation_gaps_path)
 
     print(f"\nEntity: {entity}")
     print_metrics_report(results, skipped, len(prices))
     print_context_report(insights, skipped_insights)
     print(f"\nValuation JSON:          {valuation_json_path.relative_to(ROOT)}")
     print(f"Valuation Insights JSON: {valuation_insights_path.relative_to(ROOT)}")
+    print(f"Valuation Gaps JSON:     {valuation_gaps_path.relative_to(ROOT)} "
+          f"({len(skipped)} period-level, {len(skipped_insights)} topic-level)")
 
 
 if __name__ == "__main__":

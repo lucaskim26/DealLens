@@ -1,0 +1,80 @@
+{
+  "period_level": [
+    {
+      "metric": "price_to_book",
+      "period_type": "FY",
+      "reason_code": "invalid_metric_condition",
+      "detail": "shareholders' equity is zero (0); price-to-book undefined",
+      "topic": null,
+      "period_label": "FY2006",
+      "source_system": null,
+      "missing_input": null,
+      "available_observations": null,
+      "required_observations": null,
+      "observed_value": 0,
+      "condition": "non_positive_equity",
+      "available_alternative": null
+    },
+    {
+      "metric": "price_to_book",
+      "period_type": "FY",
+      "reason_code": "invalid_metric_condition",
+      "detail": "shareholders' equity is zero (0); price-to-book undefined",
+      "topic": null,
+      "period_label": "FY2007",
+      "source_system": null,
+      "missing_input": null,
+      "available_observations": null,
+      "required_observations": null,
+      "observed_value": 0,
+      "condition": "non_positive_equity",
+      "available_alternative": null
+    },
+    {
+      "metric": "price_to_book",
+      "period_type": "FY",
+      "reason_code": "missing_dependency",
+      "detail": "fiscal period label unavailable for this period; cannot reliably match diluted shares outstanding",
+      "topic": null,
+      "period_label": "FY2008",
+      "source_system": null,
+      "missing_input": "trustworthy_fiscal_period_label",
+      "available_observations": null,
+      "required_observations": null,
+      "observed_value": null,
+      "condition": null,
+      "available_alternative": null
+    },
+    {
+      "metric": "fcf_yield",
+      "period_type": "FY",
+      "reason_code": "missing_dependency",
+      "detail": "fiscal period label unavailable for this period; cannot reliably match diluted shares outstanding",
+      "topic": null,
+      "period_label": "FY2007",
+      "source_system": null,
+      "missing_input": "trustworthy_fiscal_period_label",
+      "available_observations": null,
+      "required_observations": null,
+      "observed_value": null,
+      "condition": null,
+      "available_alternative": null
+    },
+    {
+      "metric": "fcf_yield",
+      "period_type": "FY",
+      "reason_code": "missing_dependency",
+      "detail": "fiscal period label unavailable for this period; cannot reliably match diluted shares outstanding",
+      "topic": null,
+      "period_label": "FY2008",
+      "source_system": null,
+      "missing_input": "trustworthy_fiscal_period_label",
+      "available_observations": null,
+      "required_observations": null,
+      "observed_value": null,
+      "condition": null,
+      "available_alternative": null
+    }
+  ],
+  "topic_level": []
+}

@@ -288,6 +288,70 @@ class SynthesisResult:
 
 
 @dataclass(frozen=True)
+class EvidenceGap:
+    """Milestone 12.1: a structured, persistable reason a CalculatedMetric,
+    Insight, or ValuationInsight could not be produced -- built from
+    calculations.SkipReason / context.ContextSkipReason (see each class's
+    `to_evidence_gap()`), which already computed this detail but previously
+    only ever printed it to the CLI and discarded it.
+
+    Two granularities share this one shape rather than two separate
+    dataclasses: a PERIOD-LEVEL gap (one per attempted calculation for one
+    specific period, e.g. "Q 2022-09-30 pe_ratio: TTM EPS negative") sets
+    `period_label`; a TOPIC-LEVEL gap (one per rule that couldn't produce an
+    Insight/ValuationInsight for a whole period_type because too few
+    period-level results exist, e.g. "pe_valuation Q: insufficient
+    history") sets `topic` instead. A consumer should branch ONLY on
+    `reason_code`, never infer meaning from which optional fields happen to
+    be set beyond what that code defines.
+
+    `reason_code` is one of:
+      - "source_data_missing": the input fact itself was never reported by
+        the upstream source (SEC XBRL or the cached market-price series)
+        for this period -- not a computation failure, an absence upstream.
+      - "insufficient_history": enough source data exists for some periods,
+        but not enough successfully-computed observations exist to satisfy
+        a trailing-window/baseline COUNT requirement (see
+        `available_observations`/`required_observations`).
+      - "invalid_metric_condition": the inputs were found and matched, but
+        the result would be mathematically undefined or meaningless (e.g.
+        negative TTM EPS makes P/E undefined) -- a deliberate guard, not
+        missing data. See `condition`/`observed_value`.
+      - "missing_dependency": a companion fact needed to compute or match
+        this metric is absent for this period (e.g. no matching
+        diluted_shares_outstanding), even though the primary fact exists.
+        See `missing_input`.
+      - "intentional_not_derived": DealLens deliberately chose not to
+        derive a value from related data that does exist (e.g. never
+        converting a YTD cash-flow figure into a discrete quarter) --
+        distinct from all of the above because the data to derive it
+        exists, DealLens's own design just declines to use it this way.
+        NOTE: as of Milestone 12.1 this code is defined in the vocabulary
+        but nothing yet detects/emits it -- see the module docstring in
+        whichever pipeline stage adds that detection.
+    """
+
+    metric: str  # the CalculatedMetric/valuation metric key, e.g. "pe_ratio"
+    period_type: str  # "FY" | "Q" -- never "instant-FY"/"instant-Q" (translated the same way DealLensTake is)
+    reason_code: str
+    detail: str  # the existing free-text message -- audit trail, never the primary signal to parse
+
+    topic: str | None = None  # set for topic-level gaps only, e.g. "pe_valuation"
+    period_label: str | None = None  # set for period-level gaps only, e.g. "Q 2024-03-31"
+
+    source_system: str | None = None  # "sec_xbrl" | "market_data" -- source_data_missing only
+    missing_input: str | None = None  # concept/metric key -- source_data_missing, missing_dependency
+    available_observations: int | None = None  # insufficient_history only
+    required_observations: int | None = None  # insufficient_history only
+    observed_value: float | None = None  # invalid_metric_condition only
+    condition: str | None = None  # invalid_metric_condition only, e.g. "non_positive_ttm_eps"
+    available_alternative: str | None = None  # intentional_not_derived only
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
 class CompanyInfo:
     """Identifies which company a pipeline run's output belongs to.
 
