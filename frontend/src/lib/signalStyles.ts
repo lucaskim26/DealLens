@@ -1,4 +1,12 @@
-import type { BusinessQuality, Signal, ValuationDirection, ValuationLevel } from "../types";
+import type {
+  BusinessQuality,
+  CrossMetricKind,
+  Insight,
+  Signal,
+  ValuationDirection,
+  ValuationInsight,
+  ValuationLevel,
+} from "../types";
 
 interface SignalStyle {
   text: string;
@@ -143,3 +151,29 @@ export const VALUATION_DIRECTION_STYLES: Record<ValuationDirection, SignalStyle>
     label: "Mixed",
   },
 };
+
+// Milestone 13/14: CrossMetricInsight.kind gets its own small lookup,
+// same convention as every other category-to-style table here -- never an
+// inline conditional in a component. Colors are reused, not invented:
+// reinforcement borrows Fundamentals' positive green, divergence borrows
+// its warning amber, and mechanical borrows Valuation's indigo (the one
+// mechanical rule shipped in M13, Leverage vs Price-to-Book, is itself a
+// Valuation cross-check).
+export const CROSS_METRIC_KIND_STYLES: Record<CrossMetricKind, SignalStyle> = {
+  reinforcement: SIGNAL_STYLES.positive,
+  divergence: SIGNAL_STYLES.warning,
+  mechanical: VALUATION_LEVEL_STYLES.high,
+};
+
+export const CROSS_METRIC_KIND_LABEL: Record<CrossMetricKind, string> = {
+  reinforcement: "Reinforcement",
+  divergence: "Divergence",
+  mechanical: "Mechanical Check",
+};
+
+// CrossMetricInsight.primary/secondary is a union: an Insight has
+// `signal`, a ValuationInsight has `level` instead -- this is the one
+// place a component needs to tell them apart to know which field to read.
+export function isValuationInsight(item: Insight | ValuationInsight): item is ValuationInsight {
+  return "level" in item;
+}

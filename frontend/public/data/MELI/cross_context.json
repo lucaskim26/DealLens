@@ -1,0 +1,217 @@
+{
+  "FY": [
+    {
+      "relationship": "leverage_vs_valuation",
+      "kind": "mechanical",
+      "period_type": "FY",
+      "fiscal_year": 2025,
+      "end": "2025-12-31",
+      "headline": "Price-to-Book reads low relative to its own history while leverage is also moving unfavorably; the valuation reading should be considered alongside the company's changing balance-sheet structure.",
+      "primary": {
+        "topic": "leverage_trend",
+        "metric": "leverage_ratio",
+        "period_type": "FY",
+        "fiscal_year": 2025,
+        "end": "2025-12-31",
+        "signal": "warning",
+        "headline": "Leverage is rising",
+        "detail": "Leverage ratio (liabilities / assets) over the trailing 3 FY periods: 0.83x -> 0.83x -> 0.84x",
+        "evidence": [
+          {
+            "metric": "leverage_ratio",
+            "period_type": "instant-FY",
+            "fiscal_year": 2023,
+            "end": "2023-12-31",
+            "value": 0.8256302521008403
+          },
+          {
+            "metric": "leverage_ratio",
+            "period_type": "instant-FY",
+            "fiscal_year": 2024,
+            "end": "2024-12-31",
+            "value": 0.8273138593427528
+          },
+          {
+            "metric": "leverage_ratio",
+            "period_type": "instant-FY",
+            "fiscal_year": 2025,
+            "end": "2025-12-31",
+            "value": 0.8418449855860501
+          }
+        ]
+      },
+      "secondary": {
+        "topic": "pb_valuation",
+        "metric": "price_to_book",
+        "period_type": "FY",
+        "fiscal_year": 2025,
+        "end": "2025-12-31",
+        "level": "low",
+        "headline": "Price-to-book is depressed relative to its own history",
+        "detail": "Price-to-Book: 13.20x vs. 3-period median of 26.33x",
+        "evidence": [
+          {
+            "metric": "price_to_book",
+            "period_type": "FY",
+            "fiscal_year": 2023,
+            "end": "2023-12-31",
+            "value": 27.061705351742102
+          },
+          {
+            "metric": "price_to_book",
+            "period_type": "FY",
+            "fiscal_year": 2024,
+            "end": "2024-12-31",
+            "value": 26.333299765571134
+          },
+          {
+            "metric": "price_to_book",
+            "period_type": "FY",
+            "fiscal_year": 2025,
+            "end": "2025-12-31",
+            "value": 13.204593314404267
+          }
+        ]
+      }
+    }
+  ],
+  "Q": [
+    {
+      "relationship": "leverage_vs_valuation",
+      "kind": "mechanical",
+      "period_type": "Q",
+      "fiscal_year": 2026,
+      "end": "2026-06-30",
+      "headline": "Price-to-Book reads low relative to its own history while leverage is also moving unfavorably; the valuation reading should be considered alongside the company's changing balance-sheet structure.",
+      "primary": {
+        "topic": "leverage_trend",
+        "metric": "leverage_ratio",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-06-30",
+        "signal": "warning",
+        "headline": "Leverage is rising",
+        "detail": "Leverage ratio (liabilities / assets) over the trailing 3 Q periods: 0.83x -> 0.84x -> 0.85x",
+        "evidence": [
+          {
+            "metric": "leverage_ratio",
+            "period_type": "instant-Q",
+            "fiscal_year": 2025,
+            "end": "2025-09-30",
+            "value": 0.8305306478427953
+          },
+          {
+            "metric": "leverage_ratio",
+            "period_type": "instant-Q",
+            "fiscal_year": 2026,
+            "end": "2026-03-31",
+            "value": 0.8448672604082328
+          },
+          {
+            "metric": "leverage_ratio",
+            "period_type": "instant-Q",
+            "fiscal_year": 2026,
+            "end": "2026-06-30",
+            "value": 0.8474569670535088
+          }
+        ]
+      },
+      "secondary": {
+        "topic": "pb_valuation",
+        "metric": "price_to_book",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-06-30",
+        "level": "low",
+        "headline": "Price-to-book is depressed relative to its own history",
+        "detail": "Price-to-Book: 11.78x vs. 12-period median of 24.51x",
+        "evidence": [
+          {
+            "metric": "price_to_book",
+            "period_type": "Q",
+            "fiscal_year": 2022,
+            "end": "2022-09-30",
+            "value": 29.553204748111593
+          },
+          {
+            "metric": "price_to_book",
+            "period_type": "Q",
+            "fiscal_year": 2023,
+            "end": "2023-03-31",
+            "value": 31.23321456577941
+          },
+          {
+            "metric": "price_to_book",
+            "period_type": "Q",
+            "fiscal_year": 2023,
+            "end": "2023-06-30",
+            "value": 29.46514713463588
+          },
+          {
+            "metric": "price_to_book",
+            "period_type": "Q",
+            "fiscal_year": 2023,
+            "end": "2023-09-30",
+            "value": 25.487006377800075
+          },
+          {
+            "metric": "price_to_book",
+            "period_type": "Q",
+            "fiscal_year": 2024,
+            "end": "2024-03-31",
+            "value": 24.385020952070796
+          },
+          {
+            "metric": "price_to_book",
+            "period_type": "Q",
+            "fiscal_year": 2024,
+            "end": "2024-06-30",
+            "value": 24.629583748949674
+          },
+          {
+            "metric": "price_to_book",
+            "period_type": "Q",
+            "fiscal_year": 2024,
+            "end": "2024-09-30",
+            "value": 23.71467226347326
+          },
+          {
+            "metric": "price_to_book",
+            "period_type": "Q",
+            "fiscal_year": 2025,
+            "end": "2025-03-31",
+            "value": 24.82185626498801
+          },
+          {
+            "metric": "price_to_book",
+            "period_type": "Q",
+            "fiscal_year": 2025,
+            "end": "2025-06-30",
+            "value": 20.886821553912128
+          },
+          {
+            "metric": "price_to_book",
+            "period_type": "Q",
+            "fiscal_year": 2025,
+            "end": "2025-09-30",
+            "value": 18.974895593026698
+          },
+          {
+            "metric": "price_to_book",
+            "period_type": "Q",
+            "fiscal_year": 2026,
+            "end": "2026-03-31",
+            "value": 11.367168373981595
+          },
+          {
+            "metric": "price_to_book",
+            "period_type": "Q",
+            "fiscal_year": 2026,
+            "end": "2026-06-30",
+            "value": 11.782494934428133
+          }
+        ]
+      }
+    }
+  ]
+}

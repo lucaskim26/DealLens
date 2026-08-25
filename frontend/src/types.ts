@@ -154,3 +154,53 @@ export interface SynthesisResult {
 // synthesis.json: {"FY": SynthesisResult, "Q": SynthesisResult} -- a
 // period_type with no evidence on either axis is simply absent.
 export type SynthesisByPeriod = Partial<Record<"FY" | "Q", SynthesisResult>>;
+
+// Milestone 12.2. `headline` is always exactly `synthesis.label`,
+// unmodified -- Read never re-derives the Business Quality x Valuation
+// intersection, only adds an evidence-quality layer around it.
+// `evidence_status` is deliberately unused by the frontend (Milestone
+// 14): it mechanically restates coverage numbers SynthesisSection's own
+// cards already show, so rendering it too would just be redundant text.
+export interface DealLensRead {
+  period_type: "FY" | "Q";
+  fiscal_year: number;
+  end: string;
+  synthesis: SynthesisResult;
+  headline: string;
+  evidence_status: string;
+  caveats: string[];
+}
+
+// read.json: {"FY": DealLensRead, "Q": DealLensRead} -- a period_type
+// absent from the object means no Synthesis existed for it either (Read
+// never exists without Synthesis), same shape as SynthesisByPeriod.
+export type ReadByPeriod = Partial<Record<"FY" | "Q", DealLensRead>>;
+
+// Milestone 13. "reinforcement": both signals point the same favorable
+// direction. "divergence": the signals point in different/opposing
+// directions -- surfaced as a fact pattern, never a cause. "mechanical":
+// a structural cross-check (e.g. Leverage vs Price-to-Book) where the
+// point is "read these together," not agreement/disagreement.
+export type CrossMetricKind = "reinforcement" | "divergence" | "mechanical";
+
+export interface CrossMetricInsight {
+  relationship: string;
+  kind: CrossMetricKind;
+  period_type: "FY" | "Q";
+  fiscal_year: number;
+  end: string;
+  headline: string;
+  // Whichever object actually produced primary/secondary -- has `signal`
+  // if it's an Insight, `level` if it's a ValuationInsight; see
+  // signalStyles.ts's isValuationInsight() for how components tell them apart.
+  primary: Insight | ValuationInsight;
+  secondary: Insight | ValuationInsight;
+}
+
+// cross_context.json: {"FY": [...], "Q": [...]} -- unlike SynthesisByPeriod/
+// ReadByPeriod, BOTH keys are always present (generate_cross_metric_insights
+// always returns both), values are simply empty arrays when nothing fired.
+export interface CrossContextByPeriod {
+  FY: CrossMetricInsight[];
+  Q: CrossMetricInsight[];
+}

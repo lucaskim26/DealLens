@@ -92,7 +92,7 @@ class MultiCompanyFrontendTests(unittest.TestCase):
         # A fake backend data/ tree with two companies: WITH has valuation
         # data (mirrors MELI), WITHOUT does not (mirrors AAPL/CVNA/KO).
         self.backend_root = tmp_path / "backend"
-        for sub in ("company", "take", "insights", "calculated", "synthesis", "valuation"):
+        for sub in ("company", "take", "insights", "calculated", "synthesis", "read", "cross_context", "valuation"):
             (self.backend_root / "data" / sub).mkdir(parents=True)
 
         self._write_required("WITH", name="With Valuation Co", cik=111)
@@ -116,6 +116,8 @@ class MultiCompanyFrontendTests(unittest.TestCase):
         (d / "insights" / f"{ticker}_insights.json").write_text(json.dumps([]))
         (d / "calculated" / f"{ticker}_calculated.json").write_text(json.dumps({}))
         (d / "synthesis" / f"{ticker}_synthesis.json").write_text(json.dumps({}))
+        (d / "read" / f"{ticker}_read.json").write_text(json.dumps({}))
+        (d / "cross_context" / f"{ticker}_cross_context.json").write_text(json.dumps({"FY": [], "Q": []}))
 
     def test_sync_ticker_writes_into_its_own_subfolder_only(self):
         sync_data.sync_ticker("WITH", self.dest_root)

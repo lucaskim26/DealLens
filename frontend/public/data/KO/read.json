@@ -1,0 +1,68 @@
+{
+  "FY": {
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-12-31",
+    "synthesis": {
+      "period_type": "FY",
+      "fiscal_year": 2025,
+      "end": "2025-12-31",
+      "business_quality": {
+        "period_type": "FY",
+        "fiscal_year": 2025,
+        "end": "2025-12-31",
+        "quality": "mixed",
+        "dimensions_available": 4,
+        "dimensions_expected": 5
+      },
+      "valuation": {
+        "period_type": "FY",
+        "fiscal_year": 2025,
+        "end": "2025-12-31",
+        "direction": "fair",
+        "metrics_available": 3,
+        "metrics_expected": 3,
+        "missing_metrics": []
+      },
+      "label": "Mixed business quality \u00b7 Valuation in line with its own history"
+    },
+    "headline": "Mixed business quality \u00b7 Valuation in line with its own history",
+    "evidence_status": "Business Quality based on 4 of 5 dimensions. Valuation based on 3 of 3 metrics.",
+    "caveats": [
+      "Leverage Trend requires 3 historical observations to compare against; only 0 are currently available."
+    ]
+  },
+  "Q": {
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-04-03",
+    "synthesis": {
+      "period_type": "Q",
+      "fiscal_year": 2026,
+      "end": "2026-04-03",
+      "business_quality": {
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-04-03",
+        "quality": "mixed",
+        "dimensions_available": 4,
+        "dimensions_expected": 5
+      },
+      "valuation": {
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-04-03",
+        "direction": "mixed",
+        "metrics_available": 3,
+        "metrics_expected": 3,
+        "missing_metrics": []
+      },
+      "label": "Mixed business quality \u00b7 Mixed valuation evidence"
+    },
+    "headline": "Mixed business quality \u00b7 Mixed valuation evidence",
+    "evidence_status": "Business Quality based on 4 of 5 dimensions. Valuation based on 3 of 3 metrics.",
+    "caveats": [
+      "Leverage Trend requires 3 historical observations to compare against; only 0 are currently available."
+    ]
+  }
+}

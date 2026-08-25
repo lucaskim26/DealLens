@@ -2,7 +2,9 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import type {
   CalculatedByMetric,
   CompanyInfo,
+  CrossContextByPeriod,
   Insight,
+  ReadByPeriod,
   SynthesisByPeriod,
   TakesByPeriod,
   ValuationInsight,
@@ -25,6 +27,11 @@ interface DealLensData {
   // frontend fetch still uses the tolerant, optional pattern so a missing
   // or out-of-sync file degrades gracefully instead of crashing the page.
   synthesis: SynthesisByPeriod | null;
+  // Milestone 14: read.json/cross_context.json are required backend
+  // artifacts too (same reasoning as synthesis.json above), fetched with
+  // the same tolerant pattern for the same reason.
+  read: ReadByPeriod | null;
+  crossContext: CrossContextByPeriod | null;
 }
 
 type LoadState =
@@ -102,12 +109,14 @@ export function DealLensDataProvider({ children }: { children: ReactNode }) {
       fetchJsonOptional<CalculatedByMetric>(`/data/${ticker}/valuation.json`),
       fetchJsonOptional<ValuationInsight[]>(`/data/${ticker}/valuation_insights.json`),
       fetchJsonOptional<SynthesisByPeriod>(`/data/${ticker}/synthesis.json`),
+      fetchJsonOptional<ReadByPeriod>(`/data/${ticker}/read.json`),
+      fetchJsonOptional<CrossContextByPeriod>(`/data/${ticker}/cross_context.json`),
     ])
-      .then(([company, takes, insights, calculated, valuation, valuationInsights, synthesis]) => {
+      .then(([company, takes, insights, calculated, valuation, valuationInsights, synthesis, read, crossContext]) => {
         if (cancelled) return;
         setState({
           status: "ready",
-          data: { company, takes, insights, calculated, valuation, valuationInsights, synthesis },
+          data: { company, takes, insights, calculated, valuation, valuationInsights, synthesis, read, crossContext },
         });
         // Keep the current period if the new company has data for it
         // (preserves the user's FY/Q choice across a company switch);

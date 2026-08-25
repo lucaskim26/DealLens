@@ -1,0 +1,153 @@
+{
+  "FY": [
+    {
+      "relationship": "profitability_vs_liquidity",
+      "kind": "divergence",
+      "period_type": "FY",
+      "fiscal_year": 2025,
+      "end": "2025-09-27",
+      "headline": "Profitability is improving while short-term liquidity is weakening.",
+      "primary": {
+        "topic": "margin_trend",
+        "metric": "gross_margin",
+        "period_type": "FY",
+        "fiscal_year": 2025,
+        "end": "2025-09-27",
+        "signal": "positive",
+        "headline": "Gross margin is expanding",
+        "detail": "Gross margin over the trailing 3 FY periods: 44.1% -> 46.2% -> 46.9%",
+        "evidence": [
+          {
+            "metric": "gross_margin",
+            "period_type": "FY",
+            "fiscal_year": 2023,
+            "end": "2023-09-30",
+            "value": 0.4413112957720756
+          },
+          {
+            "metric": "gross_margin",
+            "period_type": "FY",
+            "fiscal_year": 2024,
+            "end": "2024-09-28",
+            "value": 0.4620634981523393
+          },
+          {
+            "metric": "gross_margin",
+            "period_type": "FY",
+            "fiscal_year": 2025,
+            "end": "2025-09-27",
+            "value": 0.4690516410716045
+          }
+        ]
+      },
+      "secondary": {
+        "topic": "current_ratio_health",
+        "metric": "current_ratio",
+        "period_type": "FY",
+        "fiscal_year": 2025,
+        "end": "2025-09-27",
+        "signal": "negative",
+        "headline": "Current ratio is below 1.0 and inconsistent",
+        "detail": "Current ratio over the trailing 3 FY periods: 0.99x -> 0.87x -> 0.89x",
+        "evidence": [
+          {
+            "metric": "current_ratio",
+            "period_type": "instant-FY",
+            "fiscal_year": 2023,
+            "end": "2023-09-30",
+            "value": 0.9880116717592975
+          },
+          {
+            "metric": "current_ratio",
+            "period_type": "instant-FY",
+            "fiscal_year": 2024,
+            "end": "2024-09-28",
+            "value": 0.8673125765340832
+          },
+          {
+            "metric": "current_ratio",
+            "period_type": "instant-FY",
+            "fiscal_year": 2025,
+            "end": "2025-09-27",
+            "value": 0.8932929222186667
+          }
+        ]
+      }
+    },
+    {
+      "relationship": "growth_vs_profitability",
+      "kind": "reinforcement",
+      "period_type": "FY",
+      "fiscal_year": 2025,
+      "end": "2025-09-27",
+      "headline": "Growth is being accompanied by improving profitability.",
+      "primary": {
+        "topic": "revenue_growth",
+        "metric": "revenue_yoy_growth",
+        "period_type": "FY",
+        "fiscal_year": 2025,
+        "end": "2025-09-27",
+        "signal": "positive",
+        "headline": "Revenue growth is recovering from a prior decline",
+        "detail": "YoY revenue growth over the trailing 3 FY periods: -2.8% -> 2.0% -> 6.4%",
+        "evidence": [
+          {
+            "metric": "revenue_yoy_growth",
+            "period_type": "FY",
+            "fiscal_year": 2023,
+            "end": "2023-09-30",
+            "value": -0.028004605303199367
+          },
+          {
+            "metric": "revenue_yoy_growth",
+            "period_type": "FY",
+            "fiscal_year": 2024,
+            "end": "2024-09-28",
+            "value": 0.020219940775141214
+          },
+          {
+            "metric": "revenue_yoy_growth",
+            "period_type": "FY",
+            "fiscal_year": 2025,
+            "end": "2025-09-27",
+            "value": 0.0642551178283274
+          }
+        ]
+      },
+      "secondary": {
+        "topic": "margin_trend",
+        "metric": "gross_margin",
+        "period_type": "FY",
+        "fiscal_year": 2025,
+        "end": "2025-09-27",
+        "signal": "positive",
+        "headline": "Gross margin is expanding",
+        "detail": "Gross margin over the trailing 3 FY periods: 44.1% -> 46.2% -> 46.9%",
+        "evidence": [
+          {
+            "metric": "gross_margin",
+            "period_type": "FY",
+            "fiscal_year": 2023,
+            "end": "2023-09-30",
+            "value": 0.4413112957720756
+          },
+          {
+            "metric": "gross_margin",
+            "period_type": "FY",
+            "fiscal_year": 2024,
+            "end": "2024-09-28",
+            "value": 0.4620634981523393
+          },
+          {
+            "metric": "gross_margin",
+            "period_type": "FY",
+            "fiscal_year": 2025,
+            "end": "2025-09-27",
+            "value": 0.4690516410716045
+          }
+        ]
+      }
+    }
+  ],
+  "Q": []
+}

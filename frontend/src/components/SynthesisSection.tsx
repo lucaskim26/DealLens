@@ -1,4 +1,4 @@
-import type { BusinessQualityRead, SynthesisResult, ValuationRead } from "../types";
+import type { BusinessQualityRead, DealLensRead, SynthesisResult, ValuationRead } from "../types";
 import { businessQualityStyle, VALUATION_DIRECTION_STYLES } from "../lib/signalStyles";
 
 const BUSINESS_QUALITY_LABEL: Record<BusinessQualityRead["quality"], string> = {
@@ -64,7 +64,40 @@ function ValuationCard({ valuation }: { valuation: ValuationRead | null }) {
   );
 }
 
-export function SynthesisSection({ synthesis }: { synthesis: SynthesisResult | null }) {
+// Milestone 14: DealLensRead's own contribution beyond synthesis.label
+// (already shown above) is its evidence caveats -- a quiet, collapsed-by-
+// default disclosure, same shell as VerdictBasis/GlossaryNote (native
+// <details>, no extra JS state). Renders nothing at all when there are no
+// caveats, so a fully-covered period (MELI, AAPL today) looks identical
+// to before this existed. `read.evidence_status` is deliberately never
+// rendered here -- it restates the same coverage numbers the two cards
+// above already show.
+function CaveatsDisclosure({ read }: { read: DealLensRead | null }) {
+  if (!read || read.caveats.length === 0) return null;
+
+  return (
+    <details className="mt-4 rounded-2xl border border-slate-200 bg-white p-5 text-sm shadow-sm">
+      <summary className="cursor-pointer select-none font-medium text-slate-500 hover:text-slate-700">
+        Evidence caveats ({read.caveats.length})
+      </summary>
+      <ul className="mt-3 space-y-2">
+        {read.caveats.map((caveat, i) => (
+          <li key={i} className="border-l-2 border-slate-200 pl-3 text-xs leading-relaxed text-slate-500">
+            {caveat}
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+export function SynthesisSection({
+  synthesis,
+  read,
+}: {
+  synthesis: SynthesisResult | null;
+  read: DealLensRead | null;
+}) {
   if (!synthesis) return null;
 
   return (
@@ -87,6 +120,8 @@ export function SynthesisSection({ synthesis }: { synthesis: SynthesisResult | n
         </span>
         <ValuationCard valuation={synthesis.valuation} />
       </div>
+
+      <CaveatsDisclosure read={read} />
     </section>
   );
 }

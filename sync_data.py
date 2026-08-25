@@ -46,6 +46,13 @@ def sources_for(ticker: str) -> list[tuple[Path, str]]:
         # valuation.json below, which genuinely doesn't exist until a
         # market-data run has happened for that company.
         (ROOT / "data" / "synthesis" / f"{ticker}_synthesis.json", "synthesis.json"),
+        # Milestone 14: read.json and cross_context.json are generated
+        # unconditionally by run_meli_read.py/run_meli_cross_context.py for
+        # any company with a Take -- same "required, not degraded" status
+        # as synthesis.json above, not the market-data-dependent case
+        # optional_sources_for handles below.
+        (ROOT / "data" / "read" / f"{ticker}_read.json", "read.json"),
+        (ROOT / "data" / "cross_context" / f"{ticker}_cross_context.json", "cross_context.json"),
     ]
 
 
