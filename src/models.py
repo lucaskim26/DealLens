@@ -388,6 +388,50 @@ class DealLensRead:
 
 
 @dataclass(frozen=True)
+class CrossMetricInsight:
+    """Milestone 13: describes an observable RELATIONSHIP between two
+    already-computed signals (two Insights, or one Insight and one
+    ValuationInsight) -- never a new computation, never fed back into
+    verdict_score, Business Quality, Valuation, or Synthesis. Sits
+    entirely parallel to Synthesis/Read: those describe the relationship
+    between the two AXES (Business Quality x Valuation); this describes
+    relationships between individual METRICS within or across those axes.
+
+    `primary`/`secondary` embed the source signal objects whole -- same
+    precedent as SynthesisResult embedding BusinessQualityRead/
+    ValuationRead, and DealLensRead embedding SynthesisResult -- so this
+    never duplicates or summarizes evidence, only references it. Typed as
+    a union (`Insight | ValuationInsight`) even though every Milestone 13
+    rule but one pairs two Insights: `rule_leverage_vs_valuation` already
+    pairs an Insight with a ValuationInsight, and this keeps any future
+    Fundamentals-Valuation pairing (e.g. Cash Flow Health x FCF Yield) a
+    same-shape addition, not a schema change.
+
+    `kind` is "reinforcement" (both signals point the same favorable
+    direction), "divergence" (the signals point in different or opposing
+    directions), or "mechanical" (a structural cross-check, e.g. Leverage
+    vs Price-to-Book, where the point isn't agreement/disagreement but
+    "this reading should be considered alongside that other one").
+
+    Every rule requires both signals to share the exact same `end` date,
+    not just the same `period_type` -- see src/cross_context.py's
+    module docstring for why this matters (cash_flow_health's `end` can
+    lag other Fundamentals topics within the same period_type)."""
+
+    relationship: str  # stable id, e.g. "growth_vs_profitability"
+    kind: str  # "reinforcement" | "divergence" | "mechanical"
+    period_type: str  # "FY" | "Q"
+    fiscal_year: int
+    end: str
+    headline: str  # plain-language description of the relationship -- never causal, never advice
+    primary: Insight | ValuationInsight
+    secondary: Insight | ValuationInsight
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
 class CompanyInfo:
     """Identifies which company a pipeline run's output belongs to.
 
