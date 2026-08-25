@@ -352,6 +352,42 @@ class EvidenceGap:
 
 
 @dataclass(frozen=True)
+class DealLensRead:
+    """Milestone 12.2: the deterministic interpretive layer above Synthesis.
+
+    Read does not discover new information or re-derive a categorical read
+    of its own -- `headline` is always exactly `synthesis.label`,
+    unmodified. Computing that same Business-Quality x Valuation
+    intersection a second way here would eventually drift from
+    src/synthesis.py's `_compose_label`; reusing it verbatim makes that
+    structurally impossible rather than a convention to remember. Read's
+    only new contribution is the evidence-quality layer that doesn't exist
+    anywhere else: `evidence_status` (mechanically built from the coverage
+    counts already on `synthesis.business_quality`/`.valuation`) and
+    `caveats` (0+ plain-language sentences, each built from a persisted,
+    topic-level EvidenceGap -- see src/read.py's join/filter logic, which
+    elevates a Level 1 root cause into ONE caveat per topic rather than
+    dumping every period-level gap).
+
+    No numeric confidence field, by design: `evidence_status` and the
+    coverage integers it's built from are the only "how much to trust
+    this" signal, matching every other axis in this project."""
+
+    period_type: str  # "FY" | "Q"
+    fiscal_year: int
+    end: str
+
+    synthesis: SynthesisResult  # embedded whole, never re-derived
+
+    headline: str  # == synthesis.label, unmodified
+    evidence_status: str  # mechanically composed coverage sentence
+    caveats: tuple[str, ...]  # empty when both axes are fully covered and agree
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
 class CompanyInfo:
     """Identifies which company a pipeline run's output belongs to.
 
