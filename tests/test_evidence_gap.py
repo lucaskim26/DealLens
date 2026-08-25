@@ -26,7 +26,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from src.calculations import SkipReason, compute_free_cash_flow, compute_margin, compute_yoy_growth
+from src.calculations import (
+    SkipReason,
+    compute_free_cash_flow,
+    compute_margin,
+    compute_yoy_growth,
+    detect_ytd_only_periods,
+)
 from src.context import ContextSkipReason, generate_insights
 from src.models import EvidenceGap, NormalizedFact
 from src.valuation import compute_fcf_yield, compute_pe_ratio, compute_price_to_book
@@ -247,6 +253,18 @@ class RealCallSitesProduceValidGapsTests(unittest.TestCase):
         gap = skipped[0].to_evidence_gap()
         self.assertEqual(gap.reason_code, "missing_dependency")
         self.assertEqual(gap.missing_input, "diluted_shares_outstanding")
+        _assert_invariant(self, gap)
+
+    def test_detect_ytd_only_periods_intentional_not_derived(self):
+        facts = {"cash_flow_from_operations": [_fact(
+            metric="cash_flow_from_operations", period_type="YTD-H1", fiscal_period="Q2",
+            fiscal_year=2025, start="2025-01-01", end="2025-06-30", value=261_000_000,
+        )]}
+        skipped = detect_ytd_only_periods(facts, "cash_flow_from_operations")
+        self.assertEqual(len(skipped), 1)
+        gap = skipped[0].to_evidence_gap()
+        self.assertEqual(gap.reason_code, "intentional_not_derived")
+        self.assertIsNotNone(gap.available_alternative)
         _assert_invariant(self, gap)
 
     def test_generate_insights_insufficient_history(self):

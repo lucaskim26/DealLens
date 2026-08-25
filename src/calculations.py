@@ -71,6 +71,7 @@ class SkipReason:
     missing_input: str | None = None
     observed_value: float | None = None
     condition: str | None = None
+    available_alternative: str | None = None  # intentional_not_derived only, added Milestone 12.2
 
     def to_evidence_gap(self) -> EvidenceGap:
         return EvidenceGap(
@@ -83,6 +84,7 @@ class SkipReason:
             missing_input=self.missing_input,
             observed_value=self.observed_value,
             condition=self.condition,
+            available_alternative=self.available_alternative,
         )
 
 
@@ -369,6 +371,75 @@ def compute_free_cash_flow(
     return results, skipped, warnings
 
 
+# Milestone 12.2 (intentional_not_derived sub-step): the same mapping
+# normalize.py's own YTD bucketing already uses (see normalize.py's
+# _YTD_H1_DAYS/_YTD_9M_DAYS and its "YTD periods are kept in their own
+# bucket and are never treated as, or merged into, a discrete quarter"
+# rule) -- reused here, not redefined, so this detector and normalize.py
+# can never silently drift apart on which quarter a YTD bucket implies.
+_YTD_TO_DISCRETE_QUARTER = {"YTD-H1": "Q2", "YTD-9M": "Q3"}
+
+
+def detect_ytd_only_periods(
+    facts_by_metric: dict[str, list[NormalizedFact]],
+    metric_key: str,
+) -> list[SkipReason]:
+    """Detects a discrete quarter DealLens deliberately did not derive,
+    even though a YTD-cumulative fact covering it does exist -- distinct
+    from "missing_dependency"/"source_data_missing" (nothing usable
+    exists) because real, usable data exists here; DealLens's own design
+    just declines to subtract a prior discrete quarter from a YTD
+    cumulative figure to back one out (see this module's docstring rule 1
+    and normalize.py's YTD-bucketing rule: deriving Q2 = YTD_H1 - Q1 risks
+    silently propagating a restatement in either operand into a number
+    that looks like an ordinary discrete-quarter fact).
+
+    Only reports a gap when BOTH the YTD fact's own fiscal_period is
+    trustworthy (not None -- same "never match on a guess" rule Step 1's
+    YoY matching already applies) AND no discrete "Q" fact for that exact
+    (fiscal_year, fiscal_period) exists; if a filer tags both, as most do,
+    there is nothing to report."""
+    facts = facts_by_metric.get(metric_key, [])
+    discrete_quarters = {
+        (f.fiscal_year, f.fiscal_period)
+        for f in facts
+        if f.period_type == "Q" and f.fiscal_period is not None
+    }
+
+    gaps: list[SkipReason] = []
+    for f in facts:
+        expected_fp = _YTD_TO_DISCRETE_QUARTER.get(f.period_type)
+        if expected_fp is None or f.fiscal_period != expected_fp:
+            continue
+        if (f.fiscal_year, expected_fp) in discrete_quarters:
+            continue
+        gaps.append(SkipReason(
+            metric=metric_key,
+            period_label=f"Q {f.end}",
+            reason=(
+                f"a {f.period_type} cumulative figure exists ({f.value:,.0f}) for this period, but "
+                f"DealLens does not derive a discrete {expected_fp} value from it -- see calculations.py"
+            ),
+            reason_code="intentional_not_derived",
+            period_type="Q",
+            available_alternative=f"{f.period_type} cumulative value {f.value:,.0f} (end {f.end})",
+        ))
+    return gaps
+
+
+def detect_all_ytd_only_periods(facts_by_metric: dict[str, list[NormalizedFact]]) -> list[SkipReason]:
+    """Runs detect_ytd_only_periods for every metric key present in
+    facts_by_metric, not a hardcoded subset -- any metric with a
+    YTD-H1/YTD-9M bucket gets this check automatically (cash-flow-statement
+    items are the common real-world case, since GAAP interim cash-flow
+    statements are conventionally cumulative, but this makes no assumption
+    about which metric keys that applies to)."""
+    gaps: list[SkipReason] = []
+    for metric_key in facts_by_metric:
+        gaps.extend(detect_ytd_only_periods(facts_by_metric, metric_key))
+    return gaps
+
+
 def calculate_all(
     facts_by_metric: dict[str, list[NormalizedFact]],
 ) -> tuple[list[CalculatedMetric], list[SkipReason], list[str]]:
@@ -393,5 +464,7 @@ def calculate_all(
     results.extend(fcf_results)
     skipped.extend(fcf_skipped)
     warnings.extend(fcf_warnings)
+
+    skipped.extend(detect_all_ytd_only_periods(facts_by_metric))
 
     return results, skipped, warnings

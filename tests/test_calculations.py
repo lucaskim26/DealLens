@@ -14,10 +14,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.calculations import (
+    calculate_all,
     compute_all_balance_sheet_ratios,
     compute_free_cash_flow,
     compute_margin,
     compute_yoy_growth,
+    detect_all_ytd_only_periods,
+    detect_ytd_only_periods,
 )
 from src.models import NormalizedFact
 
@@ -317,6 +320,103 @@ class ComputeAllBalanceSheetRatiosTests(unittest.TestCase):
         leverage_skips = [s for s in skipped if s.metric == "leverage_ratio"]
         self.assertEqual(len(leverage_skips), 1)
         self.assertEqual(leverage_skips[0].period_label, "FY2016")
+
+
+class DetectYtdOnlyPeriodsTests(unittest.TestCase):
+    """Milestone 12.2: detect_ytd_only_periods -- the intentional_not_derived
+    detection deferred from 12.1."""
+
+    def test_ytd_h1_without_matching_q2_is_reported(self):
+        facts_by_metric = {
+            "cash_flow_from_operations": [
+                _fact(metric="cash_flow_from_operations", period_type="YTD-H1",
+                      fiscal_period="Q2", fiscal_year=2025, start="2025-01-01", end="2025-06-30", value=261_000_000),
+            ],
+        }
+        gaps = detect_ytd_only_periods(facts_by_metric, "cash_flow_from_operations")
+        self.assertEqual(len(gaps), 1)
+        self.assertEqual(gaps[0].reason_code, "intentional_not_derived")
+        self.assertEqual(gaps[0].period_type, "Q")
+        self.assertEqual(gaps[0].period_label, "Q 2025-06-30")
+        self.assertIsNotNone(gaps[0].available_alternative)
+        self.assertIn("261,000,000", gaps[0].available_alternative)
+
+    def test_ytd_9m_without_matching_q3_is_reported(self):
+        facts_by_metric = {
+            "cash_flow_from_operations": [
+                _fact(metric="cash_flow_from_operations", period_type="YTD-9M",
+                      fiscal_period="Q3", fiscal_year=2025, start="2025-01-01", end="2025-09-30", value=606_000_000),
+            ],
+        }
+        gaps = detect_ytd_only_periods(facts_by_metric, "cash_flow_from_operations")
+        self.assertEqual(len(gaps), 1)
+        self.assertEqual(gaps[0].period_label, "Q 2025-09-30")
+
+    def test_no_gap_when_discrete_quarter_already_exists(self):
+        # Most filers tag both -- nothing to report when the discrete Q2
+        # fact is genuinely present alongside the YTD-H1 one.
+        facts_by_metric = {
+            "cash_flow_from_operations": [
+                _fact(metric="cash_flow_from_operations", period_type="YTD-H1",
+                      fiscal_period="Q2", fiscal_year=2025, start="2025-01-01", end="2025-06-30", value=261_000_000),
+                _fact(metric="cash_flow_from_operations", period_type="Q",
+                      fiscal_period="Q2", fiscal_year=2025, start="2025-04-01", end="2025-06-30", value=140_000_000),
+            ],
+        }
+        gaps = detect_ytd_only_periods(facts_by_metric, "cash_flow_from_operations")
+        self.assertEqual(gaps, [])
+
+    def test_untrustworthy_fiscal_period_is_not_matched_on_a_guess(self):
+        # fiscal_period=None on the YTD fact itself -- must not report a
+        # gap it can't reliably label, same as YoY matching's own rule.
+        facts_by_metric = {
+            "cash_flow_from_operations": [
+                _fact(metric="cash_flow_from_operations", period_type="YTD-H1",
+                      fiscal_period=None, fiscal_year=2016, start="2016-01-01", end="2016-06-30", value=-100_592_000),
+            ],
+        }
+        gaps = detect_ytd_only_periods(facts_by_metric, "cash_flow_from_operations")
+        self.assertEqual(gaps, [])
+
+    def test_fy_facts_are_ignored(self):
+        facts_by_metric = {
+            "cash_flow_from_operations": [
+                _fact(metric="cash_flow_from_operations", period_type="FY",
+                      fiscal_period="FY", fiscal_year=2025, start="2025-01-01", end="2025-12-31", value=900_000_000),
+            ],
+        }
+        gaps = detect_ytd_only_periods(facts_by_metric, "cash_flow_from_operations")
+        self.assertEqual(gaps, [])
+
+    def test_detect_all_runs_generically_across_every_metric_key(self):
+        facts_by_metric = {
+            "cash_flow_from_operations": [
+                _fact(metric="cash_flow_from_operations", period_type="YTD-H1",
+                      fiscal_period="Q2", fiscal_year=2025, start="2025-01-01", end="2025-06-30", value=261_000_000),
+            ],
+            "capital_expenditures": [
+                _fact(metric="capital_expenditures", period_type="YTD-9M",
+                      fiscal_period="Q3", fiscal_year=2025, start="2025-01-01", end="2025-09-30", value=90_000_000),
+            ],
+            "revenue": [
+                _fact(metric="revenue", period_type="FY", fiscal_period="FY", end="2025-12-31", value=1000.0),
+            ],
+        }
+        gaps = detect_all_ytd_only_periods(facts_by_metric)
+        gap_metrics = {g.metric for g in gaps}
+        self.assertEqual(gap_metrics, {"cash_flow_from_operations", "capital_expenditures"})
+
+    def test_calculate_all_surfaces_intentional_not_derived_gaps(self):
+        facts_by_metric = {
+            "cash_flow_from_operations": [
+                _fact(metric="cash_flow_from_operations", period_type="YTD-H1",
+                      fiscal_period="Q2", fiscal_year=2025, start="2025-01-01", end="2025-06-30", value=261_000_000),
+            ],
+        }
+        _results, skipped, _warnings = calculate_all(facts_by_metric)
+        intentional = [s for s in skipped if s.reason_code == "intentional_not_derived"]
+        self.assertEqual(len(intentional), 1)
+        self.assertEqual(intentional[0].metric, "cash_flow_from_operations")
 
 
 if __name__ == "__main__":
