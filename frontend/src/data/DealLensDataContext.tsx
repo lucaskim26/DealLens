@@ -3,6 +3,7 @@ import type {
   CalculatedByMetric,
   CompanyInfo,
   CrossContextByPeriod,
+  DiffByPeriod,
   Insight,
   ReadByPeriod,
   SynthesisByPeriod,
@@ -32,6 +33,9 @@ interface DealLensData {
   // the same tolerant pattern for the same reason.
   read: ReadByPeriod | null;
   crossContext: CrossContextByPeriod | null;
+  // Milestone 15: same required-artifact, tolerant-fetch reasoning as
+  // read/crossContext above.
+  diff: DiffByPeriod | null;
 }
 
 type LoadState =
@@ -111,12 +115,13 @@ export function DealLensDataProvider({ children }: { children: ReactNode }) {
       fetchJsonOptional<SynthesisByPeriod>(`/data/${ticker}/synthesis.json`),
       fetchJsonOptional<ReadByPeriod>(`/data/${ticker}/read.json`),
       fetchJsonOptional<CrossContextByPeriod>(`/data/${ticker}/cross_context.json`),
+      fetchJsonOptional<DiffByPeriod>(`/data/${ticker}/diff.json`),
     ])
-      .then(([company, takes, insights, calculated, valuation, valuationInsights, synthesis, read, crossContext]) => {
+      .then(([company, takes, insights, calculated, valuation, valuationInsights, synthesis, read, crossContext, diff]) => {
         if (cancelled) return;
         setState({
           status: "ready",
-          data: { company, takes, insights, calculated, valuation, valuationInsights, synthesis, read, crossContext },
+          data: { company, takes, insights, calculated, valuation, valuationInsights, synthesis, read, crossContext, diff },
         });
         // Keep the current period if the new company has data for it
         // (preserves the user's FY/Q choice across a company switch);

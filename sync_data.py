@@ -53,6 +53,10 @@ def sources_for(ticker: str) -> list[tuple[Path, str]]:
         # optional_sources_for handles below.
         (ROOT / "data" / "read" / f"{ticker}_read.json", "read.json"),
         (ROOT / "data" / "cross_context" / f"{ticker}_cross_context.json", "cross_context.json"),
+        # Milestone 15: diff.json is generated unconditionally by
+        # run_meli_diff.py for any company with a current-period Take --
+        # same "required, not degraded" status as the artifacts above.
+        (ROOT / "data" / "diff" / f"{ticker}_diff.json", "diff.json"),
     ]
 
 

@@ -204,3 +204,41 @@ export interface CrossContextByPeriod {
   FY: CrossMetricInsight[];
   Q: CrossMetricInsight[];
 }
+
+// Milestone 15. "upgrade"/"downgrade" rank the same 4 Insight.signal
+// values every rule already produces (negative < warning < neutral <
+// positive); "unchanged" means the same signal string on both sides, but
+// value_delta/value_pct_change are still populated -- the underlying
+// number can move meaningfully even when the category doesn't flip.
+export type SignalChangeKind = "upgrade" | "downgrade" | "unchanged";
+
+export interface SignalTransition {
+  topic: string;
+  metric: string;
+  period_type: "FY" | "Q";
+  signal_change: SignalChangeKind;
+  current: Insight;
+  previous: Insight;
+  value_delta: number;
+  value_pct_change: number | null; // null when the previous value was zero
+  friendly_explanation: string; // mechanically composed, plain-English, no jargon
+}
+
+export interface PeriodDiff {
+  period_type: "FY" | "Q";
+  current_end: string;
+  previous_end: string;
+  // Milestone 15.1: true when previous_end is the period immediately
+  // before current_end; false when it's the previous AVAILABLE comparable
+  // period because the immediately-preceding one wasn't itself comparable
+  // (e.g. KO Q). The frontend derives the "previous X" vs "previous
+  // available X" wording from this flag directly -- no gap_label field.
+  previous_period_adjacent: boolean;
+  verdict_score_delta: number;
+  transitions: SignalTransition[];
+}
+
+// diff.json: {"FY": PeriodDiff, "Q": PeriodDiff} -- a period_type absent
+// means there's no valid previous period to compare against at all (e.g.
+// the company's very first tracked period), same shape as SynthesisByPeriod.
+export type DiffByPeriod = Partial<Record<"FY" | "Q", PeriodDiff>>;

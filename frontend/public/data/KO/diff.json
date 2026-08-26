@@ -1,0 +1,620 @@
+{
+  "FY": {
+    "period_type": "FY",
+    "current_end": "2025-12-31",
+    "previous_end": "2024-12-31",
+    "previous_period_adjacent": true,
+    "verdict_score_delta": 0.1,
+    "transitions": [
+      {
+        "topic": "cash_flow_health",
+        "metric": "free_cash_flow",
+        "period_type": "FY",
+        "signal_change": "unchanged",
+        "current": {
+          "topic": "cash_flow_health",
+          "metric": "free_cash_flow",
+          "period_type": "FY",
+          "fiscal_year": 2025,
+          "end": "2025-12-31",
+          "signal": "neutral",
+          "headline": "Free cash flow is positive but inconsistent",
+          "detail": "Free cash flow over the trailing 3 FY periods: $9,747,000,000 -> $4,741,000,000 -> $5,296,000,000",
+          "evidence": [
+            {
+              "metric": "free_cash_flow",
+              "period_type": "FY",
+              "fiscal_year": 2023,
+              "end": "2023-12-31",
+              "value": 9747000000
+            },
+            {
+              "metric": "free_cash_flow",
+              "period_type": "FY",
+              "fiscal_year": 2024,
+              "end": "2024-12-31",
+              "value": 4741000000
+            },
+            {
+              "metric": "free_cash_flow",
+              "period_type": "FY",
+              "fiscal_year": 2025,
+              "end": "2025-12-31",
+              "value": 5296000000
+            }
+          ]
+        },
+        "previous": {
+          "topic": "cash_flow_health",
+          "metric": "free_cash_flow",
+          "period_type": "FY",
+          "fiscal_year": 2024,
+          "end": "2024-12-31",
+          "signal": "neutral",
+          "headline": "Free cash flow is positive but inconsistent",
+          "detail": "Free cash flow over the trailing 3 FY periods: $9,534,000,000 -> $9,747,000,000 -> $4,741,000,000",
+          "evidence": [
+            {
+              "metric": "free_cash_flow",
+              "period_type": "FY",
+              "fiscal_year": 2022,
+              "end": "2022-12-31",
+              "value": 9534000000
+            },
+            {
+              "metric": "free_cash_flow",
+              "period_type": "FY",
+              "fiscal_year": 2023,
+              "end": "2023-12-31",
+              "value": 9747000000
+            },
+            {
+              "metric": "free_cash_flow",
+              "period_type": "FY",
+              "fiscal_year": 2024,
+              "end": "2024-12-31",
+              "value": 4741000000
+            }
+          ]
+        },
+        "value_delta": 555000000,
+        "value_pct_change": 0.11706391056739085,
+        "friendly_explanation": "Cash flow stayed neutral."
+      },
+      {
+        "topic": "current_ratio_health",
+        "metric": "current_ratio",
+        "period_type": "FY",
+        "signal_change": "upgrade",
+        "current": {
+          "topic": "current_ratio_health",
+          "metric": "current_ratio",
+          "period_type": "FY",
+          "fiscal_year": 2025,
+          "end": "2025-12-31",
+          "signal": "neutral",
+          "headline": "Current ratio is healthy but inconsistent",
+          "detail": "Current ratio over the trailing 3 FY periods: 1.13x -> 1.03x -> 1.46x",
+          "evidence": [
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-FY",
+              "fiscal_year": 2023,
+              "end": "2023-12-31",
+              "value": 1.1341054685842773
+            },
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-FY",
+              "fiscal_year": 2024,
+              "end": "2024-12-31",
+              "value": 1.0296249356410154
+            },
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-FY",
+              "fiscal_year": 2025,
+              "end": "2025-12-31",
+              "value": 1.4587660354306657
+            }
+          ]
+        },
+        "previous": {
+          "topic": "current_ratio_health",
+          "metric": "current_ratio",
+          "period_type": "FY",
+          "fiscal_year": 2024,
+          "end": "2024-12-31",
+          "signal": "warning",
+          "headline": "Current ratio is healthy but weakening",
+          "detail": "Current ratio over the trailing 3 FY periods: 1.15x -> 1.13x -> 1.03x",
+          "evidence": [
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-FY",
+              "fiscal_year": 2022,
+              "end": "2022-12-31",
+              "value": 1.1453559115798013
+            },
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-FY",
+              "fiscal_year": 2023,
+              "end": "2023-12-31",
+              "value": 1.1341054685842773
+            },
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-FY",
+              "fiscal_year": 2024,
+              "end": "2024-12-31",
+              "value": 1.0296249356410154
+            }
+          ]
+        },
+        "value_delta": 0.4291410997896503,
+        "value_pct_change": 0.41679361574754326,
+        "friendly_explanation": "Current ratio improved from warning to neutral."
+      },
+      {
+        "topic": "margin_trend",
+        "metric": "gross_margin",
+        "period_type": "FY",
+        "signal_change": "unchanged",
+        "current": {
+          "topic": "margin_trend",
+          "metric": "gross_margin",
+          "period_type": "FY",
+          "fiscal_year": 2025,
+          "end": "2025-12-31",
+          "signal": "positive",
+          "headline": "Gross margin is expanding",
+          "detail": "Gross margin over the trailing 3 FY periods: 59.5% -> 61.1% -> 61.6%",
+          "evidence": [
+            {
+              "metric": "gross_margin",
+              "period_type": "FY",
+              "fiscal_year": 2023,
+              "end": "2023-12-31",
+              "value": 0.5952266468505486
+            },
+            {
+              "metric": "gross_margin",
+              "period_type": "FY",
+              "fiscal_year": 2024,
+              "end": "2024-12-31",
+              "value": 0.6106330082233696
+            },
+            {
+              "metric": "gross_margin",
+              "period_type": "FY",
+              "fiscal_year": 2025,
+              "end": "2025-12-31",
+              "value": 0.6162574831563797
+            }
+          ]
+        },
+        "previous": {
+          "topic": "margin_trend",
+          "metric": "gross_margin",
+          "period_type": "FY",
+          "fiscal_year": 2024,
+          "end": "2024-12-31",
+          "signal": "positive",
+          "headline": "Gross margin is expanding",
+          "detail": "Gross margin over the trailing 3 FY periods: 58.1% -> 59.5% -> 61.1%",
+          "evidence": [
+            {
+              "metric": "gross_margin",
+              "period_type": "FY",
+              "fiscal_year": 2022,
+              "end": "2022-12-31",
+              "value": 0.5814342851827737
+            },
+            {
+              "metric": "gross_margin",
+              "period_type": "FY",
+              "fiscal_year": 2023,
+              "end": "2023-12-31",
+              "value": 0.5952266468505486
+            },
+            {
+              "metric": "gross_margin",
+              "period_type": "FY",
+              "fiscal_year": 2024,
+              "end": "2024-12-31",
+              "value": 0.6106330082233696
+            }
+          ]
+        },
+        "value_delta": 0.005624474933010104,
+        "value_pct_change": 0.009210892397341007,
+        "friendly_explanation": "Gross margin stayed positive."
+      },
+      {
+        "topic": "revenue_growth",
+        "metric": "revenue_yoy_growth",
+        "period_type": "FY",
+        "signal_change": "unchanged",
+        "current": {
+          "topic": "revenue_growth",
+          "metric": "revenue_yoy_growth",
+          "period_type": "FY",
+          "fiscal_year": 2025,
+          "end": "2025-12-31",
+          "signal": "warning",
+          "headline": "Revenue growth is decelerating",
+          "detail": "YoY revenue growth over the trailing 3 FY periods: 6.4% -> 2.9% -> 1.9%",
+          "evidence": [
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "FY",
+              "fiscal_year": 2023,
+              "end": "2023-12-31",
+              "value": 0.06394753976374291
+            },
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "FY",
+              "fiscal_year": 2024,
+              "end": "2024-12-31",
+              "value": 0.028565808453905668
+            },
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "FY",
+              "fiscal_year": 2025,
+              "end": "2025-12-31",
+              "value": 0.018699135164998618
+            }
+          ]
+        },
+        "previous": {
+          "topic": "revenue_growth",
+          "metric": "revenue_yoy_growth",
+          "period_type": "FY",
+          "fiscal_year": 2024,
+          "end": "2024-12-31",
+          "signal": "warning",
+          "headline": "Revenue growth is decelerating",
+          "detail": "YoY revenue growth over the trailing 3 FY periods: 11.3% -> 6.4% -> 2.9%",
+          "evidence": [
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "FY",
+              "fiscal_year": 2022,
+              "end": "2022-12-31",
+              "value": 0.11250808433579097
+            },
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "FY",
+              "fiscal_year": 2023,
+              "end": "2023-12-31",
+              "value": 0.06394753976374291
+            },
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "FY",
+              "fiscal_year": 2024,
+              "end": "2024-12-31",
+              "value": 0.028565808453905668
+            }
+          ]
+        },
+        "value_delta": -0.00986667328890705,
+        "value_pct_change": -0.345401507008916,
+        "friendly_explanation": "Revenue growth stayed warning."
+      }
+    ]
+  },
+  "Q": {
+    "period_type": "Q",
+    "current_end": "2026-04-03",
+    "previous_end": "2025-09-26",
+    "previous_period_adjacent": false,
+    "verdict_score_delta": 0.4,
+    "transitions": [
+      {
+        "topic": "cash_flow_health",
+        "metric": "free_cash_flow",
+        "period_type": "Q",
+        "signal_change": "upgrade",
+        "current": {
+          "topic": "cash_flow_health",
+          "metric": "free_cash_flow",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2026-04-03",
+          "signal": "neutral",
+          "headline": "Free cash flow is positive but inconsistent, including a dip into negative territory",
+          "detail": "Free cash flow over the trailing 3 Q periods: $158,000,000 -> $-5,511,000,000 -> $1,755,000,000",
+          "evidence": [
+            {
+              "metric": "free_cash_flow",
+              "period_type": "Q",
+              "fiscal_year": 2024,
+              "end": "2024-03-29",
+              "value": 158000000
+            },
+            {
+              "metric": "free_cash_flow",
+              "period_type": "Q",
+              "fiscal_year": 2025,
+              "end": "2025-03-28",
+              "value": -5511000000
+            },
+            {
+              "metric": "free_cash_flow",
+              "period_type": "Q",
+              "fiscal_year": 2026,
+              "end": "2026-04-03",
+              "value": 1755000000
+            }
+          ]
+        },
+        "previous": {
+          "topic": "cash_flow_health",
+          "metric": "free_cash_flow",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2025-03-28",
+          "signal": "negative",
+          "headline": "Free cash flow is negative and inconsistent, including a period of positive cash flow",
+          "detail": "Free cash flow over the trailing 3 Q periods: $-116,000,000 -> $158,000,000 -> $-5,511,000,000",
+          "evidence": [
+            {
+              "metric": "free_cash_flow",
+              "period_type": "Q",
+              "fiscal_year": 2023,
+              "end": "2023-03-31",
+              "value": -116000000
+            },
+            {
+              "metric": "free_cash_flow",
+              "period_type": "Q",
+              "fiscal_year": 2024,
+              "end": "2024-03-29",
+              "value": 158000000
+            },
+            {
+              "metric": "free_cash_flow",
+              "period_type": "Q",
+              "fiscal_year": 2025,
+              "end": "2025-03-28",
+              "value": -5511000000
+            }
+          ]
+        },
+        "value_delta": 7266000000,
+        "value_pct_change": -1.3184540010887316,
+        "friendly_explanation": "Cash flow improved from negative to neutral."
+      },
+      {
+        "topic": "current_ratio_health",
+        "metric": "current_ratio",
+        "period_type": "Q",
+        "signal_change": "unchanged",
+        "current": {
+          "topic": "current_ratio_health",
+          "metric": "current_ratio",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2026-04-03",
+          "signal": "neutral",
+          "headline": "Current ratio is healthy but inconsistent",
+          "detail": "Current ratio over the trailing 3 Q periods: 1.21x -> 1.21x -> 1.36x",
+          "evidence": [
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-Q",
+              "fiscal_year": 2025,
+              "end": "2025-06-27",
+              "value": 1.2125865840320817
+            },
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-Q",
+              "fiscal_year": 2025,
+              "end": "2025-09-26",
+              "value": 1.2110316014045068
+            },
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-Q",
+              "fiscal_year": 2026,
+              "end": "2026-04-03",
+              "value": 1.358030208240236
+            }
+          ]
+        },
+        "previous": {
+          "topic": "current_ratio_health",
+          "metric": "current_ratio",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2025-09-26",
+          "signal": "neutral",
+          "headline": "Current ratio is healthy but inconsistent",
+          "detail": "Current ratio over the trailing 3 Q periods: 1.10x -> 1.21x -> 1.21x",
+          "evidence": [
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-Q",
+              "fiscal_year": 2025,
+              "end": "2025-03-28",
+              "value": 1.099546370967742
+            },
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-Q",
+              "fiscal_year": 2025,
+              "end": "2025-06-27",
+              "value": 1.2125865840320817
+            },
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-Q",
+              "fiscal_year": 2025,
+              "end": "2025-09-26",
+              "value": 1.2110316014045068
+            }
+          ]
+        },
+        "value_delta": 0.14699860683572918,
+        "value_pct_change": 0.12138296528781412,
+        "friendly_explanation": "Current ratio stayed neutral."
+      },
+      {
+        "topic": "margin_trend",
+        "metric": "gross_margin",
+        "period_type": "Q",
+        "signal_change": "upgrade",
+        "current": {
+          "topic": "margin_trend",
+          "metric": "gross_margin",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2026-04-03",
+          "signal": "neutral",
+          "headline": "Gross margin trend is mixed",
+          "detail": "Gross margin over the trailing 3 Q periods: 62.4% -> 61.5% -> 63.0%",
+          "evidence": [
+            {
+              "metric": "gross_margin",
+              "period_type": "Q",
+              "fiscal_year": 2025,
+              "end": "2025-06-27",
+              "value": 0.623932987634623
+            },
+            {
+              "metric": "gross_margin",
+              "period_type": "Q",
+              "fiscal_year": 2025,
+              "end": "2025-09-26",
+              "value": 0.6148534725010036
+            },
+            {
+              "metric": "gross_margin",
+              "period_type": "Q",
+              "fiscal_year": 2026,
+              "end": "2026-04-03",
+              "value": 0.6295702373316229
+            }
+          ]
+        },
+        "previous": {
+          "topic": "margin_trend",
+          "metric": "gross_margin",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2025-09-26",
+          "signal": "warning",
+          "headline": "Gross margin is compressing",
+          "detail": "Gross margin over the trailing 3 Q periods: 62.6% -> 62.4% -> 61.5%",
+          "evidence": [
+            {
+              "metric": "gross_margin",
+              "period_type": "Q",
+              "fiscal_year": 2025,
+              "end": "2025-03-28",
+              "value": 0.6259322490789828
+            },
+            {
+              "metric": "gross_margin",
+              "period_type": "Q",
+              "fiscal_year": 2025,
+              "end": "2025-06-27",
+              "value": 0.623932987634623
+            },
+            {
+              "metric": "gross_margin",
+              "period_type": "Q",
+              "fiscal_year": 2025,
+              "end": "2025-09-26",
+              "value": 0.6148534725010036
+            }
+          ]
+        },
+        "value_delta": 0.014716764830619233,
+        "value_pct_change": 0.023935401666931647,
+        "friendly_explanation": "Gross margin improved from warning to neutral."
+      },
+      {
+        "topic": "revenue_growth",
+        "metric": "revenue_yoy_growth",
+        "period_type": "Q",
+        "signal_change": "unchanged",
+        "current": {
+          "topic": "revenue_growth",
+          "metric": "revenue_yoy_growth",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2026-04-03",
+          "signal": "positive",
+          "headline": "Revenue growth is accelerating",
+          "detail": "YoY revenue growth over the trailing 3 Q periods: 1.4% -> 5.1% -> 12.1%",
+          "evidence": [
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "Q",
+              "fiscal_year": 2025,
+              "end": "2025-06-27",
+              "value": 0.013912480789452399
+            },
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "Q",
+              "fiscal_year": 2025,
+              "end": "2025-09-26",
+              "value": 0.050700185591361566
+            },
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "Q",
+              "fiscal_year": 2026,
+              "end": "2026-04-03",
+              "value": 0.12067571210351334
+            }
+          ]
+        },
+        "previous": {
+          "topic": "revenue_growth",
+          "metric": "revenue_yoy_growth",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2025-09-26",
+          "signal": "positive",
+          "headline": "Revenue growth is recovering from a prior decline",
+          "detail": "YoY revenue growth over the trailing 3 Q periods: -1.5% -> 1.4% -> 5.1%",
+          "evidence": [
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "Q",
+              "fiscal_year": 2025,
+              "end": "2025-03-28",
+              "value": -0.015132743362831859
+            },
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "Q",
+              "fiscal_year": 2025,
+              "end": "2025-06-27",
+              "value": 0.013912480789452399
+            },
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "Q",
+              "fiscal_year": 2025,
+              "end": "2025-09-26",
+              "value": 0.050700185591361566
+            }
+          ]
+        },
+        "value_delta": 0.06997552651215178,
+        "value_pct_change": 1.3801828473794462,
+        "friendly_explanation": "Revenue growth stayed positive."
+      }
+    ]
+  }
+}

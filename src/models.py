@@ -432,6 +432,80 @@ class CrossMetricInsight:
 
 
 @dataclass(frozen=True)
+class SignalTransition:
+    """Milestone 15: how one topic's Insight changed between the current
+    period and the one immediately before it -- built by src/diff.py
+    re-running context.generate_insights against a dataset with the most
+    recent CalculatedMetric per (metric, period_type) removed (the "time
+    travel" mechanism; see src/diff.py's module docstring), never a
+    second, separately-maintained classifier.
+
+    `signal_change` ranks the same 4 Insight.signal values every rule
+    already produces (negative < warning < neutral < positive) --
+    "upgrade" (rank increased), "downgrade" (rank decreased), or
+    "unchanged" (same rank, which for exactly 4 discrete values means the
+    same signal string). `value_delta`/`value_pct_change` are always
+    populated regardless of `signal_change`: a signal can stay "positive"
+    while the underlying number moves meaningfully, and that movement is
+    real evidence worth keeping even when the category didn't flip --
+    never discarded just because the categorical label didn't move,
+    matching this project's evidence-preserving posture everywhere else.
+    No materiality threshold is applied to the delta -- that's a display
+    decision, not a computation this layer should be inventing precision
+    for (see EvidenceGap's own rejection of a numeric confidence score)."""
+
+    topic: str
+    metric: str
+    period_type: str  # "FY" | "Q"
+    signal_change: str  # "upgrade" | "downgrade" | "unchanged"
+    current: Insight  # embedded whole, never re-derived
+    previous: Insight  # embedded whole, never re-derived
+    value_delta: float
+    value_pct_change: float | None  # None when the previous value is zero -- same zero-guard as compute_yoy_growth
+    # Milestone 15: a single, mechanically-composed plain-English sentence
+    # (topic label + signal_change verb + old/new signal words) -- never a
+    # hand-authored per-case string, same discipline as every other
+    # category-to-phrase table in this project.
+    friendly_explanation: str
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
+class PeriodDiff:
+    """Milestone 15: one period_type's full "what changed" picture --
+    absent entirely (not persisted) when there's no valid previous period
+    to compare against (e.g. a company's very first tracked period),
+    mirroring SynthesisResult's own "no anchor, no result" rule.
+
+    `transitions` includes only topics with a real Insight on BOTH sides
+    -- a topic missing from it means that specific comparison isn't
+    available this time (current or previous side gapped), never
+    represented as "unchanged", which would misrepresent absence as an
+    observation."""
+
+    period_type: str  # "FY" | "Q"
+    current_end: str
+    previous_end: str
+    # Milestone 15.1: whether `previous_end` is the period immediately
+    # before `current_end` (one fiscal year back for FY, one quarter back
+    # for Q) or an earlier one found because the immediately-prior period
+    # wasn't itself comparable (e.g. KO Q, ~2 quarters apart -- see
+    # src/diff.py's _is_adjacent). Purely a date-proximity classification
+    # for display; the diff itself is computed identically either way --
+    # "previous available comparable period" was already correct, this
+    # only makes that fact explicit instead of leaving the frontend to
+    # assume strict adjacency from two raw dates.
+    previous_period_adjacent: bool
+    verdict_score_delta: float  # pure subtraction of two already-computed DealLensTake.verdict_score values
+    transitions: tuple[SignalTransition, ...]
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
 class CompanyInfo:
     """Identifies which company a pipeline run's output belongs to.
 

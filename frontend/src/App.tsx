@@ -7,6 +7,7 @@ import { SignalColumns } from "./components/SignalColumns";
 import { NeutralNotes } from "./components/NeutralNotes";
 import { InsightDetails } from "./components/InsightDetails";
 import { SynthesisSection } from "./components/SynthesisSection";
+import { WhatChangedSection } from "./components/WhatChangedSection";
 import { CrossMetricSection } from "./components/CrossMetricSection";
 import { ValuationSection } from "./components/ValuationSection";
 import { MetricsExplorer } from "./components/MetricsExplorer";
@@ -36,13 +37,14 @@ function Dashboard() {
     );
   }
 
-  const { takes, insights, calculated, valuationInsights, synthesis, read, crossContext } = state.data;
+  const { takes, insights, calculated, valuationInsights, synthesis, read, crossContext, diff } = state.data;
   const take = takes[period];
   const periodInsights = insights.filter((i) => i.period_type === period);
   const periodValuationInsights = (valuationInsights ?? []).filter((i) => i.period_type === period);
   const periodSynthesis = synthesis?.[period] ?? null;
   const periodRead = read?.[period] ?? null;
   const periodCrossMetricInsights = crossContext?.[period] ?? [];
+  const periodDiff = diff?.[period] ?? null;
 
   if (!take) {
     return (
@@ -59,6 +61,7 @@ function Dashboard() {
       </div>
       <VerdictHero take={take} />
       <SynthesisSection synthesis={periodSynthesis} read={periodRead} />
+      <WhatChangedSection diff={periodDiff} />
       <CrossMetricSection insights={periodCrossMetricInsights} />
       <SignalColumns bullCase={take.bull_case} bearCase={take.bear_case} />
       <ValuationSection insights={periodValuationInsights} />
