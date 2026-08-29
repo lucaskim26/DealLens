@@ -1,9 +1,19 @@
 import type { CrossMetricInsight } from "../types";
-import { CROSS_METRIC_KIND_LABEL, CROSS_METRIC_KIND_STYLES, isValuationInsight } from "../lib/signalStyles";
+import {
+  CROSS_METRIC_KIND_LABEL,
+  CROSS_METRIC_KIND_STYLES,
+  isValuationInsight,
+  SIGNAL_STYLES,
+  VALUATION_LEVEL_STYLES,
+} from "../lib/signalStyles";
 import { formatTopicLabel } from "../lib/format";
 
+// Display words, never the raw signal/level keys -- both tables already
+// hold the Spanish labels used everywhere else in the app.
 function signalLabelOf(item: CrossMetricInsight["primary"]): string {
-  return isValuationInsight(item) ? item.level : item.signal;
+  return isValuationInsight(item)
+    ? VALUATION_LEVEL_STYLES[item.level].label.toLowerCase()
+    : SIGNAL_STYLES[item.signal].label.toLowerCase();
 }
 
 function CrossMetricCard({ insight }: { insight: CrossMetricInsight }) {
@@ -41,10 +51,10 @@ export function CrossMetricSection({ insights }: { insights: CrossMetricInsight[
 
   return (
     <section className="mx-auto mt-10 max-w-5xl px-6">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Connected Signals</h2>
+      <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Señales conectadas</h2>
       <p className="mt-1 text-xs text-slate-400">
-        Observable relationships between independently-computed signals &mdash; not a cause, not a
-        recommendation.
+        Relaciones observables entre señales calculadas de forma independiente: no son una causa
+        ni una recomendación.
       </p>
 
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">

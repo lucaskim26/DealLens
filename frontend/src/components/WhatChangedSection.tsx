@@ -2,15 +2,11 @@ import type { PeriodDiff, SignalTransition } from "../types";
 import { SIGNAL_STYLES } from "../lib/signalStyles";
 import { formatRatioAsPercent, formatTopicLabel } from "../lib/format";
 
-function capitalize(word: string): string {
-  return word.charAt(0).toUpperCase() + word.slice(1);
-}
-
 function SignalPill({ signal }: { signal: SignalTransition["current"]["signal"] }) {
   const style = SIGNAL_STYLES[signal];
   return (
     <span className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${style.text} ${style.bg} ${style.border}`}>
-      {capitalize(signal)}
+      {SIGNAL_STYLES[signal].label}
     </span>
   );
 }
@@ -41,8 +37,8 @@ function formatUnderlyingChange(transition: SignalTransition): string {
   if (transition.value_pct_change === null) {
     return transition.friendly_explanation;
   }
-  const direction = transition.value_pct_change >= 0 ? "increased" : "decreased";
-  return `Underlying value ${direction} by ${formatRatioAsPercent(Math.abs(transition.value_pct_change))}`;
+  const direction = transition.value_pct_change >= 0 ? "subió" : "bajó";
+  return `El valor subyacente ${direction} ${formatRatioAsPercent(Math.abs(transition.value_pct_change))}`;
 }
 
 function UnchangedRow({ transition }: { transition: SignalTransition }) {
@@ -50,7 +46,7 @@ function UnchangedRow({ transition }: { transition: SignalTransition }) {
     <li className="py-3">
       <p className="text-sm text-slate-700">
         {formatTopicLabel(transition.topic)}{" "}
-        <span className="text-slate-400">&middot; Remained {transition.current.signal}</span>
+        <span className="text-slate-400">&middot; Se mantuvo en {SIGNAL_STYLES[transition.current.signal].label.toLowerCase()}</span>
       </p>
       <p className="mt-0.5 text-xs text-slate-400">{formatUnderlyingChange(transition)}</p>
     </li>
@@ -58,8 +54,8 @@ function UnchangedRow({ transition }: { transition: SignalTransition }) {
 }
 
 function comparisonLabel(periodType: "FY" | "Q", adjacent: boolean): string {
-  const unit = periodType === "FY" ? "year" : "quarter";
-  return adjacent ? `Compared with the previous ${unit}` : `Compared with the previous available ${unit}`;
+  const unit = periodType === "FY" ? "ejercicio" : "trimestre";
+  return adjacent ? `Comparado con el ${unit} anterior` : `Comparado con el ${unit} anterior disponible`;
 }
 
 export function WhatChangedSection({ diff }: { diff: PeriodDiff | null }) {
@@ -71,11 +67,11 @@ export function WhatChangedSection({ diff }: { diff: PeriodDiff | null }) {
 
   return (
     <section className="mx-auto mt-10 max-w-5xl px-6">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">What Changed</h2>
+      <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Qué cambió</h2>
       <p className="mt-1 text-xs text-slate-400">{comparisonLabel(diff.period_type, diff.previous_period_adjacent)}</p>
       {!diff.previous_period_adjacent && (
         <p className="mt-0.5 text-xs text-slate-400">
-          The immediately preceding {diff.period_type === "FY" ? "year" : "quarter"} did not have enough comparable data.
+          El {diff.period_type === "FY" ? "ejercicio" : "trimestre"} inmediatamente anterior no tenía suficientes datos comparables.
         </p>
       )}
 
@@ -84,7 +80,7 @@ export function WhatChangedSection({ diff }: { diff: PeriodDiff | null }) {
           {upgrades.length > 0 && (
             <div>
               <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-emerald-600">
-                <span aria-hidden="true">&uarr;</span> Improved
+                <span aria-hidden="true">&uarr;</span> Mejoró
               </h3>
               <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {upgrades.map((t) => (
@@ -96,7 +92,7 @@ export function WhatChangedSection({ diff }: { diff: PeriodDiff | null }) {
           {downgrades.length > 0 && (
             <div>
               <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-amber-600">
-                <span aria-hidden="true">&darr;</span> Weakened
+                <span aria-hidden="true">&darr;</span> Se debilitó
               </h3>
               <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {downgrades.map((t) => (
@@ -111,7 +107,7 @@ export function WhatChangedSection({ diff }: { diff: PeriodDiff | null }) {
       {unchanged.length > 0 && (
         <details className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 text-sm shadow-sm">
           <summary className="cursor-pointer select-none font-medium text-slate-500 hover:text-slate-700">
-            Also changed without changing classification ({unchanged.length})
+            También cambiaron sin cambiar de clasificación ({unchanged.length})
           </summary>
           <ul className="mt-1 divide-y divide-slate-100">
             {unchanged.map((t) => (

@@ -6,7 +6,7 @@
     "bull_case": [
       {
         "topic": "margin_trend",
-        "headline": "Gross margin is expanding",
+        "headline": "El margen bruto se est\u00e1 expandiendo",
         "signal": "positive",
         "weight": 1.0
       }
@@ -14,7 +14,7 @@
     "bear_case": [
       {
         "topic": "revenue_growth",
-        "headline": "Revenue growth is decelerating",
+        "headline": "El crecimiento de ingresos se est\u00e1 desacelerando",
         "signal": "warning",
         "weight": 1.5
       }
@@ -22,20 +22,20 @@
     "neutral_notes": [
       {
         "topic": "cash_flow_health",
-        "headline": "Free cash flow is positive but inconsistent",
+        "headline": "El flujo de caja libre es positivo pero inconsistente",
         "signal": "neutral",
         "weight": 1.5
       },
       {
         "topic": "current_ratio_health",
-        "headline": "Current ratio is healthy but inconsistent",
+        "headline": "La liquidez corriente es saludable pero inconsistente",
         "signal": "neutral",
         "weight": 1.0
       }
     ],
     "verdict_score": 0.05,
-    "verdict_label": "Mixed Fundamentals",
-    "basis": "revenue_growth: warning x1.5, margin_trend: positive x1, cash_flow_health: neutral x1.5, current_ratio_health: neutral x1 -> score +0.05 (Mixed Fundamentals)",
+    "verdict_label": "Fundamentos mixtos",
+    "basis": "revenue_growth: warning x1.5, margin_trend: positive x1, cash_flow_health: neutral x1.5, current_ratio_health: neutral x1 -> puntaje +0.05 (Fundamentos mixtos)",
     "dimensions_expected": 5,
     "dimensions_available": 4,
     "missing_dimensions": [
@@ -49,7 +49,7 @@
     "bull_case": [
       {
         "topic": "revenue_growth",
-        "headline": "Revenue growth is accelerating",
+        "headline": "El crecimiento de ingresos se est\u00e1 acelerando",
         "signal": "positive",
         "weight": 1.5
       }
@@ -58,26 +58,26 @@
     "neutral_notes": [
       {
         "topic": "margin_trend",
-        "headline": "Gross margin trend is mixed",
+        "headline": "La tendencia del margen bruto es mixta",
         "signal": "neutral",
         "weight": 1.0
       },
       {
         "topic": "cash_flow_health",
-        "headline": "Free cash flow is positive but inconsistent, including a dip into negative territory",
+        "headline": "El flujo de caja libre es positivo pero inconsistente, incluyendo una ca\u00edda a terreno negativo",
         "signal": "neutral",
         "weight": 1.5
       },
       {
         "topic": "current_ratio_health",
-        "headline": "Current ratio is healthy but inconsistent",
+        "headline": "La liquidez corriente es saludable pero inconsistente",
         "signal": "neutral",
         "weight": 1.0
       }
     ],
     "verdict_score": 0.3,
-    "verdict_label": "Mixed Fundamentals",
-    "basis": "revenue_growth: positive x1.5, margin_trend: neutral x1, cash_flow_health: neutral x1.5, current_ratio_health: neutral x1 -> score +0.30 (Mixed Fundamentals)",
+    "verdict_label": "Fundamentos mixtos",
+    "basis": "revenue_growth: positive x1.5, margin_trend: neutral x1, cash_flow_health: neutral x1.5, current_ratio_health: neutral x1 -> puntaje +0.30 (Fundamentos mixtos)",
     "dimensions_expected": 5,
     "dimensions_available": 4,
     "missing_dimensions": [

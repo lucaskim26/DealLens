@@ -29,7 +29,7 @@ def _synthesis(
     bq_quality="mixed", bq_available=5, bq_expected=5,
     val_direction="fair", val_available=3, val_expected=3,
     include_bq=True, include_val=True,
-    label="Mixed business quality · Valuation in line with its own history",
+    label="Calidad del negocio mixta · Valuación en línea con su propia historia",
 ) -> SynthesisResult:
     bq = BusinessQualityRead(
         period_type=period_type, fiscal_year=fiscal_year, end=end,
@@ -68,10 +68,10 @@ def _period_gap(metric, period_type="Q", reason_code="invalid_metric_condition",
 class HeadlineReuseTests(unittest.TestCase):
 
     def test_headline_is_exactly_synthesis_label_unmodified(self):
-        synthesis = _synthesis(label="Strong business quality · Trading cheap relative to its own history")
+        synthesis = _synthesis(label="Calidad del negocio sólida · Cotiza barata respecto de su propia historia")
         read = generate_read(synthesis, [], [], "FY")
         self.assertEqual(read.headline, synthesis.label)
-        self.assertEqual(read.headline, "Strong business quality · Trading cheap relative to its own history")
+        self.assertEqual(read.headline, "Calidad del negocio sólida · Cotiza barata respecto de su propia historia")
 
     def test_none_synthesis_produces_no_read(self):
         self.assertIsNone(generate_read(None, [], [], "FY"))
@@ -82,17 +82,17 @@ class EvidenceStatusTests(unittest.TestCase):
     def test_both_axes_present(self):
         synthesis = _synthesis(bq_available=4, bq_expected=5, val_available=2, val_expected=3)
         read = generate_read(synthesis, [], [], "FY")
-        self.assertEqual(read.evidence_status, "Business Quality based on 4 of 5 dimensions. Valuation based on 2 of 3 metrics.")
+        self.assertEqual(read.evidence_status, "Calidad del negocio basada en 4 de 5 dimensiones. Valuación basada en 2 de 3 métricas.")
 
     def test_valuation_absent(self):
         synthesis = _synthesis(include_val=False)
         read = generate_read(synthesis, [], [], "FY")
-        self.assertEqual(read.evidence_status, "Business Quality based on 5 of 5 dimensions.")
+        self.assertEqual(read.evidence_status, "Calidad del negocio basada en 5 de 5 dimensiones.")
 
     def test_business_quality_absent(self):
         synthesis = _synthesis(include_bq=False)
         read = generate_read(synthesis, [], [], "FY")
-        self.assertEqual(read.evidence_status, "Valuation based on 3 of 3 metrics.")
+        self.assertEqual(read.evidence_status, "Valuación basada en 3 de 3 métricas.")
 
 
 class CaveatJoinLogicTests(unittest.TestCase):
@@ -112,9 +112,9 @@ class CaveatJoinLogicTests(unittest.TestCase):
         self.assertEqual(len(read.caveats), 1)
         self.assertEqual(
             read.caveats[0],
-            "Leverage Trend requires 3 historical observations to compare against; only 0 are currently available.",
+            "Endeudamiento requiere 3 observaciones históricas para poder compararse; actualmente sólo hay 0 disponibles.",
         )
-        self.assertNotIn("primarily because", read.caveats[0])
+        self.assertNotIn("principalmente porque", read.caveats[0])
 
     def test_caveat_elevates_dominant_root_cause_from_matching_period_level_gaps(self):
         topic_gaps = [_topic_gap("pe_ratio", period_type="Q", available=2, required=12)]
@@ -125,7 +125,7 @@ class CaveatJoinLogicTests(unittest.TestCase):
         ]
         read = generate_read(_synthesis(period_type="Q"), topic_gaps, period_gaps, "Q")
         self.assertEqual(len(read.caveats), 1)
-        self.assertIn("primarily because the metric has been mathematically undefined", read.caveats[0])
+        self.assertIn("principalmente porque la métrica estuvo matemáticamente indefinida", read.caveats[0])
         # Never dumps the individual period-level entries.
         self.assertNotIn("2024-06-30", read.caveats[0])
 
@@ -135,7 +135,7 @@ class CaveatJoinLogicTests(unittest.TestCase):
         period_gaps = [_period_gap("pe_ratio", period_type="FY", reason_code="invalid_metric_condition")]
         read = generate_read(_synthesis(period_type="Q"), topic_gaps, period_gaps, "Q")
         self.assertEqual(len(read.caveats), 1)
-        self.assertNotIn("primarily because", read.caveats[0])
+        self.assertNotIn("principalmente porque", read.caveats[0])
 
     def test_multiple_topic_gaps_produce_one_caveat_each_not_merged(self):
         topic_gaps = [
@@ -149,9 +149,9 @@ class CaveatJoinLogicTests(unittest.TestCase):
         ]
         read = generate_read(_synthesis(period_type="Q"), topic_gaps, period_gaps, "Q")
         self.assertEqual(len(read.caveats), 3)
-        self.assertTrue(any("P/E" in c and "mathematically undefined" in c for c in read.caveats))
-        self.assertTrue(any("Price-to-Book" in c and "companion figure" in c for c in read.caveats))
-        self.assertTrue(any("FCF Yield" in c and "primarily because" not in c for c in read.caveats))
+        self.assertTrue(any("P/E" in c and "matemáticamente indefinida" in c for c in read.caveats))
+        self.assertTrue(any("Precio/valor libro" in c and "cifra complementaria" in c for c in read.caveats))
+        self.assertTrue(any("Rendimiento de flujo de caja libre" in c and "principalmente porque" not in c for c in read.caveats))
 
     def test_non_insufficient_history_topic_gap_falls_back_to_its_own_detail(self):
         # No real call site produces this today, but generate_read must not

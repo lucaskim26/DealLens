@@ -8,13 +8,13 @@ export interface MetricsTableRow {
 }
 
 const COLUMNS: { key: string; label: string; unit: "ratio" | "USD" }[] = [
-  { key: "revenue_yoy_growth", label: "Revenue YoY", unit: "ratio" },
-  { key: "gross_margin", label: "Gross Margin", unit: "ratio" },
-  { key: "operating_margin", label: "Operating Margin", unit: "ratio" },
-  { key: "net_income_margin", label: "Net Income Margin", unit: "ratio" },
-  { key: "free_cash_flow", label: "Free Cash Flow", unit: "USD" },
-  { key: "current_ratio", label: "Current Ratio", unit: "ratio" },
-  { key: "leverage_ratio", label: "Leverage Ratio", unit: "ratio" },
+  { key: "revenue_yoy_growth", label: "Ingresos interanual", unit: "ratio" },
+  { key: "gross_margin", label: "Margen bruto", unit: "ratio" },
+  { key: "operating_margin", label: "Margen operativo", unit: "ratio" },
+  { key: "net_income_margin", label: "Margen neto", unit: "ratio" },
+  { key: "free_cash_flow", label: "Flujo de caja libre", unit: "USD" },
+  { key: "current_ratio", label: "Liquidez corriente", unit: "ratio" },
+  { key: "leverage_ratio", label: "Ratio de endeudamiento", unit: "ratio" },
 ];
 
 function formatCell(key: string, unit: "ratio" | "USD", value: number | undefined): string {
@@ -28,7 +28,7 @@ export function MetricsTable({ rows, periodType }: { rows: MetricsTableRow[]; pe
       <table className="w-full min-w-[640px] text-sm">
         <thead>
           <tr className="border-b border-slate-200 bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-400">
-            <th className="px-4 py-3 font-medium">{periodType === "FY" ? "Fiscal Year" : "Period"}</th>
+            <th className="px-4 py-3 font-medium">{periodType === "FY" ? "Ejercicio" : "Período"}</th>
             {COLUMNS.map((col) => (
               <th
                 key={col.key}

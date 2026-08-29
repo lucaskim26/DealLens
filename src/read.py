@@ -37,14 +37,14 @@ from .models import DealLensRead, EvidenceGap, SynthesisResult
 # anything not listed, rather than raising -- never let an unrecognized
 # metric block a caveat from being produced.
 _METRIC_LABEL = {
-    "revenue_yoy_growth": "Revenue Growth",
-    "gross_margin": "Margin Trend",
-    "free_cash_flow": "Cash Flow Health",
-    "current_ratio": "Current Ratio Health",
-    "leverage_ratio": "Leverage Trend",
+    "revenue_yoy_growth": "Crecimiento de ingresos",
+    "gross_margin": "Margen bruto",
+    "free_cash_flow": "Flujo de caja",
+    "current_ratio": "Liquidez corriente",
+    "leverage_ratio": "Endeudamiento",
     "pe_ratio": "P/E",
-    "price_to_book": "Price-to-Book",
-    "fcf_yield": "FCF Yield",
+    "price_to_book": "Precio/valor libro",
+    "fcf_yield": "Rendimiento de flujo de caja libre",
 }
 
 # One phrase per EvidenceGap.reason_code, used only when a period-level
@@ -54,10 +54,10 @@ _METRIC_LABEL = {
 # "insufficient_history" (only a topic-level aggregate can be), so it can
 # never be the dominant cause of another gap.
 _ROOT_CAUSE_PHRASE = {
-    "intentional_not_derived": "DealLens does not convert year-to-date cash-flow data into discrete quarters",
-    "invalid_metric_condition": "the metric has been mathematically undefined for much of the company's history",
-    "missing_dependency": "a required companion figure could not be reliably matched for many periods",
-    "source_data_missing": "the underlying data was not reported for many periods",
+    "intentional_not_derived": "DealLens no convierte datos de flujo de caja acumulados del año en trimestres discretos",
+    "invalid_metric_condition": "la métrica estuvo matemáticamente indefinida durante buena parte de la historia de la empresa",
+    "missing_dependency": "no se pudo emparejar de forma confiable una cifra complementaria requerida en muchos períodos",
+    "source_data_missing": "el dato subyacente no fue reportado en muchos períodos",
 }
 
 
@@ -81,8 +81,8 @@ def _caveat_for_topic_gap(topic_gap: EvidenceGap, period_level_gaps: list[Eviden
         return f"{label}: {topic_gap.detail}"
 
     base = (
-        f"{label} requires {topic_gap.required_observations} historical observations to compare "
-        f"against; only {topic_gap.available_observations} are currently available"
+        f"{label} requiere {topic_gap.required_observations} observaciones históricas para poder "
+        f"compararse; actualmente sólo hay {topic_gap.available_observations} disponibles"
     )
 
     matching = [
@@ -96,18 +96,18 @@ def _caveat_for_topic_gap(topic_gap: EvidenceGap, period_level_gaps: list[Eviden
     phrase = _ROOT_CAUSE_PHRASE.get(dominant_code)
     if phrase is None:
         return base + "."
-    return f"{base}, primarily because {phrase}."
+    return f"{base}, principalmente porque {phrase}."
 
 
 def _evidence_status(synthesis: SynthesisResult) -> str:
     parts: list[str] = []
     if synthesis.business_quality is not None:
         bq = synthesis.business_quality
-        parts.append(f"Business Quality based on {bq.dimensions_available} of {bq.dimensions_expected} dimensions.")
+        parts.append(f"Calidad del negocio basada en {bq.dimensions_available} de {bq.dimensions_expected} dimensiones.")
     if synthesis.valuation is not None:
         val = synthesis.valuation
-        parts.append(f"Valuation based on {val.metrics_available} of {val.metrics_expected} metrics.")
-    return " ".join(parts) if parts else "No evidence available for either axis this period."
+        parts.append(f"Valuación basada en {val.metrics_available} de {val.metrics_expected} métricas.")
+    return " ".join(parts) if parts else "No hay evidencia disponible en ninguno de los dos ejes para este período."
 
 
 def generate_read(

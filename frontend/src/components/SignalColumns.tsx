@@ -33,8 +33,8 @@ function CaseCard({ title, emptyText, signals, accent }: CaseCardProps) {
 export function SignalColumns({ bullCase, bearCase }: { bullCase: TakeSignal[]; bearCase: TakeSignal[] }) {
   return (
     <section className="mx-auto grid max-w-5xl grid-cols-1 gap-5 px-6 sm:grid-cols-2">
-      <CaseCard title="Bull Case" emptyText="No positive signals for this period." signals={bullCase} accent="positive" />
-      <CaseCard title="Bear Case" emptyText="No negative signals for this period." signals={bearCase} accent="negative" />
+      <CaseCard title="A favor" emptyText="No hay señales positivas en este período." signals={bullCase} accent="positive" />
+      <CaseCard title="En contra" emptyText="No hay señales negativas en este período." signals={bearCase} accent="negative" />
     </section>
   );
 }

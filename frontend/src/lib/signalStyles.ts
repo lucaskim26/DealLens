@@ -27,21 +27,21 @@ export const SIGNAL_STYLES: Record<Signal, SignalStyle> = {
     bg: "bg-emerald-50",
     border: "border-emerald-200",
     dot: "bg-emerald-500",
-    label: "Positive",
+    label: "Positivo",
   },
   negative: {
     text: "text-rose-700",
     bg: "bg-rose-50",
     border: "border-rose-200",
     dot: "bg-rose-500",
-    label: "Negative",
+    label: "Negativo",
   },
   warning: {
     text: "text-amber-700",
     bg: "bg-amber-50",
     border: "border-amber-200",
     dot: "bg-amber-500",
-    label: "Warning",
+    label: "Alerta",
   },
   neutral: {
     text: "text-slate-600",
@@ -61,9 +61,18 @@ export const SIGNAL_HEX: Record<Signal, string> = {
   neutral: "#94a3b8", // slate-400
 };
 
-export function verdictStyle(label: string): SignalStyle {
-  if (label.startsWith("Strong")) return SIGNAL_STYLES.positive;
-  if (label.startsWith("Weak")) return SIGNAL_STYLES.negative;
+// Keyed off verdict_score, not the display label. It previously parsed
+// verdict_label's leading word ("Strong"/"Weak"), which silently broke the
+// moment that label stopped being English -- and would break again for any
+// future rewording. The score and its +-0.4 thresholds are the actual
+// source of truth (src/take.py's _STRONG_THRESHOLD/_WEAK_THRESHOLD), so
+// reading them directly is both language-proof and closer to the data.
+export const STRONG_THRESHOLD = 0.4;
+export const WEAK_THRESHOLD = -0.4;
+
+export function verdictStyle(score: number): SignalStyle {
+  if (score >= STRONG_THRESHOLD) return SIGNAL_STYLES.positive;
+  if (score <= WEAK_THRESHOLD) return SIGNAL_STYLES.negative;
   return SIGNAL_STYLES.warning;
 }
 
@@ -80,21 +89,21 @@ export const VALUATION_LEVEL_STYLES: Record<ValuationLevel, SignalStyle> = {
     bg: "bg-indigo-50",
     border: "border-indigo-200",
     dot: "bg-indigo-500",
-    label: "High",
+    label: "Alto",
   },
   low: {
     text: "text-sky-700",
     bg: "bg-sky-50",
     border: "border-sky-200",
     dot: "bg-sky-500",
-    label: "Low",
+    label: "Bajo",
   },
   fair: {
     text: "text-slate-600",
     bg: "bg-slate-100",
     border: "border-slate-200",
     dot: "bg-slate-400",
-    label: "Fair",
+    label: "En línea",
   },
 };
 
@@ -127,28 +136,28 @@ export const VALUATION_DIRECTION_STYLES: Record<ValuationDirection, SignalStyle>
     bg: "bg-sky-50",
     border: "border-sky-200",
     dot: "bg-sky-500",
-    label: "Cheap",
+    label: "Barata",
   },
   rich: {
     text: "text-indigo-700",
     bg: "bg-indigo-50",
     border: "border-indigo-200",
     dot: "bg-indigo-500",
-    label: "Rich",
+    label: "Cara",
   },
   fair: {
     text: "text-slate-600",
     bg: "bg-slate-100",
     border: "border-slate-200",
     dot: "bg-slate-400",
-    label: "Fair",
+    label: "En línea",
   },
   mixed: {
     text: "text-violet-700",
     bg: "bg-violet-50",
     border: "border-violet-200",
     dot: "bg-violet-500",
-    label: "Mixed",
+    label: "Mixta",
   },
 };
 
@@ -166,9 +175,9 @@ export const CROSS_METRIC_KIND_STYLES: Record<CrossMetricKind, SignalStyle> = {
 };
 
 export const CROSS_METRIC_KIND_LABEL: Record<CrossMetricKind, string> = {
-  reinforcement: "Reinforcement",
-  divergence: "Divergence",
-  mechanical: "Mechanical Check",
+  reinforcement: "Se refuerzan",
+  divergence: "Divergen",
+  mechanical: "Chequeo estructural",
 };
 
 // CrossMetricInsight.primary/secondary is a union: an Insight has

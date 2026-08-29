@@ -290,9 +290,9 @@ class ComputeAllBalanceSheetRatiosTests(unittest.TestCase):
         by_metric = {r.metric: r for r in results}
         self.assertEqual(skipped, [])
         self.assertAlmostEqual(by_metric["current_ratio"].value, 2.0)  # 500 / 250
-        self.assertEqual(by_metric["current_ratio"].label, "Current Ratio")
+        self.assertEqual(by_metric["current_ratio"].label, "Liquidez corriente")
         self.assertAlmostEqual(by_metric["leverage_ratio"].value, 0.6)  # 600 / 1000
-        self.assertEqual(by_metric["leverage_ratio"].label, "Leverage Ratio")
+        self.assertEqual(by_metric["leverage_ratio"].label, "Ratio de endeudamiento")
 
     def test_zero_current_liabilities_is_skipped_not_divided(self):
         facts_by_metric = {

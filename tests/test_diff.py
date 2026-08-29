@@ -66,7 +66,7 @@ class UpgradeTests(unittest.TestCase):
         self.assertEqual(t.previous.signal, "neutral")
         self.assertEqual(t.current.signal, "positive")
         self.assertEqual(t.signal_change, "upgrade")
-        self.assertEqual(t.friendly_explanation, "Revenue growth improved from neutral to positive.")
+        self.assertEqual(t.friendly_explanation, "El crecimiento de ingresos mejoró de neutral a positivo.")
         self.assertAlmostEqual(t.value_delta, 0.06 - 0.02)
         self.assertIsNotNone(t.value_pct_change)
 
@@ -87,7 +87,7 @@ class DowngradeTests(unittest.TestCase):
         self.assertEqual(t.previous.signal, "neutral")
         self.assertEqual(t.current.signal, "warning")
         self.assertEqual(t.signal_change, "downgrade")
-        self.assertEqual(t.friendly_explanation, "Gross margin weakened from neutral to warning.")
+        self.assertEqual(t.friendly_explanation, "El margen bruto se debilitó de neutral a alerta.")
         self.assertAlmostEqual(t.value_delta, 0.34 - 0.38)
 
 
@@ -109,7 +109,7 @@ class UnchangedTests(unittest.TestCase):
         self.assertEqual(t.previous.signal, "positive")
         self.assertEqual(t.current.signal, "positive")
         self.assertEqual(t.signal_change, "unchanged")
-        self.assertEqual(t.friendly_explanation, "Gross margin stayed positive.")
+        self.assertEqual(t.friendly_explanation, "El margen bruto se mantuvo en positivo.")
         self.assertAlmostEqual(t.value_delta, 0.44 - 0.40)
 
 

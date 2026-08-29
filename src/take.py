@@ -98,8 +98,19 @@ def verdict_category(score: float) -> str:
     return "mixed"
 
 
+# Display labels for the three verdict categories. A lookup table rather
+# than `f"{category.capitalize()} Fundamentals"` because Spanish adjectives
+# agree with the noun's gender -- "Fundamentos sólidos", not a mechanical
+# capitalize() of the category key.
+_VERDICT_LABEL = {
+    "strong": "Fundamentos sólidos",
+    "mixed": "Fundamentos mixtos",
+    "weak": "Fundamentos débiles",
+}
+
+
 def _verdict_label(score: float) -> str:
-    return f"{verdict_category(score).capitalize()} Fundamentals"
+    return _VERDICT_LABEL[verdict_category(score)]
 
 
 def synthesize_take(
@@ -147,7 +158,7 @@ def synthesize_take(
 
     verdict_score = weighted_sum / total_weight if total_weight else 0.0
     verdict_label = _verdict_label(verdict_score)
-    basis = ", ".join(basis_parts) + f" -> score {verdict_score:+.2f} ({verdict_label})"
+    basis = ", ".join(basis_parts) + f" -> puntaje {verdict_score:+.2f} ({verdict_label})"
 
     return DealLensTake(
         period_type=period_type,

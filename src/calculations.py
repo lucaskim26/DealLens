@@ -181,9 +181,9 @@ def compute_all_margins(
     facts_by_metric: dict[str, list[NormalizedFact]],
 ) -> tuple[list[CalculatedMetric], list[SkipReason]]:
     specs = [
-        ("gross_profit", "revenue", "gross_margin", "Gross Margin"),
-        ("operating_income", "revenue", "operating_margin", "Operating Margin"),
-        ("net_income", "revenue", "net_income_margin", "Net Income Margin"),
+        ("gross_profit", "revenue", "gross_margin", "Margen bruto"),
+        ("operating_income", "revenue", "operating_margin", "Margen operativo"),
+        ("net_income", "revenue", "net_income_margin", "Margen neto"),
     ]
     results: list[CalculatedMetric] = []
     skipped: list[SkipReason] = []
@@ -204,8 +204,8 @@ def compute_all_balance_sheet_ratios(
     from compute_all_margins purely for naming clarity (these aren't
     income-statement margins)."""
     specs = [
-        ("current_assets", "current_liabilities", "current_ratio", "Current Ratio"),
-        ("total_liabilities", "total_assets", "leverage_ratio", "Leverage Ratio"),
+        ("current_assets", "current_liabilities", "current_ratio", "Liquidez corriente"),
+        ("total_liabilities", "total_assets", "leverage_ratio", "Ratio de endeudamiento"),
     ]
     results: list[CalculatedMetric] = []
     skipped: list[SkipReason] = []
@@ -251,7 +251,7 @@ def compute_yoy_growth(
             index[key] = f
 
     result_metric = f"{metric_key}_yoy_growth"
-    result_label = f"{label} YoY Growth"
+    result_label = f"Crecimiento interanual de {label.lower()}"
 
     results: list[CalculatedMetric] = []
     skipped: list[SkipReason] = []
@@ -359,7 +359,7 @@ def compute_free_cash_flow(
 
         results.append(CalculatedMetric(
             metric="free_cash_flow",
-            label="Free Cash Flow",
+            label="Flujo de caja libre",
             period_type=cfo_fact.period_type,
             fiscal_year=cfo_fact.fiscal_year,
             end=cfo_fact.end,
@@ -456,7 +456,7 @@ def calculate_all(
     results.extend(ratio_results)
     skipped.extend(ratio_skipped)
 
-    yoy_results, yoy_skipped = compute_yoy_growth(facts_by_metric, "revenue", "Revenue")
+    yoy_results, yoy_skipped = compute_yoy_growth(facts_by_metric, "revenue", "Ingresos")
     results.extend(yoy_results)
     skipped.extend(yoy_skipped)
 

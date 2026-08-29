@@ -68,19 +68,19 @@ _ALL_VALUATION_METRICS = ("pe_ratio", "price_to_book", "fcf_yield")
 # them mechanically. Adding a category to either axis never requires
 # touching a hand-written combination table, because there isn't one.
 _BUSINESS_QUALITY_LABEL = {
-    "strong": "Strong business quality",
-    "mixed": "Mixed business quality",
-    "weak": "Weak business quality",
+    "strong": "Calidad del negocio sólida",
+    "mixed": "Calidad del negocio mixta",
+    "weak": "Calidad del negocio débil",
 }
-_BUSINESS_QUALITY_UNAVAILABLE_LABEL = "Insufficient business evidence"
+_BUSINESS_QUALITY_UNAVAILABLE_LABEL = "Evidencia insuficiente sobre el negocio"
 
 _VALUATION_DIRECTION_LABEL = {
-    "cheap": "Trading cheap relative to its own history",
-    "rich": "Trading rich relative to its own history",
-    "fair": "Valuation in line with its own history",
-    "mixed": "Mixed valuation evidence",
+    "cheap": "Cotiza barata respecto de su propia historia",
+    "rich": "Cotiza cara respecto de su propia historia",
+    "fair": "Valuación en línea con su propia historia",
+    "mixed": "Evidencia de valuación mixta",
 }
-_VALUATION_UNAVAILABLE_LABEL = "Insufficient valuation evidence"
+_VALUATION_UNAVAILABLE_LABEL = "Evidencia de valuación insuficiente"
 
 
 def classify_business_quality(take: DealLensTake | None) -> BusinessQualityRead | None:

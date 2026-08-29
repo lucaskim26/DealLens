@@ -6,8 +6,8 @@
     "fiscal_year": 2025,
     "end": "2025-12-31",
     "level": "low",
-    "headline": "P/E is depressed relative to its own history",
-    "detail": "P/E Ratio: 44.61x vs. 3-period median of 59.96x",
+    "headline": "El P/E est\u00e1 deprimido respecto de su propia historia",
+    "detail": "P/E: 44,61x vs. mediana de 3 per\u00edodos de 59,96x",
     "evidence": [
       {
         "metric": "pe_ratio",
@@ -39,8 +39,8 @@
     "fiscal_year": 2025,
     "end": "2025-12-31",
     "level": "low",
-    "headline": "Price-to-book is depressed relative to its own history",
-    "detail": "Price-to-Book: 13.20x vs. 3-period median of 26.33x",
+    "headline": "El precio/valor libro est\u00e1 deprimido respecto de su propia historia",
+    "detail": "Precio/valor libro: 13,20x vs. mediana de 3 per\u00edodos de 26,33x",
     "evidence": [
       {
         "metric": "price_to_book",
@@ -72,8 +72,8 @@
     "fiscal_year": 2025,
     "end": "2025-12-31",
     "level": "high",
-    "headline": "FCF yield is elevated relative to its own history",
-    "detail": "FCF Yield: 0.12x vs. 3-period median of 0.06x (a higher FCF yield generally reflects a lower relative price, unlike P/E or Price-to-Book)",
+    "headline": "El rendimiento del flujo de caja libre est\u00e1 elevado respecto de su propia historia",
+    "detail": "Rendimiento de FCF: 0,12x vs. mediana de 3 per\u00edodos de 0,06x (un rendimiento de flujo de caja libre m\u00e1s alto generalmente refleja un precio relativo m\u00e1s bajo, a diferencia del P/E o el precio/valor libro)",
     "evidence": [
       {
         "metric": "fcf_yield",
@@ -105,8 +105,8 @@
     "fiscal_year": 2026,
     "end": "2026-06-30",
     "level": "low",
-    "headline": "P/E is depressed relative to its own history",
-    "detail": "P/E Ratio: 50.50x vs. 12-period median of 68.20x",
+    "headline": "El P/E est\u00e1 deprimido respecto de su propia historia",
+    "detail": "P/E: 50,50x vs. mediana de 12 per\u00edodos de 68,20x",
     "evidence": [
       {
         "metric": "pe_ratio",
@@ -201,8 +201,8 @@
     "fiscal_year": 2026,
     "end": "2026-06-30",
     "level": "low",
-    "headline": "Price-to-book is depressed relative to its own history",
-    "detail": "Price-to-Book: 11.78x vs. 12-period median of 24.51x",
+    "headline": "El precio/valor libro est\u00e1 deprimido respecto de su propia historia",
+    "detail": "Precio/valor libro: 11,78x vs. mediana de 12 per\u00edodos de 24,51x",
     "evidence": [
       {
         "metric": "price_to_book",
@@ -297,8 +297,8 @@
     "fiscal_year": 2026,
     "end": "2026-03-31",
     "level": "high",
-    "headline": "FCF yield is elevated relative to its own history",
-    "detail": "FCF Yield: 0.06x vs. 12-period median of 0.01x (a higher FCF yield generally reflects a lower relative price, unlike P/E or Price-to-Book)",
+    "headline": "El rendimiento del flujo de caja libre est\u00e1 elevado respecto de su propia historia",
+    "detail": "Rendimiento de FCF: 0,06x vs. mediana de 12 per\u00edodos de 0,01x (un rendimiento de flujo de caja libre m\u00e1s alto generalmente refleja un precio relativo m\u00e1s bajo, a diferencia del P/E o el precio/valor libro)",
     "evidence": [
       {
         "metric": "fcf_yield",

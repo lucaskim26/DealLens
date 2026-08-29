@@ -18,8 +18,8 @@
           "fiscal_year": 2025,
           "end": "2025-12-31",
           "signal": "positive",
-          "headline": "Free cash flow is positive and growing",
-          "detail": "Free cash flow over the trailing 3 FY periods: $4,631,000,000 -> $7,058,000,000 -> $10,773,000,000",
+          "headline": "El flujo de caja libre es positivo y est\u00e1 creciendo",
+          "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos anuales: $4.631.000.000 -> $7.058.000.000 -> $10.773.000.000",
           "evidence": [
             {
               "metric": "free_cash_flow",
@@ -51,8 +51,8 @@
           "fiscal_year": 2024,
           "end": "2024-12-31",
           "signal": "positive",
-          "headline": "Free cash flow is positive and growing",
-          "detail": "Free cash flow over the trailing 3 FY periods: $2,486,000,000 -> $4,631,000,000 -> $7,058,000,000",
+          "headline": "El flujo de caja libre es positivo y est\u00e1 creciendo",
+          "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos anuales: $2.486.000.000 -> $4.631.000.000 -> $7.058.000.000",
           "evidence": [
             {
               "metric": "free_cash_flow",
@@ -79,7 +79,7 @@
         },
         "value_delta": 3715000000,
         "value_pct_change": 0.5263530745253613,
-        "friendly_explanation": "Cash flow stayed positive."
+        "friendly_explanation": "El flujo de caja se mantuvo en positivo."
       },
       {
         "topic": "current_ratio_health",
@@ -93,8 +93,8 @@
           "fiscal_year": 2025,
           "end": "2025-12-31",
           "signal": "warning",
-          "headline": "Current ratio is healthy but weakening",
-          "detail": "Current ratio over the trailing 3 FY periods: 1.27x -> 1.21x -> 1.17x",
+          "headline": "La liquidez corriente es saludable pero se est\u00e1 debilitando",
+          "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos anuales: 1,27x -> 1,21x -> 1,17x",
           "evidence": [
             {
               "metric": "current_ratio",
@@ -126,8 +126,8 @@
           "fiscal_year": 2024,
           "end": "2024-12-31",
           "signal": "warning",
-          "headline": "Current ratio is healthy but weakening",
-          "detail": "Current ratio over the trailing 3 FY periods: 1.28x -> 1.27x -> 1.21x",
+          "headline": "La liquidez corriente es saludable pero se est\u00e1 debilitando",
+          "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos anuales: 1,28x -> 1,27x -> 1,21x",
           "evidence": [
             {
               "metric": "current_ratio",
@@ -154,7 +154,7 @@
         },
         "value_delta": -0.040626047506784335,
         "value_pct_change": -0.033487948900563023,
-        "friendly_explanation": "Current ratio stayed warning."
+        "friendly_explanation": "La liquidez corriente se mantuvo en alerta."
       },
       {
         "topic": "leverage_trend",
@@ -168,8 +168,8 @@
           "fiscal_year": 2025,
           "end": "2025-12-31",
           "signal": "warning",
-          "headline": "Leverage is rising",
-          "detail": "Leverage ratio (liabilities / assets) over the trailing 3 FY periods: 0.83x -> 0.83x -> 0.84x",
+          "headline": "El endeudamiento est\u00e1 aumentando",
+          "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos anuales: 0,83x -> 0,83x -> 0,84x",
           "evidence": [
             {
               "metric": "leverage_ratio",
@@ -201,8 +201,8 @@
           "fiscal_year": 2024,
           "end": "2024-12-31",
           "signal": "neutral",
-          "headline": "Leverage trend is mixed",
-          "detail": "Leverage ratio (liabilities / assets) over the trailing 3 FY periods: 0.87x -> 0.83x -> 0.83x",
+          "headline": "La tendencia del endeudamiento es mixta",
+          "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos anuales: 0,87x -> 0,83x -> 0,83x",
           "evidence": [
             {
               "metric": "leverage_ratio",
@@ -229,7 +229,7 @@
         },
         "value_delta": 0.014531126243297332,
         "value_pct_change": 0.017564224362011015,
-        "friendly_explanation": "Leverage weakened from neutral to warning."
+        "friendly_explanation": "El endeudamiento se debilit\u00f3 de neutral a alerta."
       },
       {
         "topic": "margin_trend",
@@ -243,8 +243,8 @@
           "fiscal_year": 2025,
           "end": "2025-12-31",
           "signal": "warning",
-          "headline": "Gross margin is compressing",
-          "detail": "Gross margin over the trailing 3 FY periods: 50.2% -> 46.1% -> 44.5%",
+          "headline": "El margen bruto se est\u00e1 comprimiendo",
+          "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos anuales: 50,2% -> 46,1% -> 44,5%",
           "evidence": [
             {
               "metric": "gross_margin",
@@ -276,8 +276,8 @@
           "fiscal_year": 2024,
           "end": "2024-12-31",
           "signal": "neutral",
-          "headline": "Gross margin trend is mixed",
-          "detail": "Gross margin over the trailing 3 FY periods: 48.2% -> 50.2% -> 46.1%",
+          "headline": "La tendencia del margen bruto es mixta",
+          "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos anuales: 48,2% -> 50,2% -> 46,1%",
           "evidence": [
             {
               "metric": "gross_margin",
@@ -304,7 +304,7 @@
         },
         "value_delta": -0.01592110278528308,
         "value_pct_change": -0.03454033126969057,
-        "friendly_explanation": "Gross margin weakened from neutral to warning."
+        "friendly_explanation": "El margen bruto se debilit\u00f3 de neutral a alerta."
       },
       {
         "topic": "revenue_growth",
@@ -318,8 +318,8 @@
           "fiscal_year": 2025,
           "end": "2025-12-31",
           "signal": "neutral",
-          "headline": "Revenue growth trend is mixed",
-          "detail": "YoY revenue growth over the trailing 3 FY periods: 40.1% -> 37.5% -> 39.1%",
+          "headline": "La tendencia del crecimiento de ingresos es mixta",
+          "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos anuales: 40,1% -> 37,5% -> 39,1%",
           "evidence": [
             {
               "metric": "revenue_yoy_growth",
@@ -351,8 +351,8 @@
           "fiscal_year": 2024,
           "end": "2024-12-31",
           "signal": "warning",
-          "headline": "Revenue growth is decelerating",
-          "detail": "YoY revenue growth over the trailing 3 FY periods: 52.5% -> 40.1% -> 37.5%",
+          "headline": "El crecimiento de ingresos se est\u00e1 desacelerando",
+          "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos anuales: 52,5% -> 40,1% -> 37,5%",
           "evidence": [
             {
               "metric": "revenue_yoy_growth",
@@ -379,7 +379,7 @@
         },
         "value_delta": 0.01530154987952187,
         "value_pct_change": 0.040769050093463294,
-        "friendly_explanation": "Revenue growth improved from warning to neutral."
+        "friendly_explanation": "El crecimiento de ingresos mejor\u00f3 de alerta a neutral."
       }
     ]
   },
@@ -402,8 +402,8 @@
           "fiscal_year": 2026,
           "end": "2026-03-31",
           "signal": "neutral",
-          "headline": "Free cash flow is positive but inconsistent",
-          "detail": "Free cash flow over the trailing 3 Q periods: $1,366,000,000 -> $759,000,000 -> $1,804,000,000",
+          "headline": "El flujo de caja libre es positivo pero inconsistente",
+          "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos trimestrales: $1.366.000.000 -> $759.000.000 -> $1.804.000.000",
           "evidence": [
             {
               "metric": "free_cash_flow",
@@ -435,8 +435,8 @@
           "fiscal_year": 2025,
           "end": "2025-03-31",
           "signal": "neutral",
-          "headline": "Free cash flow is positive but inconsistent",
-          "detail": "Free cash flow over the trailing 3 Q periods: $770,000,000 -> $1,366,000,000 -> $759,000,000",
+          "headline": "El flujo de caja libre es positivo pero inconsistente",
+          "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos trimestrales: $770.000.000 -> $1.366.000.000 -> $759.000.000",
           "evidence": [
             {
               "metric": "free_cash_flow",
@@ -463,7 +463,7 @@
         },
         "value_delta": 1045000000,
         "value_pct_change": 1.3768115942028984,
-        "friendly_explanation": "Cash flow stayed neutral."
+        "friendly_explanation": "El flujo de caja se mantuvo en neutral."
       },
       {
         "topic": "current_ratio_health",
@@ -477,8 +477,8 @@
           "fiscal_year": 2026,
           "end": "2026-06-30",
           "signal": "warning",
-          "headline": "Current ratio is healthy but weakening",
-          "detail": "Current ratio over the trailing 3 Q periods: 1.17x -> 1.16x -> 1.12x",
+          "headline": "La liquidez corriente es saludable pero se est\u00e1 debilitando",
+          "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos trimestrales: 1,17x -> 1,16x -> 1,12x",
           "evidence": [
             {
               "metric": "current_ratio",
@@ -510,8 +510,8 @@
           "fiscal_year": 2026,
           "end": "2026-03-31",
           "signal": "warning",
-          "headline": "Current ratio is healthy but weakening",
-          "detail": "Current ratio over the trailing 3 Q periods: 1.20x -> 1.17x -> 1.16x",
+          "headline": "La liquidez corriente es saludable pero se est\u00e1 debilitando",
+          "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos trimestrales: 1,20x -> 1,17x -> 1,16x",
           "evidence": [
             {
               "metric": "current_ratio",
@@ -538,7 +538,7 @@
         },
         "value_delta": -0.03997156743285579,
         "value_pct_change": -0.03442208440214872,
-        "friendly_explanation": "Current ratio stayed warning."
+        "friendly_explanation": "La liquidez corriente se mantuvo en alerta."
       },
       {
         "topic": "leverage_trend",
@@ -552,8 +552,8 @@
           "fiscal_year": 2026,
           "end": "2026-06-30",
           "signal": "warning",
-          "headline": "Leverage is rising",
-          "detail": "Leverage ratio (liabilities / assets) over the trailing 3 Q periods: 0.83x -> 0.84x -> 0.85x",
+          "headline": "El endeudamiento est\u00e1 aumentando",
+          "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos trimestrales: 0,83x -> 0,84x -> 0,85x",
           "evidence": [
             {
               "metric": "leverage_ratio",
@@ -585,8 +585,8 @@
           "fiscal_year": 2026,
           "end": "2026-03-31",
           "signal": "warning",
-          "headline": "Leverage is rising",
-          "detail": "Leverage ratio (liabilities / assets) over the trailing 3 Q periods: 0.83x -> 0.83x -> 0.84x",
+          "headline": "El endeudamiento est\u00e1 aumentando",
+          "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos trimestrales: 0,83x -> 0,83x -> 0,84x",
           "evidence": [
             {
               "metric": "leverage_ratio",
@@ -613,7 +613,7 @@
         },
         "value_delta": 0.0025897066452760242,
         "value_pct_change": 0.003065223102650113,
-        "friendly_explanation": "Leverage stayed warning."
+        "friendly_explanation": "El endeudamiento se mantuvo en alerta."
       },
       {
         "topic": "margin_trend",
@@ -627,8 +627,8 @@
           "fiscal_year": 2026,
           "end": "2026-06-30",
           "signal": "neutral",
-          "headline": "Gross margin trend is mixed",
-          "detail": "Gross margin over the trailing 3 Q periods: 43.3% -> 43.7% -> 40.9%",
+          "headline": "La tendencia del margen bruto es mixta",
+          "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos trimestrales: 43,3% -> 43,7% -> 40,9%",
           "evidence": [
             {
               "metric": "gross_margin",
@@ -660,8 +660,8 @@
           "fiscal_year": 2026,
           "end": "2026-03-31",
           "signal": "neutral",
-          "headline": "Gross margin trend is mixed",
-          "detail": "Gross margin over the trailing 3 Q periods: 45.6% -> 43.3% -> 43.7%",
+          "headline": "La tendencia del margen bruto es mixta",
+          "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos trimestrales: 45,6% -> 43,3% -> 43,7%",
           "evidence": [
             {
               "metric": "gross_margin",
@@ -688,7 +688,7 @@
         },
         "value_delta": -0.027642763803868375,
         "value_pct_change": -0.0633092298925986,
-        "friendly_explanation": "Gross margin stayed neutral."
+        "friendly_explanation": "El margen bruto se mantuvo en neutral."
       },
       {
         "topic": "revenue_growth",
@@ -702,8 +702,8 @@
           "fiscal_year": 2026,
           "end": "2026-06-30",
           "signal": "positive",
-          "headline": "Revenue growth is accelerating",
-          "detail": "YoY revenue growth over the trailing 3 Q periods: 39.5% -> 49.0% -> 49.8%",
+          "headline": "El crecimiento de ingresos se est\u00e1 acelerando",
+          "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos trimestrales: 39,5% -> 49,0% -> 49,8%",
           "evidence": [
             {
               "metric": "revenue_yoy_growth",
@@ -735,8 +735,8 @@
           "fiscal_year": 2026,
           "end": "2026-03-31",
           "signal": "positive",
-          "headline": "Revenue growth is accelerating",
-          "detail": "YoY revenue growth over the trailing 3 Q periods: 33.8% -> 39.5% -> 49.0%",
+          "headline": "El crecimiento de ingresos se est\u00e1 acelerando",
+          "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos trimestrales: 33,8% -> 39,5% -> 49,0%",
           "evidence": [
             {
               "metric": "revenue_yoy_growth",
@@ -763,7 +763,7 @@
         },
         "value_delta": 0.007331883326116395,
         "value_pct_change": 0.014953514618728798,
-        "friendly_explanation": "Revenue growth stayed positive."
+        "friendly_explanation": "El crecimiento de ingresos se mantuvo en positivo."
       }
     ]
   }

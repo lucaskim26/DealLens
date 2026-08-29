@@ -19,7 +19,7 @@ function Dashboard() {
   if (state.status === "loading") {
     return (
       <div className="flex min-h-[60vh] items-center justify-center text-slate-400">
-        Loading DealLens data&hellip;
+        Cargando datos de DealLens&hellip;
       </div>
     );
   }
@@ -27,11 +27,11 @@ function Dashboard() {
   if (state.status === "error") {
     return (
       <div className="mx-auto max-w-5xl px-6 py-16 text-center">
-        <p className="font-medium text-rose-600">Couldn&rsquo;t load DealLens data</p>
+        <p className="font-medium text-rose-600">No se pudieron cargar los datos de DealLens</p>
         <p className="mt-2 text-sm text-slate-500">{state.message}</p>
         <p className="mt-4 text-xs text-slate-400">
-          Run <code className="rounded bg-slate-100 px-1 py-0.5 text-slate-500">python3 sync_data.py</code> from the
-          repository root, then reload.
+          Ejecutá <code className="rounded bg-slate-100 px-1 py-0.5 text-slate-500">python3 sync_data.py</code> desde la
+          raíz del repositorio y recargá la página.
         </p>
       </div>
     );
@@ -49,7 +49,7 @@ function Dashboard() {
   if (!take) {
     return (
       <div className="mx-auto max-w-5xl px-6 py-16 text-center text-slate-400">
-        No data available for this period.
+        No hay datos disponibles para este período.
       </div>
     );
   }

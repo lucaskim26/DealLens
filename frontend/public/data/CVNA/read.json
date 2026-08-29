@@ -24,10 +24,10 @@
         "metrics_expected": 3,
         "missing_metrics": []
       },
-      "label": "Strong business quality \u00b7 Mixed valuation evidence"
+      "label": "Calidad del negocio s\u00f3lida \u00b7 Evidencia de valuaci\u00f3n mixta"
     },
-    "headline": "Strong business quality \u00b7 Mixed valuation evidence",
-    "evidence_status": "Business Quality based on 5 of 5 dimensions. Valuation based on 3 of 3 metrics.",
+    "headline": "Calidad del negocio s\u00f3lida \u00b7 Evidencia de valuaci\u00f3n mixta",
+    "evidence_status": "Calidad del negocio basada en 5 de 5 dimensiones. Valuaci\u00f3n basada en 3 de 3 m\u00e9tricas.",
     "caveats": []
   },
   "Q": {
@@ -47,14 +47,14 @@
         "dimensions_expected": 5
       },
       "valuation": null,
-      "label": "Mixed business quality \u00b7 Insufficient valuation evidence"
+      "label": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n insuficiente"
     },
-    "headline": "Mixed business quality \u00b7 Insufficient valuation evidence",
-    "evidence_status": "Business Quality based on 5 of 5 dimensions.",
+    "headline": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n insuficiente",
+    "evidence_status": "Calidad del negocio basada en 5 de 5 dimensiones.",
     "caveats": [
-      "P/E requires 12 historical observations to compare against; only 2 are currently available, primarily because the metric has been mathematically undefined for much of the company's history.",
-      "Price-to-Book requires 12 historical observations to compare against; only 2 are currently available, primarily because a required companion figure could not be reliably matched for many periods.",
-      "FCF Yield requires 12 historical observations to compare against; only 0 are currently available, primarily because a required companion figure could not be reliably matched for many periods."
+      "P/E requiere 12 observaciones hist\u00f3ricas para poder compararse; actualmente s\u00f3lo hay 2 disponibles, principalmente porque la m\u00e9trica estuvo matem\u00e1ticamente indefinida durante buena parte de la historia de la empresa.",
+      "Precio/valor libro requiere 12 observaciones hist\u00f3ricas para poder compararse; actualmente s\u00f3lo hay 2 disponibles, principalmente porque no se pudo emparejar de forma confiable una cifra complementaria requerida en muchos per\u00edodos.",
+      "Rendimiento de flujo de caja libre requiere 12 observaciones hist\u00f3ricas para poder compararse; actualmente s\u00f3lo hay 0 disponibles, principalmente porque no se pudo emparejar de forma confiable una cifra complementaria requerida en muchos per\u00edodos."
     ]
   }
 }

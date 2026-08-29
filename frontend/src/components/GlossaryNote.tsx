@@ -23,7 +23,7 @@ export function GlossaryNote({ metric }: { metric: string }) {
     <details className="group mt-3">
       <summary className="flex cursor-pointer list-none items-center gap-1.5 text-xs font-medium text-slate-400 transition-colors hover:text-slate-600">
         <InfoIcon />
-        <span>What does this mean?</span>
+        <span>¿Qué significa esto?</span>
       </summary>
       <p className="mt-2 border-l-2 border-slate-200 pl-3 text-xs leading-relaxed text-slate-500">
         {definition}

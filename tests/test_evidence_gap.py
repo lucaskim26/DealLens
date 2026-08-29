@@ -93,7 +93,7 @@ class ReasonCodeInvariantOnFixturesTests(unittest.TestCase):
     def test_insufficient_history(self):
         gap = EvidenceGap(
             metric="pe_ratio", period_type="Q", reason_code="insufficient_history",
-            detail="found 2 of 12", available_observations=2, required_observations=12,
+            detail="se encontraron 2 de los 12", available_observations=2, required_observations=12,
         )
         _assert_invariant(self, gap)
 
@@ -157,7 +157,7 @@ class ContextSkipReasonConversionTests(unittest.TestCase):
 
     def test_conversion_preserves_all_fields(self):
         skip = ContextSkipReason(
-            topic="pe_valuation", period_type="Q", reason="insufficient trailing history for pe_ratio: found 2 of 12",
+            topic="pe_valuation", period_type="Q", reason="historial insuficiente para pe_ratio: se encontraron 2 de los 12",
             reason_code="insufficient_history", metric="pe_ratio",
             available_observations=2, required_observations=12,
         )
@@ -165,7 +165,7 @@ class ContextSkipReasonConversionTests(unittest.TestCase):
         self.assertEqual(gap.metric, "pe_ratio")
         self.assertEqual(gap.period_type, "Q")
         self.assertEqual(gap.reason_code, "insufficient_history")
-        self.assertEqual(gap.detail, "insufficient trailing history for pe_ratio: found 2 of 12")
+        self.assertEqual(gap.detail, "historial insuficiente para pe_ratio: se encontraron 2 de los 12")
         self.assertEqual(gap.topic, "pe_valuation")
         self.assertIsNone(gap.period_label)
         self.assertEqual(gap.available_observations, 2)
@@ -176,7 +176,7 @@ class ContextSkipReasonConversionTests(unittest.TestCase):
         # The exact call shape tests/test_take.py's _skip() helper already
         # uses -- must keep working with zero changes for this refactor to
         # be truly additive.
-        skip = ContextSkipReason(topic="margin_trend", period_type="FY", reason="insufficient trailing history")
+        skip = ContextSkipReason(topic="margin_trend", period_type="FY", reason="historial insuficiente")
         self.assertEqual(skip.reason_code, "insufficient_history")
         self.assertEqual(skip.metric, "")
         self.assertIsNone(skip.available_observations)

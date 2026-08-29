@@ -437,7 +437,7 @@ class ValuationContextRuleTests(unittest.TestCase):
         self.assertIsNone(skip)
         self.assertEqual(insight.topic, "pe_valuation")
         self.assertEqual(insight.level, "high")
-        self.assertIn("elevated", insight.headline.lower())
+        self.assertIn("elevado", insight.headline.lower())
 
     def test_pb_fair_relative_to_own_history(self):
         calculated = {
@@ -451,7 +451,7 @@ class ValuationContextRuleTests(unittest.TestCase):
 
         self.assertIsNone(skip)
         self.assertEqual(insight.level, "fair")
-        self.assertIn("in line", insight.headline.lower())
+        self.assertIn("en línea", insight.headline.lower())
 
     def test_fcf_yield_headline_notes_inverted_interpretation(self):
         calculated = {
@@ -468,7 +468,7 @@ class ValuationContextRuleTests(unittest.TestCase):
         # The level is mechanically "high" (the number itself is elevated),
         # but the detail text must clarify this reads as CHEAPER, not
         # richer, unlike a high P/E or Price-to-Book.
-        self.assertIn("lower relative price", insight.detail.lower())
+        self.assertIn("precio relativo", insight.detail.lower())
 
     def test_insufficient_history_produces_explicit_skip_not_none(self):
         calculated = {
@@ -483,7 +483,7 @@ class ValuationContextRuleTests(unittest.TestCase):
         self.assertIsInstance(skip, ContextSkipReason)
         self.assertEqual(skip.topic, "pe_valuation")
         self.assertEqual(skip.period_type, "FY")
-        self.assertIn("found 2 of 3", skip.reason)
+        self.assertIn("se encontraron 2 de los 3", skip.reason)
 
 
 class GenerateValuationInsightsTests(unittest.TestCase):

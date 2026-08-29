@@ -23,9 +23,9 @@ function summarizeDirection(insights: ValuationInsight[]): string | null {
     .filter((d): d is "rich" | "cheap" => d !== undefined);
 
   if (directions.length === 0) return null;
-  if (directions.every((d) => d === "cheap")) return "Trading cheap relative to its own trailing history";
-  if (directions.every((d) => d === "rich")) return "Trading rich relative to its own trailing history";
-  return "Mixed signals relative to its own trailing history";
+  if (directions.every((d) => d === "cheap")) return "Cotiza barata respecto de su propia historia";
+  if (directions.every((d) => d === "rich")) return "Cotiza cara respecto de su propia historia";
+  return "Señales mixtas respecto de su propia historia";
 }
 
 export function ValuationSection({ insights }: { insights: ValuationInsight[] }) {
@@ -38,21 +38,22 @@ export function ValuationSection({ insights }: { insights: ValuationInsight[] })
   return (
     <section className="mx-auto mt-12 max-w-5xl px-6">
       <h2 className="text-sm font-semibold uppercase tracking-wide text-indigo-600">
-        Valuation Context
+        Contexto de valuación
       </h2>
 
       {insights.length === 0 ? (
         <p className="mt-2 text-sm text-slate-400">
-          Valuation data is not currently available for this company. This requires a separate
-          market-price data run in addition to SEC fundamentals, and does not affect the Business
-          Quality read above.
+          Por ahora no hay datos de valuación para esta empresa. Requieren una carga aparte de
+          precios de mercado además de los fundamentals de la SEC, y su ausencia no afecta la
+          lectura de calidad del negocio de arriba.
         </p>
       ) : (
         <>
           {summary && <p className="mt-1 text-lg font-medium text-slate-900">{summary}</p>}
           <p className="mt-1 text-xs text-slate-400">
-            How each valuation multiple compares to this company's own 3-year trailing median --
-            not a universal benchmark, and kept separate from the Fundamentals verdict above.
+            Cómo se compara cada múltiplo de valuación contra la mediana de los últimos 3 años de
+            la propia empresa: no es un parámetro universal, y se mantiene separado del veredicto
+            de fundamentos de arriba.
           </p>
           <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-3">
             {insights.map((insight) => (

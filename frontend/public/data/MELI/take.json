@@ -6,7 +6,7 @@
     "bull_case": [
       {
         "topic": "cash_flow_health",
-        "headline": "Free cash flow is positive and growing",
+        "headline": "El flujo de caja libre es positivo y est\u00e1 creciendo",
         "signal": "positive",
         "weight": 1.5
       }
@@ -14,19 +14,19 @@
     "bear_case": [
       {
         "topic": "margin_trend",
-        "headline": "Gross margin is compressing",
+        "headline": "El margen bruto se est\u00e1 comprimiendo",
         "signal": "warning",
         "weight": 1.0
       },
       {
         "topic": "current_ratio_health",
-        "headline": "Current ratio is healthy but weakening",
+        "headline": "La liquidez corriente es saludable pero se est\u00e1 debilitando",
         "signal": "warning",
         "weight": 1.0
       },
       {
         "topic": "leverage_trend",
-        "headline": "Leverage is rising",
+        "headline": "El endeudamiento est\u00e1 aumentando",
         "signal": "warning",
         "weight": 1.0
       }
@@ -34,14 +34,14 @@
     "neutral_notes": [
       {
         "topic": "revenue_growth",
-        "headline": "Revenue growth trend is mixed",
+        "headline": "La tendencia del crecimiento de ingresos es mixta",
         "signal": "neutral",
         "weight": 1.5
       }
     ],
     "verdict_score": 0.0,
-    "verdict_label": "Mixed Fundamentals",
-    "basis": "revenue_growth: neutral x1.5, margin_trend: warning x1, cash_flow_health: positive x1.5, current_ratio_health: warning x1, leverage_trend: warning x1 -> score +0.00 (Mixed Fundamentals)",
+    "verdict_label": "Fundamentos mixtos",
+    "basis": "revenue_growth: neutral x1.5, margin_trend: warning x1, cash_flow_health: positive x1.5, current_ratio_health: warning x1, leverage_trend: warning x1 -> puntaje +0.00 (Fundamentos mixtos)",
     "dimensions_expected": 5,
     "dimensions_available": 5,
     "missing_dimensions": []
@@ -53,7 +53,7 @@
     "bull_case": [
       {
         "topic": "revenue_growth",
-        "headline": "Revenue growth is accelerating",
+        "headline": "El crecimiento de ingresos se est\u00e1 acelerando",
         "signal": "positive",
         "weight": 1.5
       }
@@ -61,13 +61,13 @@
     "bear_case": [
       {
         "topic": "current_ratio_health",
-        "headline": "Current ratio is healthy but weakening",
+        "headline": "La liquidez corriente es saludable pero se est\u00e1 debilitando",
         "signal": "warning",
         "weight": 1.0
       },
       {
         "topic": "leverage_trend",
-        "headline": "Leverage is rising",
+        "headline": "El endeudamiento est\u00e1 aumentando",
         "signal": "warning",
         "weight": 1.0
       }
@@ -75,20 +75,20 @@
     "neutral_notes": [
       {
         "topic": "margin_trend",
-        "headline": "Gross margin trend is mixed",
+        "headline": "La tendencia del margen bruto es mixta",
         "signal": "neutral",
         "weight": 1.0
       },
       {
         "topic": "cash_flow_health",
-        "headline": "Free cash flow is positive but inconsistent",
+        "headline": "El flujo de caja libre es positivo pero inconsistente",
         "signal": "neutral",
         "weight": 1.5
       }
     ],
     "verdict_score": 0.08333333333333333,
-    "verdict_label": "Mixed Fundamentals",
-    "basis": "revenue_growth: positive x1.5, margin_trend: neutral x1, cash_flow_health: neutral x1.5, current_ratio_health: warning x1, leverage_trend: warning x1 -> score +0.08 (Mixed Fundamentals)",
+    "verdict_label": "Fundamentos mixtos",
+    "basis": "revenue_growth: positive x1.5, margin_trend: neutral x1, cash_flow_health: neutral x1.5, current_ratio_health: warning x1, leverage_trend: warning x1 -> puntaje +0.08 (Fundamentos mixtos)",
     "dimensions_expected": 5,
     "dimensions_available": 5,
     "missing_dimensions": []

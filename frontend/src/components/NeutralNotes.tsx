@@ -11,7 +11,7 @@ export function NeutralNotes({ signals }: { signals: TakeSignal[] }) {
     <section className="mx-auto mt-5 max-w-5xl px-6">
       <div className="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 shadow-sm">
         <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-          Other Observations
+          Otras observaciones
         </h3>
         <ul className="mt-3 space-y-2">
           {signals.map((s) => (

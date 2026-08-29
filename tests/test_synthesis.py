@@ -198,7 +198,7 @@ class SynthesizeTests(unittest.TestCase):
         )
         self.assertEqual(result.business_quality.quality, "strong")
         self.assertEqual(result.valuation.direction, "cheap")
-        self.assertEqual(result.label, "Strong business quality · Trading cheap relative to its own history")
+        self.assertEqual(result.label, "Calidad del negocio sólida · Cotiza barata respecto de su propia historia")
 
     def test_strong_business_rich_valuation(self):
         result = synthesize(
@@ -206,7 +206,7 @@ class SynthesizeTests(unittest.TestCase):
             [_val_insight("pe_ratio", "high"), _val_insight("price_to_book", "high"), _val_insight("fcf_yield", "low")],
             "FY",
         )
-        self.assertEqual(result.label, "Strong business quality · Trading rich relative to its own history")
+        self.assertEqual(result.label, "Calidad del negocio sólida · Cotiza cara respecto de su propia historia")
 
     def test_weak_business_cheap_valuation(self):
         result = synthesize(
@@ -214,7 +214,7 @@ class SynthesizeTests(unittest.TestCase):
             [_val_insight("pe_ratio", "low"), _val_insight("price_to_book", "low"), _val_insight("fcf_yield", "high")],
             "FY",
         )
-        self.assertEqual(result.label, "Weak business quality · Trading cheap relative to its own history")
+        self.assertEqual(result.label, "Calidad del negocio débil · Cotiza barata respecto de su propia historia")
 
     def test_weak_business_rich_valuation(self):
         result = synthesize(
@@ -222,7 +222,7 @@ class SynthesizeTests(unittest.TestCase):
             [_val_insight("pe_ratio", "high"), _val_insight("price_to_book", "high"), _val_insight("fcf_yield", "low")],
             "FY",
         )
-        self.assertEqual(result.label, "Weak business quality · Trading rich relative to its own history")
+        self.assertEqual(result.label, "Calidad del negocio débil · Cotiza cara respecto de su propia historia")
 
     def test_mixed_business_fair_valuation(self):
         result = synthesize(
@@ -230,7 +230,7 @@ class SynthesizeTests(unittest.TestCase):
             [_val_insight("pe_ratio", "fair"), _val_insight("price_to_book", "fair"), _val_insight("fcf_yield", "fair")],
             "FY",
         )
-        self.assertEqual(result.label, "Mixed business quality · Valuation in line with its own history")
+        self.assertEqual(result.label, "Calidad del negocio mixta · Valuación en línea con su propia historia")
 
     def test_no_fundamentals_but_valuation_available(self):
         # Test 7: axes are independently optional -- missing Fundamentals
@@ -242,14 +242,14 @@ class SynthesizeTests(unittest.TestCase):
         )
         self.assertIsNone(result.business_quality)
         self.assertIsNotNone(result.valuation)
-        self.assertEqual(result.label, "Insufficient business evidence · Trading cheap relative to its own history")
+        self.assertEqual(result.label, "Evidencia insuficiente sobre el negocio · Cotiza barata respecto de su propia historia")
 
     def test_fundamentals_available_but_zero_valuation(self):
         # Test 8: mirror of the above.
         result = synthesize(_take(verdict_score=0.6), [], "FY")
         self.assertIsNotNone(result.business_quality)
         self.assertIsNone(result.valuation)
-        self.assertEqual(result.label, "Strong business quality · Insufficient valuation evidence")
+        self.assertEqual(result.label, "Calidad del negocio sólida · Evidencia de valuación insuficiente")
 
     def test_both_axes_unavailable_returns_none(self):
         # Test 9: mirrors synthesize_take's "never guess a verdict from
@@ -322,7 +322,7 @@ class RegressionTests(unittest.TestCase):
         ]
         take = synthesize_take(insights, [], "FY")
         self.assertAlmostEqual(take.verdict_score, 0.25)
-        self.assertEqual(take.verdict_label, "Mixed Fundamentals")
+        self.assertEqual(take.verdict_label, "Fundamentos mixtos")
 
     def test_synthesis_result_has_no_combined_numeric_score(self):
         # Structural guarantee, not just behavioral: enumerate

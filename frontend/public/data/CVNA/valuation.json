@@ -2,7 +2,7 @@
   "pe_ratio": [
     {
       "metric": "pe_ratio",
-      "label": "P/E Ratio",
+      "label": "P/E",
       "period_type": "FY",
       "fiscal_year": 2023,
       "end": "2023-12-31",
@@ -29,7 +29,7 @@
     },
     {
       "metric": "pe_ratio",
-      "label": "P/E Ratio",
+      "label": "P/E",
       "period_type": "FY",
       "fiscal_year": 2024,
       "end": "2024-12-31",
@@ -56,7 +56,7 @@
     },
     {
       "metric": "pe_ratio",
-      "label": "P/E Ratio",
+      "label": "P/E",
       "period_type": "FY",
       "fiscal_year": 2025,
       "end": "2025-12-31",
@@ -83,7 +83,7 @@
     },
     {
       "metric": "pe_ratio",
-      "label": "P/E Ratio",
+      "label": "P/E",
       "period_type": "Q",
       "fiscal_year": 2023,
       "end": "2023-09-30",
@@ -134,7 +134,7 @@
     },
     {
       "metric": "pe_ratio",
-      "label": "P/E Ratio",
+      "label": "P/E",
       "period_type": "Q",
       "fiscal_year": 2024,
       "end": "2024-03-31",
@@ -187,7 +187,7 @@
   "price_to_book": [
     {
       "metric": "price_to_book",
-      "label": "Price-to-Book",
+      "label": "Precio/valor libro",
       "period_type": "Q",
       "fiscal_year": 2021,
       "end": "2021-09-30",
@@ -222,7 +222,7 @@
     },
     {
       "metric": "price_to_book",
-      "label": "Price-to-Book",
+      "label": "Precio/valor libro",
       "period_type": "FY",
       "fiscal_year": 2021,
       "end": "2021-12-31",
@@ -257,7 +257,7 @@
     },
     {
       "metric": "price_to_book",
-      "label": "Price-to-Book",
+      "label": "Precio/valor libro",
       "period_type": "FY",
       "fiscal_year": 2023,
       "end": "2023-12-31",
@@ -292,7 +292,7 @@
     },
     {
       "metric": "price_to_book",
-      "label": "Price-to-Book",
+      "label": "Precio/valor libro",
       "period_type": "FY",
       "fiscal_year": 2024,
       "end": "2024-12-31",
@@ -327,7 +327,7 @@
     },
     {
       "metric": "price_to_book",
-      "label": "Price-to-Book",
+      "label": "Precio/valor libro",
       "period_type": "FY",
       "fiscal_year": 2025,
       "end": "2025-12-31",
@@ -362,7 +362,7 @@
     },
     {
       "metric": "price_to_book",
-      "label": "Price-to-Book",
+      "label": "Precio/valor libro",
       "period_type": "Q",
       "fiscal_year": 2026,
       "end": "2026-06-30",
@@ -399,7 +399,7 @@
   "fcf_yield": [
     {
       "metric": "fcf_yield",
-      "label": "FCF Yield",
+      "label": "Rendimiento de FCF",
       "period_type": "FY",
       "fiscal_year": 2021,
       "end": "2021-12-31",
@@ -434,7 +434,7 @@
     },
     {
       "metric": "fcf_yield",
-      "label": "FCF Yield",
+      "label": "Rendimiento de FCF",
       "period_type": "FY",
       "fiscal_year": 2022,
       "end": "2022-12-31",
@@ -469,7 +469,7 @@
     },
     {
       "metric": "fcf_yield",
-      "label": "FCF Yield",
+      "label": "Rendimiento de FCF",
       "period_type": "FY",
       "fiscal_year": 2023,
       "end": "2023-12-31",
@@ -504,7 +504,7 @@
     },
     {
       "metric": "fcf_yield",
-      "label": "FCF Yield",
+      "label": "Rendimiento de FCF",
       "period_type": "FY",
       "fiscal_year": 2024,
       "end": "2024-12-31",
@@ -539,7 +539,7 @@
     },
     {
       "metric": "fcf_yield",
-      "label": "FCF Yield",
+      "label": "Rendimiento de FCF",
       "period_type": "FY",
       "fiscal_year": 2025,
       "end": "2025-12-31",

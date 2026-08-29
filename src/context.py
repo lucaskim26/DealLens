@@ -193,16 +193,34 @@ def _make_evidence(facts: list[CalculatedMetric]) -> tuple[InsightEvidence, ...]
     )
 
 
+def _es(formatted: str) -> str:
+    """Swap English number separators for Spanish ones: 1,234.5 -> 1.234,5.
+    Done as a post-format swap rather than via `locale`, which is
+    process-global, environment-dependent, and would make this module's
+    output depend on the machine it runs on -- unacceptable for a pipeline
+    whose whole point is reproducible artifacts."""
+    return formatted.replace(",", "\x00").replace(".", ",").replace("\x00", ".")
+
+
+# "FY"/"Q" are internal period_type keys, not display text -- these read
+# naturally inside a Spanish sentence ("los últimos 3 períodos anuales").
+_PERIOD_TYPE_LABEL = {"FY": "anuales", "Q": "trimestrales"}
+
+
+def _period_label(period_type: str) -> str:
+    return _PERIOD_TYPE_LABEL.get(period_type, period_type)
+
+
 def _format_ratio_sequence(facts: list[CalculatedMetric]) -> str:
-    return " -> ".join(f"{f.value:.1%}" for f in facts)
+    return " -> ".join(_es(f"{f.value:.1%}") for f in facts)
 
 
 def _format_usd_sequence(facts: list[CalculatedMetric]) -> str:
-    return " -> ".join(f"${f.value:,.0f}" for f in facts)
+    return " -> ".join(f"${_es(f'{f.value:,.0f}')}" for f in facts)
 
 
 def _format_multiple_sequence(facts: list[CalculatedMetric]) -> str:
-    return " -> ".join(f"{f.value:.2f}x" for f in facts)
+    return " -> ".join(_es(f"{f.value:.2f}") + "x" for f in facts)
 
 
 def _insufficient_history_reason(
@@ -226,7 +244,8 @@ def _insufficient_history_reason(
     return ContextSkipReason(
         topic=topic,
         period_type=period_type,
-        reason=f"insufficient trailing history for {metric_key}: found {found} of {window} required {period_type} periods",
+        reason=f"historial insuficiente para {metric_key}: se encontraron {found} de los {window} períodos "
+               f"{_period_label(period_type)} requeridos",
         reason_code="insufficient_history",
         metric=metric_key,
         available_observations=found,
@@ -257,25 +276,25 @@ _INSTANT_PERIOD_TYPE = {"FY": "instant-FY", "Q": "instant-Q"}
 # territory, not the same as sustained direction on one side of zero.
 
 _GROWTH_TREND_COPY = {
-    ("increasing", False): ("positive", "Revenue growth is accelerating"),
-    ("increasing", True): ("positive", "Revenue growth is recovering from a prior decline"),
-    ("decreasing", False): ("warning", "Revenue growth is decelerating"),
-    ("decreasing", True): ("warning", "Revenue growth has turned negative"),
-    ("flat", False): ("neutral", "Revenue growth is steady"),
-    ("flat", True): ("neutral", "Revenue growth is steady"),
-    ("mixed", False): ("neutral", "Revenue growth trend is mixed"),
-    ("mixed", True): ("neutral", "Revenue growth trend is mixed"),
+    ("increasing", False): ("positive", "El crecimiento de ingresos se está acelerando"),
+    ("increasing", True): ("positive", "El crecimiento de ingresos se está recuperando de una caída previa"),
+    ("decreasing", False): ("warning", "El crecimiento de ingresos se está desacelerando"),
+    ("decreasing", True): ("warning", "El crecimiento de ingresos pasó a ser negativo"),
+    ("flat", False): ("neutral", "El crecimiento de ingresos se mantiene estable"),
+    ("flat", True): ("neutral", "El crecimiento de ingresos se mantiene estable"),
+    ("mixed", False): ("neutral", "La tendencia del crecimiento de ingresos es mixta"),
+    ("mixed", True): ("neutral", "La tendencia del crecimiento de ingresos es mixta"),
 }
 
 _MARGIN_TREND_COPY = {
-    ("increasing", False): ("positive", "Gross margin is expanding"),
-    ("increasing", True): ("positive", "Gross margin is recovering from a prior decline"),
-    ("decreasing", False): ("warning", "Gross margin is compressing"),
-    ("decreasing", True): ("warning", "Gross margin has turned negative"),
-    ("flat", False): ("neutral", "Gross margin is stable"),
-    ("flat", True): ("neutral", "Gross margin is stable"),
-    ("mixed", False): ("neutral", "Gross margin trend is mixed"),
-    ("mixed", True): ("neutral", "Gross margin trend is mixed"),
+    ("increasing", False): ("positive", "El margen bruto se está expandiendo"),
+    ("increasing", True): ("positive", "El margen bruto se está recuperando de una caída previa"),
+    ("decreasing", False): ("warning", "El margen bruto se está comprimiendo"),
+    ("decreasing", True): ("warning", "El margen bruto pasó a ser negativo"),
+    ("flat", False): ("neutral", "El margen bruto se mantiene estable"),
+    ("flat", True): ("neutral", "El margen bruto se mantiene estable"),
+    ("mixed", False): ("neutral", "La tendencia del margen bruto es mixta"),
+    ("mixed", True): ("neutral", "La tendencia del margen bruto es mixta"),
 }
 
 # Keyed by (is_healthy: current FCF >= 0, direction, crossed_zero). Several
@@ -285,22 +304,22 @@ _MARGIN_TREND_COPY = {
 # negative, which is impossible -- included anyway for the same
 # total-function reason as above.
 _FCF_HEALTH_COPY = {
-    (True, "increasing", False): ("positive", "Free cash flow is positive and growing"),
-    (True, "increasing", True): ("positive", "Free cash flow has turned positive"),
-    (True, "decreasing", False): ("warning", "Free cash flow is positive but shrinking"),
-    (True, "decreasing", True): ("warning", "Free cash flow is positive but shrinking"),
-    (True, "flat", False): ("positive", "Free cash flow is positive and stable"),
-    (True, "flat", True): ("positive", "Free cash flow is positive and stable"),
-    (True, "mixed", False): ("neutral", "Free cash flow is positive but inconsistent"),
-    (True, "mixed", True): ("neutral", "Free cash flow is positive but inconsistent, including a dip into negative territory"),
-    (False, "increasing", False): ("warning", "Free cash flow is negative but improving"),
-    (False, "increasing", True): ("warning", "Free cash flow is negative but improving"),
-    (False, "decreasing", False): ("negative", "Free cash flow is negative and worsening"),
-    (False, "decreasing", True): ("negative", "Free cash flow has turned negative"),
-    (False, "flat", False): ("negative", "Free cash flow is negative and stable"),
-    (False, "flat", True): ("negative", "Free cash flow is negative and stable"),
-    (False, "mixed", False): ("negative", "Free cash flow is negative and inconsistent"),
-    (False, "mixed", True): ("negative", "Free cash flow is negative and inconsistent, including a period of positive cash flow"),
+    (True, "increasing", False): ("positive", "El flujo de caja libre es positivo y está creciendo"),
+    (True, "increasing", True): ("positive", "El flujo de caja libre pasó a ser positivo"),
+    (True, "decreasing", False): ("warning", "El flujo de caja libre es positivo pero se está reduciendo"),
+    (True, "decreasing", True): ("warning", "El flujo de caja libre es positivo pero se está reduciendo"),
+    (True, "flat", False): ("positive", "El flujo de caja libre es positivo y estable"),
+    (True, "flat", True): ("positive", "El flujo de caja libre es positivo y estable"),
+    (True, "mixed", False): ("neutral", "El flujo de caja libre es positivo pero inconsistente"),
+    (True, "mixed", True): ("neutral", "El flujo de caja libre es positivo pero inconsistente, incluyendo una caída a terreno negativo"),
+    (False, "increasing", False): ("warning", "El flujo de caja libre es negativo pero está mejorando"),
+    (False, "increasing", True): ("warning", "El flujo de caja libre es negativo pero está mejorando"),
+    (False, "decreasing", False): ("negative", "El flujo de caja libre es negativo y está empeorando"),
+    (False, "decreasing", True): ("negative", "El flujo de caja libre pasó a ser negativo"),
+    (False, "flat", False): ("negative", "El flujo de caja libre es negativo y estable"),
+    (False, "flat", True): ("negative", "El flujo de caja libre es negativo y estable"),
+    (False, "mixed", False): ("negative", "El flujo de caja libre es negativo e inconsistente"),
+    (False, "mixed", True): ("negative", "El flujo de caja libre es negativo e inconsistente, incluyendo un período de flujo positivo"),
 }
 
 # Milestone 07. Keyed by (is_healthy: current ratio >= 1.0, direction) --
@@ -311,14 +330,14 @@ _FCF_HEALTH_COPY = {
 # (True, "decreasing") can't literally repeat FCF's crossed_zero
 # unreachability argument, but is kept as a total function regardless).
 _CURRENT_RATIO_HEALTH_COPY = {
-    (True, "increasing"): ("positive", "Current ratio is healthy and improving"),
-    (True, "decreasing"): ("warning", "Current ratio is healthy but weakening"),
-    (True, "flat"): ("positive", "Current ratio is healthy and stable"),
-    (True, "mixed"): ("neutral", "Current ratio is healthy but inconsistent"),
-    (False, "increasing"): ("warning", "Current ratio is below 1.0 but improving"),
-    (False, "decreasing"): ("negative", "Current ratio is below 1.0 and worsening"),
-    (False, "flat"): ("negative", "Current ratio is below 1.0 and stable"),
-    (False, "mixed"): ("negative", "Current ratio is below 1.0 and inconsistent"),
+    (True, "increasing"): ("positive", "La liquidez corriente es saludable y está mejorando"),
+    (True, "decreasing"): ("warning", "La liquidez corriente es saludable pero se está debilitando"),
+    (True, "flat"): ("positive", "La liquidez corriente es saludable y estable"),
+    (True, "mixed"): ("neutral", "La liquidez corriente es saludable pero inconsistente"),
+    (False, "increasing"): ("warning", "La liquidez corriente está por debajo de 1,0 pero está mejorando"),
+    (False, "decreasing"): ("negative", "La liquidez corriente está por debajo de 1,0 y está empeorando"),
+    (False, "flat"): ("negative", "La liquidez corriente está por debajo de 1,0 y estable"),
+    (False, "mixed"): ("negative", "La liquidez corriente está por debajo de 1,0 e inconsistente"),
 }
 
 # Milestone 07. Keyed by direction only -- deliberately NO absolute
@@ -332,10 +351,10 @@ _CURRENT_RATIO_HEALTH_COPY = {
 # book equity -- is handled separately in rule_leverage_trend as a distress
 # override, not folded into this table.
 _LEVERAGE_TREND_COPY = {
-    "increasing": ("warning", "Leverage is rising"),
-    "decreasing": ("positive", "Leverage is declining"),
-    "flat": ("neutral", "Leverage is stable"),
-    "mixed": ("neutral", "Leverage trend is mixed"),
+    "increasing": ("warning", "El endeudamiento está aumentando"),
+    "decreasing": ("positive", "El endeudamiento está disminuyendo"),
+    "flat": ("neutral", "El endeudamiento se mantiene estable"),
+    "mixed": ("neutral", "La tendencia del endeudamiento es mixta"),
 }
 
 
@@ -363,8 +382,8 @@ def rule_revenue_growth_trend(
         end=latest.end,
         signal=signal,
         headline=headline,
-        detail=f"YoY revenue growth over the trailing {TRAILING_WINDOW} {period_type} periods: "
-                f"{_format_ratio_sequence(trailing)}",
+        detail=f"Crecimiento interanual de ingresos en los últimos {TRAILING_WINDOW} períodos "
+                f"{_period_label(period_type)}: {_format_ratio_sequence(trailing)}",
         evidence=_make_evidence(trailing),
     ), None
 
@@ -391,8 +410,8 @@ def rule_gross_margin_trend(
         end=latest.end,
         signal=signal,
         headline=headline,
-        detail=f"Gross margin over the trailing {TRAILING_WINDOW} {period_type} periods: "
-                f"{_format_ratio_sequence(trailing)}",
+        detail=f"Margen bruto en los últimos {TRAILING_WINDOW} períodos "
+                f"{_period_label(period_type)}: {_format_ratio_sequence(trailing)}",
         evidence=_make_evidence(trailing),
     ), None
 
@@ -420,8 +439,8 @@ def rule_fcf_health(
         end=latest.end,
         signal=signal,
         headline=headline,
-        detail=f"Free cash flow over the trailing {TRAILING_WINDOW} {period_type} periods: "
-                f"{_format_usd_sequence(trailing)}",
+        detail=f"Flujo de caja libre en los últimos {TRAILING_WINDOW} períodos "
+                f"{_period_label(period_type)}: {_format_usd_sequence(trailing)}",
         evidence=_make_evidence(trailing),
     ), None
 
@@ -451,8 +470,8 @@ def rule_current_ratio_health(
         end=latest.end,
         signal=signal,
         headline=headline,
-        detail=f"Current ratio over the trailing {TRAILING_WINDOW} {period_type} periods: "
-                f"{_format_multiple_sequence(trailing)}",
+        detail=f"Liquidez corriente en los últimos {TRAILING_WINDOW} períodos "
+                f"{_period_label(period_type)}: {_format_multiple_sequence(trailing)}",
         evidence=_make_evidence(trailing),
     ), None
 
@@ -477,7 +496,7 @@ def rule_leverage_trend(
         # entirely, the same way is_healthy gates FCF's signal, because
         # "the company owes more than it owns" isn't a judgment call.
         signal = "negative"
-        headline = "Liabilities exceed assets -- shareholders' equity is negative"
+        headline = "Los pasivos superan a los activos: el patrimonio neto es negativo"
     else:
         direction = _classify_direction([f.value for f in trailing])
         signal, headline = _LEVERAGE_TREND_COPY[direction]
@@ -490,8 +509,8 @@ def rule_leverage_trend(
         end=latest.end,
         signal=signal,
         headline=headline,
-        detail=f"Leverage ratio (liabilities / assets) over the trailing {TRAILING_WINDOW} {period_type} periods: "
-                f"{_format_multiple_sequence(trailing)}",
+        detail=f"Ratio de endeudamiento (pasivos / activos) en los últimos {TRAILING_WINDOW} períodos "
+                f"{_period_label(period_type)}: {_format_multiple_sequence(trailing)}",
         evidence=_make_evidence(trailing),
     ), None
 
@@ -543,19 +562,19 @@ _VALUATION_DEVIATION_BAND = 0.15
 
 _VALUATION_LEVEL_COPY = {
     "pe_ratio": {
-        "high": "P/E is elevated relative to its own history",
-        "fair": "P/E is in line with its own history",
-        "low": "P/E is depressed relative to its own history",
+        "high": "El P/E está elevado respecto de su propia historia",
+        "fair": "El P/E está en línea con su propia historia",
+        "low": "El P/E está deprimido respecto de su propia historia",
     },
     "price_to_book": {
-        "high": "Price-to-book is elevated relative to its own history",
-        "fair": "Price-to-book is in line with its own history",
-        "low": "Price-to-book is depressed relative to its own history",
+        "high": "El precio/valor libro está elevado respecto de su propia historia",
+        "fair": "El precio/valor libro está en línea con su propia historia",
+        "low": "El precio/valor libro está deprimido respecto de su propia historia",
     },
     "fcf_yield": {
-        "high": "FCF yield is elevated relative to its own history",
-        "fair": "FCF yield is in line with its own history",
-        "low": "FCF yield is depressed relative to its own history",
+        "high": "El rendimiento del flujo de caja libre está elevado respecto de su propia historia",
+        "fair": "El rendimiento del flujo de caja libre está en línea con su propia historia",
+        "low": "El rendimiento del flujo de caja libre está deprimido respecto de su propia historia",
     },
 }
 
@@ -605,9 +624,11 @@ def _valuation_rule(
     baseline_median = statistics.median(values)
     level = _classify_valuation_level(latest.value, baseline_median)
     headline = _VALUATION_LEVEL_COPY[metric_key][level]
-    detail = f"{latest.label}: {latest.value:.2f}x vs. {window}-period median of {baseline_median:.2f}x"
+    detail = (f"{latest.label}: {_es(f'{latest.value:.2f}')}x vs. mediana de {window} períodos de "
+              f"{_es(f'{baseline_median:.2f}')}x")
     if metric_key == "fcf_yield":
-        detail += " (a higher FCF yield generally reflects a lower relative price, unlike P/E or Price-to-Book)"
+        detail += (" (un rendimiento de flujo de caja libre más alto generalmente refleja un precio relativo "
+                   "más bajo, a diferencia del P/E o el precio/valor libro)")
 
     return ValuationInsight(
         topic=topic,

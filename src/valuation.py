@@ -136,7 +136,7 @@ def _emit_pe(
         ))
         return
     results.append(CalculatedMetric(
-        metric="pe_ratio", label="P/E Ratio", period_type=period_type,
+        metric="pe_ratio", label="P/E", period_type=period_type,
         fiscal_year=fiscal_year, end=end, value=price.close / eps_value, unit="ratio",
         inputs=tuple(_fact_input(f) for f in source_facts) + (_price_input(price),),
     ))
@@ -229,7 +229,7 @@ def compute_price_to_book(
 
         market_cap = price.close * shares.value
         results.append(CalculatedMetric(
-            metric="price_to_book", label="Price-to-Book", period_type=period_type,
+            metric="price_to_book", label="Precio/valor libro", period_type=period_type,
             fiscal_year=equity.fiscal_year, end=equity.end, value=market_cap / equity.value, unit="ratio",
             inputs=(_fact_input(equity), _fact_input(shares), _price_input(price)),
         ))
@@ -292,7 +292,7 @@ def _emit_fcf_yield(
         return
 
     results.append(CalculatedMetric(
-        metric="fcf_yield", label="FCF Yield", period_type=period_type,
+        metric="fcf_yield", label="Rendimiento de FCF", period_type=period_type,
         fiscal_year=fiscal_year, end=end, value=fcf_value / market_cap, unit="ratio",
         inputs=(_fact_input(cfo), _fact_input(shares), _price_input(price)),
     ))

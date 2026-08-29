@@ -84,7 +84,7 @@ def rule_profitability_vs_liquidity(
         period_type=period_type,
         fiscal_year=margin.fiscal_year,
         end=margin.end,
-        headline="Profitability is improving while short-term liquidity is weakening.",
+        headline="La rentabilidad está mejorando mientras la liquidez de corto plazo se debilita.",
         primary=margin,
         secondary=current_ratio,
     )
@@ -115,9 +115,9 @@ def rule_leverage_vs_valuation(
         fiscal_year=leverage.fiscal_year,
         end=leverage.end,
         headline=(
-            "Price-to-Book reads low relative to its own history while leverage is also moving "
-            "unfavorably; the valuation reading should be considered alongside the company's "
-            "changing balance-sheet structure."
+            "El precio/valor libro se ubica bajo respecto de su propia historia mientras el "
+            "endeudamiento también se mueve de forma desfavorable; conviene leer la valuación "
+            "junto con el cambio en la estructura del balance."
         ),
         primary=leverage,
         secondary=pb,
@@ -139,9 +139,9 @@ def rule_growth_vs_profitability(
         return None
 
     if margin.signal == "warning":
-        kind, headline = "divergence", "Revenue is growing while gross margin is compressing."
+        kind, headline = "divergence", "Los ingresos crecen mientras el margen bruto se comprime."
     elif margin.signal == "positive":
-        kind, headline = "reinforcement", "Growth is being accompanied by improving profitability."
+        kind, headline = "reinforcement", "El crecimiento viene acompañado de una rentabilidad en mejora."
     else:
         return None
 
@@ -178,7 +178,7 @@ def rule_leverage_vs_cash_generation(
         period_type=period_type,
         fiscal_year=leverage.fiscal_year,
         end=leverage.end,
-        headline="Leverage and cash generation are both moving in an unfavorable direction this period.",
+        headline="El endeudamiento y la generación de caja se mueven ambos en dirección desfavorable en este período.",
         primary=leverage,
         secondary=cash_flow,
     )

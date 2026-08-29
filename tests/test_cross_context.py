@@ -71,7 +71,7 @@ class ProfitabilityVsLiquidityTests(unittest.TestCase):
         matches = _by_relationship(results, "FY", "profitability_vs_liquidity")
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0].kind, "divergence")
-        self.assertEqual(matches[0].headline, "Profitability is improving while short-term liquidity is weakening.")
+        self.assertEqual(matches[0].headline, "La rentabilidad está mejorando mientras la liquidez de corto plazo se debilita.")
 
     def test_does_not_fire_when_current_ratio_neutral(self):
         insights = [
@@ -105,7 +105,7 @@ class LeverageVsValuationTests(unittest.TestCase):
         matches = _by_relationship(results, "FY", "leverage_vs_valuation")
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0].kind, "mechanical")
-        self.assertIn("changing balance-sheet structure", matches[0].headline)
+        self.assertIn("cambio en la estructura del balance", matches[0].headline)
 
     def test_does_not_fire_when_pb_fair(self):
         insights = [_insight("leverage_trend", "warning", end="2025-12-31")]
@@ -150,7 +150,7 @@ class GrowthVsProfitabilityTests(unittest.TestCase):
         matches = _by_relationship(results, "FY", "growth_vs_profitability")
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0].kind, "divergence")
-        self.assertEqual(matches[0].headline, "Revenue is growing while gross margin is compressing.")
+        self.assertEqual(matches[0].headline, "Los ingresos crecen mientras el margen bruto se comprime.")
 
     def test_reinforcement_fires_on_both_positive(self):
         insights = [
@@ -161,7 +161,7 @@ class GrowthVsProfitabilityTests(unittest.TestCase):
         matches = _by_relationship(results, "FY", "growth_vs_profitability")
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0].kind, "reinforcement")
-        self.assertEqual(matches[0].headline, "Growth is being accompanied by improving profitability.")
+        self.assertEqual(matches[0].headline, "El crecimiento viene acompañado de una rentabilidad en mejora.")
 
     def test_does_not_fire_when_margin_neutral(self):
         insights = [
@@ -195,7 +195,7 @@ class LeverageVsCashGenerationTests(unittest.TestCase):
         self.assertEqual(matches[0].kind, "divergence")
         self.assertEqual(
             matches[0].headline,
-            "Leverage and cash generation are both moving in an unfavorable direction this period.",
+            "El endeudamiento y la generación de caja se mueven ambos en dirección desfavorable en este período.",
         )
         # Must never use dramatic/predictive language.
         for banned in ("distress", "risk", "danger", "warning sign"):

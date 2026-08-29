@@ -1,28 +1,29 @@
-// "Explain it like I'm 5" definitions for the financial concepts DealLens
-// surfaces. Keyed by the same `metric` string used throughout the backend
-// (CalculatedMetric.metric / Insight.metric), so one dictionary serves
-// both the Insight cards and the Metrics Explorer without duplication.
+// Definiciones "explicámelo como si tuviera 5 años" para los conceptos
+// financieros que DealLens muestra. Indexadas por el mismo string `metric`
+// que usa el backend (CalculatedMetric.metric / Insight.metric), así un
+// único diccionario sirve tanto a las tarjetas de Insights como al
+// Explorador de Métricas, sin duplicación.
 export const GLOSSARY: Record<string, string> = {
   revenue_yoy_growth:
-    "How much faster (or slower) the company's sales are growing compared to the same period last year. Positive means it's selling more than before.",
+    "Cuánto más rápido (o más lento) están creciendo las ventas de la empresa comparadas con el mismo período del año pasado. Positivo significa que está vendiendo más que antes.",
   gross_margin:
-    "How much of every dollar earned is kept as pure profit after paying for the direct costs of making the product or service.",
+    "De cada peso que entra por ventas, cuánto queda como ganancia pura después de pagar los costos directos de producir el producto o servicio.",
   operating_margin:
-    "How much profit is left from every dollar of sales after paying for the everyday cost of running the business -- before taxes and interest.",
+    "De cada peso de ventas, cuánta ganancia queda después de pagar los costos del día a día de operar el negocio, antes de impuestos e intereses.",
   net_income_margin:
-    "The percentage of every dollar in sales that turns into actual bottom-line profit, after every single expense is paid.",
+    "El porcentaje de cada peso de ventas que termina convirtiéndose en ganancia final, después de pagar absolutamente todos los gastos.",
   free_cash_flow:
-    "The actual cash left over after the company pays for its operations and investments. It's the money that can be used to grow, pay dividends, or survive bad times.",
+    "El efectivo que realmente sobra después de que la empresa paga su operación y sus inversiones. Es la plata que puede usar para crecer, pagar dividendos o aguantar una mala época.",
   current_ratio:
-    "Measures if the company has enough short-term assets (like cash and inventory) to pay off its short-term debts. A ratio above 1.0 is generally considered healthy.",
+    "Mide si la empresa tiene suficientes activos de corto plazo (como efectivo e inventario) para pagar sus deudas de corto plazo. Un valor por encima de 1,0 suele considerarse saludable.",
   leverage_ratio:
-    "Shows how much of the company's assets are financed by debt. A rising trend means the company is taking on more risk.",
+    "Muestra qué proporción de los activos de la empresa está financiada con deuda. Una tendencia creciente significa que la empresa está asumiendo más riesgo.",
   pe_ratio:
-    "Price-to-Earnings. How much investors are willing to pay for every $1 the company earns. A lower number relative to history often means the stock is cheaper.",
+    "Precio sobre ganancias (P/E). Cuánto están dispuestos a pagar los inversores por cada $1 que gana la empresa. Un número bajo respecto de su propia historia suele indicar que la acción está más barata.",
   price_to_book:
-    "Price-to-Book. Compares the stock's market value to the actual value of its assets minus liabilities. Tells you how much you are paying for the company's net worth.",
+    "Precio sobre valor libro. Compara el valor de mercado de la acción con el valor real de sus activos menos sus pasivos. Te dice cuánto estás pagando por el patrimonio neto de la empresa.",
   fcf_yield:
-    "Free Cash Flow Yield. The cash the company generates per share as a percentage of its stock price. Like an interest rate on a savings account, a higher yield is usually better.",
+    "Rendimiento del flujo de caja libre. El efectivo que genera la empresa por acción, como porcentaje del precio de la acción. Igual que la tasa de una caja de ahorro, un rendimiento más alto suele ser mejor.",
 };
 
 export function getDefinition(metric: string): string | undefined {

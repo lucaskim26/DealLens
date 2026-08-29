@@ -6,7 +6,7 @@
       "period_type": "FY",
       "fiscal_year": 2025,
       "end": "2025-12-31",
-      "headline": "Price-to-Book reads low relative to its own history while leverage is also moving unfavorably; the valuation reading should be considered alongside the company's changing balance-sheet structure.",
+      "headline": "El precio/valor libro se ubica bajo respecto de su propia historia mientras el endeudamiento tambi\u00e9n se mueve de forma desfavorable; conviene leer la valuaci\u00f3n junto con el cambio en la estructura del balance.",
       "primary": {
         "topic": "leverage_trend",
         "metric": "leverage_ratio",
@@ -14,8 +14,8 @@
         "fiscal_year": 2025,
         "end": "2025-12-31",
         "signal": "warning",
-        "headline": "Leverage is rising",
-        "detail": "Leverage ratio (liabilities / assets) over the trailing 3 FY periods: 0.83x -> 0.83x -> 0.84x",
+        "headline": "El endeudamiento est\u00e1 aumentando",
+        "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos anuales: 0,83x -> 0,83x -> 0,84x",
         "evidence": [
           {
             "metric": "leverage_ratio",
@@ -47,8 +47,8 @@
         "fiscal_year": 2025,
         "end": "2025-12-31",
         "level": "low",
-        "headline": "Price-to-book is depressed relative to its own history",
-        "detail": "Price-to-Book: 13.20x vs. 3-period median of 26.33x",
+        "headline": "El precio/valor libro est\u00e1 deprimido respecto de su propia historia",
+        "detail": "Precio/valor libro: 13,20x vs. mediana de 3 per\u00edodos de 26,33x",
         "evidence": [
           {
             "metric": "price_to_book",
@@ -82,7 +82,7 @@
       "period_type": "Q",
       "fiscal_year": 2026,
       "end": "2026-06-30",
-      "headline": "Price-to-Book reads low relative to its own history while leverage is also moving unfavorably; the valuation reading should be considered alongside the company's changing balance-sheet structure.",
+      "headline": "El precio/valor libro se ubica bajo respecto de su propia historia mientras el endeudamiento tambi\u00e9n se mueve de forma desfavorable; conviene leer la valuaci\u00f3n junto con el cambio en la estructura del balance.",
       "primary": {
         "topic": "leverage_trend",
         "metric": "leverage_ratio",
@@ -90,8 +90,8 @@
         "fiscal_year": 2026,
         "end": "2026-06-30",
         "signal": "warning",
-        "headline": "Leverage is rising",
-        "detail": "Leverage ratio (liabilities / assets) over the trailing 3 Q periods: 0.83x -> 0.84x -> 0.85x",
+        "headline": "El endeudamiento est\u00e1 aumentando",
+        "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos trimestrales: 0,83x -> 0,84x -> 0,85x",
         "evidence": [
           {
             "metric": "leverage_ratio",
@@ -123,8 +123,8 @@
         "fiscal_year": 2026,
         "end": "2026-06-30",
         "level": "low",
-        "headline": "Price-to-book is depressed relative to its own history",
-        "detail": "Price-to-Book: 11.78x vs. 12-period median of 24.51x",
+        "headline": "El precio/valor libro est\u00e1 deprimido respecto de su propia historia",
+        "detail": "Precio/valor libro: 11,78x vs. mediana de 12 per\u00edodos de 24,51x",
         "evidence": [
           {
             "metric": "price_to_book",

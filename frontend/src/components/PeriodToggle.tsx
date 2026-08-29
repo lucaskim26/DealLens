@@ -1,6 +1,6 @@
 import { useDealLensData } from "../data/DealLensDataContext";
 
-const LABELS: Record<"FY" | "Q", string> = { FY: "Annual", Q: "Quarterly" };
+const LABELS: Record<"FY" | "Q", string> = { FY: "Anual", Q: "Trimestral" };
 
 export function PeriodToggle() {
   const { period, setPeriod, availablePeriods } = useDealLensData();

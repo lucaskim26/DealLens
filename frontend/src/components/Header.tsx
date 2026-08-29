@@ -11,7 +11,7 @@ export function Header() {
         <div className="flex items-baseline gap-2.5">
           <span className="text-lg font-semibold tracking-tight text-slate-900">DealLens</span>
           <span className="hidden text-xs text-slate-400 sm:inline">
-            financial intelligence for retail investors
+            inteligencia financiera para inversores minoristas
           </span>
         </div>
         <div className="flex items-center gap-3">
@@ -19,7 +19,7 @@ export function Header() {
           <div className="flex items-baseline gap-2 text-sm">
             <span className="font-mono font-semibold text-slate-700">{company?.ticker ?? "—"}</span>
             <span className="hidden text-slate-400 sm:inline">
-              {company ? `${company.name} · CIK ${company.cik}` : "Loading…"}
+              {company ? `${company.name} · CIK ${company.cik}` : "Cargando…"}
             </span>
           </div>
         </div>

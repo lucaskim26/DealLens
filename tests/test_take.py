@@ -32,7 +32,7 @@ def _insight(topic, signal, period_type="FY", fiscal_year=2024, end="2024-12-31"
     )
 
 
-def _skip(topic, period_type="FY", reason="insufficient trailing history") -> ContextSkipReason:
+def _skip(topic, period_type="FY", reason="historial insuficiente") -> ContextSkipReason:
     return ContextSkipReason(topic=topic, period_type=period_type, reason=reason)
 
 
@@ -50,7 +50,7 @@ class WeightedAverageScoreTests(unittest.TestCase):
         take = synthesize_take(insights, [], "FY")
 
         self.assertAlmostEqual(take.verdict_score, 0.5)
-        self.assertEqual(take.verdict_label, "Strong Fundamentals")
+        self.assertEqual(take.verdict_label, "Fundamentos sólidos")
 
     def test_missing_insights_do_not_dilute_the_score(self):
         # Only cash_flow_health available (weight 1.5), positive.
@@ -61,14 +61,14 @@ class WeightedAverageScoreTests(unittest.TestCase):
         take = synthesize_take(insights, [], "FY")
 
         self.assertAlmostEqual(take.verdict_score, 1.0)
-        self.assertEqual(take.verdict_label, "Strong Fundamentals")
+        self.assertEqual(take.verdict_label, "Fundamentos sólidos")
 
     def test_single_negative_topic_present_is_not_diluted_either(self):
         insights = [_insight("margin_trend", "negative")]
         take = synthesize_take(insights, [], "FY")
 
         self.assertAlmostEqual(take.verdict_score, -1.0)
-        self.assertEqual(take.verdict_label, "Weak Fundamentals")
+        self.assertEqual(take.verdict_label, "Fundamentos débiles")
 
     def test_realistic_meli_fy_worked_example(self):
         # From the design proposal: neutral revenue growth + warning margin
@@ -82,7 +82,7 @@ class WeightedAverageScoreTests(unittest.TestCase):
         take = synthesize_take(insights, [], "FY")
 
         self.assertAlmostEqual(take.verdict_score, 0.25)
-        self.assertEqual(take.verdict_label, "Mixed Fundamentals")
+        self.assertEqual(take.verdict_label, "Fundamentos mixtos")
 
 
 class ThresholdBoundaryTests(unittest.TestCase):
@@ -97,7 +97,7 @@ class ThresholdBoundaryTests(unittest.TestCase):
         take = synthesize_take(insights, [], "FY")
 
         self.assertAlmostEqual(take.verdict_score, 0.4)
-        self.assertEqual(take.verdict_label, "Strong Fundamentals")
+        self.assertEqual(take.verdict_label, "Fundamentos sólidos")
 
     def test_exact_weak_boundary_is_inclusive(self):
         # margin_trend(1.0)*negative(-1.0) + cash_flow_health(1.5)*neutral(0)
@@ -109,7 +109,7 @@ class ThresholdBoundaryTests(unittest.TestCase):
         take = synthesize_take(insights, [], "FY")
 
         self.assertAlmostEqual(take.verdict_score, -0.4)
-        self.assertEqual(take.verdict_label, "Weak Fundamentals")
+        self.assertEqual(take.verdict_label, "Fundamentos débiles")
 
     def test_just_inside_mixed_band_above_zero(self):
         insights = [
@@ -120,7 +120,7 @@ class ThresholdBoundaryTests(unittest.TestCase):
         take = synthesize_take(insights, [], "FY")
         self.assertLess(take.verdict_score, 0.4)
         self.assertGreater(take.verdict_score, -0.4)
-        self.assertEqual(take.verdict_label, "Mixed Fundamentals")
+        self.assertEqual(take.verdict_label, "Fundamentos mixtos")
 
 
 class BullBearNeutralPartitionTests(unittest.TestCase):
@@ -279,7 +279,7 @@ class EvidenceCoverageTests(unittest.TestCase):
         # matches test_missing_insights_do_not_dilute_the_score -- coverage
         # tracking doesn't change the weighted-average result.
         self.assertAlmostEqual(take.verdict_score, 1.0)
-        self.assertEqual(take.verdict_label, "Strong Fundamentals")
+        self.assertEqual(take.verdict_label, "Fundamentos sólidos")
 
     def test_skips_from_a_different_period_type_are_not_counted(self):
         insights = [

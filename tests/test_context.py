@@ -169,14 +169,14 @@ class RevenueGrowthTrendRuleTests(unittest.TestCase):
         self.assertIsNone(skip)
         self.assertEqual(insight.topic, "revenue_growth")
         self.assertEqual(insight.signal, "positive")
-        self.assertIn("accelerating", insight.headline.lower())
+        self.assertIn("acelerando", insight.headline.lower())
         self.assertEqual(insight.fiscal_year, 2024)
         self.assertEqual(len(insight.evidence), 3)
 
     def test_consistently_positive_sequence_still_says_accelerating(self):
         # Explicit sanity check that Step 4 doesn't change the ordinary
         # case: a sequence that never crosses zero keeps the plain
-        # "accelerating" headline, not the rebound wording.
+        # "acelerando" headline, not the rebound wording.
         calculated = {
             "revenue_yoy_growth": [
                 _calc("revenue_yoy_growth", "FY", 2022, "2022-12-31", 0.10),
@@ -188,8 +188,8 @@ class RevenueGrowthTrendRuleTests(unittest.TestCase):
 
         self.assertIsNone(skip)
         self.assertEqual(insight.signal, "positive")
-        self.assertIn("accelerating", insight.headline.lower())
-        self.assertNotIn("recovering", insight.headline.lower())
+        self.assertIn("acelerando", insight.headline.lower())
+        self.assertNotIn("recuperando", insight.headline.lower())
 
     def test_carvana_shaped_rebound_says_recovering_not_accelerating(self):
         # Carvana-like: contraction two periods back, then a recovery off
@@ -209,8 +209,8 @@ class RevenueGrowthTrendRuleTests(unittest.TestCase):
 
         self.assertIsNone(skip)
         self.assertEqual(insight.signal, "positive")
-        self.assertIn("recovering", insight.headline.lower())
-        self.assertNotIn("accelerating", insight.headline.lower())
+        self.assertIn("recuperando", insight.headline.lower())
+        self.assertNotIn("acelerando", insight.headline.lower())
 
     def test_decelerating_growth_is_warning(self):
         calculated = {
@@ -224,7 +224,7 @@ class RevenueGrowthTrendRuleTests(unittest.TestCase):
 
         self.assertIsNone(skip)
         self.assertEqual(insight.signal, "warning")
-        self.assertIn("decelerating", insight.headline.lower())
+        self.assertIn("desacelerando", insight.headline.lower())
 
     def test_insufficient_history_produces_explicit_skip_reason_not_none(self):
         calculated = {
@@ -239,8 +239,8 @@ class RevenueGrowthTrendRuleTests(unittest.TestCase):
         self.assertIsInstance(skip, ContextSkipReason)
         self.assertEqual(skip.topic, "revenue_growth")
         self.assertEqual(skip.period_type, "FY")
-        self.assertIn("insufficient trailing history", skip.reason)
-        self.assertIn("found 2 of 3", skip.reason)
+        self.assertIn("historial insuficiente", skip.reason)
+        self.assertIn("se encontraron 2 de los 3", skip.reason)
 
     def test_missing_metric_produces_explicit_skip_reason_not_none(self):
         insight, skip = rule_revenue_growth_trend({}, "FY")
@@ -248,7 +248,7 @@ class RevenueGrowthTrendRuleTests(unittest.TestCase):
         self.assertIsNone(insight)
         self.assertIsInstance(skip, ContextSkipReason)
         self.assertEqual(skip.topic, "revenue_growth")
-        self.assertIn("found 0 of 3", skip.reason)
+        self.assertIn("se encontraron 0 de los 3", skip.reason)
 
 
 class GrossMarginTrendRuleTests(unittest.TestCase):
@@ -266,7 +266,7 @@ class GrossMarginTrendRuleTests(unittest.TestCase):
         self.assertIsNone(skip)
         self.assertEqual(insight.topic, "margin_trend")
         self.assertEqual(insight.signal, "positive")
-        self.assertIn("expanding", insight.headline.lower())
+        self.assertIn("expandiendo", insight.headline.lower())
 
     def test_margin_recovering_from_negative_says_recovering_not_expanding(self):
         # A margin sequence crossing zero (e.g. a company selling briefly
@@ -284,8 +284,8 @@ class GrossMarginTrendRuleTests(unittest.TestCase):
 
         self.assertIsNone(skip)
         self.assertEqual(insight.signal, "positive")
-        self.assertIn("recovering", insight.headline.lower())
-        self.assertNotIn("expanding", insight.headline.lower())
+        self.assertIn("recuperando", insight.headline.lower())
+        self.assertNotIn("expandiendo", insight.headline.lower())
 
     def test_compressing_margin_is_warning(self):
         calculated = {
@@ -299,7 +299,7 @@ class GrossMarginTrendRuleTests(unittest.TestCase):
 
         self.assertIsNone(skip)
         self.assertEqual(insight.signal, "warning")
-        self.assertIn("compressing", insight.headline.lower())
+        self.assertIn("comprimiendo", insight.headline.lower())
 
     def test_mixed_margin_trend(self):
         calculated = {
@@ -313,7 +313,7 @@ class GrossMarginTrendRuleTests(unittest.TestCase):
 
         self.assertIsNone(skip)
         self.assertEqual(insight.signal, "neutral")
-        self.assertIn("mixed", insight.headline.lower())
+        self.assertIn("mixta", insight.headline.lower())
 
     def test_insufficient_history_produces_explicit_skip_reason_not_none(self):
         calculated = {
@@ -327,8 +327,8 @@ class GrossMarginTrendRuleTests(unittest.TestCase):
         self.assertIsInstance(skip, ContextSkipReason)
         self.assertEqual(skip.topic, "margin_trend")
         self.assertEqual(skip.period_type, "FY")
-        self.assertIn("insufficient trailing history", skip.reason)
-        self.assertIn("found 1 of 3", skip.reason)
+        self.assertIn("historial insuficiente", skip.reason)
+        self.assertIn("se encontraron 1 de los 3", skip.reason)
 
 
 class FcfHealthRuleTests(unittest.TestCase):
@@ -346,7 +346,7 @@ class FcfHealthRuleTests(unittest.TestCase):
         self.assertIsNone(skip)
         self.assertEqual(insight.topic, "cash_flow_health")
         self.assertEqual(insight.signal, "positive")
-        self.assertIn("growing", insight.headline.lower())
+        self.assertIn("creciendo", insight.headline.lower())
 
     def test_fcf_crossing_zero_says_turned_positive_not_growing(self):
         # FCF sequence crossing zero -- signal stays "positive" (latest
@@ -364,8 +364,8 @@ class FcfHealthRuleTests(unittest.TestCase):
 
         self.assertIsNone(skip)
         self.assertEqual(insight.signal, "positive")
-        self.assertIn("turned positive", insight.headline.lower())
-        self.assertNotIn("growing", insight.headline.lower())
+        self.assertIn("pasó a ser positivo", insight.headline.lower())
+        self.assertNotIn("creciendo", insight.headline.lower())
 
     def test_positive_but_shrinking_is_warning(self):
         calculated = {
@@ -379,7 +379,7 @@ class FcfHealthRuleTests(unittest.TestCase):
 
         self.assertIsNone(skip)
         self.assertEqual(insight.signal, "warning")
-        self.assertIn("shrinking", insight.headline.lower())
+        self.assertIn("reduciendo", insight.headline.lower())
 
     def test_negative_and_worsening_is_negative_signal(self):
         calculated = {
@@ -393,7 +393,7 @@ class FcfHealthRuleTests(unittest.TestCase):
 
         self.assertIsNone(skip)
         self.assertEqual(insight.signal, "negative")
-        self.assertIn("worsening", insight.headline.lower())
+        self.assertIn("empeorando", insight.headline.lower())
 
     def test_negative_but_improving_is_warning_not_positive(self):
         # Still burning cash overall -- shouldn't be labeled "positive"
@@ -409,7 +409,7 @@ class FcfHealthRuleTests(unittest.TestCase):
 
         self.assertIsNone(skip)
         self.assertEqual(insight.signal, "warning")
-        self.assertIn("improving", insight.headline.lower())
+        self.assertIn("mejorando", insight.headline.lower())
 
     def test_exactly_zero_fcf_is_treated_as_healthy_boundary(self):
         calculated = {
@@ -439,8 +439,8 @@ class FcfHealthRuleTests(unittest.TestCase):
         self.assertIsInstance(skip, ContextSkipReason)
         self.assertEqual(skip.topic, "cash_flow_health")
         self.assertEqual(skip.period_type, "FY")
-        self.assertIn("insufficient trailing history", skip.reason)
-        self.assertIn("found 2 of 3", skip.reason)
+        self.assertIn("historial insuficiente", skip.reason)
+        self.assertIn("se encontraron 2 de los 3", skip.reason)
 
 
 class CurrentRatioHealthRuleTests(unittest.TestCase):
@@ -463,8 +463,8 @@ class CurrentRatioHealthRuleTests(unittest.TestCase):
         self.assertEqual(insight.topic, "current_ratio_health")
         self.assertEqual(insight.period_type, "FY")  # outer label, not "instant-FY"
         self.assertEqual(insight.signal, "positive")
-        self.assertIn("healthy", insight.headline.lower())
-        self.assertIn("improving", insight.headline.lower())
+        self.assertIn("saludable", insight.headline.lower())
+        self.assertIn("mejorando", insight.headline.lower())
 
     def test_below_one_and_worsening_is_negative(self):
         calculated = {
@@ -478,8 +478,8 @@ class CurrentRatioHealthRuleTests(unittest.TestCase):
 
         self.assertIsNone(skip)
         self.assertEqual(insight.signal, "negative")
-        self.assertIn("below 1.0", insight.headline)
-        self.assertIn("worsening", insight.headline.lower())
+        self.assertIn("por debajo de 1,0", insight.headline)
+        self.assertIn("empeorando", insight.headline.lower())
 
     def test_exactly_one_is_treated_as_healthy_boundary(self):
         calculated = {
@@ -493,7 +493,7 @@ class CurrentRatioHealthRuleTests(unittest.TestCase):
 
         self.assertIsNone(skip)
         self.assertEqual(insight.signal, "positive")
-        self.assertIn("healthy", insight.headline.lower())
+        self.assertIn("saludable", insight.headline.lower())
 
     def test_insufficient_history_produces_explicit_skip_reason_not_none(self):
         calculated = {
@@ -508,9 +508,9 @@ class CurrentRatioHealthRuleTests(unittest.TestCase):
         self.assertIsInstance(skip, ContextSkipReason)
         self.assertEqual(skip.topic, "current_ratio_health")
         self.assertEqual(skip.period_type, "FY")  # outer label, not "instant-FY"
-        self.assertIn("insufficient trailing history", skip.reason)
-        self.assertIn("found 2 of 3", skip.reason)
-        self.assertIn("FY periods", skip.reason)  # human-readable text uses the outer label too
+        self.assertIn("historial insuficiente", skip.reason)
+        self.assertIn("se encontraron 2 de los 3", skip.reason)
+        self.assertIn("períodos anuales", skip.reason)  # human-readable text uses the outer label too
 
     def test_quarterly_period_type_translates_to_instant_q(self):
         calculated = {
@@ -542,7 +542,7 @@ class LeverageTrendRuleTests(unittest.TestCase):
         self.assertIsNone(skip)
         self.assertEqual(insight.topic, "leverage_trend")
         self.assertEqual(insight.signal, "positive")
-        self.assertIn("declining", insight.headline.lower())
+        self.assertIn("disminuyendo", insight.headline.lower())
 
     def test_rising_leverage_is_warning_not_negative(self):
         # Rising leverage alone (still < 1.0, i.e. still solvent) is a
@@ -560,7 +560,7 @@ class LeverageTrendRuleTests(unittest.TestCase):
 
         self.assertIsNone(skip)
         self.assertEqual(insight.signal, "warning")
-        self.assertIn("rising", insight.headline.lower())
+        self.assertIn("aumentando", insight.headline.lower())
 
     def test_liabilities_exceeding_assets_is_distress_override(self):
         # The deferred Equity Ratio's logic, folded directly into leverage:
@@ -577,13 +577,13 @@ class LeverageTrendRuleTests(unittest.TestCase):
 
         self.assertIsNone(skip)
         self.assertEqual(insight.signal, "negative")
-        self.assertIn("liabilities exceed assets", insight.headline.lower())
+        self.assertIn("los pasivos superan a los activos", insight.headline.lower())
 
     def test_distress_override_fires_even_when_trend_is_improving(self):
         # "Regardless of the trend" per the approved design: even though
         # leverage is DECREASING (improving) period over period, the
         # latest value is still > 1.0 -- still negative equity right now,
-        # so the distress override must win, not the "declining" copy.
+        # so the distress override must win, not the "disminuyendo" copy.
         calculated = {
             "leverage_ratio": [
                 _calc("leverage_ratio", "instant-FY", 2022, "2022-12-31", 1.40),
@@ -595,8 +595,8 @@ class LeverageTrendRuleTests(unittest.TestCase):
 
         self.assertIsNone(skip)
         self.assertEqual(insight.signal, "negative")
-        self.assertIn("liabilities exceed assets", insight.headline.lower())
-        self.assertNotIn("declining", insight.headline.lower())
+        self.assertIn("los pasivos superan a los activos", insight.headline.lower())
+        self.assertNotIn("disminuyendo", insight.headline.lower())
 
     def test_exactly_one_is_not_yet_distress(self):
         # latest == 1.0 exactly: liabilities == assets, equity == 0 --
@@ -613,7 +613,7 @@ class LeverageTrendRuleTests(unittest.TestCase):
 
         self.assertIsNone(skip)
         self.assertNotEqual(insight.signal, "negative")
-        self.assertIn("rising", insight.headline.lower())
+        self.assertIn("aumentando", insight.headline.lower())
 
     def test_insufficient_history_produces_explicit_skip_reason_not_none(self):
         calculated = {
@@ -628,7 +628,7 @@ class LeverageTrendRuleTests(unittest.TestCase):
         self.assertIsInstance(skip, ContextSkipReason)
         self.assertEqual(skip.topic, "leverage_trend")
         self.assertEqual(skip.period_type, "FY")
-        self.assertIn("found 2 of 3", skip.reason)
+        self.assertIn("se encontraron 2 de los 3", skip.reason)
 
 
 class GenerateInsightsTests(unittest.TestCase):
@@ -685,7 +685,7 @@ class GenerateInsightsTests(unittest.TestCase):
 
         revenue_skips = [s for s in skipped if s.topic == "revenue_growth" and s.period_type == "FY"]
         self.assertEqual(len(revenue_skips), 1)
-        self.assertIn("found 0 of 3", revenue_skips[0].reason)
+        self.assertIn("se encontraron 0 de los 3", revenue_skips[0].reason)
         self.assertTrue(all(i.topic != "revenue_growth" for i in insights))
 
 

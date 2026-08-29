@@ -6,7 +6,7 @@
       "period_type": "FY",
       "fiscal_year": 2025,
       "end": "2025-09-27",
-      "headline": "Profitability is improving while short-term liquidity is weakening.",
+      "headline": "La rentabilidad est\u00e1 mejorando mientras la liquidez de corto plazo se debilita.",
       "primary": {
         "topic": "margin_trend",
         "metric": "gross_margin",
@@ -14,8 +14,8 @@
         "fiscal_year": 2025,
         "end": "2025-09-27",
         "signal": "positive",
-        "headline": "Gross margin is expanding",
-        "detail": "Gross margin over the trailing 3 FY periods: 44.1% -> 46.2% -> 46.9%",
+        "headline": "El margen bruto se est\u00e1 expandiendo",
+        "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos anuales: 44,1% -> 46,2% -> 46,9%",
         "evidence": [
           {
             "metric": "gross_margin",
@@ -47,8 +47,8 @@
         "fiscal_year": 2025,
         "end": "2025-09-27",
         "signal": "negative",
-        "headline": "Current ratio is below 1.0 and inconsistent",
-        "detail": "Current ratio over the trailing 3 FY periods: 0.99x -> 0.87x -> 0.89x",
+        "headline": "La liquidez corriente est\u00e1 por debajo de 1,0 e inconsistente",
+        "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos anuales: 0,99x -> 0,87x -> 0,89x",
         "evidence": [
           {
             "metric": "current_ratio",
@@ -80,7 +80,7 @@
       "period_type": "FY",
       "fiscal_year": 2025,
       "end": "2025-09-27",
-      "headline": "Growth is being accompanied by improving profitability.",
+      "headline": "El crecimiento viene acompa\u00f1ado de una rentabilidad en mejora.",
       "primary": {
         "topic": "revenue_growth",
         "metric": "revenue_yoy_growth",
@@ -88,8 +88,8 @@
         "fiscal_year": 2025,
         "end": "2025-09-27",
         "signal": "positive",
-        "headline": "Revenue growth is recovering from a prior decline",
-        "detail": "YoY revenue growth over the trailing 3 FY periods: -2.8% -> 2.0% -> 6.4%",
+        "headline": "El crecimiento de ingresos se est\u00e1 recuperando de una ca\u00edda previa",
+        "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos anuales: -2,8% -> 2,0% -> 6,4%",
         "evidence": [
           {
             "metric": "revenue_yoy_growth",
@@ -121,8 +121,8 @@
         "fiscal_year": 2025,
         "end": "2025-09-27",
         "signal": "positive",
-        "headline": "Gross margin is expanding",
-        "detail": "Gross margin over the trailing 3 FY periods: 44.1% -> 46.2% -> 46.9%",
+        "headline": "El margen bruto se est\u00e1 expandiendo",
+        "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos anuales: 44,1% -> 46,2% -> 46,9%",
         "evidence": [
           {
             "metric": "gross_margin",

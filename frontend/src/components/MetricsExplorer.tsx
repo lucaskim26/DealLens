@@ -63,10 +63,10 @@ export function MetricsExplorer({ calculated, periodType }: { calculated: Calcul
   return (
     <section className="mx-auto mt-12 max-w-5xl px-6">
       <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-        Metrics Explorer
+        Explorador de métricas
       </h2>
       <p className="mt-1 text-xs text-slate-400">
-        Hover a column header for a plain-English explanation of each metric.
+        Pasá el cursor sobre el encabezado de una columna para ver una explicación simple de cada métrica.
       </p>
 
       {chartSeries.length > 0 && (
@@ -81,7 +81,7 @@ export function MetricsExplorer({ calculated, periodType }: { calculated: Calcul
         <div className="mt-5">
           <MetricsTable rows={tableRows} periodType={periodType} />
           <p className="mt-2 text-xs text-slate-400">
-            Showing the {tableRows.length} most recent periods. Full history is in{" "}
+            Mostrando los {tableRows.length} períodos más recientes. El historial completo está en{" "}
             <code className="rounded bg-slate-100 px-1 py-0.5 text-slate-500">data/calculated/{ticker}_calculated.json</code>.
           </p>
         </div>

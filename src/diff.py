@@ -64,14 +64,23 @@ _SIGNAL_RANK = {"negative": 0, "warning": 1, "neutral": 2, "positive": 3}
 # phrase table in this project), not a generic title-casing of the topic
 # key, so the wording stays genuinely beginner-friendly.
 _TOPIC_LABEL = {
-    "revenue_growth": "Revenue growth",
-    "margin_trend": "Gross margin",
-    "cash_flow_health": "Cash flow",
-    "current_ratio_health": "Current ratio",
-    "leverage_trend": "Leverage",
+    "revenue_growth": "El crecimiento de ingresos",
+    "margin_trend": "El margen bruto",
+    "cash_flow_health": "El flujo de caja",
+    "current_ratio_health": "La liquidez corriente",
+    "leverage_trend": "El endeudamiento",
 }
 
-_CHANGE_VERB = {"upgrade": "improved", "downgrade": "weakened"}
+_CHANGE_VERB = {"upgrade": "mejoró", "downgrade": "se debilitó"}
+
+# The four Insight.signal values as they read inside a Spanish sentence --
+# these are display words, never the signal keys themselves.
+_SIGNAL_WORD = {
+    "positive": "positivo",
+    "negative": "negativo",
+    "warning": "alerta",
+    "neutral": "neutral",
+}
 
 
 def _topic_label(topic: str) -> str:
@@ -81,8 +90,9 @@ def _topic_label(topic: str) -> str:
 def _friendly_explanation(topic: str, signal_change: str, previous_signal: str, current_signal: str) -> str:
     label = _topic_label(topic)
     if signal_change == "unchanged":
-        return f"{label} stayed {current_signal}."
-    return f"{label} {_CHANGE_VERB[signal_change]} from {previous_signal} to {current_signal}."
+        return f"{label} se mantuvo en {_SIGNAL_WORD[current_signal]}."
+    return (f"{label} {_CHANGE_VERB[signal_change]} de {_SIGNAL_WORD[previous_signal]} "
+            f"a {_SIGNAL_WORD[current_signal]}.")
 
 
 def _shift_back_one_period(
