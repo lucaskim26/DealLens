@@ -1,0 +1,266 @@
+[
+  {
+    "topic": "revenue_growth",
+    "metric": "revenue_yoy_growth",
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-09-28",
+    "signal": "neutral",
+    "headline": "La tendencia del crecimiento de ingresos es mixta",
+    "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos anuales: 11,6% -> 0,6% -> 2,8%",
+    "evidence": [
+      {
+        "metric": "revenue_yoy_growth",
+        "period_type": "FY",
+        "fiscal_year": 2023,
+        "end": "2023-10-01",
+        "value": 0.11551210376337584
+      },
+      {
+        "metric": "revenue_yoy_growth",
+        "period_type": "FY",
+        "fiscal_year": 2024,
+        "end": "2024-09-29",
+        "value": 0.0055760015121360034
+      },
+      {
+        "metric": "revenue_yoy_growth",
+        "period_type": "FY",
+        "fiscal_year": 2025,
+        "end": "2025-09-28",
+        "value": 0.027869151541621288
+      }
+    ]
+  },
+  {
+    "topic": "cash_flow_health",
+    "metric": "free_cash_flow",
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-09-28",
+    "signal": "warning",
+    "headline": "El flujo de caja libre es positivo pero se est\u00e1 reduciendo",
+    "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos anuales: $3.675.100.000 -> $3.318.100.000 -> $2.442.000.000",
+    "evidence": [
+      {
+        "metric": "free_cash_flow",
+        "period_type": "FY",
+        "fiscal_year": 2023,
+        "end": "2023-10-01",
+        "value": 3675100000
+      },
+      {
+        "metric": "free_cash_flow",
+        "period_type": "FY",
+        "fiscal_year": 2024,
+        "end": "2024-09-29",
+        "value": 3318100000
+      },
+      {
+        "metric": "free_cash_flow",
+        "period_type": "FY",
+        "fiscal_year": 2025,
+        "end": "2025-09-28",
+        "value": 2442000000
+      }
+    ]
+  },
+  {
+    "topic": "current_ratio_health",
+    "metric": "current_ratio",
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-09-28",
+    "signal": "negative",
+    "headline": "La liquidez corriente est\u00e1 por debajo de 1,0 y est\u00e1 empeorando",
+    "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos anuales: 0,78x -> 0,75x -> 0,72x",
+    "evidence": [
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-FY",
+        "fiscal_year": 2023,
+        "end": "2023-10-01",
+        "value": 0.7815051416219918
+      },
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-FY",
+        "fiscal_year": 2024,
+        "end": "2024-09-29",
+        "value": 0.7549503858875414
+      },
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-FY",
+        "fiscal_year": 2025,
+        "end": "2025-09-28",
+        "value": 0.7230177074355559
+      }
+    ]
+  },
+  {
+    "topic": "leverage_trend",
+    "metric": "leverage_ratio",
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-09-28",
+    "signal": "negative",
+    "headline": "Los pasivos superan a los activos: el patrimonio neto es negativo",
+    "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos anuales: 1,27x -> 1,24x -> 1,25x",
+    "evidence": [
+      {
+        "metric": "leverage_ratio",
+        "period_type": "instant-FY",
+        "fiscal_year": 2023,
+        "end": "2023-10-01",
+        "value": 1.27127404866618
+      },
+      {
+        "metric": "leverage_ratio",
+        "period_type": "instant-FY",
+        "fiscal_year": 2024,
+        "end": "2024-09-29",
+        "value": 1.237452655292237
+      },
+      {
+        "metric": "leverage_ratio",
+        "period_type": "instant-FY",
+        "fiscal_year": 2025,
+        "end": "2025-09-28",
+        "value": 1.2526319734413502
+      }
+    ]
+  },
+  {
+    "topic": "revenue_growth",
+    "metric": "revenue_yoy_growth",
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-06-28",
+    "signal": "neutral",
+    "headline": "La tendencia del crecimiento de ingresos es mixta",
+    "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos trimestrales: 5,5% -> 8,8% -> -1,4%",
+    "evidence": [
+      {
+        "metric": "revenue_yoy_growth",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2025-12-28",
+        "value": 0.05504479771861499
+      },
+      {
+        "metric": "revenue_yoy_growth",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-03-29",
+        "value": 0.08787207815924032
+      },
+      {
+        "metric": "revenue_yoy_growth",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-06-28",
+        "value": -0.014096869712351946
+      }
+    ]
+  },
+  {
+    "topic": "cash_flow_health",
+    "metric": "free_cash_flow",
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2025-12-28",
+    "signal": "warning",
+    "headline": "El flujo de caja libre es positivo pero se est\u00e1 reduciendo",
+    "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos trimestrales: $1.788.000.000 -> $1.379.100.000 -> $1.274.000.000",
+    "evidence": [
+      {
+        "metric": "free_cash_flow",
+        "period_type": "Q",
+        "fiscal_year": 2024,
+        "end": "2023-12-31",
+        "value": 1788000000
+      },
+      {
+        "metric": "free_cash_flow",
+        "period_type": "Q",
+        "fiscal_year": 2025,
+        "end": "2024-12-29",
+        "value": 1379100000
+      },
+      {
+        "metric": "free_cash_flow",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2025-12-28",
+        "value": 1274000000
+      }
+    ]
+  },
+  {
+    "topic": "current_ratio_health",
+    "metric": "current_ratio",
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-06-28",
+    "signal": "negative",
+    "headline": "La liquidez corriente est\u00e1 por debajo de 1,0 y est\u00e1 empeorando",
+    "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos trimestrales: 1,05x -> 0,92x -> 0,76x",
+    "evidence": [
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-Q",
+        "fiscal_year": 2026,
+        "end": "2025-12-28",
+        "value": 1.0466630682708546
+      },
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-Q",
+        "fiscal_year": 2026,
+        "end": "2026-03-29",
+        "value": 0.9222492008314847
+      },
+      {
+        "metric": "current_ratio",
+        "period_type": "instant-Q",
+        "fiscal_year": 2026,
+        "end": "2026-06-28",
+        "value": 0.7597333844245682
+      }
+    ]
+  },
+  {
+    "topic": "leverage_trend",
+    "metric": "leverage_ratio",
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-06-28",
+    "signal": "negative",
+    "headline": "Los pasivos superan a los activos: el patrimonio neto es negativo",
+    "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos trimestrales: 1,26x -> 1,28x -> 1,27x",
+    "evidence": [
+      {
+        "metric": "leverage_ratio",
+        "period_type": "instant-Q",
+        "fiscal_year": 2026,
+        "end": "2025-12-28",
+        "value": 1.2600602575996873
+      },
+      {
+        "metric": "leverage_ratio",
+        "period_type": "instant-Q",
+        "fiscal_year": 2026,
+        "end": "2026-03-29",
+        "value": 1.2767798412828275
+      },
+      {
+        "metric": "leverage_ratio",
+        "period_type": "instant-Q",
+        "fiscal_year": 2026,
+        "end": "2026-06-28",
+        "value": 1.2709730090794389
+      }
+    ]
+  }
+]

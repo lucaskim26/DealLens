@@ -1,0 +1,79 @@
+{
+  "FY": [],
+  "Q": [
+    {
+      "relationship": "growth_vs_profitability",
+      "kind": "reinforcement",
+      "period_type": "Q",
+      "fiscal_year": 2027,
+      "end": "2026-07-26",
+      "headline": "El crecimiento viene acompa\u00f1ado de una rentabilidad en mejora.",
+      "primary": {
+        "topic": "revenue_growth",
+        "metric": "revenue_yoy_growth",
+        "period_type": "Q",
+        "fiscal_year": 2027,
+        "end": "2026-07-26",
+        "signal": "positive",
+        "headline": "El crecimiento de ingresos se est\u00e1 acelerando",
+        "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos trimestrales: 62,5% -> 85,2% -> 105,9%",
+        "evidence": [
+          {
+            "metric": "revenue_yoy_growth",
+            "period_type": "Q",
+            "fiscal_year": 2026,
+            "end": "2025-10-26",
+            "value": 0.624935864545921
+          },
+          {
+            "metric": "revenue_yoy_growth",
+            "period_type": "Q",
+            "fiscal_year": 2027,
+            "end": "2026-04-26",
+            "value": 0.8522763378875221
+          },
+          {
+            "metric": "revenue_yoy_growth",
+            "period_type": "Q",
+            "fiscal_year": 2027,
+            "end": "2026-07-26",
+            "value": 1.0585114348672529
+          }
+        ]
+      },
+      "secondary": {
+        "topic": "margin_trend",
+        "metric": "gross_margin",
+        "period_type": "Q",
+        "fiscal_year": 2027,
+        "end": "2026-07-26",
+        "signal": "positive",
+        "headline": "El margen bruto se est\u00e1 expandiendo",
+        "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos trimestrales: 73,4% -> 74,9% -> 75,0%",
+        "evidence": [
+          {
+            "metric": "gross_margin",
+            "period_type": "Q",
+            "fiscal_year": 2026,
+            "end": "2025-10-26",
+            "value": 0.7341157071185489
+          },
+          {
+            "metric": "gross_margin",
+            "period_type": "Q",
+            "fiscal_year": 2027,
+            "end": "2026-04-26",
+            "value": 0.749335293757275
+          },
+          {
+            "metric": "gross_margin",
+            "period_type": "Q",
+            "fiscal_year": 2027,
+            "end": "2026-07-26",
+            "value": 0.7497531723844068
+          }
+        ]
+      }
+    }
+  ]
+}

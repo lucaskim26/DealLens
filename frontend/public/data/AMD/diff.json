@@ -1,0 +1,620 @@
+{
+  "FY": {
+    "period_type": "FY",
+    "current_end": "2025-12-27",
+    "previous_end": "2024-12-28",
+    "previous_period_adjacent": true,
+    "verdict_score_delta": 0.6,
+    "transitions": [
+      {
+        "topic": "cash_flow_health",
+        "metric": "free_cash_flow",
+        "period_type": "FY",
+        "signal_change": "upgrade",
+        "current": {
+          "topic": "cash_flow_health",
+          "metric": "free_cash_flow",
+          "period_type": "FY",
+          "fiscal_year": 2025,
+          "end": "2025-12-27",
+          "signal": "positive",
+          "headline": "El flujo de caja libre es positivo y est\u00e1 creciendo",
+          "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos anuales: $1.121.000.000 -> $2.405.000.000 -> $6.735.000.000",
+          "evidence": [
+            {
+              "metric": "free_cash_flow",
+              "period_type": "FY",
+              "fiscal_year": 2023,
+              "end": "2023-12-30",
+              "value": 1121000000
+            },
+            {
+              "metric": "free_cash_flow",
+              "period_type": "FY",
+              "fiscal_year": 2024,
+              "end": "2024-12-28",
+              "value": 2405000000
+            },
+            {
+              "metric": "free_cash_flow",
+              "period_type": "FY",
+              "fiscal_year": 2025,
+              "end": "2025-12-27",
+              "value": 6735000000
+            }
+          ]
+        },
+        "previous": {
+          "topic": "cash_flow_health",
+          "metric": "free_cash_flow",
+          "period_type": "FY",
+          "fiscal_year": 2024,
+          "end": "2024-12-28",
+          "signal": "neutral",
+          "headline": "El flujo de caja libre es positivo pero inconsistente",
+          "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos anuales: $3.115.000.000 -> $1.121.000.000 -> $2.405.000.000",
+          "evidence": [
+            {
+              "metric": "free_cash_flow",
+              "period_type": "FY",
+              "fiscal_year": 2022,
+              "end": "2022-12-31",
+              "value": 3115000000
+            },
+            {
+              "metric": "free_cash_flow",
+              "period_type": "FY",
+              "fiscal_year": 2023,
+              "end": "2023-12-30",
+              "value": 1121000000
+            },
+            {
+              "metric": "free_cash_flow",
+              "period_type": "FY",
+              "fiscal_year": 2024,
+              "end": "2024-12-28",
+              "value": 2405000000
+            }
+          ]
+        },
+        "value_delta": 4330000000,
+        "value_pct_change": 1.8004158004158004,
+        "friendly_explanation": "El flujo de caja mejor\u00f3 de neutral a positivo."
+      },
+      {
+        "topic": "current_ratio_health",
+        "metric": "current_ratio",
+        "period_type": "FY",
+        "signal_change": "unchanged",
+        "current": {
+          "topic": "current_ratio_health",
+          "metric": "current_ratio",
+          "period_type": "FY",
+          "fiscal_year": 2025,
+          "end": "2025-12-27",
+          "signal": "positive",
+          "headline": "La liquidez corriente es saludable y est\u00e1 mejorando",
+          "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos anuales: 2,51x -> 2,62x -> 2,85x",
+          "evidence": [
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-FY",
+              "fiscal_year": 2023,
+              "end": "2023-12-30",
+              "value": 2.506802212587831
+            },
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-FY",
+              "fiscal_year": 2024,
+              "end": "2024-12-28",
+              "value": 2.6162615025408598
+            },
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-FY",
+              "fiscal_year": 2025,
+              "end": "2025-12-27",
+              "value": 2.850026441036489
+            }
+          ]
+        },
+        "previous": {
+          "topic": "current_ratio_health",
+          "metric": "current_ratio",
+          "period_type": "FY",
+          "fiscal_year": 2024,
+          "end": "2024-12-28",
+          "signal": "positive",
+          "headline": "La liquidez corriente es saludable y est\u00e1 mejorando",
+          "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos anuales: 2,36x -> 2,51x -> 2,62x",
+          "evidence": [
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-FY",
+              "fiscal_year": 2022,
+              "end": "2022-12-31",
+              "value": 2.358140995446695
+            },
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-FY",
+              "fiscal_year": 2023,
+              "end": "2023-12-30",
+              "value": 2.506802212587831
+            },
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-FY",
+              "fiscal_year": 2024,
+              "end": "2024-12-28",
+              "value": 2.6162615025408598
+            }
+          ]
+        },
+        "value_delta": 0.23376493849562907,
+        "value_pct_change": 0.08935075422261932,
+        "friendly_explanation": "La liquidez corriente se mantuvo en positivo."
+      },
+      {
+        "topic": "margin_trend",
+        "metric": "gross_margin",
+        "period_type": "FY",
+        "signal_change": "unchanged",
+        "current": {
+          "topic": "margin_trend",
+          "metric": "gross_margin",
+          "period_type": "FY",
+          "fiscal_year": 2025,
+          "end": "2025-12-27",
+          "signal": "positive",
+          "headline": "El margen bruto se est\u00e1 expandiendo",
+          "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos anuales: 46,1% -> 49,4% -> 49,5%",
+          "evidence": [
+            {
+              "metric": "gross_margin",
+              "period_type": "FY",
+              "fiscal_year": 2023,
+              "end": "2023-12-30",
+              "value": 0.46119929453262787
+            },
+            {
+              "metric": "gross_margin",
+              "period_type": "FY",
+              "fiscal_year": 2024,
+              "end": "2024-12-28",
+              "value": 0.49350397517936784
+            },
+            {
+              "metric": "gross_margin",
+              "period_type": "FY",
+              "fiscal_year": 2025,
+              "end": "2025-12-27",
+              "value": 0.4951644100580271
+            }
+          ]
+        },
+        "previous": {
+          "topic": "margin_trend",
+          "metric": "gross_margin",
+          "period_type": "FY",
+          "fiscal_year": 2024,
+          "end": "2024-12-28",
+          "signal": "positive",
+          "headline": "El margen bruto se est\u00e1 expandiendo",
+          "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos anuales: 44,9% -> 46,1% -> 49,4%",
+          "evidence": [
+            {
+              "metric": "gross_margin",
+              "period_type": "FY",
+              "fiscal_year": 2022,
+              "end": "2022-12-31",
+              "value": 0.4492606245498072
+            },
+            {
+              "metric": "gross_margin",
+              "period_type": "FY",
+              "fiscal_year": 2023,
+              "end": "2023-12-30",
+              "value": 0.46119929453262787
+            },
+            {
+              "metric": "gross_margin",
+              "period_type": "FY",
+              "fiscal_year": 2024,
+              "end": "2024-12-28",
+              "value": 0.49350397517936784
+            }
+          ]
+        },
+        "value_delta": 0.0016604348786592449,
+        "value_pct_change": 0.0033645825812360416,
+        "friendly_explanation": "El margen bruto se mantuvo en positivo."
+      },
+      {
+        "topic": "revenue_growth",
+        "metric": "revenue_yoy_growth",
+        "period_type": "FY",
+        "signal_change": "upgrade",
+        "current": {
+          "topic": "revenue_growth",
+          "metric": "revenue_yoy_growth",
+          "period_type": "FY",
+          "fiscal_year": 2025,
+          "end": "2025-12-27",
+          "signal": "positive",
+          "headline": "El crecimiento de ingresos se est\u00e1 recuperando de una ca\u00edda previa",
+          "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos anuales: -3,9% -> 13,7% -> 34,3%",
+          "evidence": [
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "FY",
+              "fiscal_year": 2023,
+              "end": "2023-12-30",
+              "value": -0.03902377017922969
+            },
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "FY",
+              "fiscal_year": 2024,
+              "end": "2024-12-28",
+              "value": 0.13690476190476192
+            },
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "FY",
+              "fiscal_year": 2025,
+              "end": "2025-12-27",
+              "value": 0.34337793290672874
+            }
+          ]
+        },
+        "previous": {
+          "topic": "revenue_growth",
+          "metric": "revenue_yoy_growth",
+          "period_type": "FY",
+          "fiscal_year": 2024,
+          "end": "2024-12-28",
+          "signal": "neutral",
+          "headline": "La tendencia del crecimiento de ingresos es mixta",
+          "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos anuales: 43,6% -> -3,9% -> 13,7%",
+          "evidence": [
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "FY",
+              "fiscal_year": 2022,
+              "end": "2022-12-31",
+              "value": 0.43610806863818913
+            },
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "FY",
+              "fiscal_year": 2023,
+              "end": "2023-12-30",
+              "value": -0.03902377017922969
+            },
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "FY",
+              "fiscal_year": 2024,
+              "end": "2024-12-28",
+              "value": 0.13690476190476192
+            }
+          ]
+        },
+        "value_delta": 0.20647317100196683,
+        "value_pct_change": 1.5081518577534967,
+        "friendly_explanation": "El crecimiento de ingresos mejor\u00f3 de neutral a positivo."
+      }
+    ]
+  },
+  "Q": {
+    "period_type": "Q",
+    "current_end": "2026-06-27",
+    "previous_end": "2026-03-28",
+    "previous_period_adjacent": true,
+    "verdict_score_delta": 0.0,
+    "transitions": [
+      {
+        "topic": "cash_flow_health",
+        "metric": "free_cash_flow",
+        "period_type": "Q",
+        "signal_change": "unchanged",
+        "current": {
+          "topic": "cash_flow_health",
+          "metric": "free_cash_flow",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2026-03-28",
+          "signal": "positive",
+          "headline": "El flujo de caja libre es positivo y est\u00e1 creciendo",
+          "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos trimestrales: $379.000.000 -> $727.000.000 -> $2.566.000.000",
+          "evidence": [
+            {
+              "metric": "free_cash_flow",
+              "period_type": "Q",
+              "fiscal_year": 2024,
+              "end": "2024-03-30",
+              "value": 379000000
+            },
+            {
+              "metric": "free_cash_flow",
+              "period_type": "Q",
+              "fiscal_year": 2025,
+              "end": "2025-03-29",
+              "value": 727000000
+            },
+            {
+              "metric": "free_cash_flow",
+              "period_type": "Q",
+              "fiscal_year": 2026,
+              "end": "2026-03-28",
+              "value": 2566000000
+            }
+          ]
+        },
+        "previous": {
+          "topic": "cash_flow_health",
+          "metric": "free_cash_flow",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2025-03-29",
+          "signal": "positive",
+          "headline": "El flujo de caja libre es positivo y est\u00e1 creciendo",
+          "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos trimestrales: $328.000.000 -> $379.000.000 -> $727.000.000",
+          "evidence": [
+            {
+              "metric": "free_cash_flow",
+              "period_type": "Q",
+              "fiscal_year": 2023,
+              "end": "2023-04-01",
+              "value": 328000000
+            },
+            {
+              "metric": "free_cash_flow",
+              "period_type": "Q",
+              "fiscal_year": 2024,
+              "end": "2024-03-30",
+              "value": 379000000
+            },
+            {
+              "metric": "free_cash_flow",
+              "period_type": "Q",
+              "fiscal_year": 2025,
+              "end": "2025-03-29",
+              "value": 727000000
+            }
+          ]
+        },
+        "value_delta": 1839000000,
+        "value_pct_change": 2.529573590096286,
+        "friendly_explanation": "El flujo de caja se mantuvo en positivo."
+      },
+      {
+        "topic": "current_ratio_health",
+        "metric": "current_ratio",
+        "period_type": "Q",
+        "signal_change": "unchanged",
+        "current": {
+          "topic": "current_ratio_health",
+          "metric": "current_ratio",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2026-06-27",
+          "signal": "neutral",
+          "headline": "La liquidez corriente es saludable pero inconsistente",
+          "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos trimestrales: 2,31x -> 2,72x -> 2,61x",
+          "evidence": [
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-Q",
+              "fiscal_year": 2025,
+              "end": "2025-09-27",
+              "value": 2.3076923076923075
+            },
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-Q",
+              "fiscal_year": 2026,
+              "end": "2026-03-28",
+              "value": 2.7249190938511325
+            },
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-Q",
+              "fiscal_year": 2026,
+              "end": "2026-06-27",
+              "value": 2.6092210909692906
+            }
+          ]
+        },
+        "previous": {
+          "topic": "current_ratio_health",
+          "metric": "current_ratio",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2026-03-28",
+          "signal": "neutral",
+          "headline": "La liquidez corriente es saludable pero inconsistente",
+          "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos trimestrales: 2,49x -> 2,31x -> 2,72x",
+          "evidence": [
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-Q",
+              "fiscal_year": 2025,
+              "end": "2025-06-28",
+              "value": 2.491008838768668
+            },
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-Q",
+              "fiscal_year": 2025,
+              "end": "2025-09-27",
+              "value": 2.3076923076923075
+            },
+            {
+              "metric": "current_ratio",
+              "period_type": "instant-Q",
+              "fiscal_year": 2026,
+              "end": "2026-03-28",
+              "value": 2.7249190938511325
+            }
+          ]
+        },
+        "value_delta": -0.11569800288184195,
+        "value_pct_change": -0.04245924333787312,
+        "friendly_explanation": "La liquidez corriente se mantuvo en neutral."
+      },
+      {
+        "topic": "margin_trend",
+        "metric": "gross_margin",
+        "period_type": "Q",
+        "signal_change": "unchanged",
+        "current": {
+          "topic": "margin_trend",
+          "metric": "gross_margin",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2026-06-27",
+          "signal": "positive",
+          "headline": "El margen bruto se est\u00e1 expandiendo",
+          "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos trimestrales: 51,7% -> 52,8% -> 53,8%",
+          "evidence": [
+            {
+              "metric": "gross_margin",
+              "period_type": "Q",
+              "fiscal_year": 2025,
+              "end": "2025-09-27",
+              "value": 0.5169803158122431
+            },
+            {
+              "metric": "gross_margin",
+              "period_type": "Q",
+              "fiscal_year": 2026,
+              "end": "2026-03-28",
+              "value": 0.5282356383497513
+            },
+            {
+              "metric": "gross_margin",
+              "period_type": "Q",
+              "fiscal_year": 2026,
+              "end": "2026-06-27",
+              "value": 0.5377080443828016
+            }
+          ]
+        },
+        "previous": {
+          "topic": "margin_trend",
+          "metric": "gross_margin",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2026-03-28",
+          "signal": "positive",
+          "headline": "El margen bruto se est\u00e1 expandiendo",
+          "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos trimestrales: 39,8% -> 51,7% -> 52,8%",
+          "evidence": [
+            {
+              "metric": "gross_margin",
+              "period_type": "Q",
+              "fiscal_year": 2025,
+              "end": "2025-06-28",
+              "value": 0.39804814573845154
+            },
+            {
+              "metric": "gross_margin",
+              "period_type": "Q",
+              "fiscal_year": 2025,
+              "end": "2025-09-27",
+              "value": 0.5169803158122431
+            },
+            {
+              "metric": "gross_margin",
+              "period_type": "Q",
+              "fiscal_year": 2026,
+              "end": "2026-03-28",
+              "value": 0.5282356383497513
+            }
+          ]
+        },
+        "value_delta": 0.009472406033050329,
+        "value_pct_change": 0.01793216009174022,
+        "friendly_explanation": "El margen bruto se mantuvo en positivo."
+      },
+      {
+        "topic": "revenue_growth",
+        "metric": "revenue_yoy_growth",
+        "period_type": "Q",
+        "signal_change": "unchanged",
+        "current": {
+          "topic": "revenue_growth",
+          "metric": "revenue_yoy_growth",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2026-06-27",
+          "signal": "positive",
+          "headline": "El crecimiento de ingresos se est\u00e1 acelerando",
+          "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos trimestrales: 35,6% -> 37,8% -> 50,1%",
+          "evidence": [
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "Q",
+              "fiscal_year": 2025,
+              "end": "2025-09-27",
+              "value": 0.355917289925209
+            },
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "Q",
+              "fiscal_year": 2026,
+              "end": "2026-03-28",
+              "value": 0.3784619521376714
+            },
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "Q",
+              "fiscal_year": 2026,
+              "end": "2026-06-27",
+              "value": 0.5011060507482108
+            }
+          ]
+        },
+        "previous": {
+          "topic": "revenue_growth",
+          "metric": "revenue_yoy_growth",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2026-03-28",
+          "signal": "positive",
+          "headline": "El crecimiento de ingresos se est\u00e1 acelerando",
+          "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos trimestrales: 31,7% -> 35,6% -> 37,8%",
+          "evidence": [
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "Q",
+              "fiscal_year": 2025,
+              "end": "2025-06-28",
+              "value": 0.3170522707797772
+            },
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "Q",
+              "fiscal_year": 2025,
+              "end": "2025-09-27",
+              "value": 0.355917289925209
+            },
+            {
+              "metric": "revenue_yoy_growth",
+              "period_type": "Q",
+              "fiscal_year": 2026,
+              "end": "2026-03-28",
+              "value": 0.3784619521376714
+            }
+          ]
+        },
+        "value_delta": 0.12264409861053938,
+        "value_pct_change": 0.3240592559379012,
+        "friendly_explanation": "El crecimiento de ingresos se mantuvo en positivo."
+      }
+    ]
+  }
+}

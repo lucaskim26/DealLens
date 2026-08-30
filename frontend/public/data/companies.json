@@ -5,9 +5,24 @@
     "cik": 320193
   },
   {
+    "ticker": "AMD",
+    "name": "ADVANCED MICRO DEVICES INC",
+    "cik": 2488
+  },
+  {
+    "ticker": "BA",
+    "name": "THE BOEING COMPANY",
+    "cik": 12927
+  },
+  {
     "ticker": "CVNA",
     "name": "CARVANA CO.",
     "cik": 1690820
+  },
+  {
+    "ticker": "INTC",
+    "name": "INTEL CORP",
+    "cik": 50863
   },
   {
     "ticker": "KO",
@@ -18,5 +33,50 @@
     "ticker": "MELI",
     "name": "MercadoLibre, Inc.",
     "cik": 1099590
+  },
+  {
+    "ticker": "META",
+    "name": "Meta Platforms, Inc.",
+    "cik": 1326801
+  },
+  {
+    "ticker": "MU",
+    "name": "Micron Technology, Inc.",
+    "cik": 723125
+  },
+  {
+    "ticker": "NKE",
+    "name": "NIKE, Inc.",
+    "cik": 320187
+  },
+  {
+    "ticker": "NVDA",
+    "name": "NVIDIA CORP",
+    "cik": 1045810
+  },
+  {
+    "ticker": "PFE",
+    "name": "PFIZER INC",
+    "cik": 78003
+  },
+  {
+    "ticker": "SBUX",
+    "name": "Starbucks Corporation",
+    "cik": 829224
+  },
+  {
+    "ticker": "T",
+    "name": "AT&T INC.",
+    "cik": 732717
+  },
+  {
+    "ticker": "TSLA",
+    "name": "Tesla, Inc.",
+    "cik": 1318605
+  },
+  {
+    "ticker": "WBD",
+    "name": "Warner Bros. Discovery, Inc.",
+    "cik": 1437107
   }
 ]

@@ -14,14 +14,16 @@ export function Header() {
             inteligencia financiera para inversores minoristas
           </span>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           <CompanyPicker />
-          <div className="flex items-baseline gap-2 text-sm">
-            <span className="font-mono font-semibold text-slate-700">{company?.ticker ?? "—"}</span>
-            <span className="hidden text-slate-400 sm:inline">
-              {company ? `${company.name} · CIK ${company.cik}` : "Cargando…"}
-            </span>
-          </div>
+          {/* The picker itself now shows the ticker, so repeating it here
+              would be redundant -- this carries the company's full name and
+              CIK instead, and is dropped entirely on narrow screens where
+              there is no room for it. `truncate` keeps a long entity name
+              from widening the header the way 16 pills once did. */}
+          <span className="hidden truncate text-sm text-slate-400 lg:inline">
+            {company ? `${company.name} · CIK ${company.cik}` : "Cargando…"}
+          </span>
         </div>
       </div>
     </header>

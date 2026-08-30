@@ -1,0 +1,86 @@
+{
+  "FY": {
+    "period_type": "FY",
+    "fiscal_year": 2026,
+    "end": "2026-05-31",
+    "bull_case": [],
+    "bear_case": [
+      {
+        "topic": "cash_flow_health",
+        "headline": "El flujo de caja libre es positivo pero se est\u00e1 reduciendo",
+        "signal": "warning",
+        "weight": 1.5
+      },
+      {
+        "topic": "current_ratio_health",
+        "headline": "La liquidez corriente es saludable pero se est\u00e1 debilitando",
+        "signal": "warning",
+        "weight": 1.0
+      }
+    ],
+    "neutral_notes": [
+      {
+        "topic": "revenue_growth",
+        "headline": "La tendencia del crecimiento de ingresos es mixta",
+        "signal": "neutral",
+        "weight": 1.5
+      },
+      {
+        "topic": "margin_trend",
+        "headline": "La tendencia del margen bruto es mixta",
+        "signal": "neutral",
+        "weight": 1.0
+      }
+    ],
+    "verdict_score": -0.25,
+    "verdict_label": "Fundamentos mixtos",
+    "basis": "revenue_growth: neutral x1.5, margin_trend: neutral x1, cash_flow_health: warning x1.5, current_ratio_health: warning x1 -> puntaje -0.25 (Fundamentos mixtos)",
+    "dimensions_expected": 5,
+    "dimensions_available": 4,
+    "missing_dimensions": [
+      "leverage_trend"
+    ]
+  },
+  "Q": {
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-02-28",
+    "bull_case": [],
+    "bear_case": [
+      {
+        "topic": "revenue_growth",
+        "headline": "El crecimiento de ingresos se est\u00e1 desacelerando",
+        "signal": "warning",
+        "weight": 1.5
+      },
+      {
+        "topic": "margin_trend",
+        "headline": "El margen bruto se est\u00e1 comprimiendo",
+        "signal": "warning",
+        "weight": 1.0
+      }
+    ],
+    "neutral_notes": [
+      {
+        "topic": "cash_flow_health",
+        "headline": "El flujo de caja libre es positivo pero inconsistente, incluyendo una ca\u00edda a terreno negativo",
+        "signal": "neutral",
+        "weight": 1.5
+      },
+      {
+        "topic": "current_ratio_health",
+        "headline": "La liquidez corriente es saludable pero inconsistente",
+        "signal": "neutral",
+        "weight": 1.0
+      }
+    ],
+    "verdict_score": -0.25,
+    "verdict_label": "Fundamentos mixtos",
+    "basis": "revenue_growth: warning x1.5, margin_trend: warning x1, cash_flow_health: neutral x1.5, current_ratio_health: neutral x1 -> puntaje -0.25 (Fundamentos mixtos)",
+    "dimensions_expected": 5,
+    "dimensions_available": 4,
+    "missing_dimensions": [
+      "leverage_trend"
+    ]
+  }
+}

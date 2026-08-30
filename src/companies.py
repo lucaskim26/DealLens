@@ -20,6 +20,28 @@ TICKER_TO_CIK: dict[str, int] = {
     "AAPL": 320193,  # Apple Inc. -- non-calendar fiscal year (ends late September)
     "CVNA": 1690820,  # Carvana Co. -- loss-making/high-growth with dramatic swings
     "KO": 21344,  # The Coca-Cola Company -- mature/low-growth
+
+    # Milestone 15.6 universe expansion. Every CIK below was confirmed
+    # against https://www.sec.gov/files/company_tickers.json, not recalled.
+    # Selection criteria: high trading volume (what a retail user is
+    # actually likely to look up), a long filing history, and a generic
+    # operating-company structure -- banks, insurers and REITs are
+    # deliberately excluded because several rules here (notably
+    # current_ratio >= 1.0 as "healthy") encode assumptions that simply
+    # don't hold for those balance sheets, and would produce confident
+    # wrong readings rather than honest gaps.
+    "NVDA": 1045810,  # NVIDIA Corp
+    "MU": 723125,  # Micron Technology -- deeply cyclical memory margins; non-calendar FY
+    "META": 1326801,  # Meta Platforms
+    "AMD": 2488,  # Advanced Micro Devices
+    "INTC": 50863,  # Intel Corp -- declining margins + weak FCF + rising leverage
+    "TSLA": 1318605,  # Tesla -- revenue growth alongside margin compression
+    "BA": 12927,  # Boeing -- negative shareholders' equity (exercises the P/B and leverage>1.0 guards)
+    "WBD": 1437107,  # Warner Bros. Discovery -- high leverage with losses
+    "SBUX": 829224,  # Starbucks -- negative equity from sustained buybacks
+    "T": 732717,  # AT&T -- telecom, structurally high leverage
+    "PFE": 78003,  # Pfizer -- sharp post-2022 revenue decline
+    "NKE": 320187,  # NIKE -- decelerating consumer growth
 }
 
 

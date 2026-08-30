@@ -1,0 +1,32 @@
+[
+  {
+    "metric": "gross_margin",
+    "period_type": "FY",
+    "reason_code": "insufficient_history",
+    "detail": "historial insuficiente para gross_margin: se encontraron 0 de los 3 per\u00edodos anuales requeridos",
+    "topic": "margin_trend",
+    "period_label": null,
+    "source_system": null,
+    "missing_input": null,
+    "available_observations": 0,
+    "required_observations": 3,
+    "observed_value": null,
+    "condition": null,
+    "available_alternative": null
+  },
+  {
+    "metric": "gross_margin",
+    "period_type": "Q",
+    "reason_code": "insufficient_history",
+    "detail": "historial insuficiente para gross_margin: se encontraron 0 de los 3 per\u00edodos trimestrales requeridos",
+    "topic": "margin_trend",
+    "period_label": null,
+    "source_system": null,
+    "missing_input": null,
+    "available_observations": 0,
+    "required_observations": 3,
+    "observed_value": null,
+    "condition": null,
+    "available_alternative": null
+  }
+]

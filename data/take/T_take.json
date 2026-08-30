@@ -1,0 +1,81 @@
+{
+  "FY": {
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-12-31",
+    "bull_case": [],
+    "bear_case": [
+      {
+        "topic": "current_ratio_health",
+        "headline": "La liquidez corriente est\u00e1 por debajo de 1,0 e inconsistente",
+        "signal": "negative",
+        "weight": 1.0
+      }
+    ],
+    "neutral_notes": [
+      {
+        "topic": "revenue_growth",
+        "headline": "La tendencia del crecimiento de ingresos es mixta",
+        "signal": "neutral",
+        "weight": 1.5
+      },
+      {
+        "topic": "cash_flow_health",
+        "headline": "El flujo de caja libre es positivo pero inconsistente",
+        "signal": "neutral",
+        "weight": 1.5
+      },
+      {
+        "topic": "leverage_trend",
+        "headline": "La tendencia del endeudamiento es mixta",
+        "signal": "neutral",
+        "weight": 1.0
+      }
+    ],
+    "verdict_score": -0.2,
+    "verdict_label": "Fundamentos mixtos",
+    "basis": "revenue_growth: neutral x1.5, cash_flow_health: neutral x1.5, current_ratio_health: negative x1, leverage_trend: neutral x1 -> puntaje -0.20 (Fundamentos mixtos)",
+    "dimensions_expected": 5,
+    "dimensions_available": 4,
+    "missing_dimensions": [
+      "margin_trend"
+    ]
+  },
+  "Q": {
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-06-30",
+    "bull_case": [],
+    "bear_case": [
+      {
+        "topic": "current_ratio_health",
+        "headline": "La liquidez corriente est\u00e1 por debajo de 1,0 e inconsistente",
+        "signal": "negative",
+        "weight": 1.0
+      }
+    ],
+    "neutral_notes": [
+      {
+        "topic": "revenue_growth",
+        "headline": "La tendencia del crecimiento de ingresos es mixta",
+        "signal": "neutral",
+        "weight": 1.5
+      },
+      {
+        "topic": "cash_flow_health",
+        "headline": "El flujo de caja libre es positivo pero inconsistente",
+        "signal": "neutral",
+        "weight": 1.5
+      }
+    ],
+    "verdict_score": -0.25,
+    "verdict_label": "Fundamentos mixtos",
+    "basis": "revenue_growth: neutral x1.5, cash_flow_health: neutral x1.5, current_ratio_health: negative x1 -> puntaje -0.25 (Fundamentos mixtos)",
+    "dimensions_expected": 5,
+    "dimensions_available": 3,
+    "missing_dimensions": [
+      "margin_trend",
+      "leverage_trend"
+    ]
+  }
+}

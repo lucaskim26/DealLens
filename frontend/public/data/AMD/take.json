@@ -1,0 +1,85 @@
+{
+  "FY": {
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-12-27",
+    "bull_case": [
+      {
+        "topic": "revenue_growth",
+        "headline": "El crecimiento de ingresos se est\u00e1 recuperando de una ca\u00edda previa",
+        "signal": "positive",
+        "weight": 1.5
+      },
+      {
+        "topic": "margin_trend",
+        "headline": "El margen bruto se est\u00e1 expandiendo",
+        "signal": "positive",
+        "weight": 1.0
+      },
+      {
+        "topic": "cash_flow_health",
+        "headline": "El flujo de caja libre es positivo y est\u00e1 creciendo",
+        "signal": "positive",
+        "weight": 1.5
+      },
+      {
+        "topic": "current_ratio_health",
+        "headline": "La liquidez corriente es saludable y est\u00e1 mejorando",
+        "signal": "positive",
+        "weight": 1.0
+      }
+    ],
+    "bear_case": [],
+    "neutral_notes": [],
+    "verdict_score": 1.0,
+    "verdict_label": "Fundamentos s\u00f3lidos",
+    "basis": "revenue_growth: positive x1.5, margin_trend: positive x1, cash_flow_health: positive x1.5, current_ratio_health: positive x1 -> puntaje +1.00 (Fundamentos s\u00f3lidos)",
+    "dimensions_expected": 5,
+    "dimensions_available": 4,
+    "missing_dimensions": [
+      "leverage_trend"
+    ]
+  },
+  "Q": {
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-06-27",
+    "bull_case": [
+      {
+        "topic": "revenue_growth",
+        "headline": "El crecimiento de ingresos se est\u00e1 acelerando",
+        "signal": "positive",
+        "weight": 1.5
+      },
+      {
+        "topic": "margin_trend",
+        "headline": "El margen bruto se est\u00e1 expandiendo",
+        "signal": "positive",
+        "weight": 1.0
+      },
+      {
+        "topic": "cash_flow_health",
+        "headline": "El flujo de caja libre es positivo y est\u00e1 creciendo",
+        "signal": "positive",
+        "weight": 1.5
+      }
+    ],
+    "bear_case": [],
+    "neutral_notes": [
+      {
+        "topic": "current_ratio_health",
+        "headline": "La liquidez corriente es saludable pero inconsistente",
+        "signal": "neutral",
+        "weight": 1.0
+      }
+    ],
+    "verdict_score": 0.8,
+    "verdict_label": "Fundamentos s\u00f3lidos",
+    "basis": "revenue_growth: positive x1.5, margin_trend: positive x1, cash_flow_health: positive x1.5, current_ratio_health: neutral x1 -> puntaje +0.80 (Fundamentos s\u00f3lidos)",
+    "dimensions_expected": 5,
+    "dimensions_available": 4,
+    "missing_dimensions": [
+      "leverage_trend"
+    ]
+  }
+}

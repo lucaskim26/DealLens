@@ -1,0 +1,68 @@
+{
+  "FY": {
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-12-27",
+    "synthesis": {
+      "period_type": "FY",
+      "fiscal_year": 2025,
+      "end": "2025-12-27",
+      "business_quality": {
+        "period_type": "FY",
+        "fiscal_year": 2025,
+        "end": "2025-12-27",
+        "quality": "strong",
+        "dimensions_available": 4,
+        "dimensions_expected": 5
+      },
+      "valuation": {
+        "period_type": "FY",
+        "fiscal_year": 2025,
+        "end": "2025-12-27",
+        "direction": "mixed",
+        "metrics_available": 3,
+        "metrics_expected": 3,
+        "missing_metrics": []
+      },
+      "label": "Calidad del negocio s\u00f3lida \u00b7 Evidencia de valuaci\u00f3n mixta"
+    },
+    "headline": "Calidad del negocio s\u00f3lida \u00b7 Evidencia de valuaci\u00f3n mixta",
+    "evidence_status": "Calidad del negocio basada en 4 de 5 dimensiones. Valuaci\u00f3n basada en 3 de 3 m\u00e9tricas.",
+    "caveats": [
+      "Endeudamiento requiere 3 observaciones hist\u00f3ricas para poder compararse; actualmente s\u00f3lo hay 0 disponibles."
+    ]
+  },
+  "Q": {
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-06-27",
+    "synthesis": {
+      "period_type": "Q",
+      "fiscal_year": 2026,
+      "end": "2026-06-27",
+      "business_quality": {
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-06-27",
+        "quality": "strong",
+        "dimensions_available": 4,
+        "dimensions_expected": 5
+      },
+      "valuation": {
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-06-27",
+        "direction": "mixed",
+        "metrics_available": 3,
+        "metrics_expected": 3,
+        "missing_metrics": []
+      },
+      "label": "Calidad del negocio s\u00f3lida \u00b7 Evidencia de valuaci\u00f3n mixta"
+    },
+    "headline": "Calidad del negocio s\u00f3lida \u00b7 Evidencia de valuaci\u00f3n mixta",
+    "evidence_status": "Calidad del negocio basada en 4 de 5 dimensiones. Valuaci\u00f3n basada en 3 de 3 m\u00e9tricas.",
+    "caveats": [
+      "Endeudamiento requiere 3 observaciones hist\u00f3ricas para poder compararse; actualmente s\u00f3lo hay 0 disponibles."
+    ]
+  }
+}

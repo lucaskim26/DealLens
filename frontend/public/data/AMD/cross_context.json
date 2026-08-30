@@ -1,0 +1,154 @@
+{
+  "FY": [
+    {
+      "relationship": "growth_vs_profitability",
+      "kind": "reinforcement",
+      "period_type": "FY",
+      "fiscal_year": 2025,
+      "end": "2025-12-27",
+      "headline": "El crecimiento viene acompa\u00f1ado de una rentabilidad en mejora.",
+      "primary": {
+        "topic": "revenue_growth",
+        "metric": "revenue_yoy_growth",
+        "period_type": "FY",
+        "fiscal_year": 2025,
+        "end": "2025-12-27",
+        "signal": "positive",
+        "headline": "El crecimiento de ingresos se est\u00e1 recuperando de una ca\u00edda previa",
+        "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos anuales: -3,9% -> 13,7% -> 34,3%",
+        "evidence": [
+          {
+            "metric": "revenue_yoy_growth",
+            "period_type": "FY",
+            "fiscal_year": 2023,
+            "end": "2023-12-30",
+            "value": -0.03902377017922969
+          },
+          {
+            "metric": "revenue_yoy_growth",
+            "period_type": "FY",
+            "fiscal_year": 2024,
+            "end": "2024-12-28",
+            "value": 0.13690476190476192
+          },
+          {
+            "metric": "revenue_yoy_growth",
+            "period_type": "FY",
+            "fiscal_year": 2025,
+            "end": "2025-12-27",
+            "value": 0.34337793290672874
+          }
+        ]
+      },
+      "secondary": {
+        "topic": "margin_trend",
+        "metric": "gross_margin",
+        "period_type": "FY",
+        "fiscal_year": 2025,
+        "end": "2025-12-27",
+        "signal": "positive",
+        "headline": "El margen bruto se est\u00e1 expandiendo",
+        "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos anuales: 46,1% -> 49,4% -> 49,5%",
+        "evidence": [
+          {
+            "metric": "gross_margin",
+            "period_type": "FY",
+            "fiscal_year": 2023,
+            "end": "2023-12-30",
+            "value": 0.46119929453262787
+          },
+          {
+            "metric": "gross_margin",
+            "period_type": "FY",
+            "fiscal_year": 2024,
+            "end": "2024-12-28",
+            "value": 0.49350397517936784
+          },
+          {
+            "metric": "gross_margin",
+            "period_type": "FY",
+            "fiscal_year": 2025,
+            "end": "2025-12-27",
+            "value": 0.4951644100580271
+          }
+        ]
+      }
+    }
+  ],
+  "Q": [
+    {
+      "relationship": "growth_vs_profitability",
+      "kind": "reinforcement",
+      "period_type": "Q",
+      "fiscal_year": 2026,
+      "end": "2026-06-27",
+      "headline": "El crecimiento viene acompa\u00f1ado de una rentabilidad en mejora.",
+      "primary": {
+        "topic": "revenue_growth",
+        "metric": "revenue_yoy_growth",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-06-27",
+        "signal": "positive",
+        "headline": "El crecimiento de ingresos se est\u00e1 acelerando",
+        "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos trimestrales: 35,6% -> 37,8% -> 50,1%",
+        "evidence": [
+          {
+            "metric": "revenue_yoy_growth",
+            "period_type": "Q",
+            "fiscal_year": 2025,
+            "end": "2025-09-27",
+            "value": 0.355917289925209
+          },
+          {
+            "metric": "revenue_yoy_growth",
+            "period_type": "Q",
+            "fiscal_year": 2026,
+            "end": "2026-03-28",
+            "value": 0.3784619521376714
+          },
+          {
+            "metric": "revenue_yoy_growth",
+            "period_type": "Q",
+            "fiscal_year": 2026,
+            "end": "2026-06-27",
+            "value": 0.5011060507482108
+          }
+        ]
+      },
+      "secondary": {
+        "topic": "margin_trend",
+        "metric": "gross_margin",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-06-27",
+        "signal": "positive",
+        "headline": "El margen bruto se est\u00e1 expandiendo",
+        "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos trimestrales: 51,7% -> 52,8% -> 53,8%",
+        "evidence": [
+          {
+            "metric": "gross_margin",
+            "period_type": "Q",
+            "fiscal_year": 2025,
+            "end": "2025-09-27",
+            "value": 0.5169803158122431
+          },
+          {
+            "metric": "gross_margin",
+            "period_type": "Q",
+            "fiscal_year": 2026,
+            "end": "2026-03-28",
+            "value": 0.5282356383497513
+          },
+          {
+            "metric": "gross_margin",
+            "period_type": "Q",
+            "fiscal_year": 2026,
+            "end": "2026-06-27",
+            "value": 0.5377080443828016
+          }
+        ]
+      }
+    }
+  ]
+}

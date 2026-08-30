@@ -1,0 +1,389 @@
+[
+  {
+    "topic": "pe_valuation",
+    "metric": "pe_ratio",
+    "period_type": "FY",
+    "fiscal_year": 2023,
+    "end": "2023-12-30",
+    "level": "high",
+    "headline": "El P/E est\u00e1 elevado respecto de su propia historia",
+    "detail": "P/E: 109,12x vs. mediana de 3 per\u00edodos de 14,52x",
+    "evidence": [
+      {
+        "metric": "pe_ratio",
+        "period_type": "FY",
+        "fiscal_year": 2021,
+        "end": "2021-12-25",
+        "value": 9.820987654320986
+      },
+      {
+        "metric": "pe_ratio",
+        "period_type": "FY",
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": 14.515463917525773
+      },
+      {
+        "metric": "pe_ratio",
+        "period_type": "FY",
+        "fiscal_year": 2023,
+        "end": "2023-12-30",
+        "value": 109.12499999999999
+      }
+    ]
+  },
+  {
+    "topic": "pb_valuation",
+    "metric": "price_to_book",
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-12-27",
+    "level": "fair",
+    "headline": "El precio/valor libro est\u00e1 en l\u00ednea con su propia historia",
+    "detail": "Precio/valor libro: 1,79x vs. mediana de 3 per\u00edodos de 1,74x",
+    "evidence": [
+      {
+        "metric": "price_to_book",
+        "period_type": "FY",
+        "fiscal_year": 2023,
+        "end": "2023-12-30",
+        "value": 1.7412046595321526
+      },
+      {
+        "metric": "price_to_book",
+        "period_type": "FY",
+        "fiscal_year": 2024,
+        "end": "2024-12-28",
+        "value": 0.8377193512642289
+      },
+      {
+        "metric": "price_to_book",
+        "period_type": "FY",
+        "fiscal_year": 2025,
+        "end": "2025-12-27",
+        "value": 1.7865358196025587
+      }
+    ]
+  },
+  {
+    "topic": "fcf_yield_valuation",
+    "metric": "fcf_yield",
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-12-27",
+    "level": "low",
+    "headline": "El rendimiento del flujo de caja libre est\u00e1 deprimido respecto de su propia historia",
+    "detail": "Rendimiento de FCF: -0,02x vs. mediana de 3 per\u00edodos de -0,08x (un rendimiento de flujo de caja libre m\u00e1s alto generalmente refleja un precio relativo m\u00e1s bajo, a diferencia del P/E o el precio/valor libro)",
+    "evidence": [
+      {
+        "metric": "fcf_yield",
+        "period_type": "FY",
+        "fiscal_year": 2023,
+        "end": "2023-12-30",
+        "value": -0.07766497075393601
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "FY",
+        "fiscal_year": 2024,
+        "end": "2024-12-28",
+        "value": -0.18826268271917884
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "FY",
+        "fiscal_year": 2025,
+        "end": "2025-12-27",
+        "value": -0.02423994855194593
+      }
+    ]
+  },
+  {
+    "topic": "pe_valuation",
+    "metric": "pe_ratio",
+    "period_type": "Q",
+    "fiscal_year": 2023,
+    "end": "2023-09-30",
+    "level": "high",
+    "headline": "El P/E est\u00e1 elevado respecto de su propia historia",
+    "detail": "P/E: 3554,00x vs. mediana de 12 per\u00edodos de 11,51x",
+    "evidence": [
+      {
+        "metric": "pe_ratio",
+        "period_type": "Q",
+        "fiscal_year": 2019,
+        "end": "2019-09-28",
+        "value": 12.491150442477878
+      },
+      {
+        "metric": "pe_ratio",
+        "period_type": "Q",
+        "fiscal_year": 2020,
+        "end": "2020-03-28",
+        "value": 13.31685393258427
+      },
+      {
+        "metric": "pe_ratio",
+        "period_type": "Q",
+        "fiscal_year": 2020,
+        "end": "2020-06-27",
+        "value": 10.605870020964362
+      },
+      {
+        "metric": "pe_ratio",
+        "period_type": "Q",
+        "fiscal_year": 2020,
+        "end": "2020-09-26",
+        "value": 9.897330595482547
+      },
+      {
+        "metric": "pe_ratio",
+        "period_type": "Q",
+        "fiscal_year": 2021,
+        "end": "2021-03-27",
+        "value": 13.649769585253457
+      },
+      {
+        "metric": "pe_ratio",
+        "period_type": "Q",
+        "fiscal_year": 2021,
+        "end": "2021-06-26",
+        "value": 12.412177985948478
+      },
+      {
+        "metric": "pe_ratio",
+        "period_type": "Q",
+        "fiscal_year": 2021,
+        "end": "2021-09-25",
+        "value": 10.41263157894737
+      },
+      {
+        "metric": "pe_ratio",
+        "period_type": "Q",
+        "fiscal_year": 2022,
+        "end": "2022-04-02",
+        "value": 7.633975481611209
+      },
+      {
+        "metric": "pe_ratio",
+        "period_type": "Q",
+        "fiscal_year": 2022,
+        "end": "2022-07-02",
+        "value": 7.596234309623431
+      },
+      {
+        "metric": "pe_ratio",
+        "period_type": "Q",
+        "fiscal_year": 2022,
+        "end": "2022-10-01",
+        "value": 7.670184696569921
+      },
+      {
+        "metric": "pe_ratio",
+        "period_type": "Q",
+        "fiscal_year": 2023,
+        "end": "2023-04-01",
+        "value": 21.273972602739725
+      },
+      {
+        "metric": "pe_ratio",
+        "period_type": "Q",
+        "fiscal_year": 2023,
+        "end": "2023-09-30",
+        "value": 3554.0000000000164
+      }
+    ]
+  },
+  {
+    "topic": "pb_valuation",
+    "metric": "price_to_book",
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-06-27",
+    "level": "high",
+    "headline": "El precio/valor libro est\u00e1 elevado respecto de su propia historia",
+    "detail": "Precio/valor libro: 5,39x vs. mediana de 12 per\u00edodos de 1,30x",
+    "evidence": [
+      {
+        "metric": "price_to_book",
+        "period_type": "Q",
+        "fiscal_year": 2022,
+        "end": "2022-10-01",
+        "value": 1.1999360264303949
+      },
+      {
+        "metric": "price_to_book",
+        "period_type": "Q",
+        "fiscal_year": 2023,
+        "end": "2023-04-01",
+        "value": 1.3157715253061932
+      },
+      {
+        "metric": "price_to_book",
+        "period_type": "Q",
+        "fiscal_year": 2023,
+        "end": "2023-07-01",
+        "value": 1.5196198659631548
+      },
+      {
+        "metric": "price_to_book",
+        "period_type": "Q",
+        "fiscal_year": 2023,
+        "end": "2023-09-30",
+        "value": 1.4591181872648875
+      },
+      {
+        "metric": "price_to_book",
+        "period_type": "Q",
+        "fiscal_year": 2024,
+        "end": "2024-03-30",
+        "value": 1.2761265605390053
+      },
+      {
+        "metric": "price_to_book",
+        "period_type": "Q",
+        "fiscal_year": 2024,
+        "end": "2024-06-29",
+        "value": 0.7929941247429033
+      },
+      {
+        "metric": "price_to_book",
+        "period_type": "Q",
+        "fiscal_year": 2024,
+        "end": "2024-09-28",
+        "value": 0.9945987220190492
+      },
+      {
+        "metric": "price_to_book",
+        "period_type": "Q",
+        "fiscal_year": 2025,
+        "end": "2025-03-29",
+        "value": 0.8729013793656522
+      },
+      {
+        "metric": "price_to_book",
+        "period_type": "Q",
+        "fiscal_year": 2025,
+        "end": "2025-06-28",
+        "value": 0.9211936699937681
+      },
+      {
+        "metric": "price_to_book",
+        "period_type": "Q",
+        "fiscal_year": 2025,
+        "end": "2025-09-27",
+        "value": 1.5893474091900428
+      },
+      {
+        "metric": "price_to_book",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-03-28",
+        "value": 3.766368206546134
+      },
+      {
+        "metric": "price_to_book",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-06-27",
+        "value": 5.386792168330629
+      }
+    ]
+  },
+  {
+    "topic": "fcf_yield_valuation",
+    "metric": "fcf_yield",
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-03-28",
+    "level": "low",
+    "headline": "El rendimiento del flujo de caja libre est\u00e1 deprimido respecto de su propia historia",
+    "detail": "Rendimiento de FCF: -0,06x vs. mediana de 12 per\u00edodos de 0,04x (un rendimiento de flujo de caja libre m\u00e1s alto generalmente refleja un precio relativo m\u00e1s bajo, a diferencia del P/E o el precio/valor libro)",
+    "evidence": [
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2015,
+        "end": "2015-03-28",
+        "value": 0.03233960445211193
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2016,
+        "end": "2016-04-02",
+        "value": 0.05477824439209259
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2017,
+        "end": "2017-04-01",
+        "value": 0.04452866181935033
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2018,
+        "end": "2018-03-31",
+        "value": 0.04125083588470354
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2019,
+        "end": "2019-03-30",
+        "value": 0.03574245966097203
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2020,
+        "end": "2020-03-28",
+        "value": 0.03853963884820642
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2021,
+        "end": "2021-03-27",
+        "value": 0.051964595520761644
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2022,
+        "end": "2022-04-02",
+        "value": 0.04016776956268409
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2023,
+        "end": "2023-04-01",
+        "value": -0.02825072444313133
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2024,
+        "end": "2024-03-30",
+        "value": -0.10151221252256074
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2025,
+        "end": "2025-03-29",
+        "value": -0.2236407599467828
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-03-28",
+        "value": -0.05553796796297525
+      }
+    ]
+  }
+]

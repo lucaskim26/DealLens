@@ -1,0 +1,94 @@
+{
+  "FY": {
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-08-28",
+    "bull_case": [
+      {
+        "topic": "margin_trend",
+        "headline": "El margen bruto se est\u00e1 recuperando de una ca\u00edda previa",
+        "signal": "positive",
+        "weight": 1.0
+      },
+      {
+        "topic": "cash_flow_health",
+        "headline": "El flujo de caja libre pas\u00f3 a ser positivo",
+        "signal": "positive",
+        "weight": 1.5
+      }
+    ],
+    "bear_case": [
+      {
+        "topic": "current_ratio_health",
+        "headline": "La liquidez corriente es saludable pero se est\u00e1 debilitando",
+        "signal": "warning",
+        "weight": 1.0
+      }
+    ],
+    "neutral_notes": [
+      {
+        "topic": "revenue_growth",
+        "headline": "La tendencia del crecimiento de ingresos es mixta",
+        "signal": "neutral",
+        "weight": 1.5
+      },
+      {
+        "topic": "leverage_trend",
+        "headline": "La tendencia del endeudamiento es mixta",
+        "signal": "neutral",
+        "weight": 1.0
+      }
+    ],
+    "verdict_score": 0.3333333333333333,
+    "verdict_label": "Fundamentos mixtos",
+    "basis": "revenue_growth: neutral x1.5, margin_trend: positive x1, cash_flow_health: positive x1.5, current_ratio_health: warning x1, leverage_trend: neutral x1 -> puntaje +0.33 (Fundamentos mixtos)",
+    "dimensions_expected": 5,
+    "dimensions_available": 5,
+    "missing_dimensions": []
+  },
+  "Q": {
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-05-28",
+    "bull_case": [
+      {
+        "topic": "revenue_growth",
+        "headline": "El crecimiento de ingresos se est\u00e1 acelerando",
+        "signal": "positive",
+        "weight": 1.5
+      },
+      {
+        "topic": "margin_trend",
+        "headline": "El margen bruto se est\u00e1 expandiendo",
+        "signal": "positive",
+        "weight": 1.0
+      },
+      {
+        "topic": "cash_flow_health",
+        "headline": "El flujo de caja libre pas\u00f3 a ser positivo",
+        "signal": "positive",
+        "weight": 1.5
+      },
+      {
+        "topic": "current_ratio_health",
+        "headline": "La liquidez corriente es saludable y est\u00e1 mejorando",
+        "signal": "positive",
+        "weight": 1.0
+      },
+      {
+        "topic": "leverage_trend",
+        "headline": "El endeudamiento est\u00e1 disminuyendo",
+        "signal": "positive",
+        "weight": 1.0
+      }
+    ],
+    "bear_case": [],
+    "neutral_notes": [],
+    "verdict_score": 1.0,
+    "verdict_label": "Fundamentos s\u00f3lidos",
+    "basis": "revenue_growth: positive x1.5, margin_trend: positive x1, cash_flow_health: positive x1.5, current_ratio_health: positive x1, leverage_trend: positive x1 -> puntaje +1.00 (Fundamentos s\u00f3lidos)",
+    "dimensions_expected": 5,
+    "dimensions_available": 5,
+    "missing_dimensions": []
+  }
+}

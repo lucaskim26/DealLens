@@ -1,0 +1,48 @@
+{
+  "FY": {
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-09-28",
+    "business_quality": {
+      "period_type": "FY",
+      "fiscal_year": 2025,
+      "end": "2025-09-28",
+      "quality": "weak",
+      "dimensions_available": 4,
+      "dimensions_expected": 5
+    },
+    "valuation": {
+      "period_type": "FY",
+      "fiscal_year": 2025,
+      "end": "2025-09-28",
+      "direction": "mixed",
+      "metrics_available": 3,
+      "metrics_expected": 3,
+      "missing_metrics": []
+    },
+    "label": "Calidad del negocio d\u00e9bil \u00b7 Evidencia de valuaci\u00f3n mixta"
+  },
+  "Q": {
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-06-28",
+    "business_quality": {
+      "period_type": "Q",
+      "fiscal_year": 2026,
+      "end": "2026-06-28",
+      "quality": "weak",
+      "dimensions_available": 4,
+      "dimensions_expected": 5
+    },
+    "valuation": {
+      "period_type": "Q",
+      "fiscal_year": 2026,
+      "end": "2026-06-28",
+      "direction": "mixed",
+      "metrics_available": 3,
+      "metrics_expected": 3,
+      "missing_metrics": []
+    },
+    "label": "Calidad del negocio d\u00e9bil \u00b7 Evidencia de valuaci\u00f3n mixta"
+  }
+}

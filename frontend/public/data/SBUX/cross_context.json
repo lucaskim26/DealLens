@@ -1,0 +1,79 @@
+{
+  "FY": [
+    {
+      "relationship": "leverage_vs_cash_generation",
+      "kind": "divergence",
+      "period_type": "FY",
+      "fiscal_year": 2025,
+      "end": "2025-09-28",
+      "headline": "El endeudamiento y la generaci\u00f3n de caja se mueven ambos en direcci\u00f3n desfavorable en este per\u00edodo.",
+      "primary": {
+        "topic": "leverage_trend",
+        "metric": "leverage_ratio",
+        "period_type": "FY",
+        "fiscal_year": 2025,
+        "end": "2025-09-28",
+        "signal": "negative",
+        "headline": "Los pasivos superan a los activos: el patrimonio neto es negativo",
+        "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos anuales: 1,27x -> 1,24x -> 1,25x",
+        "evidence": [
+          {
+            "metric": "leverage_ratio",
+            "period_type": "instant-FY",
+            "fiscal_year": 2023,
+            "end": "2023-10-01",
+            "value": 1.27127404866618
+          },
+          {
+            "metric": "leverage_ratio",
+            "period_type": "instant-FY",
+            "fiscal_year": 2024,
+            "end": "2024-09-29",
+            "value": 1.237452655292237
+          },
+          {
+            "metric": "leverage_ratio",
+            "period_type": "instant-FY",
+            "fiscal_year": 2025,
+            "end": "2025-09-28",
+            "value": 1.2526319734413502
+          }
+        ]
+      },
+      "secondary": {
+        "topic": "cash_flow_health",
+        "metric": "free_cash_flow",
+        "period_type": "FY",
+        "fiscal_year": 2025,
+        "end": "2025-09-28",
+        "signal": "warning",
+        "headline": "El flujo de caja libre es positivo pero se est\u00e1 reduciendo",
+        "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos anuales: $3.675.100.000 -> $3.318.100.000 -> $2.442.000.000",
+        "evidence": [
+          {
+            "metric": "free_cash_flow",
+            "period_type": "FY",
+            "fiscal_year": 2023,
+            "end": "2023-10-01",
+            "value": 3675100000
+          },
+          {
+            "metric": "free_cash_flow",
+            "period_type": "FY",
+            "fiscal_year": 2024,
+            "end": "2024-09-29",
+            "value": 3318100000
+          },
+          {
+            "metric": "free_cash_flow",
+            "period_type": "FY",
+            "fiscal_year": 2025,
+            "end": "2025-09-28",
+            "value": 2442000000
+          }
+        ]
+      }
+    }
+  ],
+  "Q": []
+}

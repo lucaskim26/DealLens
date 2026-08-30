@@ -1,0 +1,65 @@
+{
+  "period_level": [
+    {
+      "metric": "pe_ratio",
+      "period_type": "Q",
+      "reason_code": "invalid_metric_condition",
+      "detail": "TTM diluted EPS is negative (-0.11); P/E undefined",
+      "topic": null,
+      "period_label": "Q 2012-09-30",
+      "source_system": null,
+      "missing_input": null,
+      "available_observations": null,
+      "required_observations": null,
+      "observed_value": -0.11000000000000001,
+      "condition": "non_positive_ttm_eps",
+      "available_alternative": null
+    },
+    {
+      "metric": "price_to_book",
+      "period_type": "FY",
+      "reason_code": "missing_dependency",
+      "detail": "fiscal period label unavailable for this period; cannot reliably match diluted shares outstanding",
+      "topic": null,
+      "period_label": "FY2011",
+      "source_system": null,
+      "missing_input": "trustworthy_fiscal_period_label",
+      "available_observations": null,
+      "required_observations": null,
+      "observed_value": null,
+      "condition": null,
+      "available_alternative": null
+    },
+    {
+      "metric": "fcf_yield",
+      "period_type": "FY",
+      "reason_code": "missing_dependency",
+      "detail": "fiscal period label unavailable for this period; cannot reliably match diluted shares outstanding",
+      "topic": null,
+      "period_label": "FY2010",
+      "source_system": null,
+      "missing_input": "trustworthy_fiscal_period_label",
+      "available_observations": null,
+      "required_observations": null,
+      "observed_value": null,
+      "condition": null,
+      "available_alternative": null
+    },
+    {
+      "metric": "fcf_yield",
+      "period_type": "FY",
+      "reason_code": "missing_dependency",
+      "detail": "fiscal period label unavailable for this period; cannot reliably match diluted shares outstanding",
+      "topic": null,
+      "period_label": "FY2011",
+      "source_system": null,
+      "missing_input": "trustworthy_fiscal_period_label",
+      "available_observations": null,
+      "required_observations": null,
+      "observed_value": null,
+      "condition": null,
+      "available_alternative": null
+    }
+  ],
+  "topic_level": []
+}

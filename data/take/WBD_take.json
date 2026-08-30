@@ -1,0 +1,86 @@
+{
+  "FY": {
+    "period_type": "FY",
+    "fiscal_year": 2025,
+    "end": "2025-12-31",
+    "bull_case": [],
+    "bear_case": [
+      {
+        "topic": "revenue_growth",
+        "headline": "El crecimiento de ingresos pas\u00f3 a ser negativo",
+        "signal": "warning",
+        "weight": 1.5
+      },
+      {
+        "topic": "cash_flow_health",
+        "headline": "El flujo de caja libre es positivo pero se est\u00e1 reduciendo",
+        "signal": "warning",
+        "weight": 1.5
+      }
+    ],
+    "neutral_notes": [
+      {
+        "topic": "current_ratio_health",
+        "headline": "La liquidez corriente es saludable pero inconsistente",
+        "signal": "neutral",
+        "weight": 1.0
+      },
+      {
+        "topic": "leverage_trend",
+        "headline": "La tendencia del endeudamiento es mixta",
+        "signal": "neutral",
+        "weight": 1.0
+      }
+    ],
+    "verdict_score": -0.3,
+    "verdict_label": "Fundamentos mixtos",
+    "basis": "revenue_growth: warning x1.5, cash_flow_health: warning x1.5, current_ratio_health: neutral x1, leverage_trend: neutral x1 -> puntaje -0.30 (Fundamentos mixtos)",
+    "dimensions_expected": 5,
+    "dimensions_available": 4,
+    "missing_dimensions": [
+      "margin_trend"
+    ]
+  },
+  "Q": {
+    "period_type": "Q",
+    "fiscal_year": 2026,
+    "end": "2026-06-30",
+    "bull_case": [],
+    "bear_case": [
+      {
+        "topic": "cash_flow_health",
+        "headline": "El flujo de caja libre pas\u00f3 a ser negativo",
+        "signal": "negative",
+        "weight": 1.5
+      },
+      {
+        "topic": "current_ratio_health",
+        "headline": "La liquidez corriente est\u00e1 por debajo de 1,0 e inconsistente",
+        "signal": "negative",
+        "weight": 1.0
+      }
+    ],
+    "neutral_notes": [
+      {
+        "topic": "revenue_growth",
+        "headline": "La tendencia del crecimiento de ingresos es mixta",
+        "signal": "neutral",
+        "weight": 1.5
+      },
+      {
+        "topic": "leverage_trend",
+        "headline": "La tendencia del endeudamiento es mixta",
+        "signal": "neutral",
+        "weight": 1.0
+      }
+    ],
+    "verdict_score": -0.5,
+    "verdict_label": "Fundamentos d\u00e9biles",
+    "basis": "revenue_growth: neutral x1.5, cash_flow_health: negative x1.5, current_ratio_health: negative x1, leverage_trend: neutral x1 -> puntaje -0.50 (Fundamentos d\u00e9biles)",
+    "dimensions_expected": 5,
+    "dimensions_available": 4,
+    "missing_dimensions": [
+      "margin_trend"
+    ]
+  }
+}

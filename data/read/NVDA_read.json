@@ -1,0 +1,64 @@
+{
+  "FY": {
+    "period_type": "FY",
+    "fiscal_year": 2026,
+    "end": "2026-01-25",
+    "synthesis": {
+      "period_type": "FY",
+      "fiscal_year": 2026,
+      "end": "2026-01-25",
+      "business_quality": {
+        "period_type": "FY",
+        "fiscal_year": 2026,
+        "end": "2026-01-25",
+        "quality": "mixed",
+        "dimensions_available": 5,
+        "dimensions_expected": 5
+      },
+      "valuation": {
+        "period_type": "FY",
+        "fiscal_year": 2026,
+        "end": "2026-01-25",
+        "direction": "mixed",
+        "metrics_available": 3,
+        "metrics_expected": 3,
+        "missing_metrics": []
+      },
+      "label": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n mixta"
+    },
+    "headline": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n mixta",
+    "evidence_status": "Calidad del negocio basada en 5 de 5 dimensiones. Valuaci\u00f3n basada en 3 de 3 m\u00e9tricas.",
+    "caveats": []
+  },
+  "Q": {
+    "period_type": "Q",
+    "fiscal_year": 2027,
+    "end": "2026-07-26",
+    "synthesis": {
+      "period_type": "Q",
+      "fiscal_year": 2027,
+      "end": "2026-07-26",
+      "business_quality": {
+        "period_type": "Q",
+        "fiscal_year": 2027,
+        "end": "2026-07-26",
+        "quality": "strong",
+        "dimensions_available": 5,
+        "dimensions_expected": 5
+      },
+      "valuation": {
+        "period_type": "Q",
+        "fiscal_year": 2027,
+        "end": "2026-07-26",
+        "direction": "cheap",
+        "metrics_available": 3,
+        "metrics_expected": 3,
+        "missing_metrics": []
+      },
+      "label": "Calidad del negocio s\u00f3lida \u00b7 Cotiza barata respecto de su propia historia"
+    },
+    "headline": "Calidad del negocio s\u00f3lida \u00b7 Cotiza barata respecto de su propia historia",
+    "evidence_status": "Calidad del negocio basada en 5 de 5 dimensiones. Valuaci\u00f3n basada en 3 de 3 m\u00e9tricas.",
+    "caveats": []
+  }
+}
