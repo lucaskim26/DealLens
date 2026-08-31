@@ -15,7 +15,7 @@
         "end": "2025-08-28",
         "signal": "positive",
         "headline": "El margen bruto se est\u00e1 recuperando de una ca\u00edda previa",
-        "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos anuales: -9,1% -> 22,4% -> 39,8%",
+        "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos anuales con datos: FY2023 -9,1% -> FY2024 22,4% -> FY2025 39,8%",
         "evidence": [
           {
             "metric": "gross_margin",
@@ -48,7 +48,7 @@
         "end": "2025-08-28",
         "signal": "warning",
         "headline": "La liquidez corriente es saludable pero se est\u00e1 debilitando",
-        "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos anuales: 4,46x -> 2,64x -> 2,52x",
+        "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos anuales con datos: FY2023 4,46x -> FY2024 2,64x -> FY2025 2,52x",
         "evidence": [
           {
             "metric": "current_ratio",
@@ -91,7 +91,7 @@
         "end": "2026-05-28",
         "signal": "positive",
         "headline": "El crecimiento de ingresos se est\u00e1 acelerando",
-        "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos trimestrales: 56,7% -> 196,3% -> 345,7%",
+        "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos trimestrales con datos: 27/11/2025 56,7% -> 26/02/2026 196,3% -> 28/05/2026 345,7%",
         "evidence": [
           {
             "metric": "revenue_yoy_growth",
@@ -124,7 +124,7 @@
         "end": "2026-05-28",
         "signal": "positive",
         "headline": "El margen bruto se est\u00e1 expandiendo",
-        "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos trimestrales: 56,0% -> 74,4% -> 84,6%",
+        "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos trimestrales con datos: 27/11/2025 56,0% -> 26/02/2026 74,4% -> 28/05/2026 84,6%",
         "evidence": [
           {
             "metric": "gross_margin",

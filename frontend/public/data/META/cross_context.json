@@ -16,7 +16,7 @@
         "end": "2026-06-30",
         "signal": "warning",
         "headline": "El endeudamiento est\u00e1 aumentando",
-        "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos trimestrales: 0,36x -> 0,38x -> 0,42x",
+        "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos trimestrales con datos: 30/09/2025 0,36x -> 31/03/2026 0,38x -> 30/06/2026 0,42x",
         "evidence": [
           {
             "metric": "leverage_ratio",
@@ -49,7 +49,7 @@
         "end": "2026-06-30",
         "level": "low",
         "headline": "El precio/valor libro est\u00e1 deprimido respecto de su propia historia",
-        "detail": "Precio/valor libro: 5,47x vs. mediana de 12 per\u00edodos de 7,09x",
+        "detail": "Precio/valor libro a 30/06/2026: 5,47x vs. mediana de 12 per\u00edodos con datos de 7,09x",
         "evidence": [
           {
             "metric": "price_to_book",

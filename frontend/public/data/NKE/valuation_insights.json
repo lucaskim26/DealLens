@@ -7,7 +7,7 @@
     "end": "2026-05-31",
     "level": "fair",
     "headline": "El P/E est\u00e1 en l\u00ednea con su propia historia",
-    "detail": "P/E: 20,84x vs. mediana de 3 per\u00edodos de 20,84x",
+    "detail": "P/E a FY2026: 20,84x vs. mediana de 3 per\u00edodos con datos de 20,84x",
     "evidence": [
       {
         "metric": "pe_ratio",
@@ -40,7 +40,7 @@
     "end": "2026-05-31",
     "level": "low",
     "headline": "El precio/valor libro est\u00e1 deprimido respecto de su propia historia",
-    "detail": "Precio/valor libro: 4,36x vs. mediana de 3 per\u00edodos de 7,69x",
+    "detail": "Precio/valor libro a FY2026: 4,36x vs. mediana de 3 per\u00edodos con datos de 7,69x",
     "evidence": [
       {
         "metric": "price_to_book",
@@ -73,7 +73,7 @@
     "end": "2026-05-31",
     "level": "fair",
     "headline": "El rendimiento del flujo de caja libre est\u00e1 en l\u00ednea con su propia historia",
-    "detail": "Rendimiento de FCF: 0,03x vs. mediana de 3 per\u00edodos de 0,03x (un rendimiento de flujo de caja libre m\u00e1s alto generalmente refleja un precio relativo m\u00e1s bajo, a diferencia del P/E o el precio/valor libro)",
+    "detail": "Rendimiento de FCF a FY2026: 0,03x vs. mediana de 3 per\u00edodos con datos de 0,03x (un rendimiento de flujo de caja libre m\u00e1s alto generalmente refleja un precio relativo m\u00e1s bajo, a diferencia del P/E o el precio/valor libro)",
     "evidence": [
       {
         "metric": "fcf_yield",
@@ -106,7 +106,7 @@
     "end": "2026-02-28",
     "level": "fair",
     "headline": "El P/E est\u00e1 en l\u00ednea con su propia historia",
-    "detail": "P/E: 23,14x vs. mediana de 12 per\u00edodos de 26,10x",
+    "detail": "P/E a 28/02/2026: 23,14x vs. mediana de 12 per\u00edodos con datos de 26,10x",
     "evidence": [
       {
         "metric": "pe_ratio",
@@ -202,7 +202,7 @@
     "end": "2026-02-28",
     "level": "low",
     "headline": "El precio/valor libro est\u00e1 deprimido respecto de su propia historia",
-    "detail": "Precio/valor libro: 4,64x vs. mediana de 12 per\u00edodos de 8,79x",
+    "detail": "Precio/valor libro a 28/02/2026: 4,64x vs. mediana de 12 per\u00edodos con datos de 8,79x",
     "evidence": [
       {
         "metric": "price_to_book",
@@ -298,7 +298,7 @@
     "end": "2025-08-31",
     "level": "low",
     "headline": "El rendimiento del flujo de caja libre est\u00e1 deprimido respecto de su propia historia",
-    "detail": "Rendimiento de FCF: 0,00x vs. mediana de 12 per\u00edodos de 0,01x (un rendimiento de flujo de caja libre m\u00e1s alto generalmente refleja un precio relativo m\u00e1s bajo, a diferencia del P/E o el precio/valor libro)",
+    "detail": "Rendimiento de FCF a 31/08/2025: 0,00x vs. mediana de 12 per\u00edodos con datos de 0,01x (un rendimiento de flujo de caja libre m\u00e1s alto generalmente refleja un precio relativo m\u00e1s bajo, a diferencia del P/E o el precio/valor libro)",
     "evidence": [
       {
         "metric": "fcf_yield",

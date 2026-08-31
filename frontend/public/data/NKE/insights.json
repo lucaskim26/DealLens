@@ -7,7 +7,7 @@
     "end": "2026-05-31",
     "signal": "neutral",
     "headline": "La tendencia del crecimiento de ingresos es mixta",
-    "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos anuales: 0,3% -> -9,8% -> 0,2%",
+    "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos anuales con datos: FY2024 0,3% -> FY2025 -9,8% -> FY2026 0,2%",
     "evidence": [
       {
         "metric": "revenue_yoy_growth",
@@ -40,7 +40,7 @@
     "end": "2026-05-31",
     "signal": "neutral",
     "headline": "La tendencia del margen bruto es mixta",
-    "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos anuales: 44,6% -> 42,7% -> 42,9%",
+    "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos anuales con datos: FY2024 44,6% -> FY2025 42,7% -> FY2026 42,9%",
     "evidence": [
       {
         "metric": "gross_margin",
@@ -73,7 +73,7 @@
     "end": "2026-05-31",
     "signal": "warning",
     "headline": "El flujo de caja libre es positivo pero se est\u00e1 reduciendo",
-    "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos anuales: $6.617.000.000 -> $3.268.000.000 -> $2.184.000.000",
+    "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos anuales con datos: FY2024 $6.617.000.000 -> FY2025 $3.268.000.000 -> FY2026 $2.184.000.000",
     "evidence": [
       {
         "metric": "free_cash_flow",
@@ -106,7 +106,7 @@
     "end": "2026-05-31",
     "signal": "warning",
     "headline": "La liquidez corriente es saludable pero se est\u00e1 debilitando",
-    "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos anuales: 2,40x -> 2,21x -> 1,96x",
+    "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos anuales con datos: FY2024 2,40x -> FY2025 2,21x -> FY2026 1,96x",
     "evidence": [
       {
         "metric": "current_ratio",
@@ -139,7 +139,7 @@
     "end": "2026-02-28",
     "signal": "warning",
     "headline": "El crecimiento de ingresos se est\u00e1 desacelerando",
-    "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos trimestrales: 1,1% -> 0,6% -> 0,1%",
+    "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos trimestrales con datos: 31/08/2025 1,1% -> 30/11/2025 0,6% -> 28/02/2026 0,1%",
     "evidence": [
       {
         "metric": "revenue_yoy_growth",
@@ -172,7 +172,7 @@
     "end": "2026-02-28",
     "signal": "warning",
     "headline": "El margen bruto se est\u00e1 comprimiendo",
-    "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos trimestrales: 42,2% -> 40,6% -> 40,2%",
+    "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos trimestrales con datos: 31/08/2025 42,2% -> 30/11/2025 40,6% -> 28/02/2026 40,2%",
     "evidence": [
       {
         "metric": "gross_margin",
@@ -205,7 +205,7 @@
     "end": "2025-08-31",
     "signal": "neutral",
     "headline": "El flujo de caja libre es positivo pero inconsistente, incluyendo una ca\u00edda a terreno negativo",
-    "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos trimestrales: $-319.000.000 -> $274.000.000 -> $15.000.000",
+    "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos trimestrales con datos: 31/08/2023 $-319.000.000 -> 31/08/2024 $274.000.000 -> 31/08/2025 $15.000.000",
     "evidence": [
       {
         "metric": "free_cash_flow",
@@ -238,7 +238,7 @@
     "end": "2026-02-28",
     "signal": "neutral",
     "headline": "La liquidez corriente es saludable pero inconsistente",
-    "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos trimestrales: 2,19x -> 2,06x -> 2,14x",
+    "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos trimestrales con datos: 31/08/2025 2,19x -> 30/11/2025 2,06x -> 28/02/2026 2,14x",
     "evidence": [
       {
         "metric": "current_ratio",

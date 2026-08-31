@@ -19,7 +19,7 @@
           "end": "2025-12-31",
           "signal": "positive",
           "headline": "El flujo de caja libre es positivo y est\u00e1 creciendo",
-          "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos anuales: $716.000.000 -> $827.000.000 -> $889.000.000",
+          "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos anuales con datos: FY2023 $716.000.000 -> FY2024 $827.000.000 -> FY2025 $889.000.000",
           "evidence": [
             {
               "metric": "free_cash_flow",
@@ -52,7 +52,7 @@
           "end": "2024-12-31",
           "signal": "positive",
           "headline": "El flujo de caja libre pas\u00f3 a ser positivo",
-          "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos anuales: $-1.836.000.000 -> $716.000.000 -> $827.000.000",
+          "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos anuales con datos: FY2022 $-1.836.000.000 -> FY2023 $716.000.000 -> FY2024 $827.000.000",
           "evidence": [
             {
               "metric": "free_cash_flow",
@@ -94,7 +94,7 @@
           "end": "2025-12-31",
           "signal": "positive",
           "headline": "La liquidez corriente es saludable y est\u00e1 mejorando",
-          "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos anuales: 2,16x -> 3,64x -> 4,31x",
+          "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos anuales con datos: FY2023 2,16x -> FY2024 3,64x -> FY2025 4,31x",
           "evidence": [
             {
               "metric": "current_ratio",
@@ -127,7 +127,7 @@
           "end": "2024-12-31",
           "signal": "positive",
           "headline": "La liquidez corriente es saludable y est\u00e1 mejorando",
-          "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos anuales: 1,77x -> 2,16x -> 3,64x",
+          "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos anuales con datos: FY2022 1,77x -> FY2023 2,16x -> FY2024 3,64x",
           "evidence": [
             {
               "metric": "current_ratio",
@@ -169,7 +169,7 @@
           "end": "2025-12-31",
           "signal": "positive",
           "headline": "El endeudamiento est\u00e1 disminuyendo",
-          "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos anuales: 1,05x -> 0,84x -> 0,68x",
+          "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos anuales con datos: FY2023 1,05x -> FY2024 0,84x -> FY2025 0,68x",
           "evidence": [
             {
               "metric": "leverage_ratio",
@@ -202,7 +202,7 @@
           "end": "2024-12-31",
           "signal": "positive",
           "headline": "El endeudamiento est\u00e1 disminuyendo",
-          "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos anuales: 1,12x -> 1,05x -> 0,84x",
+          "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos anuales con datos: FY2022 1,12x -> FY2023 1,05x -> FY2024 0,84x",
           "evidence": [
             {
               "metric": "leverage_ratio",
@@ -244,7 +244,7 @@
           "end": "2025-12-31",
           "signal": "neutral",
           "headline": "La tendencia del margen bruto es mixta",
-          "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos anuales: 16,0% -> 21,0% -> 20,6%",
+          "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos anuales con datos: FY2023 16,0% -> FY2024 21,0% -> FY2025 20,6%",
           "evidence": [
             {
               "metric": "gross_margin",
@@ -277,7 +277,7 @@
           "end": "2024-12-31",
           "signal": "positive",
           "headline": "El margen bruto se est\u00e1 expandiendo",
-          "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos anuales: 9,2% -> 16,0% -> 21,0%",
+          "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos anuales con datos: FY2022 9,2% -> FY2023 16,0% -> FY2024 21,0%",
           "evidence": [
             {
               "metric": "gross_margin",
@@ -319,7 +319,7 @@
           "end": "2025-12-31",
           "signal": "positive",
           "headline": "El crecimiento de ingresos se est\u00e1 recuperando de una ca\u00edda previa",
-          "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos anuales: -20,8% -> 26,9% -> 48,6%",
+          "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos anuales con datos: FY2023 -20,8% -> FY2024 26,9% -> FY2025 48,6%",
           "evidence": [
             {
               "metric": "revenue_yoy_growth",
@@ -352,7 +352,7 @@
           "end": "2024-12-31",
           "signal": "neutral",
           "headline": "La tendencia del crecimiento de ingresos es mixta",
-          "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos anuales: 6,2% -> -20,8% -> 26,9%",
+          "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos anuales con datos: FY2022 6,2% -> FY2023 -20,8% -> FY2024 26,9%",
           "evidence": [
             {
               "metric": "revenue_yoy_growth",
@@ -403,7 +403,7 @@
           "end": "2026-03-31",
           "signal": "neutral",
           "headline": "El flujo de caja libre es positivo pero inconsistente",
-          "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos trimestrales: $83.000.000 -> $205.000.000 -> $56.000.000",
+          "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos trimestrales con datos: 31/03/2024 $83.000.000 -> 31/03/2025 $205.000.000 -> 31/03/2026 $56.000.000",
           "evidence": [
             {
               "metric": "free_cash_flow",
@@ -436,7 +436,7 @@
           "end": "2025-03-31",
           "signal": "positive",
           "headline": "El flujo de caja libre pas\u00f3 a ser positivo",
-          "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos trimestrales: $-98.000.000 -> $83.000.000 -> $205.000.000",
+          "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos trimestrales con datos: 31/03/2023 $-98.000.000 -> 31/03/2024 $83.000.000 -> 31/03/2025 $205.000.000",
           "evidence": [
             {
               "metric": "free_cash_flow",
@@ -478,7 +478,7 @@
           "end": "2026-06-30",
           "signal": "neutral",
           "headline": "La liquidez corriente es saludable pero inconsistente",
-          "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos trimestrales: 4,05x -> 4,09x -> 3,93x",
+          "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos trimestrales con datos: 30/09/2025 4,05x -> 31/03/2026 4,09x -> 30/06/2026 3,93x",
           "evidence": [
             {
               "metric": "current_ratio",
@@ -511,7 +511,7 @@
           "end": "2026-03-31",
           "signal": "positive",
           "headline": "La liquidez corriente es saludable y est\u00e1 mejorando",
-          "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos trimestrales: 4,00x -> 4,05x -> 4,09x",
+          "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos trimestrales con datos: 30/06/2025 4,00x -> 30/09/2025 4,05x -> 31/03/2026 4,09x",
           "evidence": [
             {
               "metric": "current_ratio",
@@ -553,7 +553,7 @@
           "end": "2026-06-30",
           "signal": "positive",
           "headline": "El endeudamiento est\u00e1 disminuyendo",
-          "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos trimestrales: 0,70x -> 0,66x -> 0,65x",
+          "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos trimestrales con datos: 30/09/2025 0,70x -> 31/03/2026 0,66x -> 30/06/2026 0,65x",
           "evidence": [
             {
               "metric": "leverage_ratio",
@@ -586,7 +586,7 @@
           "end": "2026-03-31",
           "signal": "positive",
           "headline": "El endeudamiento est\u00e1 disminuyendo",
-          "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos trimestrales: 0,77x -> 0,70x -> 0,66x",
+          "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos trimestrales con datos: 30/06/2025 0,77x -> 30/09/2025 0,70x -> 31/03/2026 0,66x",
           "evidence": [
             {
               "metric": "leverage_ratio",
@@ -628,7 +628,7 @@
           "end": "2026-06-30",
           "signal": "warning",
           "headline": "El margen bruto se est\u00e1 comprimiendo",
-          "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos trimestrales: 20,3% -> 19,8% -> 18,8%",
+          "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos trimestrales con datos: 30/09/2025 20,3% -> 31/03/2026 19,8% -> 30/06/2026 18,8%",
           "evidence": [
             {
               "metric": "gross_margin",
@@ -661,7 +661,7 @@
           "end": "2026-03-31",
           "signal": "warning",
           "headline": "El margen bruto se est\u00e1 comprimiendo",
-          "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos trimestrales: 22,0% -> 20,3% -> 19,8%",
+          "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos trimestrales con datos: 30/06/2025 22,0% -> 30/09/2025 20,3% -> 31/03/2026 19,8%",
           "evidence": [
             {
               "metric": "gross_margin",
@@ -703,7 +703,7 @@
           "end": "2026-06-30",
           "signal": "neutral",
           "headline": "La tendencia del crecimiento de ingresos es mixta",
-          "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos trimestrales: 54,5% -> 52,0% -> 52,4%",
+          "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos trimestrales con datos: 30/09/2025 54,5% -> 31/03/2026 52,0% -> 30/06/2026 52,4%",
           "evidence": [
             {
               "metric": "revenue_yoy_growth",
@@ -736,7 +736,7 @@
           "end": "2026-03-31",
           "signal": "neutral",
           "headline": "La tendencia del crecimiento de ingresos es mixta",
-          "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos trimestrales: 41,9% -> 54,5% -> 52,0%",
+          "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos trimestrales con datos: 30/06/2025 41,9% -> 30/09/2025 54,5% -> 31/03/2026 52,0%",
           "evidence": [
             {
               "metric": "revenue_yoy_growth",

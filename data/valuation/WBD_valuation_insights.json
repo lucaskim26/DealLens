@@ -7,7 +7,7 @@
     "end": "2025-12-31",
     "level": "high",
     "headline": "El P/E est\u00e1 elevado respecto de su propia historia",
-    "detail": "P/E: 97,14x vs. mediana de 3 per\u00edodos de 10,10x",
+    "detail": "P/E a FY2025: 97,14x vs. mediana de 3 per\u00edodos con datos de 10,10x",
     "evidence": [
       {
         "metric": "pe_ratio",
@@ -40,7 +40,7 @@
     "end": "2025-12-31",
     "level": "high",
     "headline": "El precio/valor libro est\u00e1 elevado respecto de su propia historia",
-    "detail": "Precio/valor libro: 1,98x vs. mediana de 3 per\u00edodos de 0,82x",
+    "detail": "Precio/valor libro a FY2025: 1,98x vs. mediana de 3 per\u00edodos con datos de 0,82x",
     "evidence": [
       {
         "metric": "price_to_book",
@@ -73,7 +73,7 @@
     "end": "2025-12-31",
     "level": "low",
     "headline": "El rendimiento del flujo de caja libre est\u00e1 deprimido respecto de su propia historia",
-    "detail": "Rendimiento de FCF: 0,04x vs. mediana de 3 per\u00edodos de 0,16x (un rendimiento de flujo de caja libre m\u00e1s alto generalmente refleja un precio relativo m\u00e1s bajo, a diferencia del P/E o el precio/valor libro)",
+    "detail": "Rendimiento de FCF a FY2025: 0,04x vs. mediana de 3 per\u00edodos con datos de 0,16x (un rendimiento de flujo de caja libre m\u00e1s alto generalmente refleja un precio relativo m\u00e1s bajo, a diferencia del P/E o el precio/valor libro)",
     "evidence": [
       {
         "metric": "fcf_yield",
@@ -106,7 +106,7 @@
     "end": "2025-09-30",
     "level": "high",
     "headline": "El P/E est\u00e1 elevado respecto de su propia historia",
-    "detail": "P/E: 51,52x vs. mediana de 12 per\u00edodos de 18,47x",
+    "detail": "P/E a 30/09/2025: 51,52x vs. mediana de 12 per\u00edodos con datos de 18,47x",
     "evidence": [
       {
         "metric": "pe_ratio",
@@ -202,7 +202,7 @@
     "end": "2026-06-30",
     "level": "high",
     "headline": "El precio/valor libro est\u00e1 elevado respecto de su propia historia",
-    "detail": "Precio/valor libro: 2,04x vs. mediana de 12 per\u00edodos de 0,67x",
+    "detail": "Precio/valor libro a 30/06/2026: 2,04x vs. mediana de 12 per\u00edodos con datos de 0,67x",
     "evidence": [
       {
         "metric": "price_to_book",

@@ -211,16 +211,44 @@ def _period_label(period_type: str) -> str:
     return _PERIOD_TYPE_LABEL.get(period_type, period_type)
 
 
+def _period_tag(fact: CalculatedMetric) -> str:
+    """How one period in a trailing window is identified to the reader.
+
+    Every value in a sequence carries its own tag because a trailing window
+    is NOT necessarily consecutive: cash-flow metrics in particular survive
+    as a discrete quarter only for Q1 of each year (most filers report Q2/Q3
+    only as YTD cumulative, and calculations.py refuses to derive a quarter
+    by subtraction -- see its intentional_not_derived detection). META's
+    three most recent quarterly FCF points are Q1-2024, Q1-2025 and
+    Q1-2026, a year apart each. Printing those under "los últimos 3
+    períodos trimestrales" implied three consecutive quarters and was
+    genuinely misleading, so the periods are now named outright and the
+    reader can see the spacing instead of assuming it.
+
+    Quarters are tagged by their real end date rather than a "Q1"/"Q2"
+    label: CalculatedMetric carries no fiscal_period, and inferring one
+    from the end month would be a calendar guess that is simply wrong for
+    any filer whose fiscal year isn't the calendar year."""
+    if fact.period_type in ("FY", "instant-FY"):
+        return f"FY{fact.fiscal_year}"
+    return _format_date(fact.end)
+
+
+def _format_date(iso: str) -> str:
+    parts = iso.split("-")
+    return f"{parts[2]}/{parts[1]}/{parts[0]}" if len(parts) == 3 else iso
+
+
 def _format_ratio_sequence(facts: list[CalculatedMetric]) -> str:
-    return " -> ".join(_es(f"{f.value:.1%}") for f in facts)
+    return " -> ".join(f"{_period_tag(f)} {_es(f'{f.value:.1%}')}" for f in facts)
 
 
 def _format_usd_sequence(facts: list[CalculatedMetric]) -> str:
-    return " -> ".join(f"${_es(f'{f.value:,.0f}')}" for f in facts)
+    return " -> ".join(f"{_period_tag(f)} ${_es(f'{f.value:,.0f}')}" for f in facts)
 
 
 def _format_multiple_sequence(facts: list[CalculatedMetric]) -> str:
-    return " -> ".join(_es(f"{f.value:.2f}") + "x" for f in facts)
+    return " -> ".join(f"{_period_tag(f)} {_es(f'{f.value:.2f}')}x" for f in facts)
 
 
 def _insufficient_history_reason(
@@ -383,7 +411,7 @@ def rule_revenue_growth_trend(
         signal=signal,
         headline=headline,
         detail=f"Crecimiento interanual de ingresos en los últimos {TRAILING_WINDOW} períodos "
-                f"{_period_label(period_type)}: {_format_ratio_sequence(trailing)}",
+                f"{_period_label(period_type)} con datos: {_format_ratio_sequence(trailing)}",
         evidence=_make_evidence(trailing),
     ), None
 
@@ -411,7 +439,7 @@ def rule_gross_margin_trend(
         signal=signal,
         headline=headline,
         detail=f"Margen bruto en los últimos {TRAILING_WINDOW} períodos "
-                f"{_period_label(period_type)}: {_format_ratio_sequence(trailing)}",
+                f"{_period_label(period_type)} con datos: {_format_ratio_sequence(trailing)}",
         evidence=_make_evidence(trailing),
     ), None
 
@@ -440,7 +468,7 @@ def rule_fcf_health(
         signal=signal,
         headline=headline,
         detail=f"Flujo de caja libre en los últimos {TRAILING_WINDOW} períodos "
-                f"{_period_label(period_type)}: {_format_usd_sequence(trailing)}",
+                f"{_period_label(period_type)} con datos: {_format_usd_sequence(trailing)}",
         evidence=_make_evidence(trailing),
     ), None
 
@@ -471,7 +499,7 @@ def rule_current_ratio_health(
         signal=signal,
         headline=headline,
         detail=f"Liquidez corriente en los últimos {TRAILING_WINDOW} períodos "
-                f"{_period_label(period_type)}: {_format_multiple_sequence(trailing)}",
+                f"{_period_label(period_type)} con datos: {_format_multiple_sequence(trailing)}",
         evidence=_make_evidence(trailing),
     ), None
 
@@ -510,7 +538,7 @@ def rule_leverage_trend(
         signal=signal,
         headline=headline,
         detail=f"Ratio de endeudamiento (pasivos / activos) en los últimos {TRAILING_WINDOW} períodos "
-                f"{_period_label(period_type)}: {_format_multiple_sequence(trailing)}",
+                f"{_period_label(period_type)} con datos: {_format_multiple_sequence(trailing)}",
         evidence=_make_evidence(trailing),
     ), None
 
@@ -624,8 +652,12 @@ def _valuation_rule(
     baseline_median = statistics.median(values)
     level = _classify_valuation_level(latest.value, baseline_median)
     headline = _VALUATION_LEVEL_COPY[metric_key][level]
-    detail = (f"{latest.label}: {_es(f'{latest.value:.2f}')}x vs. mediana de {window} períodos de "
-              f"{_es(f'{baseline_median:.2f}')}x")
+    # Same honesty issue as the Fundamentals sequences: the baseline window
+    # is the `window` most recent periods WITH DATA, which for a sparse
+    # metric need not be consecutive. The anchor period is named so the
+    # reader knows exactly what the latest figure refers to.
+    detail = (f"{latest.label} a {_period_tag(latest)}: {_es(f'{latest.value:.2f}')}x vs. mediana de "
+              f"{window} períodos con datos de {_es(f'{baseline_median:.2f}')}x")
     if metric_key == "fcf_yield":
         detail += (" (un rendimiento de flujo de caja libre más alto generalmente refleja un precio relativo "
                    "más bajo, a diferencia del P/E o el precio/valor libro)")

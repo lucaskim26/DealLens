@@ -7,7 +7,7 @@
     "end": "2025-12-31",
     "signal": "warning",
     "headline": "El crecimiento de ingresos pas\u00f3 a ser negativo",
-    "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos anuales: 22,2% -> -4,8% -> -5,1%",
+    "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos anuales con datos: FY2023 22,2% -> FY2024 -4,8% -> FY2025 -5,1%",
     "evidence": [
       {
         "metric": "revenue_yoy_growth",
@@ -40,7 +40,7 @@
     "end": "2025-12-31",
     "signal": "warning",
     "headline": "El flujo de caja libre es positivo pero se est\u00e1 reduciendo",
-    "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos anuales: $6.161.000.000 -> $4.427.000.000 -> $3.088.000.000",
+    "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos anuales con datos: FY2023 $6.161.000.000 -> FY2024 $4.427.000.000 -> FY2025 $3.088.000.000",
     "evidence": [
       {
         "metric": "free_cash_flow",
@@ -73,7 +73,7 @@
     "end": "2025-12-31",
     "signal": "neutral",
     "headline": "La liquidez corriente es saludable pero inconsistente",
-    "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos anuales: 0,93x -> 0,89x -> 1,06x",
+    "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos anuales con datos: FY2023 0,93x -> FY2024 0,89x -> FY2025 1,06x",
     "evidence": [
       {
         "metric": "current_ratio",
@@ -106,7 +106,7 @@
     "end": "2025-12-31",
     "signal": "neutral",
     "headline": "La tendencia del endeudamiento es mixta",
-    "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos anuales: 0,62x -> 0,67x -> 0,63x",
+    "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos anuales con datos: FY2023 0,62x -> FY2024 0,67x -> FY2025 0,63x",
     "evidence": [
       {
         "metric": "leverage_ratio",
@@ -139,7 +139,7 @@
     "end": "2026-06-30",
     "signal": "neutral",
     "headline": "La tendencia del crecimiento de ingresos es mixta",
-    "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos trimestrales: -6,0% -> -1,0% -> -11,2%",
+    "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos trimestrales con datos: 30/09/2025 -6,0% -> 31/03/2026 -1,0% -> 30/06/2026 -11,2%",
     "evidence": [
       {
         "metric": "revenue_yoy_growth",
@@ -172,7 +172,7 @@
     "end": "2026-03-31",
     "signal": "negative",
     "headline": "El flujo de caja libre pas\u00f3 a ser negativo",
-    "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos trimestrales: $390.000.000 -> $302.000.000 -> $-476.000.000",
+    "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos trimestrales con datos: 31/03/2024 $390.000.000 -> 31/03/2025 $302.000.000 -> 31/03/2026 $-476.000.000",
     "evidence": [
       {
         "metric": "free_cash_flow",
@@ -205,7 +205,7 @@
     "end": "2026-06-30",
     "signal": "negative",
     "headline": "La liquidez corriente est\u00e1 por debajo de 1,0 e inconsistente",
-    "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos trimestrales: 1,07x -> 0,73x -> 0,78x",
+    "detail": "Liquidez corriente en los \u00faltimos 3 per\u00edodos trimestrales con datos: 30/09/2025 1,07x -> 31/03/2026 0,73x -> 30/06/2026 0,78x",
     "evidence": [
       {
         "metric": "current_ratio",
@@ -238,7 +238,7 @@
     "end": "2026-06-30",
     "signal": "neutral",
     "headline": "La tendencia del endeudamiento es mixta",
-    "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos trimestrales: 0,63x -> 0,66x -> 0,65x",
+    "detail": "Ratio de endeudamiento (pasivos / activos) en los \u00faltimos 3 per\u00edodos trimestrales con datos: 30/09/2025 0,63x -> 31/03/2026 0,66x -> 30/06/2026 0,65x",
     "evidence": [
       {
         "metric": "leverage_ratio",
