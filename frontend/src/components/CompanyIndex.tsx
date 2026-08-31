@@ -38,7 +38,7 @@ function CompanyCard({
   return (
     <button
       onClick={onOpen}
-      className="rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition-shadow hover:border-slate-300 hover:shadow-md focus:ring-2 focus:ring-slate-300 focus:outline-none"
+      className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition-shadow hover:border-slate-300 hover:shadow-md focus:ring-2 focus:ring-slate-300 focus:outline-none"
     >
       <div className="flex items-baseline justify-between gap-2">
         <span className="font-mono text-sm font-semibold text-slate-900">{company.ticker}</span>
@@ -71,9 +71,10 @@ function CompanyCard({
 
       {/* Coverage stays visible on the index for the same reason it is on
           the detail page: a 4-of-5 reading must never look identical to a
-          5-of-5 one. */}
+          5-of-5 one. `mt-auto` pins it to the card's bottom edge so its
+          presence or absence never shifts the rows above it. */}
       {bq && bq.dimensions_available < bq.dimensions_expected && (
-        <p className="mt-3 text-[11px] text-slate-400">
+        <p className="mt-auto pt-3 text-[11px] text-slate-400">
           {bq.dimensions_available} de {bq.dimensions_expected} dimensiones
         </p>
       )}
