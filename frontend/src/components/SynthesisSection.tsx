@@ -1,18 +1,6 @@
 import type { BusinessQualityRead, DealLensRead, SynthesisResult, ValuationRead } from "../types";
 import { businessQualityStyle, VALUATION_DIRECTION_STYLES } from "../lib/signalStyles";
-
-const BUSINESS_QUALITY_LABEL: Record<BusinessQualityRead["quality"], string> = {
-  strong: "Sólida",
-  mixed: "Mixta",
-  weak: "Débil",
-};
-
-const VALUATION_DIRECTION_LABEL: Record<ValuationRead["direction"], string> = {
-  cheap: "Barata",
-  rich: "Cara",
-  fair: "En línea",
-  mixed: "Mixta",
-};
+import { BUSINESS_QUALITY_LABEL, VALUATION_DIRECTION_LABEL } from "../lib/format";
 
 function BusinessQualityCard({ businessQuality }: { businessQuality: BusinessQualityRead | null }) {
   if (!businessQuality) {

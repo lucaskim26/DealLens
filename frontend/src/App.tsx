@@ -11,10 +11,11 @@ import { WhatChangedSection } from "./components/WhatChangedSection";
 import { CrossMetricSection } from "./components/CrossMetricSection";
 import { ValuationSection } from "./components/ValuationSection";
 import { MetricsExplorer } from "./components/MetricsExplorer";
+import { CompanyIndex } from "./components/CompanyIndex";
 import { Footer } from "./components/Footer";
 
 function Dashboard() {
-  const { state, period } = useDealLensData();
+  const { state, period, setView } = useDealLensData();
 
   if (state.status === "loading") {
     return (
@@ -56,7 +57,13 @@ function Dashboard() {
 
   return (
     <>
-      <div className="mx-auto flex max-w-5xl justify-end px-6 pt-6">
+      <div className="mx-auto flex max-w-5xl items-center justify-between px-6 pt-6">
+        <button
+          onClick={() => setView("index")}
+          className="text-sm font-medium text-slate-400 transition-colors hover:text-slate-600"
+        >
+          &larr; Todas las empresas
+        </button>
         <PeriodToggle />
       </div>
       <VerdictHero take={take} />
@@ -73,13 +80,18 @@ function Dashboard() {
   );
 }
 
+function Router() {
+  const { view } = useDealLensData();
+  return view === "index" ? <CompanyIndex /> : <Dashboard />;
+}
+
 export default function App() {
   return (
     <DealLensDataProvider>
       <div className="min-h-screen bg-slate-50 text-slate-700 antialiased">
         <Header />
         <main className="pb-8">
-          <Dashboard />
+          <Router />
         </main>
         <Footer />
       </div>

@@ -21,11 +21,11 @@ export function CompanyPicker() {
       aria-label="Elegir empresa"
       value={ticker}
       onChange={(e) => setTicker(e.target.value)}
-      className="cursor-pointer rounded-full border border-slate-200 bg-slate-100 py-1.5 pr-8 pl-3 font-mono text-sm font-medium text-slate-900 transition-colors hover:border-slate-300 focus:ring-2 focus:ring-slate-300 focus:outline-none"
+      className="max-w-[15rem] cursor-pointer truncate rounded-full border border-slate-200 bg-slate-100 py-1.5 pr-8 pl-3 font-mono text-sm font-medium text-slate-900 transition-colors hover:border-slate-300 focus:ring-2 focus:ring-slate-300 focus:outline-none"
     >
       {companies.map((company) => (
         <option key={company.ticker} value={company.ticker}>
-          {company.ticker}
+          {company.ticker} · {company.name}
         </option>
       ))}
     </select>

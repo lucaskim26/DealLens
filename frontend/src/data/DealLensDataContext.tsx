@@ -54,7 +54,16 @@ interface DealLensDataContextValue {
   ticker: string;
   setTicker: (ticker: string) => void;
   companies: CompanyInfo[];
+  // Milestone 15.6: which screen is showing. Deliberately component state
+  // rather than a URL route -- M10 ruled URL routing out of scope, and
+  // nothing here needs to be linkable yet. If that changes, this is the
+  // single place a router would replace.
+  view: View;
+  setView: (view: View) => void;
+  openCompany: (ticker: string) => void;
 }
+
+export type View = "index" | "company";
 
 const DealLensDataContext = createContext<DealLensDataContextValue | null>(null);
 
@@ -84,6 +93,9 @@ export function DealLensDataProvider({ children }: { children: ReactNode }) {
   const [period, setPeriod] = useState<"FY" | "Q">("FY");
   const [ticker, setTicker] = useState<string>("MELI");
   const [companies, setCompanies] = useState<CompanyInfo[]>([]);
+  // Land on the index: a first-time visitor should see the whole covered
+  // universe before being dropped into one company's detail page.
+  const [view, setView] = useState<View>("index");
 
   // Mount-only: the list of switchable companies doesn't depend on which
   // one is currently selected.
@@ -143,6 +155,13 @@ export function DealLensDataProvider({ children }: { children: ReactNode }) {
     return (["FY", "Q"] as const).filter((p) => state.data.takes[p] !== undefined);
   }, [state]);
 
+  // Picking a company from the index is always these two together, so it
+  // gets one function rather than two calls every caller must remember.
+  const openCompany = (next: string) => {
+    setTicker(next);
+    setView("company");
+  };
+
   const value: DealLensDataContextValue = {
     state,
     period,
@@ -151,6 +170,9 @@ export function DealLensDataProvider({ children }: { children: ReactNode }) {
     ticker,
     setTicker,
     companies,
+    view,
+    setView,
+    openCompany,
   };
 
   return <DealLensDataContext.Provider value={value}>{children}</DealLensDataContext.Provider>;

@@ -1,4 +1,5 @@
 import type { DealLensTake } from "../types";
+import { useDealLensData } from "../data/DealLensDataContext";
 import { STRONG_THRESHOLD, WEAK_THRESHOLD, verdictStyle } from "../lib/signalStyles";
 import { formatPeriodLabel, formatSignedNumber } from "../lib/format";
 
@@ -38,15 +39,35 @@ function ScoreGauge({ score }: { score: number }) {
 }
 
 export function VerdictHero({ take }: { take: DealLensTake }) {
+  const { state } = useDealLensData();
+  const company = state.status === "ready" ? state.data.company : null;
   const style = verdictStyle(take.verdict_score);
   const periodLabel = formatPeriodLabel(take.period_type, take.fiscal_year, take.end);
 
   return (
     <section className="mx-auto max-w-5xl px-6 pt-12 pb-10">
-      <p className="text-sm font-medium text-slate-400">Al {periodLabel}</p>
-      <h1 className={`mt-2 text-4xl font-bold tracking-tight sm:text-5xl ${style.text}`}>
+      {/* The company is the page's SUBJECT, so it titles the page; the
+          verdict is the finding about it and stays the visually dominant
+          element via size and color. Previously the company appeared only
+          as small grey text in the header, which left the largest words on
+          screen ("Fundamentos mixtos") with no visible subject. */}
+      {company && (
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          {company.name}
+        </h1>
+      )}
+      <p className="mt-1 text-sm text-slate-400">
+        {company && (
+          <>
+            <span className="font-mono font-medium text-slate-500">{company.ticker}</span>
+            {" · "}CIK {company.cik}{" · "}
+          </>
+        )}
+        Al {periodLabel}
+      </p>
+      <p className={`mt-6 text-4xl font-bold tracking-tight sm:text-5xl ${style.text}`}>
         {take.verdict_label}
-      </h1>
+      </p>
       <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center">
         <ScoreGauge score={take.verdict_score} />
         <span className="font-mono text-sm text-slate-400">
