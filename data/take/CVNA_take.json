@@ -57,20 +57,19 @@
         "weight": 1.0
       }
     ],
-    "bear_case": [
-      {
-        "topic": "margin_trend",
-        "headline": "El margen bruto se est\u00e1 comprimiendo",
-        "signal": "warning",
-        "weight": 1.0
-      }
-    ],
+    "bear_case": [],
     "neutral_notes": [
       {
         "topic": "revenue_growth",
         "headline": "La tendencia del crecimiento de ingresos es mixta",
         "signal": "neutral",
         "weight": 1.5
+      },
+      {
+        "topic": "margin_trend",
+        "headline": "La tendencia del margen bruto es mixta",
+        "signal": "neutral",
+        "weight": 1.0
       },
       {
         "topic": "cash_flow_health",
@@ -85,9 +84,9 @@
         "weight": 1.0
       }
     ],
-    "verdict_score": 0.08333333333333333,
+    "verdict_score": 0.16666666666666666,
     "verdict_label": "Fundamentos mixtos",
-    "basis": "revenue_growth: neutral x1.5, margin_trend: warning x1, cash_flow_health: neutral x1.5, current_ratio_health: neutral x1, leverage_trend: positive x1 -> puntaje +0.08 (Fundamentos mixtos)",
+    "basis": "revenue_growth: neutral x1.5, margin_trend: neutral x1, cash_flow_health: neutral x1.5, current_ratio_health: neutral x1, leverage_trend: positive x1 -> puntaje +0.17 (Fundamentos mixtos)",
     "dimensions_expected": 5,
     "dimensions_available": 5,
     "missing_dimensions": []

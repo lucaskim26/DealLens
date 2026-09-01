@@ -22,21 +22,24 @@
             "period_type": "instant-FY",
             "fiscal_year": 2023,
             "end": "2023-10-01",
-            "value": 1.27127404866618
+            "value": 1.27127404866618,
+            "derived": false
           },
           {
             "metric": "leverage_ratio",
             "period_type": "instant-FY",
             "fiscal_year": 2024,
             "end": "2024-09-29",
-            "value": 1.237452655292237
+            "value": 1.237452655292237,
+            "derived": false
           },
           {
             "metric": "leverage_ratio",
             "period_type": "instant-FY",
             "fiscal_year": 2025,
             "end": "2025-09-28",
-            "value": 1.2526319734413502
+            "value": 1.2526319734413502,
+            "derived": false
           }
         ]
       },
@@ -55,21 +58,24 @@
             "period_type": "FY",
             "fiscal_year": 2023,
             "end": "2023-10-01",
-            "value": 3675100000
+            "value": 3675100000,
+            "derived": false
           },
           {
             "metric": "free_cash_flow",
             "period_type": "FY",
             "fiscal_year": 2024,
             "end": "2024-09-29",
-            "value": 3318100000
+            "value": 3318100000,
+            "derived": false
           },
           {
             "metric": "free_cash_flow",
             "period_type": "FY",
             "fiscal_year": 2025,
             "end": "2025-09-28",
-            "value": 2442000000
+            "value": 2442000000,
+            "derived": false
           }
         ]
       }

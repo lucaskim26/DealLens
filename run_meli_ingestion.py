@@ -33,7 +33,35 @@ CSV_FIELDS = [
     "filed", "accession_number", "filing_fiscal_year", "filing_fiscal_period",
     "revision_type", "original_value", "original_form", "original_filed",
     "original_accession_number",
+    # Milestone 15.7. The JSON keeps `derivation` as a nested object; CSV
+    # cannot, so it is flattened into the eight columns below rather than
+    # dropped. `derived` and `derivation_method` record whether and how;
+    # the remaining six -- period_type, end and value for each of the
+    # minuend and subtrahend -- are the operand columns, and they are what
+    # let a reader restate the arithmetic and check it by hand:
+    # minuend_value - subtrahend_value must equal `value`.
+    "derived", "derivation_method",
+    "derivation_minuend_period_type", "derivation_minuend_end", "derivation_minuend_value",
+    "derivation_subtrahend_period_type", "derivation_subtrahend_end", "derivation_subtrahend_value",
 ]
+
+
+def _csv_row(fact) -> dict:
+    """One NormalizedFact as a flat CSV row, with `derivation` expanded.
+
+    A reported fact leaves every derivation column empty -- not "false" or
+    "n/a" -- so scanning the column shows derived rows and nothing else."""
+    row = fact.to_dict()
+    derivation = row.pop("derivation", None)
+    row["derived"] = bool(derivation)
+    if derivation:
+        row["derivation_method"] = derivation["method"]
+        for operand in derivation["operands"]:
+            prefix = f"derivation_{operand['role']}"
+            row[f"{prefix}_period_type"] = operand["period_type"]
+            row[f"{prefix}_end"] = operand["end"]
+            row[f"{prefix}_value"] = operand["value"]
+    return row
 
 
 def parse_args() -> argparse.Namespace:
@@ -57,7 +85,7 @@ def save_normalized(facts_by_metric: dict, json_path: Path, csv_path: Path) -> N
         writer.writeheader()
         for facts in facts_by_metric.values():
             for f in facts:
-                writer.writerow(f.to_dict())
+                writer.writerow(_csv_row(f))
 
 
 def print_report(report: dict, facts_by_metric: dict, raw_path: Path, json_path: Path, csv_path: Path) -> None:

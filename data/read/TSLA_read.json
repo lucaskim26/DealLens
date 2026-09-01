@@ -51,18 +51,14 @@
         "fiscal_year": 2026,
         "end": "2026-06-30",
         "direction": "mixed",
-        "metrics_available": 2,
+        "metrics_available": 3,
         "metrics_expected": 3,
-        "missing_metrics": [
-          "fcf_yield"
-        ]
+        "missing_metrics": []
       },
       "label": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n mixta"
     },
     "headline": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n mixta",
-    "evidence_status": "Calidad del negocio basada en 5 de 5 dimensiones. Valuaci\u00f3n basada en 2 de 3 m\u00e9tricas.",
-    "caveats": [
-      "Rendimiento de flujo de caja libre requiere 12 observaciones hist\u00f3ricas para poder compararse; actualmente s\u00f3lo hay 10 disponibles, principalmente porque no se pudo emparejar de forma confiable una cifra complementaria requerida en muchos per\u00edodos."
-    ]
+    "evidence_status": "Calidad del negocio basada en 5 de 5 dimensiones. Valuaci\u00f3n basada en 3 de 3 m\u00e9tricas.",
+    "caveats": []
   }
 }

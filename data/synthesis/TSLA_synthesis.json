@@ -39,11 +39,9 @@
       "fiscal_year": 2026,
       "end": "2026-06-30",
       "direction": "mixed",
-      "metrics_available": 2,
+      "metrics_available": 3,
       "metrics_expected": 3,
-      "missing_metrics": [
-        "fcf_yield"
-      ]
+      "missing_metrics": []
     },
     "label": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n mixta"
   }

@@ -22,21 +22,24 @@
             "period_type": "instant-FY",
             "fiscal_year": 2023,
             "end": "2023-12-31",
-            "value": 0.8256302521008403
+            "value": 0.8256302521008403,
+            "derived": false
           },
           {
             "metric": "leverage_ratio",
             "period_type": "instant-FY",
             "fiscal_year": 2024,
             "end": "2024-12-31",
-            "value": 0.8273138593427528
+            "value": 0.8273138593427528,
+            "derived": false
           },
           {
             "metric": "leverage_ratio",
             "period_type": "instant-FY",
             "fiscal_year": 2025,
             "end": "2025-12-31",
-            "value": 0.8418449855860501
+            "value": 0.8418449855860501,
+            "derived": false
           }
         ]
       },
@@ -55,21 +58,24 @@
             "period_type": "FY",
             "fiscal_year": 2023,
             "end": "2023-12-31",
-            "value": 27.061705351742102
+            "value": 27.061705351742102,
+            "derived": false
           },
           {
             "metric": "price_to_book",
             "period_type": "FY",
             "fiscal_year": 2024,
             "end": "2024-12-31",
-            "value": 26.333299765571134
+            "value": 26.333299765571134,
+            "derived": false
           },
           {
             "metric": "price_to_book",
             "period_type": "FY",
             "fiscal_year": 2025,
             "end": "2025-12-31",
-            "value": 13.204593314404267
+            "value": 13.204593314404267,
+            "derived": false
           }
         ]
       }
@@ -98,21 +104,24 @@
             "period_type": "instant-Q",
             "fiscal_year": 2025,
             "end": "2025-09-30",
-            "value": 0.8305306478427953
+            "value": 0.8305306478427953,
+            "derived": false
           },
           {
             "metric": "leverage_ratio",
             "period_type": "instant-Q",
             "fiscal_year": 2026,
             "end": "2026-03-31",
-            "value": 0.8448672604082328
+            "value": 0.8448672604082328,
+            "derived": false
           },
           {
             "metric": "leverage_ratio",
             "period_type": "instant-Q",
             "fiscal_year": 2026,
             "end": "2026-06-30",
-            "value": 0.8474569670535088
+            "value": 0.8474569670535088,
+            "derived": false
           }
         ]
       },
@@ -131,84 +140,96 @@
             "period_type": "Q",
             "fiscal_year": 2022,
             "end": "2022-09-30",
-            "value": 29.553204748111593
+            "value": 29.553204748111593,
+            "derived": false
           },
           {
             "metric": "price_to_book",
             "period_type": "Q",
             "fiscal_year": 2023,
             "end": "2023-03-31",
-            "value": 31.23321456577941
+            "value": 31.23321456577941,
+            "derived": false
           },
           {
             "metric": "price_to_book",
             "period_type": "Q",
             "fiscal_year": 2023,
             "end": "2023-06-30",
-            "value": 29.46514713463588
+            "value": 29.46514713463588,
+            "derived": false
           },
           {
             "metric": "price_to_book",
             "period_type": "Q",
             "fiscal_year": 2023,
             "end": "2023-09-30",
-            "value": 25.487006377800075
+            "value": 25.487006377800075,
+            "derived": false
           },
           {
             "metric": "price_to_book",
             "period_type": "Q",
             "fiscal_year": 2024,
             "end": "2024-03-31",
-            "value": 24.385020952070796
+            "value": 24.385020952070796,
+            "derived": false
           },
           {
             "metric": "price_to_book",
             "period_type": "Q",
             "fiscal_year": 2024,
             "end": "2024-06-30",
-            "value": 24.629583748949674
+            "value": 24.629583748949674,
+            "derived": false
           },
           {
             "metric": "price_to_book",
             "period_type": "Q",
             "fiscal_year": 2024,
             "end": "2024-09-30",
-            "value": 23.71467226347326
+            "value": 23.71467226347326,
+            "derived": false
           },
           {
             "metric": "price_to_book",
             "period_type": "Q",
             "fiscal_year": 2025,
             "end": "2025-03-31",
-            "value": 24.82185626498801
+            "value": 24.82185626498801,
+            "derived": false
           },
           {
             "metric": "price_to_book",
             "period_type": "Q",
             "fiscal_year": 2025,
             "end": "2025-06-30",
-            "value": 20.886821553912128
+            "value": 20.886821553912128,
+            "derived": false
           },
           {
             "metric": "price_to_book",
             "period_type": "Q",
             "fiscal_year": 2025,
             "end": "2025-09-30",
-            "value": 18.974895593026698
+            "value": 18.974895593026698,
+            "derived": false
           },
           {
             "metric": "price_to_book",
             "period_type": "Q",
             "fiscal_year": 2026,
             "end": "2026-03-31",
-            "value": 11.367168373981595
+            "value": 11.367168373981595,
+            "derived": false
           },
           {
             "metric": "price_to_book",
             "period_type": "Q",
             "fiscal_year": 2026,
             "end": "2026-06-30",
-            "value": 11.782494934428133
+            "value": 11.782494934428133,
+            "derived": false
           }
         ]
       }

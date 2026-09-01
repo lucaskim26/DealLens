@@ -45,15 +45,14 @@
     "period_type": "Q",
     "fiscal_year": 2026,
     "end": "2026-06-28",
-    "bull_case": [
+    "bull_case": [],
+    "bear_case": [
       {
         "topic": "cash_flow_health",
-        "headline": "El flujo de caja libre es positivo y est\u00e1 creciendo",
-        "signal": "positive",
+        "headline": "El flujo de caja libre es positivo pero se est\u00e1 reduciendo",
+        "signal": "warning",
         "weight": 1.5
-      }
-    ],
-    "bear_case": [
+      },
       {
         "topic": "leverage_trend",
         "headline": "El endeudamiento est\u00e1 aumentando",
@@ -75,9 +74,9 @@
         "weight": 1.0
       }
     ],
-    "verdict_score": 0.2,
+    "verdict_score": -0.25,
     "verdict_label": "Fundamentos mixtos",
-    "basis": "revenue_growth: neutral x1.5, cash_flow_health: positive x1.5, current_ratio_health: neutral x1, leverage_trend: warning x1 -> puntaje +0.20 (Fundamentos mixtos)",
+    "basis": "revenue_growth: neutral x1.5, cash_flow_health: warning x1.5, current_ratio_health: neutral x1, leverage_trend: warning x1 -> puntaje -0.25 (Fundamentos mixtos)",
     "dimensions_expected": 5,
     "dimensions_available": 4,
     "missing_dimensions": [

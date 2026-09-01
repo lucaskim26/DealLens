@@ -46,27 +46,27 @@
     "period_type": "Q",
     "fiscal_year": 2026,
     "end": "2026-04-03",
-    "bull_case": [
+    "bull_case": [],
+    "bear_case": [
       {
-        "topic": "revenue_growth",
-        "headline": "El crecimiento de ingresos se est\u00e1 acelerando",
-        "signal": "positive",
+        "topic": "cash_flow_health",
+        "headline": "El flujo de caja libre es positivo pero se est\u00e1 reduciendo",
+        "signal": "warning",
         "weight": 1.5
       }
     ],
-    "bear_case": [],
     "neutral_notes": [
+      {
+        "topic": "revenue_growth",
+        "headline": "La tendencia del crecimiento de ingresos es mixta",
+        "signal": "neutral",
+        "weight": 1.5
+      },
       {
         "topic": "margin_trend",
         "headline": "La tendencia del margen bruto es mixta",
         "signal": "neutral",
         "weight": 1.0
-      },
-      {
-        "topic": "cash_flow_health",
-        "headline": "El flujo de caja libre es positivo pero inconsistente, incluyendo una ca\u00edda a terreno negativo",
-        "signal": "neutral",
-        "weight": 1.5
       },
       {
         "topic": "current_ratio_health",
@@ -75,9 +75,9 @@
         "weight": 1.0
       }
     ],
-    "verdict_score": 0.3,
+    "verdict_score": -0.15,
     "verdict_label": "Fundamentos mixtos",
-    "basis": "revenue_growth: positive x1.5, margin_trend: neutral x1, cash_flow_health: neutral x1.5, current_ratio_health: neutral x1 -> puntaje +0.30 (Fundamentos mixtos)",
+    "basis": "revenue_growth: neutral x1.5, margin_trend: neutral x1, cash_flow_health: warning x1.5, current_ratio_health: neutral x1 -> puntaje -0.15 (Fundamentos mixtos)",
     "dimensions_expected": 5,
     "dimensions_available": 4,
     "missing_dimensions": [

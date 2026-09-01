@@ -14,21 +14,24 @@
         "period_type": "FY",
         "fiscal_year": 2024,
         "end": "2024-05-31",
-        "value": 0.0028310912392369722
+        "value": 0.0028310912392369722,
+        "derived": false
       },
       {
         "metric": "revenue_yoy_growth",
         "period_type": "FY",
         "fiscal_year": 2025,
         "end": "2025-05-31",
-        "value": -0.09838012538452552
+        "value": -0.09838012538452552,
+        "derived": false
       },
       {
         "metric": "revenue_yoy_growth",
         "period_type": "FY",
         "fiscal_year": 2026,
         "end": "2026-05-31",
-        "value": 0.0019218726381480921
+        "value": 0.0019218726381480921,
+        "derived": false
       }
     ]
   },
@@ -47,21 +50,24 @@
         "period_type": "FY",
         "fiscal_year": 2024,
         "end": "2024-05-31",
-        "value": 0.445601806783225
+        "value": 0.445601806783225,
+        "derived": false
       },
       {
         "metric": "gross_margin",
         "period_type": "FY",
         "fiscal_year": 2025,
         "end": "2025-05-31",
-        "value": 0.42734673605562634
+        "value": 0.42734673605562634,
+        "derived": false
       },
       {
         "metric": "gross_margin",
         "period_type": "FY",
         "fiscal_year": 2026,
         "end": "2026-05-31",
-        "value": 0.42913487650329757
+        "value": 0.42913487650329757,
+        "derived": false
       }
     ]
   },
@@ -80,21 +86,24 @@
         "period_type": "FY",
         "fiscal_year": 2024,
         "end": "2024-05-31",
-        "value": 6617000000
+        "value": 6617000000,
+        "derived": false
       },
       {
         "metric": "free_cash_flow",
         "period_type": "FY",
         "fiscal_year": 2025,
         "end": "2025-05-31",
-        "value": 3268000000
+        "value": 3268000000,
+        "derived": false
       },
       {
         "metric": "free_cash_flow",
         "period_type": "FY",
         "fiscal_year": 2026,
         "end": "2026-05-31",
-        "value": 2184000000
+        "value": 2184000000,
+        "derived": false
       }
     ]
   },
@@ -113,21 +122,24 @@
         "period_type": "instant-FY",
         "fiscal_year": 2024,
         "end": "2024-05-31",
-        "value": 2.3961106391012934
+        "value": 2.3961106391012934,
+        "derived": false
       },
       {
         "metric": "current_ratio",
         "period_type": "instant-FY",
         "fiscal_year": 2025,
         "end": "2025-05-31",
-        "value": 2.2110543251940187
+        "value": 2.2110543251940187,
+        "derived": false
       },
       {
         "metric": "current_ratio",
         "period_type": "instant-FY",
         "fiscal_year": 2026,
         "end": "2026-05-31",
-        "value": 1.9608671395552721
+        "value": 1.9608671395552721,
+        "derived": false
       }
     ]
   },
@@ -136,31 +148,34 @@
     "metric": "revenue_yoy_growth",
     "period_type": "Q",
     "fiscal_year": 2026,
-    "end": "2026-02-28",
+    "end": "2026-05-31",
     "signal": "warning",
-    "headline": "El crecimiento de ingresos se est\u00e1 desacelerando",
-    "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos trimestrales con datos: 31/08/2025 1,1% -> 30/11/2025 0,6% -> 28/02/2026 0,1%",
+    "headline": "El crecimiento de ingresos pas\u00f3 a ser negativo",
+    "detail": "Crecimiento interanual de ingresos en los \u00faltimos 3 per\u00edodos trimestrales con datos: 30/11/2025 0,6% -> 28/02/2026 0,1% -> 31/05/2026 -1,1%",
     "evidence": [
       {
         "metric": "revenue_yoy_growth",
         "period_type": "Q",
         "fiscal_year": 2026,
-        "end": "2025-08-31",
-        "value": 0.011303822590387437
-      },
-      {
-        "metric": "revenue_yoy_growth",
-        "period_type": "Q",
-        "fiscal_year": 2026,
         "end": "2025-11-30",
-        "value": 0.005909017322324753
+        "value": 0.005909017322324753,
+        "derived": false
       },
       {
         "metric": "revenue_yoy_growth",
         "period_type": "Q",
         "fiscal_year": 2026,
         "end": "2026-02-28",
-        "value": 0.0008873901854645487
+        "value": 0.0008873901854645487,
+        "derived": false
+      },
+      {
+        "metric": "revenue_yoy_growth",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-05-31",
+        "value": -0.011264305668198612,
+        "derived": true
       }
     ]
   },
@@ -169,31 +184,34 @@
     "metric": "gross_margin",
     "period_type": "Q",
     "fiscal_year": 2026,
-    "end": "2026-02-28",
-    "signal": "warning",
-    "headline": "El margen bruto se est\u00e1 comprimiendo",
-    "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos trimestrales con datos: 31/08/2025 42,2% -> 30/11/2025 40,6% -> 28/02/2026 40,2%",
+    "end": "2026-05-31",
+    "signal": "neutral",
+    "headline": "La tendencia del margen bruto es mixta",
+    "detail": "Margen bruto en los \u00faltimos 3 per\u00edodos trimestrales con datos: 30/11/2025 40,6% -> 28/02/2026 40,2% -> 31/05/2026 49,2%",
     "evidence": [
       {
         "metric": "gross_margin",
         "period_type": "Q",
         "fiscal_year": 2026,
-        "end": "2025-08-31",
-        "value": 0.42175767918088736
-      },
-      {
-        "metric": "gross_margin",
-        "period_type": "Q",
-        "fiscal_year": 2026,
         "end": "2025-11-30",
-        "value": 0.4059708698800998
+        "value": 0.4059708698800998,
+        "derived": false
       },
       {
         "metric": "gross_margin",
         "period_type": "Q",
         "fiscal_year": 2026,
         "end": "2026-02-28",
-        "value": 0.40163135029701214
+        "value": 0.40163135029701214,
+        "derived": false
+      },
+      {
+        "metric": "gross_margin",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-05-31",
+        "value": 0.4915238789646373,
+        "derived": true
       }
     ]
   },
@@ -202,31 +220,34 @@
     "metric": "free_cash_flow",
     "period_type": "Q",
     "fiscal_year": 2026,
-    "end": "2025-08-31",
+    "end": "2026-05-31",
     "signal": "neutral",
-    "headline": "El flujo de caja libre es positivo pero inconsistente, incluyendo una ca\u00edda a terreno negativo",
-    "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos trimestrales con datos: 31/08/2023 $-319.000.000 -> 31/08/2024 $274.000.000 -> 31/08/2025 $15.000.000",
+    "headline": "El flujo de caja libre es positivo pero inconsistente",
+    "detail": "Flujo de caja libre en los \u00faltimos 3 per\u00edodos trimestrales con datos: 30/11/2025 $386.000.000 -> 28/02/2026 $284.000.000 -> 31/05/2026 $1.499.000.000",
     "evidence": [
       {
         "metric": "free_cash_flow",
         "period_type": "Q",
-        "fiscal_year": 2024,
-        "end": "2023-08-31",
-        "value": -319000000
-      },
-      {
-        "metric": "free_cash_flow",
-        "period_type": "Q",
-        "fiscal_year": 2025,
-        "end": "2024-08-31",
-        "value": 274000000
+        "fiscal_year": 2026,
+        "end": "2025-11-30",
+        "value": 386000000,
+        "derived": true
       },
       {
         "metric": "free_cash_flow",
         "period_type": "Q",
         "fiscal_year": 2026,
-        "end": "2025-08-31",
-        "value": 15000000
+        "end": "2026-02-28",
+        "value": 284000000,
+        "derived": true
+      },
+      {
+        "metric": "free_cash_flow",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-05-31",
+        "value": 1499000000,
+        "derived": true
       }
     ]
   },
@@ -245,21 +266,24 @@
         "period_type": "instant-Q",
         "fiscal_year": 2026,
         "end": "2025-08-31",
-        "value": 2.190266703326918
+        "value": 2.190266703326918,
+        "derived": false
       },
       {
         "metric": "current_ratio",
         "period_type": "instant-Q",
         "fiscal_year": 2026,
         "end": "2025-11-30",
-        "value": 2.0631443298969074
+        "value": 2.0631443298969074,
+        "derived": false
       },
       {
         "metric": "current_ratio",
         "period_type": "instant-Q",
         "fiscal_year": 2026,
         "end": "2026-02-28",
-        "value": 2.1391400627422033
+        "value": 2.1391400627422033,
+        "derived": false
       }
     ]
   }

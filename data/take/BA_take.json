@@ -66,12 +66,6 @@
         "weight": 1.5
       },
       {
-        "topic": "cash_flow_health",
-        "headline": "El flujo de caja libre es negativo pero est\u00e1 mejorando",
-        "signal": "warning",
-        "weight": 1.5
-      },
-      {
         "topic": "current_ratio_health",
         "headline": "La liquidez corriente es saludable pero se est\u00e1 debilitando",
         "signal": "warning",
@@ -84,11 +78,17 @@
         "headline": "La tendencia del margen bruto es mixta",
         "signal": "neutral",
         "weight": 1.0
+      },
+      {
+        "topic": "cash_flow_health",
+        "headline": "El flujo de caja libre es positivo pero inconsistente, incluyendo una ca\u00edda a terreno negativo",
+        "signal": "neutral",
+        "weight": 1.5
       }
     ],
-    "verdict_score": -0.16666666666666666,
+    "verdict_score": -0.041666666666666664,
     "verdict_label": "Fundamentos mixtos",
-    "basis": "revenue_growth: warning x1.5, margin_trend: neutral x1, cash_flow_health: warning x1.5, current_ratio_health: warning x1, leverage_trend: positive x1 -> puntaje -0.17 (Fundamentos mixtos)",
+    "basis": "revenue_growth: warning x1.5, margin_trend: neutral x1, cash_flow_health: neutral x1.5, current_ratio_health: warning x1, leverage_trend: positive x1 -> puntaje -0.04 (Fundamentos mixtos)",
     "dimensions_expected": 5,
     "dimensions_available": 5,
     "missing_dimensions": []

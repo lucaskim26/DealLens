@@ -30,7 +30,7 @@
       "period_type": "Q",
       "fiscal_year": 2026,
       "end": "2026-06-30",
-      "quality": "weak",
+      "quality": "mixed",
       "dimensions_available": 4,
       "dimensions_expected": 5
     },
@@ -39,12 +39,10 @@
       "fiscal_year": 2026,
       "end": "2026-06-30",
       "direction": "rich",
-      "metrics_available": 2,
+      "metrics_available": 3,
       "metrics_expected": 3,
-      "missing_metrics": [
-        "fcf_yield"
-      ]
+      "missing_metrics": []
     },
-    "label": "Calidad del negocio d\u00e9bil \u00b7 Cotiza cara respecto de su propia historia"
+    "label": "Calidad del negocio mixta \u00b7 Cotiza cara respecto de su propia historia"
   }
 }
