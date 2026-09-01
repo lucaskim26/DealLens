@@ -190,6 +190,7 @@ from __future__ import annotations
 from datetime import date
 
 from .concept_map import METRIC_SPECS, MetricSpec
+from .derive import derive_quarterly_facts
 from .models import NormalizedFact
 
 _PRIMARY_STATEMENT_FORMS = {"10-K", "10-K/A", "10-Q", "10-Q/A"}
@@ -513,8 +514,29 @@ def extract_metric(company_facts: dict, spec: MetricSpec):
     )
 
 
-def normalize_all(company_facts: dict) -> tuple[dict[str, list[NormalizedFact]], dict]:
-    """Normalize every metric in METRIC_SPECS. Returns (facts_by_metric, report)."""
+def normalize_all(
+    company_facts: dict, derive: bool = True
+) -> tuple[dict[str, list[NormalizedFact]], dict]:
+    """Normalize every metric in METRIC_SPECS. Returns (facts_by_metric, report).
+
+    Milestone 15.7: with `derive=True` (the default), discrete quarters the
+    filer never tagged are reconstructed by subtraction from its own
+    year-to-date disclosures -- see src/derive.py for the method and its
+    guards. Derived facts carry a `derivation`; reported facts never do.
+
+    Derivation happens HERE, inside normalization, rather than in each
+    script that consumes normalized data. Every consumer -- calculations,
+    valuation, context, diff, sync_data -- then sees exactly the same fact
+    set by construction, which is the only way to guarantee that a quarter
+    exists for the trend engine and the frontend alike. A second caller
+    that forgot to derive would produce a company page that silently
+    disagrees with itself.
+
+    `derive=False` exists to prove the milestone's governing principle
+    ("M15.7 adds facts; it changes no rule, threshold, weight,
+    classification function, or wording"): regenerating with it off must
+    reproduce the pre-M15.7 artifacts exactly.
+    """
     facts_by_metric: dict[str, list[NormalizedFact]] = {}
     report: dict = {"entity": company_facts.get("entityName"), "cik": company_facts.get("cik"), "metrics": {}}
 
@@ -526,18 +548,36 @@ def normalize_all(company_facts: dict) -> tuple[dict[str, list[NormalizedFact]],
         report["metrics"][spec.key] = {
             "label": spec.label,
             "statement": spec.statement,
-            "found": len(facts) > 0,
-            "periods_found": len(facts),
-            "fy_periods": sum(1 for f in facts if f.period_type in ("FY", "instant-FY")),
-            "q_periods": sum(1 for f in facts if f.period_type in ("Q", "instant-Q")),
-            "ytd_periods": sum(1 for f in facts if f.period_type.startswith("YTD")),
             "concepts_available": concepts_available,
             "concepts_used": concepts_used,
             "duplicates_resolved": dup_count,
             "unclassified_periods_dropped": unclassified,
-            "precision_change_periods": sum(1 for f in facts if f.revision_type == "precision_change"),
-            "material_restatement_periods": sum(1 for f in facts if f.revision_type == "material_restatement"),
             "fiscal_year_fallback_count": fy_fallback,
         }
+
+    derivation_stats: dict | None = None
+    if derive:
+        facts_by_metric, derivation_stats = derive_quarterly_facts(facts_by_metric)
+
+    # Period counts are taken AFTER derivation so the report describes the
+    # fact set consumers actually receive, with `derived_periods` naming how
+    # many of those quarters were reconstructed rather than filed.
+    for spec in METRIC_SPECS:
+        facts = facts_by_metric[spec.key]
+        report["metrics"][spec.key].update(
+            {
+                "found": len(facts) > 0,
+                "periods_found": len(facts),
+                "fy_periods": sum(1 for f in facts if f.period_type in ("FY", "instant-FY")),
+                "q_periods": sum(1 for f in facts if f.period_type in ("Q", "instant-Q")),
+                "ytd_periods": sum(1 for f in facts if f.period_type.startswith("YTD")),
+                "derived_periods": sum(1 for f in facts if f.derivation is not None),
+                "precision_change_periods": sum(1 for f in facts if f.revision_type == "precision_change"),
+                "material_restatement_periods": sum(1 for f in facts if f.revision_type == "material_restatement"),
+            }
+        )
+
+    if derivation_stats is not None:
+        report["derivation"] = derivation_stats
 
     return facts_by_metric, report

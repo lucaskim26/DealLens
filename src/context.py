@@ -188,6 +188,12 @@ def _make_evidence(facts: list[CalculatedMetric]) -> tuple[InsightEvidence, ...]
             fiscal_year=f.fiscal_year,
             end=f.end,
             value=f.value,
+            # A calculated metric is only as reported as its least-reported
+            # input: a margin built on a derived revenue is derived. `any`,
+            # not `all`, for that reason. No rule below reads this flag --
+            # it exists so the frontend can mark the number (M15.8), which
+            # is what keeps M15.7 an evidence change and not a logic change.
+            derived=any(i.derived for i in f.inputs),
         )
         for f in facts
     )

@@ -47,6 +47,49 @@ from dataclasses import asdict, dataclass
 
 
 @dataclass(frozen=True)
+class DerivationOperand:
+    """One reported fact consumed by a derivation, recorded alongside the
+    derived value so the arithmetic can be re-stated to a reader without a
+    second lookup, and traced to its filing via `accession_number`."""
+
+    role: str  # "minuend" | "subtrahend"
+    period_type: str  # "YTD-H1" | "YTD-9M" | "FY" | "Q"
+    fiscal_period: str | None
+    end: str
+    value: float
+    accession_number: str
+    # The operand's own revision state. A derived fact's `revision_type` is
+    # always "none" -- it was never filed, so it was never revised -- which
+    # would otherwise erase the fact that a *precision_change* operand fed
+    # it. derive.py blocks material_restatement operands but permits
+    # precision changes; this is where that residual risk stays visible.
+    revision_type: str
+
+
+@dataclass(frozen=True)
+class Derivation:
+    """Milestone 15.7: why a NormalizedFact exists even though the filer
+    never tagged that period directly.
+
+    Most filers report a discrete quarter only for Q1 -- Q2/Q3 arrive as
+    year-to-date cumulatives and Q4 only inside the annual figure. That
+    left every company's quarterly cash-flow history as a series of
+    year-apart Q1s. A discrete quarter is recoverable by subtraction
+    (Q2 = H1 - Q1), but a derived number must never be mistaken for one
+    the company filed, so `NormalizedFact.derivation` is None for every
+    reported fact and set only here.
+
+    `method` names an entry in src/derive.py's registry -- a derivation is
+    legal only if its method is defined there, never ad hoc. `operands`
+    keeps each source fact's own period, value and accession so the
+    explanation ("Q2 = H1 $64,088M - Q1 $32,226M") is reconstructible from
+    this object alone."""
+
+    method: str  # "ytd_subtraction" -- the only method defined today
+    operands: tuple[DerivationOperand, ...]
+
+
+@dataclass(frozen=True)
 class NormalizedFact:
     metric: str  # e.g. "revenue"
     label: str  # e.g. "Revenue"
@@ -70,6 +113,11 @@ class NormalizedFact:
     original_filed: str | None
     original_accession_number: str | None
 
+    # Milestone 15.7. None means "the filer reported this period directly"
+    # -- the default, so a fact is only ever derived by explicit intent.
+    # See Derivation, and src/derive.py for the guards that gate it.
+    derivation: Derivation | None = None
+
     def to_dict(self) -> dict:
         return asdict(self)
 
@@ -86,6 +134,11 @@ class CalculationInput:
     end: str
     value: float
     revision_type: str  # carried through from the source NormalizedFact
+    # Milestone 15.7. True when the source NormalizedFact was reconstructed
+    # by subtraction rather than reported. Carried here so the reported vs.
+    # derived distinction survives into every CalculatedMetric, instead of
+    # dying at the normalize layer.
+    derived: bool = False
 
 
 @dataclass(frozen=True)
@@ -125,6 +178,11 @@ class InsightEvidence:
     fiscal_year: int
     end: str
     value: float
+    # Milestone 15.7. True when ANY CalculationInput behind this metric was
+    # derived -- a margin computed from a derived revenue is itself only as
+    # reported as its least-reported input. The frontend (M15.8) marks
+    # these; no rule in context.py reads it, by design.
+    derived: bool = False
 
 
 @dataclass(frozen=True)

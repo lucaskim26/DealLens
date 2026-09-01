@@ -86,6 +86,7 @@ def _fact_input(fact: NormalizedFact) -> CalculationInput:
         end=fact.end,
         value=fact.value,
         revision_type=fact.revision_type,
+        derived=fact.derivation is not None,
     )
 
 
