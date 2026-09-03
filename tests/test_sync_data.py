@@ -24,6 +24,16 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 import sync_data
 
 
+def _fact(metric: str, end: str, value: float, *, derivation) -> dict:
+    """A normalized-fact dict with just the keys build_derivation_index reads."""
+    return {
+        "metric": metric, "label": metric.title(), "unit": "USD",
+        "period_type": "Q", "fiscal_year": 2026, "fiscal_period": "Q2",
+        "start": "2026-04-01", "end": end, "value": value,
+        "derivation": derivation,
+    }
+
+
 class SyncOptionalStaleFileTests(unittest.TestCase):
 
     def setUp(self):
@@ -92,7 +102,8 @@ class MultiCompanyFrontendTests(unittest.TestCase):
         # A fake backend data/ tree with two companies: WITH has valuation
         # data (mirrors MELI), WITHOUT does not (mirrors AAPL/CVNA/KO).
         self.backend_root = tmp_path / "backend"
-        for sub in ("company", "take", "insights", "calculated", "synthesis", "read", "cross_context", "diff", "valuation"):
+        for sub in ("company", "take", "insights", "calculated", "synthesis", "read",
+                    "cross_context", "diff", "valuation", "normalized"):
             (self.backend_root / "data" / sub).mkdir(parents=True)
 
         self._write_required("WITH", name="With Valuation Co", cik=111)
@@ -119,6 +130,37 @@ class MultiCompanyFrontendTests(unittest.TestCase):
         (d / "read" / f"{ticker}_read.json").write_text(json.dumps({}))
         (d / "cross_context" / f"{ticker}_cross_context.json").write_text(json.dumps({"FY": [], "Q": []}))
         (d / "diff" / f"{ticker}_diff.json").write_text(json.dumps({}))
+        # Milestone 15.8: derivations.json is generated from this, so it is
+        # a required source like the rest. One reported fact and one derived
+        # one, so every test here exercises the filter rather than a
+        # trivially empty index.
+        (d / "normalized" / f"{ticker}_normalized.json").write_text(
+            json.dumps(
+                {
+                    "revenue": [
+                        _fact("revenue", "2026-03-31", 100.0, derivation=None),
+                        _fact(
+                            "revenue",
+                            "2026-06-30",
+                            150.0,
+                            derivation={
+                                "method": "ytd_subtraction",
+                                "operands": [
+                                    {"role": "minuend", "period_type": "YTD-H1",
+                                     "fiscal_period": "Q2", "end": "2026-06-30",
+                                     "value": 250.0, "accession_number": "accn-h1",
+                                     "revision_type": "none"},
+                                    {"role": "subtrahend", "period_type": "Q",
+                                     "fiscal_period": "Q1", "end": "2026-03-31",
+                                     "value": 100.0, "accession_number": "accn-q1",
+                                     "revision_type": "none"},
+                                ],
+                            },
+                        ),
+                    ]
+                }
+            )
+        )
 
     def test_sync_ticker_writes_into_its_own_subfolder_only(self):
         sync_data.sync_ticker("WITH", self.dest_root)
@@ -168,3 +210,76 @@ class MultiCompanyFrontendTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DerivationIndexTests(unittest.TestCase):
+    """Milestone 15.8: the generated derivations.json slice."""
+
+    def test_reported_facts_are_excluded(self):
+        payload = sync_data.build_derivation_index(
+            {"revenue": [_fact("revenue", "2026-03-31", 100.0, derivation=None)]}
+        )
+        self.assertEqual(payload, {"count": 0, "by_fact": {}})
+
+    def test_empty_index_is_still_a_payload(self):
+        # A missing file and an empty index mean different things to a
+        # fetch. Only one of them is ever true.
+        payload = sync_data.build_derivation_index({"revenue": []})
+        self.assertEqual(payload["count"], 0)
+        self.assertIn("by_fact", payload)
+
+    def test_derived_fact_is_indexed_with_its_arithmetic(self):
+        d = {
+            "method": "ytd_subtraction",
+            "operands": [
+                {"role": "minuend", "period_type": "YTD-H1", "fiscal_period": "Q2",
+                 "end": "2026-06-30", "value": 250.0, "accession_number": "a",
+                 "revision_type": "none"},
+                {"role": "subtrahend", "period_type": "Q", "fiscal_period": "Q1",
+                 "end": "2026-03-31", "value": 100.0, "accession_number": "b",
+                 "revision_type": "none"},
+            ],
+        }
+        payload = sync_data.build_derivation_index(
+            {"revenue": [_fact("revenue", "2026-06-30", 150.0, derivation=d)]}
+        )
+        self.assertEqual(payload["count"], 1)
+        entry = payload["by_fact"]["revenue|Q|2026-06-30"]
+        self.assertEqual(entry["method"], "ytd_subtraction")
+        self.assertEqual(entry["value"], 150.0)
+        # The popover must be renderable from this entry alone.
+        ops = {o["role"]: o for o in entry["operands"]}
+        self.assertEqual(ops["minuend"]["value"] - ops["subtrahend"]["value"], entry["value"])
+        self.assertEqual(ops["minuend"]["accession_number"], "a")
+
+    def test_key_matches_calculated_json_input_identity(self):
+        # The frontend joins from CalculationInput (metric, period_type,
+        # end) -- if this key ever stops matching that triple, every
+        # popover silently finds nothing.
+        self.assertEqual(
+            sync_data.derivation_key("cash_flow_from_operations", "Q", "2026-06-30"),
+            "cash_flow_from_operations|Q|2026-06-30",
+        )
+
+    def test_duplicate_derived_fact_raises_rather_than_overwriting(self):
+        d = {"method": "ytd_subtraction", "operands": []}
+        with self.assertRaises(ValueError):
+            sync_data.build_derivation_index(
+                {
+                    "revenue": [
+                        _fact("revenue", "2026-06-30", 150.0, derivation=d),
+                        _fact("revenue", "2026-06-30", 999.0, derivation=d),
+                    ]
+                }
+            )
+
+    def test_missing_normalized_source_raises(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            orig = sync_data.ROOT
+            sync_data.ROOT = Path(tmp)
+            try:
+                with self.assertRaises(FileNotFoundError):
+                    sync_data.sync_derivations("NOPE", Path(tmp))
+            finally:
+                sync_data.ROOT = orig

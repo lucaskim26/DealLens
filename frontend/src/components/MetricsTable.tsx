@@ -1,10 +1,20 @@
 import { formatMetricValue } from "../lib/format";
 import { getDefinition } from "../lib/glossary";
+import { derivedTextClasses } from "../lib/derivedStyles";
 
 export interface MetricsTableRow {
   fiscal_year: number;
   end: string;
   values: Partial<Record<string, number>>;
+  // Milestone 15.8. Per cell, because one row can mix a derived Free Cash
+  // Flow with a reported balance-sheet ratio -- marking the whole row would
+  // claim more than the evidence does.
+  derived: Partial<Record<string, boolean>>;
+  // The arithmetic as plain text, built upstream where the derivation index
+  // lives. Absent when the explanation could not be resolved; the cell is
+  // still marked, because whether a number is derived does not depend on
+  // whether its explanation loaded.
+  derivationTitles: Partial<Record<string, string>>;
 }
 
 const COLUMNS: { key: string; label: string; unit: "ratio" | "USD" }[] = [
@@ -48,7 +58,21 @@ export function MetricsTable({ rows, periodType }: { rows: MetricsTableRow[]; pe
               </td>
               {COLUMNS.map((col) => (
                 <td key={col.key} className="px-4 py-2.5 text-right font-mono text-slate-600">
-                  {formatCell(col.key, col.unit, row.values[col.key])}
+                  {row.derived[col.key] ? (
+                    // A `title` rather than the positioned popover the cards
+                    // use. This table's wrapper is `overflow-x-auto`, which
+                    // clips any absolutely-positioned child -- a panel opening
+                    // above a top row, or beside a right-hand column, would be
+                    // cut off or would force the table to scroll. `title` also
+                    // matches what the column headers already do for glossary
+                    // definitions, so the table keeps one tooltip idiom.
+                    // The trade is the SEC links, which the cards carry.
+                    <span className={derivedTextClasses} title={row.derivationTitles[col.key]}>
+                      {formatCell(col.key, col.unit, row.values[col.key])}
+                    </span>
+                  ) : (
+                    formatCell(col.key, col.unit, row.values[col.key])
+                  )}
                 </td>
               ))}
             </tr>

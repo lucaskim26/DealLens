@@ -3,6 +3,7 @@ import { SIGNAL_HEX, SIGNAL_STYLES } from "../lib/signalStyles";
 import { formatTopicLabel } from "../lib/format";
 import { TrendSparkline } from "./TrendSparkline";
 import { GlossaryNote } from "./GlossaryNote";
+import { DerivedQuarterNote } from "./DerivedQuarterNote";
 
 export function InsightCard({ insight }: { insight: Insight }) {
   const style = SIGNAL_STYLES[insight.signal];
@@ -22,6 +23,7 @@ export function InsightCard({ insight }: { insight: Insight }) {
       <div className="mt-4">
         <TrendSparkline evidence={insight.evidence} color={SIGNAL_HEX[insight.signal]} />
       </div>
+      <DerivedQuarterNote evidence={insight.evidence} />
       <GlossaryNote metric={insight.metric} />
     </div>
   );

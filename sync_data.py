@@ -15,6 +15,13 @@ Either form also regenerates companies.json, the manifest the frontend's
 company picker reads -- built from TICKER_TO_CIK (src/companies.py), the
 same registry every run_meli_*.py script already uses, so there is no
 second hardcoded company list.
+
+Most artifacts here are copied verbatim. derivations.json (Milestone 15.8)
+is the one exception: it is GENERATED, as a slice of normalized.json
+holding only the facts derive.py reconstructed, so the frontend can show
+the arithmetic behind a derived number without being shipped 15 MB of
+normalized data that is >99% reported facts needing no explanation. See
+build_derivation_index.
 """
 
 from __future__ import annotations
@@ -58,6 +65,97 @@ def sources_for(ticker: str) -> list[tuple[Path, str]]:
         # same "required, not degraded" status as the artifacts above.
         (ROOT / "data" / "diff" / f"{ticker}_diff.json", "diff.json"),
     ]
+
+
+def normalized_source_for(ticker: str) -> Path:
+    return ROOT / "data" / "normalized" / f"{ticker}_normalized.json"
+
+
+# Key format for DERIVATIONS_FILE's index. A NormalizedFact is uniquely
+# identified by (metric, period_type, end) -- normalize.py guarantees at most
+# one fact per (concept, start, end) per metric, and derive.py's guard 7
+# refuses to create a second fact for a quarter that already exists.
+def derivation_key(metric: str, period_type: str, end: str) -> str:
+    return f"{metric}|{period_type}|{end}"
+
+
+DERIVATIONS_FILE = "derivations.json"
+
+
+def build_derivation_index(normalized: dict) -> dict:
+    """The Milestone 15.8 payload: every DERIVED fact and the arithmetic
+    behind it, indexed for O(1) lookup from a rendered number.
+
+    Why this is generated rather than copied. The full normalized.json is
+    15 MB across the 16 companies (808 KB for META alone) and is >99%
+    facts the filer reported directly, which need no explanation. This
+    slice is ~102 KB per company, 5 KB gzipped -- a fraction of
+    calculated.json, which already ships at 356 KB for META -- and it is
+    the only part the frontend has any use for, since `derivation is None`
+    is exactly what "reported" means.
+
+    The frontend joins to this from what it already has. A rendered
+    CalculatedMetric carries `inputs[].derived`; for any input where that
+    is true, (input.metric, input.period_type, input.end) is this index's
+    key, and the entry holds the method and both operands -- enough to
+    render "Q2 = H1 $64,088M - Q1 $32,226M" and link both filings, with no
+    second request and no recomputation in the browser.
+
+    Written even when a company has no derived facts at all: an empty
+    index and a missing file mean different things to a fetch, and only
+    one of them is true.
+    """
+    index: dict[str, dict] = {}
+    for facts in normalized.values():
+        for fact in facts:
+            derivation = fact.get("derivation")
+            if derivation is None:  # reported; nothing to explain
+                continue
+            key = derivation_key(fact["metric"], fact["period_type"], fact["end"])
+            if key in index:
+                # Two derived facts claiming one period would make the
+                # popover ambiguous, and silently keeping the last would
+                # hide that. Neither is acceptable.
+                raise ValueError(
+                    f"duplicate derived fact for {key} -- derive.py should make "
+                    f"this impossible (guard 7); the normalized data is suspect"
+                )
+            index[key] = {
+                "metric": fact["metric"],
+                "label": fact["label"],
+                "unit": fact["unit"],
+                "period_type": fact["period_type"],
+                "fiscal_year": fact["fiscal_year"],
+                "fiscal_period": fact["fiscal_period"],
+                "start": fact["start"],
+                "end": fact["end"],
+                "value": fact["value"],
+                "method": derivation["method"],
+                "operands": derivation["operands"],
+            }
+    return {"count": len(index), "by_fact": index}
+
+
+def sync_derivations(ticker: str, dest_dir: Path) -> int:
+    """Generates DERIVATIONS_FILE from the ticker's normalized data.
+
+    Required, not optional: normalized.json is produced by
+    run_meli_ingestion.py, the first pipeline stage and a prerequisite for
+    every artifact already synced above. If it is absent something is
+    wrong upstream, and shipping an empty index would disguise that as
+    "this company has no derived quarters."
+    """
+    source = normalized_source_for(ticker)
+    if not source.exists():
+        raise FileNotFoundError(
+            f"{source} does not exist -- run run_meli_ingestion.py {ticker} "
+            f"first to generate it."
+        )
+    payload = build_derivation_index(json.loads(source.read_text()))
+    dest_path = dest_dir / DERIVATIONS_FILE
+    dest_path.write_text(json.dumps(payload, indent=2))
+    print(f"wrote {_fmt(dest_path)} ({payload['count']} derived facts from {_fmt(source)})")
+    return payload["count"]
 
 
 def optional_sources_for(ticker: str) -> list[tuple[Path, str]]:
@@ -127,6 +225,7 @@ def sync_ticker(ticker: str, dest_root: Path) -> None:
     ticker_dest = dest_root / ticker
     ticker_dest.mkdir(parents=True, exist_ok=True)
     sync_required(sources_for(ticker), ticker_dest, ticker)
+    sync_derivations(ticker, ticker_dest)
     sync_optional(optional_sources_for(ticker), ticker_dest, ticker)
 
 

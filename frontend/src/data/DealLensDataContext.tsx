@@ -3,6 +3,7 @@ import type {
   CalculatedByMetric,
   CompanyInfo,
   CrossContextByPeriod,
+  DerivationIndex,
   DiffByPeriod,
   Insight,
   ReadByPeriod,
@@ -36,6 +37,21 @@ interface DealLensData {
   // Milestone 15: same required-artifact, tolerant-fetch reasoning as
   // read/crossContext above.
   diff: DiffByPeriod | null;
+  // Milestone 15.8: the arithmetic behind derived quarters, for provenance
+  // popovers. Fetched with the same tolerant pattern as everything above --
+  // and here that tolerance is load-bearing rather than merely consistent.
+  //
+  // Whether a number is derived is carried by the `derived` booleans inside
+  // calculated.json and insights.json, which are always present. This file
+  // only supplies the EXPLANATION. So a missing derivations.json costs the
+  // popover, not the marker: derived figures stay correctly distinguished
+  // from filed ones either way, and lib/derivations.ts reports the
+  // explanation as unavailable instead of quietly dropping it.
+  //
+  // Making this a hard failure would trade that graceful, honest degradation
+  // for a blank page, and would also mean any deploy of data synced before
+  // this milestone takes the whole app down.
+  derivations: DerivationIndex | null;
 }
 
 type LoadState =
@@ -128,12 +144,13 @@ export function DealLensDataProvider({ children }: { children: ReactNode }) {
       fetchJsonOptional<ReadByPeriod>(`/data/${ticker}/read.json`),
       fetchJsonOptional<CrossContextByPeriod>(`/data/${ticker}/cross_context.json`),
       fetchJsonOptional<DiffByPeriod>(`/data/${ticker}/diff.json`),
+      fetchJsonOptional<DerivationIndex>(`/data/${ticker}/derivations.json`),
     ])
-      .then(([company, takes, insights, calculated, valuation, valuationInsights, synthesis, read, crossContext, diff]) => {
+      .then(([company, takes, insights, calculated, valuation, valuationInsights, synthesis, read, crossContext, diff, derivations]) => {
         if (cancelled) return;
         setState({
           status: "ready",
-          data: { company, takes, insights, calculated, valuation, valuationInsights, synthesis, read, crossContext, diff },
+          data: { company, takes, insights, calculated, valuation, valuationInsights, synthesis, read, crossContext, diff, derivations },
         });
         // Keep the current period if the new company has data for it
         // (preserves the user's FY/Q choice across a company switch);

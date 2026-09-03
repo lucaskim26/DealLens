@@ -1,5 +1,7 @@
 import type { ValuationInsight, ValuationLevel } from "../types";
+import { hasDerivedEvidence } from "../lib/derivations";
 import { ValuationInsightCard } from "./ValuationInsightCard";
+import { DerivedLegend } from "./DerivedLegend";
 
 // Whether "high"/"low" reads as expensive or cheap depends on the metric:
 // P/E and Price-to-Book are price/fundamental (high = rich), but FCF Yield
@@ -55,6 +57,7 @@ export function ValuationSection({ insights }: { insights: ValuationInsight[] })
             la propia empresa: no es un parámetro universal, y se mantiene separado del veredicto
             de fundamentos de arriba.
           </p>
+          <DerivedLegend show={hasDerivedEvidence(insights)} className="mt-2" />
           <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-3">
             {insights.map((insight) => (
               <ValuationInsightCard key={insight.topic} insight={insight} />

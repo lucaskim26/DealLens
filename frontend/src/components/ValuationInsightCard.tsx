@@ -3,6 +3,7 @@ import { VALUATION_LEVEL_HEX, VALUATION_LEVEL_STYLES } from "../lib/signalStyles
 import { formatTopicLabel } from "../lib/format";
 import { TrendSparkline } from "./TrendSparkline";
 import { GlossaryNote } from "./GlossaryNote";
+import { DerivedQuarterNote } from "./DerivedQuarterNote";
 
 export function ValuationInsightCard({ insight }: { insight: ValuationInsight }) {
   const style = VALUATION_LEVEL_STYLES[insight.level];
@@ -22,6 +23,7 @@ export function ValuationInsightCard({ insight }: { insight: ValuationInsight })
       <div className="mt-4">
         <TrendSparkline evidence={insight.evidence} color={VALUATION_LEVEL_HEX[insight.level]} />
       </div>
+      <DerivedQuarterNote evidence={insight.evidence} />
       <GlossaryNote metric={insight.metric} />
     </div>
   );

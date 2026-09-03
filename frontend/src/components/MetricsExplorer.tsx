@@ -1,8 +1,13 @@
 import { useMemo } from "react";
 import type { CalculatedByMetric, PeriodType } from "../types";
 import { useDealLensData } from "../data/DealLensDataContext";
+import { derivationSentence, derivationsForInputs, hasDerivedInput } from "../lib/derivations";
+import { formatUsdCompact } from "../lib/format";
+import { derivedMetricLabel } from "../lib/derivedStyles";
+import type { DerivationIndex } from "../types";
 import { MetricChart } from "./MetricChart";
 import { MetricsTable, type MetricsTableRow } from "./MetricsTable";
+import { DerivedLegend } from "./DerivedLegend";
 
 const CHART_METRICS = ["revenue_yoy_growth", "gross_margin", "free_cash_flow", "current_ratio", "leverage_ratio"];
 const TABLE_METRICS = [
@@ -23,7 +28,11 @@ function periodTypeFor(key: string, periodType: "FY" | "Q"): PeriodType {
   return INSTANT_METRICS.has(key) ? INSTANT_PERIOD_TYPE[periodType] : periodType;
 }
 
-function buildTableRows(calculated: CalculatedByMetric, periodType: "FY" | "Q"): MetricsTableRow[] {
+function buildTableRows(
+  calculated: CalculatedByMetric,
+  periodType: "FY" | "Q",
+  derivations: DerivationIndex | null,
+): MetricsTableRow[] {
   const byEnd = new Map<string, MetricsTableRow>();
 
   for (const key of TABLE_METRICS) {
@@ -31,9 +40,24 @@ function buildTableRows(calculated: CalculatedByMetric, periodType: "FY" | "Q"):
     for (const m of calculated[key] ?? []) {
       if (m.period_type !== wantedPeriodType) continue;
       if (!byEnd.has(m.end)) {
-        byEnd.set(m.end, { fiscal_year: m.fiscal_year, end: m.end, values: {} });
+        byEnd.set(m.end, {
+          fiscal_year: m.fiscal_year, end: m.end, values: {}, derived: {}, derivationTitles: {},
+        });
       }
-      byEnd.get(m.end)!.values[key] = m.value;
+      const row = byEnd.get(m.end)!;
+      row.values[key] = m.value;
+      // Marking and explaining are decided separately and on purpose: the
+      // mark comes from the inputs (always present), the explanation from
+      // derivations.json (which may not be).
+      row.derived[key] = hasDerivedInput(m.inputs);
+      if (row.derived[key]) {
+        const entries = derivationsForInputs(derivations, m.inputs);
+        if (entries.length > 0) {
+          row.derivationTitles[key] = entries
+            .map((e) => `${derivedMetricLabel(e.metric, e.label)}: ${derivationSentence(e, formatUsdCompact)}`)
+            .join("\n");
+        }
+      }
     }
   }
 
@@ -45,7 +69,11 @@ function buildTableRows(calculated: CalculatedByMetric, periodType: "FY" | "Q"):
 export function MetricsExplorer({ calculated, periodType }: { calculated: CalculatedByMetric; periodType: "FY" | "Q" }) {
   const { state } = useDealLensData();
   const ticker = state.status === "ready" ? state.data.company.ticker : "TICKER";
-  const tableRows = useMemo(() => buildTableRows(calculated, periodType), [calculated, periodType]);
+  const derivations = state.status === "ready" ? state.data.derivations : null;
+  const tableRows = useMemo(
+    () => buildTableRows(calculated, periodType, derivations),
+    [calculated, periodType, derivations],
+  );
 
   const chartSeries = useMemo(
     () =>
@@ -58,6 +86,12 @@ export function MetricsExplorer({ calculated, periodType }: { calculated: Calcul
     [calculated, periodType],
   );
 
+  // One legend for the whole section: it keys the rings in the charts AND
+  // the dotted underlines in the table, which are the same language.
+  const hasDerived =
+    tableRows.some((r) => Object.values(r.derived).some(Boolean)) ||
+    chartSeries.some((c) => c.series.some((m) => hasDerivedInput(m.inputs)));
+
   if (tableRows.length === 0 && chartSeries.length === 0) return null;
 
   return (
@@ -68,6 +102,7 @@ export function MetricsExplorer({ calculated, periodType }: { calculated: Calcul
       <p className="mt-1 text-xs text-slate-400">
         Pasá el cursor sobre el encabezado de una columna para ver una explicación simple de cada métrica.
       </p>
+      <DerivedLegend show={hasDerived} className="mt-1.5" />
 
       {chartSeries.length > 0 && (
         <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-3">
