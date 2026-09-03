@@ -15,7 +15,8 @@
           "fiscal_year": 2008,
           "end": "2008-01-27",
           "value": 1.31,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -23,7 +24,8 @@
           "fiscal_year": 2010,
           "end": "2010-03-19",
           "value": 17.25,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -42,7 +44,8 @@
           "fiscal_year": 2010,
           "end": "2011-01-30",
           "value": 0.43,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -50,7 +53,8 @@
           "fiscal_year": 2011,
           "end": "2011-03-18",
           "value": 17.62,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -69,7 +73,8 @@
           "fiscal_year": 2011,
           "end": "2012-01-29",
           "value": 0.94,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -77,7 +82,8 @@
           "fiscal_year": 2012,
           "end": "2012-03-16",
           "value": 14.6,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -96,7 +102,8 @@
           "fiscal_year": 2012,
           "end": "2013-01-27",
           "value": 0.9,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -104,7 +111,8 @@
           "fiscal_year": 2013,
           "end": "2013-03-15",
           "value": 12.64,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -123,7 +131,8 @@
           "fiscal_year": 2013,
           "end": "2014-01-26",
           "value": 0.74,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -131,7 +140,8 @@
           "fiscal_year": 2014,
           "end": "2014-03-14",
           "value": 17.82,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -150,7 +160,8 @@
           "fiscal_year": 2015,
           "end": "2015-01-25",
           "value": 1.12,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -158,7 +169,8 @@
           "fiscal_year": 2015,
           "end": "2015-03-13",
           "value": 22.7,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -177,7 +189,8 @@
           "fiscal_year": 2016,
           "end": "2016-01-31",
           "value": 1.08,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -185,7 +198,8 @@
           "fiscal_year": 2016,
           "end": "2016-03-18",
           "value": 33.81,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -204,7 +218,8 @@
           "fiscal_year": 2017,
           "end": "2017-01-29",
           "value": 2.57,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -212,7 +227,8 @@
           "fiscal_year": 2017,
           "end": "2017-03-03",
           "value": 98.43,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -231,7 +247,8 @@
           "fiscal_year": 2018,
           "end": "2018-01-28",
           "value": 4.82,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -239,7 +256,8 @@
           "fiscal_year": 2018,
           "end": "2018-03-02",
           "value": 236.54,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -258,7 +276,8 @@
           "fiscal_year": 2019,
           "end": "2019-01-27",
           "value": 6.63,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -266,7 +285,8 @@
           "fiscal_year": 2019,
           "end": "2019-02-22",
           "value": 159.19,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -285,7 +305,8 @@
           "fiscal_year": 2020,
           "end": "2020-01-26",
           "value": 1.13,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -293,7 +314,8 @@
           "fiscal_year": 2022,
           "end": "2022-03-18",
           "value": 264.53,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -312,7 +334,8 @@
           "fiscal_year": 2021,
           "end": "2021-01-31",
           "value": 1.73,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -320,7 +343,8 @@
           "fiscal_year": 2023,
           "end": "2023-02-24",
           "value": 232.86,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -339,7 +363,8 @@
           "fiscal_year": 2022,
           "end": "2022-01-30",
           "value": 3.85,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -347,7 +372,8 @@
           "fiscal_year": 2022,
           "end": "2022-03-18",
           "value": 264.53,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -366,7 +392,8 @@
           "fiscal_year": 2023,
           "end": "2023-01-29",
           "value": 0.17,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -374,7 +401,8 @@
           "fiscal_year": 2025,
           "end": "2025-02-28",
           "value": 124.92,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -393,7 +421,8 @@
           "fiscal_year": 2024,
           "end": "2024-01-28",
           "value": 1.19,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -401,7 +430,8 @@
           "fiscal_year": 2026,
           "end": "2026-02-27",
           "value": 177.19,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -420,7 +450,8 @@
           "fiscal_year": 2025,
           "end": "2025-01-26",
           "value": 2.94,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -428,7 +459,8 @@
           "fiscal_year": 2025,
           "end": "2025-02-28",
           "value": 124.92,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -447,7 +479,8 @@
           "fiscal_year": 2026,
           "end": "2026-01-25",
           "value": 4.9,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -455,7 +488,8 @@
           "fiscal_year": 2026,
           "end": "2026-02-27",
           "value": 177.19,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -474,7 +508,8 @@
           "fiscal_year": 2009,
           "end": "2009-07-26",
           "value": -0.19,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -482,7 +517,8 @@
           "fiscal_year": 2009,
           "end": "2009-10-25",
           "value": 0.19,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -490,7 +526,8 @@
           "fiscal_year": 2010,
           "end": "2010-01-31",
           "value": 0.23,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -498,7 +535,8 @@
           "fiscal_year": 2010,
           "end": "2010-05-02",
           "value": 0.23,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -506,7 +544,8 @@
           "fiscal_year": 2010,
           "end": "2010-05-21",
           "value": 12.73,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -525,7 +564,8 @@
           "fiscal_year": 2009,
           "end": "2009-10-25",
           "value": 0.19,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -533,7 +573,8 @@
           "fiscal_year": 2010,
           "end": "2010-01-31",
           "value": 0.23,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -541,7 +582,8 @@
           "fiscal_year": 2010,
           "end": "2010-05-02",
           "value": 0.23,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -549,7 +591,8 @@
           "fiscal_year": 2010,
           "end": "2010-07-31",
           "value": -0.25,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -557,7 +600,8 @@
           "fiscal_year": 2012,
           "end": "2012-03-16",
           "value": 14.6,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -576,7 +620,8 @@
           "fiscal_year": 2010,
           "end": "2010-08-01",
           "value": -0.25,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -584,7 +629,8 @@
           "fiscal_year": 2010,
           "end": "2010-10-31",
           "value": 0.15,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -592,7 +638,8 @@
           "fiscal_year": 2010,
           "end": "2011-01-30",
           "value": 0.29,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -600,7 +647,8 @@
           "fiscal_year": 2011,
           "end": "2011-05-01",
           "value": 0.22,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -608,7 +656,8 @@
           "fiscal_year": 2011,
           "end": "2011-05-27",
           "value": 19.5,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -627,7 +676,8 @@
           "fiscal_year": 2010,
           "end": "2010-10-31",
           "value": 0.15,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -635,7 +685,8 @@
           "fiscal_year": 2010,
           "end": "2011-01-30",
           "value": 0.29,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -643,7 +694,8 @@
           "fiscal_year": 2011,
           "end": "2011-05-01",
           "value": 0.22,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -651,7 +703,8 @@
           "fiscal_year": 2011,
           "end": "2011-07-31",
           "value": 0.25,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -659,7 +712,8 @@
           "fiscal_year": 2011,
           "end": "2011-08-26",
           "value": 13.01,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -678,7 +732,8 @@
           "fiscal_year": 2010,
           "end": "2011-01-30",
           "value": 0.29,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -686,7 +741,8 @@
           "fiscal_year": 2011,
           "end": "2011-05-01",
           "value": 0.22,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -694,7 +750,8 @@
           "fiscal_year": 2011,
           "end": "2011-07-31",
           "value": 0.25,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -702,7 +759,8 @@
           "fiscal_year": 2011,
           "end": "2011-10-30",
           "value": 0.29,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -710,7 +768,8 @@
           "fiscal_year": 2011,
           "end": "2011-11-25",
           "value": 14.04,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -729,7 +788,8 @@
           "fiscal_year": 2011,
           "end": "2011-05-01",
           "value": 0.22,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -737,7 +797,8 @@
           "fiscal_year": 2011,
           "end": "2011-07-31",
           "value": 0.25,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -745,7 +806,8 @@
           "fiscal_year": 2011,
           "end": "2011-10-30",
           "value": 0.29,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -753,7 +815,8 @@
           "fiscal_year": 2011,
           "end": "2012-01-29",
           "value": 0.19,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -761,7 +824,8 @@
           "fiscal_year": 2012,
           "end": "2012-03-16",
           "value": 14.6,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -780,7 +844,8 @@
           "fiscal_year": 2011,
           "end": "2011-07-31",
           "value": 0.25,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -788,7 +853,8 @@
           "fiscal_year": 2011,
           "end": "2011-10-30",
           "value": 0.29,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -796,7 +862,8 @@
           "fiscal_year": 2011,
           "end": "2012-01-29",
           "value": 0.19,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -804,7 +871,8 @@
           "fiscal_year": 2012,
           "end": "2012-04-29",
           "value": 0.1,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -812,7 +880,8 @@
           "fiscal_year": 2012,
           "end": "2012-05-25",
           "value": 12.4,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -831,7 +900,8 @@
           "fiscal_year": 2011,
           "end": "2011-10-30",
           "value": 0.29,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -839,7 +909,8 @@
           "fiscal_year": 2011,
           "end": "2012-01-29",
           "value": 0.19,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -847,7 +918,8 @@
           "fiscal_year": 2012,
           "end": "2012-04-29",
           "value": 0.1,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -855,7 +927,8 @@
           "fiscal_year": 2012,
           "end": "2012-07-29",
           "value": 0.19,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -863,7 +936,8 @@
           "fiscal_year": 2012,
           "end": "2012-08-24",
           "value": 14.6,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -882,7 +956,8 @@
           "fiscal_year": 2011,
           "end": "2012-01-29",
           "value": 0.19,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -890,7 +965,8 @@
           "fiscal_year": 2012,
           "end": "2012-04-29",
           "value": 0.1,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -898,7 +974,8 @@
           "fiscal_year": 2012,
           "end": "2012-07-29",
           "value": 0.19,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -906,7 +983,8 @@
           "fiscal_year": 2012,
           "end": "2012-10-28",
           "value": 0.33,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -914,7 +992,8 @@
           "fiscal_year": 2012,
           "end": "2012-11-23",
           "value": 11.9,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -933,7 +1012,8 @@
           "fiscal_year": 2012,
           "end": "2012-04-29",
           "value": 0.1,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -941,7 +1021,8 @@
           "fiscal_year": 2012,
           "end": "2012-07-29",
           "value": 0.19,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -949,7 +1030,8 @@
           "fiscal_year": 2012,
           "end": "2012-10-28",
           "value": 0.33,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -957,7 +1039,8 @@
           "fiscal_year": 2012,
           "end": "2013-01-27",
           "value": 0.28,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -965,7 +1048,8 @@
           "fiscal_year": 2013,
           "end": "2013-03-15",
           "value": 12.64,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -984,7 +1068,8 @@
           "fiscal_year": 2012,
           "end": "2012-07-29",
           "value": 0.19,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -992,7 +1077,8 @@
           "fiscal_year": 2012,
           "end": "2012-10-28",
           "value": 0.33,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1000,7 +1086,8 @@
           "fiscal_year": 2012,
           "end": "2013-01-27",
           "value": 0.28,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1008,7 +1095,8 @@
           "fiscal_year": 2013,
           "end": "2013-04-28",
           "value": 0.13,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -1016,7 +1104,8 @@
           "fiscal_year": 2013,
           "end": "2013-05-24",
           "value": 14.54,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -1035,7 +1124,8 @@
           "fiscal_year": 2012,
           "end": "2012-10-28",
           "value": 0.33,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1043,7 +1133,8 @@
           "fiscal_year": 2012,
           "end": "2013-01-27",
           "value": 0.28,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1051,7 +1142,8 @@
           "fiscal_year": 2013,
           "end": "2013-04-28",
           "value": 0.13,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1059,7 +1151,8 @@
           "fiscal_year": 2013,
           "end": "2013-07-28",
           "value": 0.16,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -1067,7 +1160,8 @@
           "fiscal_year": 2013,
           "end": "2013-08-23",
           "value": 14.96,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -1086,7 +1180,8 @@
           "fiscal_year": 2012,
           "end": "2013-01-27",
           "value": 0.28,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1094,7 +1189,8 @@
           "fiscal_year": 2013,
           "end": "2013-04-28",
           "value": 0.13,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1102,7 +1198,8 @@
           "fiscal_year": 2013,
           "end": "2013-07-28",
           "value": 0.16,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1110,7 +1207,8 @@
           "fiscal_year": 2013,
           "end": "2013-10-27",
           "value": 0.2,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -1118,7 +1216,8 @@
           "fiscal_year": 2013,
           "end": "2013-11-22",
           "value": 15.18,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -1137,7 +1236,8 @@
           "fiscal_year": 2013,
           "end": "2013-04-28",
           "value": 0.13,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1145,7 +1245,8 @@
           "fiscal_year": 2013,
           "end": "2013-07-28",
           "value": 0.16,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1153,7 +1254,8 @@
           "fiscal_year": 2013,
           "end": "2013-10-27",
           "value": 0.2,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1161,7 +1263,8 @@
           "fiscal_year": 2013,
           "end": "2014-01-26",
           "value": 0.25,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -1169,7 +1272,8 @@
           "fiscal_year": 2014,
           "end": "2014-03-14",
           "value": 17.82,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -1188,7 +1292,8 @@
           "fiscal_year": 2013,
           "end": "2013-07-28",
           "value": 0.16,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1196,7 +1301,8 @@
           "fiscal_year": 2013,
           "end": "2013-10-27",
           "value": 0.2,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1204,7 +1310,8 @@
           "fiscal_year": 2013,
           "end": "2014-01-26",
           "value": 0.25,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1212,7 +1319,8 @@
           "fiscal_year": 2014,
           "end": "2014-04-27",
           "value": 0.24,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -1220,7 +1328,8 @@
           "fiscal_year": 2014,
           "end": "2014-05-23",
           "value": 18.49,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -1239,7 +1348,8 @@
           "fiscal_year": 2013,
           "end": "2013-10-27",
           "value": 0.2,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1247,7 +1357,8 @@
           "fiscal_year": 2013,
           "end": "2014-01-26",
           "value": 0.25,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1255,7 +1366,8 @@
           "fiscal_year": 2014,
           "end": "2014-04-27",
           "value": 0.24,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1263,7 +1375,8 @@
           "fiscal_year": 2015,
           "end": "2014-07-27",
           "value": 0.22,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -1271,7 +1384,8 @@
           "fiscal_year": 2014,
           "end": "2014-08-22",
           "value": 19.08,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -1290,7 +1404,8 @@
           "fiscal_year": 2013,
           "end": "2014-01-26",
           "value": 0.25,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1298,7 +1413,8 @@
           "fiscal_year": 2014,
           "end": "2014-04-27",
           "value": 0.24,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1306,7 +1422,8 @@
           "fiscal_year": 2015,
           "end": "2014-07-27",
           "value": 0.22,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1314,7 +1431,8 @@
           "fiscal_year": 2015,
           "end": "2014-10-26",
           "value": 0.31,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -1322,7 +1440,8 @@
           "fiscal_year": 2014,
           "end": "2014-11-21",
           "value": 20.455,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -1341,7 +1460,8 @@
           "fiscal_year": 2014,
           "end": "2014-04-27",
           "value": 0.24,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1349,7 +1469,8 @@
           "fiscal_year": 2015,
           "end": "2014-07-27",
           "value": 0.22,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1357,7 +1478,8 @@
           "fiscal_year": 2015,
           "end": "2014-10-26",
           "value": 0.31,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1365,7 +1487,8 @@
           "fiscal_year": 2015,
           "end": "2015-01-25",
           "value": 0.35,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -1373,7 +1496,8 @@
           "fiscal_year": 2015,
           "end": "2015-03-13",
           "value": 22.7,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -1392,7 +1516,8 @@
           "fiscal_year": 2015,
           "end": "2014-07-27",
           "value": 0.22,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1400,7 +1525,8 @@
           "fiscal_year": 2015,
           "end": "2014-10-26",
           "value": 0.31,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1408,7 +1534,8 @@
           "fiscal_year": 2015,
           "end": "2015-01-25",
           "value": 0.35,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1416,7 +1543,8 @@
           "fiscal_year": 2016,
           "end": "2015-04-26",
           "value": 0.24,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -1424,7 +1552,8 @@
           "fiscal_year": 2015,
           "end": "2015-05-22",
           "value": 20.86,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -1443,7 +1572,8 @@
           "fiscal_year": 2015,
           "end": "2014-10-26",
           "value": 0.31,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1451,7 +1581,8 @@
           "fiscal_year": 2015,
           "end": "2015-01-25",
           "value": 0.35,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1459,7 +1590,8 @@
           "fiscal_year": 2016,
           "end": "2015-04-26",
           "value": 0.24,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1467,7 +1599,8 @@
           "fiscal_year": 2016,
           "end": "2015-07-26",
           "value": 0.05,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -1475,7 +1608,8 @@
           "fiscal_year": 2015,
           "end": "2015-08-21",
           "value": 21.47,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -1494,7 +1628,8 @@
           "fiscal_year": 2015,
           "end": "2015-01-25",
           "value": 0.35,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1502,7 +1637,8 @@
           "fiscal_year": 2016,
           "end": "2015-04-26",
           "value": 0.24,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1510,7 +1646,8 @@
           "fiscal_year": 2016,
           "end": "2015-07-26",
           "value": 0.05,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1518,7 +1655,8 @@
           "fiscal_year": 2016,
           "end": "2015-10-25",
           "value": 0.44,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -1526,7 +1664,8 @@
           "fiscal_year": 2015,
           "end": "2015-11-20",
           "value": 31.39,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -1545,7 +1684,8 @@
           "fiscal_year": 2016,
           "end": "2015-04-26",
           "value": 0.24,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1553,7 +1693,8 @@
           "fiscal_year": 2016,
           "end": "2015-07-26",
           "value": 0.05,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1561,7 +1702,8 @@
           "fiscal_year": 2016,
           "end": "2015-10-25",
           "value": 0.44,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1569,7 +1711,8 @@
           "fiscal_year": 2016,
           "end": "2016-01-31",
           "value": 0.35,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -1577,7 +1720,8 @@
           "fiscal_year": 2016,
           "end": "2016-03-18",
           "value": 33.81,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -1596,7 +1740,8 @@
           "fiscal_year": 2016,
           "end": "2015-07-26",
           "value": 0.05,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1604,7 +1749,8 @@
           "fiscal_year": 2016,
           "end": "2015-10-25",
           "value": 0.44,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1612,7 +1758,8 @@
           "fiscal_year": 2016,
           "end": "2016-01-31",
           "value": 0.35,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1620,7 +1767,8 @@
           "fiscal_year": 2017,
           "end": "2016-05-01",
           "value": 0.35,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -1628,7 +1776,8 @@
           "fiscal_year": 2018,
           "end": "2018-03-02",
           "value": 236.54,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -1647,7 +1796,8 @@
           "fiscal_year": 2016,
           "end": "2015-10-25",
           "value": 0.44,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1655,7 +1805,8 @@
           "fiscal_year": 2016,
           "end": "2016-01-31",
           "value": 0.35,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1663,7 +1814,8 @@
           "fiscal_year": 2017,
           "end": "2016-05-01",
           "value": 0.35,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1671,7 +1823,8 @@
           "fiscal_year": 2017,
           "end": "2016-07-31",
           "value": 0.41,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -1679,7 +1832,8 @@
           "fiscal_year": 2018,
           "end": "2018-03-02",
           "value": 236.54,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -1698,7 +1852,8 @@
           "fiscal_year": 2016,
           "end": "2016-01-31",
           "value": 0.35,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1706,7 +1861,8 @@
           "fiscal_year": 2017,
           "end": "2016-05-01",
           "value": 0.35,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1714,7 +1870,8 @@
           "fiscal_year": 2017,
           "end": "2016-07-31",
           "value": 0.41,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1722,7 +1879,8 @@
           "fiscal_year": 2017,
           "end": "2016-10-30",
           "value": 0.83,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -1730,7 +1888,8 @@
           "fiscal_year": 2016,
           "end": "2016-11-25",
           "value": 94.16,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -1749,7 +1908,8 @@
           "fiscal_year": 2017,
           "end": "2016-05-01",
           "value": 0.35,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1757,7 +1917,8 @@
           "fiscal_year": 2017,
           "end": "2016-07-31",
           "value": 0.41,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1765,7 +1926,8 @@
           "fiscal_year": 2017,
           "end": "2016-10-30",
           "value": 0.83,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1773,7 +1935,8 @@
           "fiscal_year": 2017,
           "end": "2017-01-29",
           "value": 0.99,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -1781,7 +1944,8 @@
           "fiscal_year": 2017,
           "end": "2017-03-03",
           "value": 98.43,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -1800,7 +1964,8 @@
           "fiscal_year": 2017,
           "end": "2016-07-31",
           "value": 0.41,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1808,7 +1973,8 @@
           "fiscal_year": 2017,
           "end": "2016-10-30",
           "value": 0.83,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1816,7 +1982,8 @@
           "fiscal_year": 2017,
           "end": "2017-01-29",
           "value": 0.99,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1824,7 +1991,8 @@
           "fiscal_year": 2018,
           "end": "2017-04-30",
           "value": 0.79,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -1832,7 +2000,8 @@
           "fiscal_year": 2017,
           "end": "2017-05-26",
           "value": 141.84,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -1851,7 +2020,8 @@
           "fiscal_year": 2017,
           "end": "2016-10-30",
           "value": 0.83,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1859,7 +2029,8 @@
           "fiscal_year": 2017,
           "end": "2017-01-29",
           "value": 0.99,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1867,7 +2038,8 @@
           "fiscal_year": 2018,
           "end": "2017-04-30",
           "value": 0.79,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1875,7 +2047,8 @@
           "fiscal_year": 2018,
           "end": "2017-07-30",
           "value": 0.92,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -1883,7 +2056,8 @@
           "fiscal_year": 2017,
           "end": "2017-08-25",
           "value": 163.81,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -1902,7 +2076,8 @@
           "fiscal_year": 2017,
           "end": "2017-01-29",
           "value": 0.99,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1910,7 +2085,8 @@
           "fiscal_year": 2018,
           "end": "2017-04-30",
           "value": 0.79,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1918,7 +2094,8 @@
           "fiscal_year": 2018,
           "end": "2017-07-30",
           "value": 0.92,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1926,7 +2103,8 @@
           "fiscal_year": 2018,
           "end": "2017-10-29",
           "value": 1.33,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -1934,7 +2112,8 @@
           "fiscal_year": 2017,
           "end": "2017-11-24",
           "value": 216.96,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -1953,7 +2132,8 @@
           "fiscal_year": 2018,
           "end": "2017-04-30",
           "value": 0.79,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1961,7 +2141,8 @@
           "fiscal_year": 2018,
           "end": "2017-07-30",
           "value": 0.92,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1969,7 +2150,8 @@
           "fiscal_year": 2018,
           "end": "2017-10-29",
           "value": 1.33,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -1977,7 +2159,8 @@
           "fiscal_year": 2018,
           "end": "2018-01-28",
           "value": 1.78,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -1985,7 +2168,8 @@
           "fiscal_year": 2018,
           "end": "2018-03-02",
           "value": 236.54,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -2004,7 +2188,8 @@
           "fiscal_year": 2018,
           "end": "2017-07-30",
           "value": 0.92,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2012,7 +2197,8 @@
           "fiscal_year": 2018,
           "end": "2017-10-29",
           "value": 1.33,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2020,7 +2206,8 @@
           "fiscal_year": 2018,
           "end": "2018-01-28",
           "value": 1.78,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2028,7 +2215,8 @@
           "fiscal_year": 2019,
           "end": "2018-04-29",
           "value": 1.98,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -2036,7 +2224,8 @@
           "fiscal_year": 2018,
           "end": "2018-05-25",
           "value": 249.28,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -2055,7 +2244,8 @@
           "fiscal_year": 2018,
           "end": "2017-10-29",
           "value": 1.33,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2063,7 +2253,8 @@
           "fiscal_year": 2018,
           "end": "2018-01-28",
           "value": 1.78,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2071,7 +2262,8 @@
           "fiscal_year": 2019,
           "end": "2018-04-29",
           "value": 1.98,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2079,7 +2271,8 @@
           "fiscal_year": 2019,
           "end": "2018-07-29",
           "value": 1.76,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -2087,7 +2280,8 @@
           "fiscal_year": 2018,
           "end": "2018-08-17",
           "value": 244.82,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -2106,7 +2300,8 @@
           "fiscal_year": 2018,
           "end": "2018-01-28",
           "value": 1.78,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2114,7 +2309,8 @@
           "fiscal_year": 2019,
           "end": "2018-04-29",
           "value": 1.98,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2122,7 +2318,8 @@
           "fiscal_year": 2019,
           "end": "2018-07-29",
           "value": 1.76,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2130,7 +2327,8 @@
           "fiscal_year": 2019,
           "end": "2018-10-28",
           "value": 1.97,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -2138,7 +2336,8 @@
           "fiscal_year": 2018,
           "end": "2018-11-16",
           "value": 164.43,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -2157,7 +2356,8 @@
           "fiscal_year": 2019,
           "end": "2018-04-29",
           "value": 1.98,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2165,7 +2365,8 @@
           "fiscal_year": 2019,
           "end": "2018-07-29",
           "value": 1.76,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2173,7 +2374,8 @@
           "fiscal_year": 2019,
           "end": "2018-10-28",
           "value": 1.97,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2181,7 +2383,8 @@
           "fiscal_year": 2019,
           "end": "2019-01-27",
           "value": 0.92,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -2189,7 +2392,8 @@
           "fiscal_year": 2019,
           "end": "2019-02-22",
           "value": 159.19,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -2208,7 +2412,8 @@
           "fiscal_year": 2019,
           "end": "2018-07-29",
           "value": 1.76,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2216,7 +2421,8 @@
           "fiscal_year": 2019,
           "end": "2018-10-28",
           "value": 1.97,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2224,7 +2430,8 @@
           "fiscal_year": 2019,
           "end": "2019-01-27",
           "value": 0.92,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2232,7 +2439,8 @@
           "fiscal_year": 2020,
           "end": "2019-04-28",
           "value": 0.64,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -2240,7 +2448,8 @@
           "fiscal_year": 2019,
           "end": "2019-05-17",
           "value": 156.53,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -2259,7 +2468,8 @@
           "fiscal_year": 2019,
           "end": "2018-10-28",
           "value": 1.97,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2267,7 +2477,8 @@
           "fiscal_year": 2019,
           "end": "2019-01-27",
           "value": 0.92,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2275,7 +2486,8 @@
           "fiscal_year": 2020,
           "end": "2019-04-28",
           "value": 0.64,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2283,7 +2495,8 @@
           "fiscal_year": 2020,
           "end": "2019-07-28",
           "value": 0.9,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -2291,7 +2504,8 @@
           "fiscal_year": 2019,
           "end": "2019-08-16",
           "value": 159.56,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -2310,7 +2524,8 @@
           "fiscal_year": 2019,
           "end": "2019-01-27",
           "value": 0.92,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2318,7 +2533,8 @@
           "fiscal_year": 2020,
           "end": "2019-04-28",
           "value": 0.64,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2326,7 +2542,8 @@
           "fiscal_year": 2020,
           "end": "2019-07-28",
           "value": 0.9,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2334,7 +2551,8 @@
           "fiscal_year": 2020,
           "end": "2019-10-27",
           "value": 1.45,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -2342,7 +2560,8 @@
           "fiscal_year": 2019,
           "end": "2019-11-15",
           "value": 204.19,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -2361,7 +2580,8 @@
           "fiscal_year": 2020,
           "end": "2019-04-28",
           "value": 0.64,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2369,7 +2589,8 @@
           "fiscal_year": 2020,
           "end": "2019-07-28",
           "value": 0.9,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2377,7 +2598,8 @@
           "fiscal_year": 2020,
           "end": "2019-10-27",
           "value": 1.45,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2385,7 +2607,8 @@
           "fiscal_year": 2020,
           "end": "2020-01-26",
           "value": 1.53,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -2393,7 +2616,8 @@
           "fiscal_year": 2020,
           "end": "2020-02-21",
           "value": 294.07,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -2412,7 +2636,8 @@
           "fiscal_year": 2020,
           "end": "2019-07-28",
           "value": 0.9,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2420,7 +2645,8 @@
           "fiscal_year": 2020,
           "end": "2019-10-27",
           "value": 1.45,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2428,7 +2654,8 @@
           "fiscal_year": 2020,
           "end": "2020-01-26",
           "value": 1.53,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2436,7 +2663,8 @@
           "fiscal_year": 2020,
           "end": "2020-04-26",
           "value": 1.47,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -2444,7 +2672,8 @@
           "fiscal_year": 2020,
           "end": "2020-05-22",
           "value": 361.05,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -2463,7 +2692,8 @@
           "fiscal_year": 2020,
           "end": "2019-10-27",
           "value": 1.45,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2471,7 +2701,8 @@
           "fiscal_year": 2020,
           "end": "2020-01-26",
           "value": 1.53,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2479,7 +2710,8 @@
           "fiscal_year": 2020,
           "end": "2020-04-26",
           "value": 1.47,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2487,7 +2719,8 @@
           "fiscal_year": 2020,
           "end": "2020-07-26",
           "value": 0.25,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -2495,7 +2728,8 @@
           "fiscal_year": 2021,
           "end": "2021-08-20",
           "value": 208.16,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -2514,7 +2748,8 @@
           "fiscal_year": 2020,
           "end": "2020-01-26",
           "value": 1.53,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2522,7 +2757,8 @@
           "fiscal_year": 2020,
           "end": "2020-04-26",
           "value": 1.47,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2530,7 +2766,8 @@
           "fiscal_year": 2020,
           "end": "2020-07-26",
           "value": 0.25,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2538,7 +2775,8 @@
           "fiscal_year": 2021,
           "end": "2020-10-25",
           "value": 0.53,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -2546,7 +2784,8 @@
           "fiscal_year": 2021,
           "end": "2021-11-26",
           "value": 315.03,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -2565,7 +2804,8 @@
           "fiscal_year": 2020,
           "end": "2020-04-26",
           "value": 1.47,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2573,7 +2813,8 @@
           "fiscal_year": 2020,
           "end": "2020-07-26",
           "value": 0.25,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2581,7 +2822,8 @@
           "fiscal_year": 2021,
           "end": "2020-10-25",
           "value": 0.53,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2589,7 +2831,8 @@
           "fiscal_year": 2022,
           "end": "2021-05-02",
           "value": 0.76,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -2597,7 +2840,8 @@
           "fiscal_year": 2022,
           "end": "2022-05-27",
           "value": 188.11,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -2616,7 +2860,8 @@
           "fiscal_year": 2020,
           "end": "2020-07-26",
           "value": 0.25,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2624,7 +2869,8 @@
           "fiscal_year": 2021,
           "end": "2020-10-25",
           "value": 0.53,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2632,7 +2878,8 @@
           "fiscal_year": 2022,
           "end": "2021-05-02",
           "value": 0.76,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2640,7 +2887,8 @@
           "fiscal_year": 2022,
           "end": "2021-08-01",
           "value": 0.94,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -2648,7 +2896,8 @@
           "fiscal_year": 2021,
           "end": "2021-08-20",
           "value": 208.16,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -2667,7 +2916,8 @@
           "fiscal_year": 2021,
           "end": "2020-10-25",
           "value": 0.53,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2675,7 +2925,8 @@
           "fiscal_year": 2022,
           "end": "2021-05-02",
           "value": 0.76,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2683,7 +2934,8 @@
           "fiscal_year": 2022,
           "end": "2021-08-01",
           "value": 0.94,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2691,7 +2943,8 @@
           "fiscal_year": 2022,
           "end": "2021-10-31",
           "value": 0.97,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -2699,7 +2952,8 @@
           "fiscal_year": 2021,
           "end": "2021-11-26",
           "value": 315.03,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -2718,7 +2972,8 @@
           "fiscal_year": 2022,
           "end": "2021-05-02",
           "value": 0.76,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2726,7 +2981,8 @@
           "fiscal_year": 2022,
           "end": "2021-08-01",
           "value": 0.94,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2734,7 +2990,8 @@
           "fiscal_year": 2022,
           "end": "2021-10-31",
           "value": 0.97,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2742,7 +2999,8 @@
           "fiscal_year": 2023,
           "end": "2022-05-01",
           "value": 0.64,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -2750,7 +3008,8 @@
           "fiscal_year": 2022,
           "end": "2022-05-27",
           "value": 188.11,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -2769,7 +3028,8 @@
           "fiscal_year": 2022,
           "end": "2021-08-01",
           "value": 0.94,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2777,7 +3037,8 @@
           "fiscal_year": 2022,
           "end": "2021-10-31",
           "value": 0.97,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2785,7 +3046,8 @@
           "fiscal_year": 2023,
           "end": "2022-05-01",
           "value": 0.64,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2793,7 +3055,8 @@
           "fiscal_year": 2023,
           "end": "2022-07-31",
           "value": 0.26,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -2801,7 +3064,8 @@
           "fiscal_year": 2022,
           "end": "2022-09-02",
           "value": 136.47,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -2820,7 +3084,8 @@
           "fiscal_year": 2022,
           "end": "2021-10-31",
           "value": 0.97,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2828,7 +3093,8 @@
           "fiscal_year": 2023,
           "end": "2022-05-01",
           "value": 0.64,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2836,7 +3102,8 @@
           "fiscal_year": 2023,
           "end": "2022-07-31",
           "value": 0.26,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2844,7 +3111,8 @@
           "fiscal_year": 2023,
           "end": "2022-10-30",
           "value": 0.27,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -2852,7 +3120,8 @@
           "fiscal_year": 2022,
           "end": "2022-11-18",
           "value": 154.09,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -2871,7 +3140,8 @@
           "fiscal_year": 2023,
           "end": "2022-05-01",
           "value": 0.64,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2879,7 +3149,8 @@
           "fiscal_year": 2023,
           "end": "2022-07-31",
           "value": 0.26,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2887,7 +3158,8 @@
           "fiscal_year": 2023,
           "end": "2022-10-30",
           "value": 0.27,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2895,7 +3167,8 @@
           "fiscal_year": 2024,
           "end": "2023-04-30",
           "value": 0.82,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -2903,7 +3176,8 @@
           "fiscal_year": 2023,
           "end": "2023-05-26",
           "value": 389.46,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -2922,7 +3196,8 @@
           "fiscal_year": 2023,
           "end": "2022-07-31",
           "value": 0.26,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2930,7 +3205,8 @@
           "fiscal_year": 2023,
           "end": "2022-10-30",
           "value": 0.27,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2938,7 +3214,8 @@
           "fiscal_year": 2024,
           "end": "2023-04-30",
           "value": 0.82,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2946,7 +3223,8 @@
           "fiscal_year": 2024,
           "end": "2023-07-30",
           "value": 0.25,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -2954,7 +3232,8 @@
           "fiscal_year": 2024,
           "end": "2024-08-30",
           "value": 119.37,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -2973,7 +3252,8 @@
           "fiscal_year": 2023,
           "end": "2022-10-30",
           "value": 0.27,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2981,7 +3261,8 @@
           "fiscal_year": 2024,
           "end": "2023-04-30",
           "value": 0.82,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2989,7 +3270,8 @@
           "fiscal_year": 2024,
           "end": "2023-07-30",
           "value": 0.25,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -2997,7 +3279,8 @@
           "fiscal_year": 2024,
           "end": "2023-10-29",
           "value": 0.37,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3005,7 +3288,8 @@
           "fiscal_year": 2024,
           "end": "2024-11-22",
           "value": 141.95,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3024,7 +3308,8 @@
           "fiscal_year": 2024,
           "end": "2023-04-30",
           "value": 0.82,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3032,7 +3317,8 @@
           "fiscal_year": 2024,
           "end": "2023-07-30",
           "value": 0.25,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3040,7 +3326,8 @@
           "fiscal_year": 2024,
           "end": "2023-10-29",
           "value": 0.37,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3048,7 +3335,8 @@
           "fiscal_year": 2025,
           "end": "2024-04-28",
           "value": 0.6,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3056,7 +3344,8 @@
           "fiscal_year": 2025,
           "end": "2025-05-30",
           "value": 135.13,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3075,7 +3364,8 @@
           "fiscal_year": 2024,
           "end": "2023-07-30",
           "value": 0.25,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3083,7 +3373,8 @@
           "fiscal_year": 2024,
           "end": "2023-10-29",
           "value": 0.37,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3091,7 +3382,8 @@
           "fiscal_year": 2025,
           "end": "2024-04-28",
           "value": 0.6,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3099,7 +3391,8 @@
           "fiscal_year": 2025,
           "end": "2024-07-28",
           "value": 0.67,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3107,7 +3400,8 @@
           "fiscal_year": 2024,
           "end": "2024-08-30",
           "value": 119.37,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3126,7 +3420,8 @@
           "fiscal_year": 2024,
           "end": "2023-10-29",
           "value": 0.37,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3134,7 +3429,8 @@
           "fiscal_year": 2025,
           "end": "2024-04-28",
           "value": 0.6,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3142,7 +3438,8 @@
           "fiscal_year": 2025,
           "end": "2024-07-28",
           "value": 0.67,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3150,7 +3447,8 @@
           "fiscal_year": 2025,
           "end": "2024-10-27",
           "value": 0.78,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3158,7 +3456,8 @@
           "fiscal_year": 2024,
           "end": "2024-11-22",
           "value": 141.95,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3177,7 +3476,8 @@
           "fiscal_year": 2025,
           "end": "2024-04-28",
           "value": 0.6,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3185,7 +3485,8 @@
           "fiscal_year": 2025,
           "end": "2024-07-28",
           "value": 0.67,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3193,7 +3494,8 @@
           "fiscal_year": 2025,
           "end": "2024-10-27",
           "value": 0.78,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3201,7 +3503,8 @@
           "fiscal_year": 2026,
           "end": "2025-04-27",
           "value": 0.76,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3209,7 +3512,8 @@
           "fiscal_year": 2025,
           "end": "2025-05-30",
           "value": 135.13,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3228,7 +3532,8 @@
           "fiscal_year": 2025,
           "end": "2024-07-28",
           "value": 0.67,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3236,7 +3541,8 @@
           "fiscal_year": 2025,
           "end": "2024-10-27",
           "value": 0.78,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3244,7 +3550,8 @@
           "fiscal_year": 2026,
           "end": "2025-04-27",
           "value": 0.76,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3252,7 +3559,8 @@
           "fiscal_year": 2026,
           "end": "2025-07-27",
           "value": 1.08,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3260,7 +3568,8 @@
           "fiscal_year": 2025,
           "end": "2025-08-29",
           "value": 174.18,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3279,7 +3588,8 @@
           "fiscal_year": 2025,
           "end": "2024-10-27",
           "value": 0.78,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3287,7 +3597,8 @@
           "fiscal_year": 2026,
           "end": "2025-04-27",
           "value": 0.76,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3295,7 +3606,8 @@
           "fiscal_year": 2026,
           "end": "2025-07-27",
           "value": 1.08,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3303,7 +3615,8 @@
           "fiscal_year": 2026,
           "end": "2025-10-26",
           "value": 1.3,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3311,7 +3624,8 @@
           "fiscal_year": 2025,
           "end": "2025-11-21",
           "value": 178.88,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3330,7 +3644,8 @@
           "fiscal_year": 2026,
           "end": "2025-04-27",
           "value": 0.76,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3338,7 +3653,8 @@
           "fiscal_year": 2026,
           "end": "2025-07-27",
           "value": 1.08,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3346,7 +3662,8 @@
           "fiscal_year": 2026,
           "end": "2025-10-26",
           "value": 1.3,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3354,7 +3671,8 @@
           "fiscal_year": 2027,
           "end": "2026-04-26",
           "value": 2.39,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3362,7 +3680,8 @@
           "fiscal_year": 2026,
           "end": "2026-05-22",
           "value": 215.33,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3381,7 +3700,8 @@
           "fiscal_year": 2026,
           "end": "2025-07-27",
           "value": 1.08,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3389,7 +3709,8 @@
           "fiscal_year": 2026,
           "end": "2025-10-26",
           "value": 1.3,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3397,7 +3718,8 @@
           "fiscal_year": 2027,
           "end": "2026-04-26",
           "value": 2.39,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_eps",
@@ -3405,7 +3727,8 @@
           "fiscal_year": 2027,
           "end": "2026-07-26",
           "value": 2.46,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3413,7 +3736,8 @@
           "fiscal_year": 2026,
           "end": "2026-08-28",
           "value": 217.55,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     }
@@ -3434,7 +3758,8 @@
           "fiscal_year": 2009,
           "end": "2009-07-26",
           "value": 2247409000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -3442,7 +3767,8 @@
           "fiscal_year": 2009,
           "end": "2009-07-26",
           "value": 544463000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3450,7 +3776,8 @@
           "fiscal_year": 2009,
           "end": "2009-08-21",
           "value": 13.93,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3469,7 +3796,8 @@
           "fiscal_year": 2009,
           "end": "2009-10-25",
           "value": 2423635000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -3477,7 +3805,8 @@
           "fiscal_year": 2009,
           "end": "2009-10-25",
           "value": 546737,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3485,7 +3814,8 @@
           "fiscal_year": 2009,
           "end": "2009-11-20",
           "value": 12.9,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3504,7 +3834,8 @@
           "fiscal_year": 2010,
           "end": "2010-01-31",
           "value": 2665140000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -3512,7 +3843,8 @@
           "fiscal_year": 2010,
           "end": "2011-01-30",
           "value": 588684000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3520,7 +3852,8 @@
           "fiscal_year": 2010,
           "end": "2010-03-19",
           "value": 17.25,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3539,7 +3872,8 @@
           "fiscal_year": 2010,
           "end": "2010-05-02",
           "value": 2860645000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -3547,7 +3881,8 @@
           "fiscal_year": 2010,
           "end": "2010-05-02",
           "value": 590997,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3555,7 +3890,8 @@
           "fiscal_year": 2010,
           "end": "2010-05-21",
           "value": 12.73,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3574,7 +3910,8 @@
           "fiscal_year": 2010,
           "end": "2010-08-01",
           "value": 2760514000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -3582,7 +3919,8 @@
           "fiscal_year": 2010,
           "end": "2010-10-31",
           "value": 584500000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3590,7 +3928,8 @@
           "fiscal_year": 2010,
           "end": "2010-09-03",
           "value": 9.899,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3609,7 +3948,8 @@
           "fiscal_year": 2010,
           "end": "2010-10-31",
           "value": 2897880000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -3617,7 +3957,8 @@
           "fiscal_year": 2010,
           "end": "2010-10-31",
           "value": 584500000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3625,7 +3966,8 @@
           "fiscal_year": 2010,
           "end": "2010-12-10",
           "value": 14.9475,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3644,7 +3986,8 @@
           "fiscal_year": 2010,
           "end": "2011-01-30",
           "value": 3181462000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -3652,7 +3995,8 @@
           "fiscal_year": 2010,
           "end": "2011-01-30",
           "value": 588684000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3660,7 +4004,8 @@
           "fiscal_year": 2011,
           "end": "2011-03-18",
           "value": 17.62,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3679,7 +4024,8 @@
           "fiscal_year": 2011,
           "end": "2011-05-01",
           "value": 3447808000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -3687,7 +4033,8 @@
           "fiscal_year": 2011,
           "end": "2011-05-01",
           "value": 613474000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3695,7 +4042,8 @@
           "fiscal_year": 2011,
           "end": "2011-05-27",
           "value": 19.5,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3714,7 +4062,8 @@
           "fiscal_year": 2011,
           "end": "2011-07-31",
           "value": 3689469000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -3722,7 +4071,8 @@
           "fiscal_year": 2011,
           "end": "2011-07-31",
           "value": 615552000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3730,7 +4080,8 @@
           "fiscal_year": 2011,
           "end": "2011-08-26",
           "value": 13.01,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3749,7 +4100,8 @@
           "fiscal_year": 2011,
           "end": "2011-10-30",
           "value": 3973450000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -3757,7 +4109,8 @@
           "fiscal_year": 2011,
           "end": "2011-10-30",
           "value": 614688000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3765,7 +4118,8 @@
           "fiscal_year": 2011,
           "end": "2011-11-25",
           "value": 14.04,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3784,7 +4138,8 @@
           "fiscal_year": 2011,
           "end": "2012-01-29",
           "value": 4145724000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -3792,7 +4147,8 @@
           "fiscal_year": 2011,
           "end": "2012-01-29",
           "value": 616371000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3800,7 +4156,8 @@
           "fiscal_year": 2012,
           "end": "2012-03-16",
           "value": 14.6,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3819,7 +4176,8 @@
           "fiscal_year": 2012,
           "end": "2012-04-29",
           "value": 4287428000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -3827,7 +4185,8 @@
           "fiscal_year": 2012,
           "end": "2012-04-29",
           "value": 623786000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3835,7 +4194,8 @@
           "fiscal_year": 2012,
           "end": "2012-05-25",
           "value": 12.4,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3854,7 +4214,8 @@
           "fiscal_year": 2012,
           "end": "2012-07-29",
           "value": 4453665000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -3862,7 +4223,8 @@
           "fiscal_year": 2012,
           "end": "2012-07-29",
           "value": 623397000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3870,7 +4232,8 @@
           "fiscal_year": 2012,
           "end": "2012-08-24",
           "value": 14.6,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3889,7 +4252,8 @@
           "fiscal_year": 2012,
           "end": "2012-10-28",
           "value": 4722846000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -3897,7 +4261,8 @@
           "fiscal_year": 2012,
           "end": "2012-10-28",
           "value": 625973000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3905,7 +4270,8 @@
           "fiscal_year": 2012,
           "end": "2012-11-23",
           "value": 11.9,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3924,7 +4290,8 @@
           "fiscal_year": 2012,
           "end": "2013-01-27",
           "value": 4827000000,
-          "revision_type": "precision_change"
+          "revision_type": "precision_change",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -3932,7 +4299,8 @@
           "fiscal_year": 2012,
           "end": "2013-01-27",
           "value": 624957000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3940,7 +4308,8 @@
           "fiscal_year": 2016,
           "end": "2016-03-18",
           "value": 33.81,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3959,7 +4328,8 @@
           "fiscal_year": 2013,
           "end": "2013-04-28",
           "value": 4824936000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -3967,7 +4337,8 @@
           "fiscal_year": 2013,
           "end": "2013-04-28",
           "value": 619302000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -3975,7 +4346,8 @@
           "fiscal_year": 2013,
           "end": "2013-05-24",
           "value": 14.54,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -3994,7 +4366,8 @@
           "fiscal_year": 2013,
           "end": "2013-07-28",
           "value": 4172173000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4002,7 +4375,8 @@
           "fiscal_year": 2013,
           "end": "2013-07-28",
           "value": 606051000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4010,7 +4384,8 @@
           "fiscal_year": 2013,
           "end": "2013-08-23",
           "value": 14.96,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4029,7 +4404,8 @@
           "fiscal_year": 2013,
           "end": "2013-10-27",
           "value": 4320647000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4037,7 +4413,8 @@
           "fiscal_year": 2013,
           "end": "2013-10-27",
           "value": 600108000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4045,7 +4422,8 @@
           "fiscal_year": 2013,
           "end": "2013-11-22",
           "value": 15.18,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4064,7 +4442,8 @@
           "fiscal_year": 2013,
           "end": "2014-01-26",
           "value": 4455000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4072,7 +4451,8 @@
           "fiscal_year": 2013,
           "end": "2014-01-26",
           "value": 595000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4080,7 +4460,8 @@
           "fiscal_year": 2017,
           "end": "2017-03-03",
           "value": 98.43,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4099,7 +4480,8 @@
           "fiscal_year": 2014,
           "end": "2014-04-27",
           "value": 4166985000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4107,7 +4489,8 @@
           "fiscal_year": 2014,
           "end": "2014-04-27",
           "value": 570000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4115,7 +4498,8 @@
           "fiscal_year": 2014,
           "end": "2014-05-23",
           "value": 18.49,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4134,7 +4518,8 @@
           "fiscal_year": 2015,
           "end": "2014-07-27",
           "value": 4304786000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4142,7 +4527,8 @@
           "fiscal_year": 2015,
           "end": "2014-07-27",
           "value": 571000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4150,7 +4536,8 @@
           "fiscal_year": 2014,
           "end": "2014-08-22",
           "value": 19.08,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4169,7 +4556,8 @@
           "fiscal_year": 2015,
           "end": "2014-10-26",
           "value": 4204593000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4177,7 +4565,8 @@
           "fiscal_year": 2015,
           "end": "2014-10-26",
           "value": 566000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4185,7 +4574,8 @@
           "fiscal_year": 2014,
           "end": "2014-11-21",
           "value": 20.455,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4204,7 +4594,8 @@
           "fiscal_year": 2015,
           "end": "2015-01-25",
           "value": 4418000000,
-          "revision_type": "precision_change"
+          "revision_type": "precision_change",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4212,7 +4603,8 @@
           "fiscal_year": 2015,
           "end": "2015-01-25",
           "value": 563000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4220,7 +4612,8 @@
           "fiscal_year": 2018,
           "end": "2018-03-02",
           "value": 236.54,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4239,7 +4632,8 @@
           "fiscal_year": 2016,
           "end": "2015-04-26",
           "value": 4556000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4247,7 +4641,8 @@
           "fiscal_year": 2016,
           "end": "2015-04-26",
           "value": 568000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4255,7 +4650,8 @@
           "fiscal_year": 2015,
           "end": "2015-05-22",
           "value": 20.86,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4274,7 +4670,8 @@
           "fiscal_year": 2016,
           "end": "2015-07-26",
           "value": 4185000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4282,7 +4679,8 @@
           "fiscal_year": 2016,
           "end": "2015-07-26",
           "value": 563000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4290,7 +4688,8 @@
           "fiscal_year": 2015,
           "end": "2015-08-21",
           "value": 21.47,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4309,7 +4708,8 @@
           "fiscal_year": 2016,
           "end": "2015-10-25",
           "value": 4465000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4317,7 +4717,8 @@
           "fiscal_year": 2016,
           "end": "2015-10-25",
           "value": 563000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4325,7 +4726,8 @@
           "fiscal_year": 2015,
           "end": "2015-11-20",
           "value": 31.39,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4344,7 +4746,8 @@
           "fiscal_year": 2016,
           "end": "2016-01-31",
           "value": 4469000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4352,7 +4755,8 @@
           "fiscal_year": 2016,
           "end": "2016-01-31",
           "value": 569000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4360,7 +4764,8 @@
           "fiscal_year": 2016,
           "end": "2016-03-18",
           "value": 33.81,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4379,7 +4784,8 @@
           "fiscal_year": 2017,
           "end": "2016-05-01",
           "value": 4196000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4387,7 +4793,8 @@
           "fiscal_year": 2017,
           "end": "2016-05-01",
           "value": 599000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4395,7 +4802,8 @@
           "fiscal_year": 2016,
           "end": "2016-05-27",
           "value": 45.9,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4414,7 +4822,8 @@
           "fiscal_year": 2017,
           "end": "2016-07-31",
           "value": 4480000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4422,7 +4831,8 @@
           "fiscal_year": 2017,
           "end": "2016-07-31",
           "value": 620000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4430,7 +4840,8 @@
           "fiscal_year": 2016,
           "end": "2016-08-26",
           "value": 62.03,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4449,7 +4860,8 @@
           "fiscal_year": 2017,
           "end": "2016-10-30",
           "value": 5324000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4457,7 +4869,8 @@
           "fiscal_year": 2017,
           "end": "2016-10-30",
           "value": 636000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4465,7 +4878,8 @@
           "fiscal_year": 2016,
           "end": "2016-11-25",
           "value": 94.16,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4484,7 +4898,8 @@
           "fiscal_year": 2017,
           "end": "2017-01-29",
           "value": 5762000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4492,7 +4907,8 @@
           "fiscal_year": 2017,
           "end": "2017-01-29",
           "value": 649000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4500,7 +4916,8 @@
           "fiscal_year": 2017,
           "end": "2017-03-03",
           "value": 98.43,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4519,7 +4936,8 @@
           "fiscal_year": 2018,
           "end": "2017-04-30",
           "value": 6132000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4527,7 +4945,8 @@
           "fiscal_year": 2018,
           "end": "2017-04-30",
           "value": 641000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4535,7 +4954,8 @@
           "fiscal_year": 2017,
           "end": "2017-05-26",
           "value": 141.84,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4554,7 +4974,8 @@
           "fiscal_year": 2018,
           "end": "2017-07-30",
           "value": 5973000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4562,7 +4983,8 @@
           "fiscal_year": 2018,
           "end": "2017-07-30",
           "value": 637000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4570,7 +4992,8 @@
           "fiscal_year": 2017,
           "end": "2017-08-25",
           "value": 163.81,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4589,7 +5012,8 @@
           "fiscal_year": 2018,
           "end": "2017-10-29",
           "value": 6352000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4597,7 +5021,8 @@
           "fiscal_year": 2018,
           "end": "2017-10-29",
           "value": 633000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4605,7 +5030,8 @@
           "fiscal_year": 2017,
           "end": "2017-11-24",
           "value": 216.96,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4624,7 +5050,8 @@
           "fiscal_year": 2018,
           "end": "2018-01-28",
           "value": 7471000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4632,7 +5059,8 @@
           "fiscal_year": 2018,
           "end": "2018-01-28",
           "value": 632000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4640,7 +5068,8 @@
           "fiscal_year": 2018,
           "end": "2018-03-02",
           "value": 236.54,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4659,7 +5088,8 @@
           "fiscal_year": 2019,
           "end": "2018-04-29",
           "value": 7717000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4667,7 +5097,8 @@
           "fiscal_year": 2019,
           "end": "2018-04-29",
           "value": 627000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4675,7 +5106,8 @@
           "fiscal_year": 2018,
           "end": "2018-05-25",
           "value": 249.28,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4694,7 +5126,8 @@
           "fiscal_year": 2019,
           "end": "2018-07-29",
           "value": 8795000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4702,7 +5135,8 @@
           "fiscal_year": 2019,
           "end": "2018-07-29",
           "value": 627000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4710,7 +5144,8 @@
           "fiscal_year": 2018,
           "end": "2018-08-17",
           "value": 244.82,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4729,7 +5164,8 @@
           "fiscal_year": 2019,
           "end": "2018-10-28",
           "value": 9475000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4737,7 +5173,8 @@
           "fiscal_year": 2019,
           "end": "2018-10-28",
           "value": 626000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4745,7 +5182,8 @@
           "fiscal_year": 2018,
           "end": "2018-11-16",
           "value": 164.43,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4764,7 +5202,8 @@
           "fiscal_year": 2019,
           "end": "2019-01-27",
           "value": 9342000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4772,7 +5211,8 @@
           "fiscal_year": 2019,
           "end": "2019-01-27",
           "value": 625000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4780,7 +5220,8 @@
           "fiscal_year": 2019,
           "end": "2019-02-22",
           "value": 159.19,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4799,7 +5240,8 @@
           "fiscal_year": 2020,
           "end": "2019-04-28",
           "value": 9704000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4807,7 +5249,8 @@
           "fiscal_year": 2020,
           "end": "2020-04-26",
           "value": 622000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4815,7 +5258,8 @@
           "fiscal_year": 2019,
           "end": "2019-05-17",
           "value": 156.53,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4834,7 +5278,8 @@
           "fiscal_year": 2020,
           "end": "2019-07-28",
           "value": 10336000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4842,7 +5287,8 @@
           "fiscal_year": 2020,
           "end": "2020-07-26",
           "value": 2496000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4850,7 +5296,8 @@
           "fiscal_year": 2019,
           "end": "2019-08-16",
           "value": 159.56,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4869,7 +5316,8 @@
           "fiscal_year": 2020,
           "end": "2019-10-27",
           "value": 11214000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4877,7 +5325,8 @@
           "fiscal_year": 2020,
           "end": "2019-10-27",
           "value": 617000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4885,7 +5334,8 @@
           "fiscal_year": 2019,
           "end": "2019-11-15",
           "value": 204.19,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4904,7 +5354,8 @@
           "fiscal_year": 2020,
           "end": "2020-01-26",
           "value": 12204000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4912,7 +5363,8 @@
           "fiscal_year": 2020,
           "end": "2020-01-26",
           "value": 2472000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4920,7 +5372,8 @@
           "fiscal_year": 2020,
           "end": "2020-02-21",
           "value": 294.07,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4939,7 +5392,8 @@
           "fiscal_year": 2020,
           "end": "2020-04-26",
           "value": 13099000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4947,7 +5401,8 @@
           "fiscal_year": 2020,
           "end": "2020-04-26",
           "value": 622000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4955,7 +5410,8 @@
           "fiscal_year": 2020,
           "end": "2020-05-22",
           "value": 361.05,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -4974,7 +5430,8 @@
           "fiscal_year": 2020,
           "end": "2020-07-26",
           "value": 13914000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -4982,7 +5439,8 @@
           "fiscal_year": 2020,
           "end": "2020-07-26",
           "value": 2496000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -4990,7 +5448,8 @@
           "fiscal_year": 2020,
           "end": "2020-08-21",
           "value": 507.34,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5009,7 +5468,8 @@
           "fiscal_year": 2021,
           "end": "2020-10-25",
           "value": 15334000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5017,7 +5477,8 @@
           "fiscal_year": 2021,
           "end": "2020-10-25",
           "value": 2504000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5025,7 +5486,8 @@
           "fiscal_year": 2020,
           "end": "2020-11-20",
           "value": 523.51,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5044,7 +5506,8 @@
           "fiscal_year": 2021,
           "end": "2021-01-31",
           "value": 16893000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5052,7 +5515,8 @@
           "fiscal_year": 2021,
           "end": "2021-01-31",
           "value": 2510000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5060,7 +5524,8 @@
           "fiscal_year": 2021,
           "end": "2021-02-26",
           "value": 548.58,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5079,7 +5544,8 @@
           "fiscal_year": 2022,
           "end": "2021-05-02",
           "value": 18774000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5087,7 +5553,8 @@
           "fiscal_year": 2022,
           "end": "2021-05-02",
           "value": 2528000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5095,7 +5562,8 @@
           "fiscal_year": 2021,
           "end": "2021-05-28",
           "value": 649.78,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5114,7 +5582,8 @@
           "fiscal_year": 2022,
           "end": "2021-08-01",
           "value": 21147000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5122,7 +5591,8 @@
           "fiscal_year": 2022,
           "end": "2021-08-01",
           "value": 2529000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5130,7 +5600,8 @@
           "fiscal_year": 2021,
           "end": "2021-08-20",
           "value": 208.16,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5149,7 +5620,8 @@
           "fiscal_year": 2022,
           "end": "2021-10-31",
           "value": 23798000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5157,7 +5629,8 @@
           "fiscal_year": 2022,
           "end": "2021-10-31",
           "value": 2532000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5165,7 +5638,8 @@
           "fiscal_year": 2021,
           "end": "2021-11-26",
           "value": 315.03,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5184,7 +5658,8 @@
           "fiscal_year": 2022,
           "end": "2022-01-30",
           "value": 26612000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5192,7 +5667,8 @@
           "fiscal_year": 2022,
           "end": "2022-01-30",
           "value": 2535000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5200,7 +5676,8 @@
           "fiscal_year": 2022,
           "end": "2022-03-18",
           "value": 264.53,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5219,7 +5696,8 @@
           "fiscal_year": 2023,
           "end": "2022-05-01",
           "value": 26320000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5227,7 +5705,8 @@
           "fiscal_year": 2023,
           "end": "2022-05-01",
           "value": 2537000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5235,7 +5714,8 @@
           "fiscal_year": 2022,
           "end": "2022-05-27",
           "value": 188.11,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5254,7 +5734,8 @@
           "fiscal_year": 2023,
           "end": "2022-07-31",
           "value": 23851000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5262,7 +5743,8 @@
           "fiscal_year": 2023,
           "end": "2022-07-31",
           "value": 2526000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5270,7 +5752,8 @@
           "fiscal_year": 2022,
           "end": "2022-09-02",
           "value": 136.47,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5289,7 +5772,8 @@
           "fiscal_year": 2023,
           "end": "2022-10-30",
           "value": 21349000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5297,7 +5781,8 @@
           "fiscal_year": 2023,
           "end": "2022-10-30",
           "value": 2517000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5305,7 +5790,8 @@
           "fiscal_year": 2022,
           "end": "2022-11-18",
           "value": 154.09,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5324,7 +5810,8 @@
           "fiscal_year": 2023,
           "end": "2023-01-29",
           "value": 22101000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5332,7 +5819,8 @@
           "fiscal_year": 2023,
           "end": "2023-01-29",
           "value": 25070000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5340,7 +5828,8 @@
           "fiscal_year": 2023,
           "end": "2023-02-24",
           "value": 232.86,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5359,7 +5848,8 @@
           "fiscal_year": 2024,
           "end": "2023-04-30",
           "value": 24520000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5367,7 +5857,8 @@
           "fiscal_year": 2024,
           "end": "2023-04-30",
           "value": 2490000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5375,7 +5866,8 @@
           "fiscal_year": 2023,
           "end": "2023-05-26",
           "value": 389.46,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5394,7 +5886,8 @@
           "fiscal_year": 2024,
           "end": "2023-07-30",
           "value": 27501000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5402,7 +5895,8 @@
           "fiscal_year": 2024,
           "end": "2023-07-30",
           "value": 24948000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5410,7 +5904,8 @@
           "fiscal_year": 2023,
           "end": "2023-09-01",
           "value": 485.09,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5429,7 +5924,8 @@
           "fiscal_year": 2024,
           "end": "2023-10-29",
           "value": 33265000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5437,7 +5933,8 @@
           "fiscal_year": 2024,
           "end": "2023-10-29",
           "value": 24940000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5445,7 +5942,8 @@
           "fiscal_year": 2023,
           "end": "2023-11-24",
           "value": 477.76,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5464,7 +5962,8 @@
           "fiscal_year": 2024,
           "end": "2024-01-28",
           "value": 42978000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5472,7 +5971,8 @@
           "fiscal_year": 2024,
           "end": "2024-01-28",
           "value": 24940000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5480,7 +5980,8 @@
           "fiscal_year": 2024,
           "end": "2024-02-23",
           "value": 788.17,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5499,7 +6000,8 @@
           "fiscal_year": 2025,
           "end": "2024-04-28",
           "value": 49142000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5507,7 +6009,8 @@
           "fiscal_year": 2025,
           "end": "2024-04-28",
           "value": 24890000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5515,7 +6018,8 @@
           "fiscal_year": 2024,
           "end": "2024-05-31",
           "value": 1096.33,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5534,7 +6038,8 @@
           "fiscal_year": 2025,
           "end": "2024-07-28",
           "value": 58157000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5542,7 +6047,8 @@
           "fiscal_year": 2025,
           "end": "2024-07-28",
           "value": 24869000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5550,7 +6056,8 @@
           "fiscal_year": 2024,
           "end": "2024-08-30",
           "value": 119.37,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5569,7 +6076,8 @@
           "fiscal_year": 2025,
           "end": "2024-10-27",
           "value": 65899000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5577,7 +6085,8 @@
           "fiscal_year": 2025,
           "end": "2024-10-27",
           "value": 24837000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5585,7 +6094,8 @@
           "fiscal_year": 2024,
           "end": "2024-11-22",
           "value": 141.95,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5604,7 +6114,8 @@
           "fiscal_year": 2025,
           "end": "2025-01-26",
           "value": 79327000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5612,7 +6123,8 @@
           "fiscal_year": 2025,
           "end": "2025-01-26",
           "value": 24804000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5620,7 +6132,8 @@
           "fiscal_year": 2025,
           "end": "2025-02-28",
           "value": 124.92,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5639,7 +6152,8 @@
           "fiscal_year": 2026,
           "end": "2025-04-27",
           "value": 83843000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5647,7 +6161,8 @@
           "fiscal_year": 2026,
           "end": "2025-04-27",
           "value": 24611000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5655,7 +6170,8 @@
           "fiscal_year": 2025,
           "end": "2025-05-30",
           "value": 135.13,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5674,7 +6190,8 @@
           "fiscal_year": 2026,
           "end": "2025-07-27",
           "value": 100131000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5682,7 +6199,8 @@
           "fiscal_year": 2026,
           "end": "2025-07-27",
           "value": 24571000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5690,7 +6208,8 @@
           "fiscal_year": 2025,
           "end": "2025-08-29",
           "value": 174.18,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5709,7 +6228,8 @@
           "fiscal_year": 2026,
           "end": "2025-10-26",
           "value": 118897000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5717,7 +6237,8 @@
           "fiscal_year": 2026,
           "end": "2025-10-26",
           "value": 24542000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5725,7 +6246,8 @@
           "fiscal_year": 2025,
           "end": "2025-11-21",
           "value": 178.88,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5744,7 +6266,8 @@
           "fiscal_year": 2026,
           "end": "2026-01-25",
           "value": 157293000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5752,7 +6275,8 @@
           "fiscal_year": 2026,
           "end": "2026-01-25",
           "value": 24514000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5760,7 +6284,8 @@
           "fiscal_year": 2026,
           "end": "2026-02-27",
           "value": 177.19,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5779,7 +6304,8 @@
           "fiscal_year": 2027,
           "end": "2026-04-26",
           "value": 195474000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5787,7 +6313,8 @@
           "fiscal_year": 2027,
           "end": "2026-04-26",
           "value": 24391000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5795,7 +6322,8 @@
           "fiscal_year": 2026,
           "end": "2026-05-22",
           "value": 215.33,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5814,7 +6342,8 @@
           "fiscal_year": 2027,
           "end": "2026-07-26",
           "value": 228984000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5822,7 +6351,8 @@
           "fiscal_year": 2027,
           "end": "2026-07-26",
           "value": 24338000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5830,7 +6360,8 @@
           "fiscal_year": 2026,
           "end": "2026-08-28",
           "value": 217.55,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     }
@@ -5851,7 +6382,8 @@
           "fiscal_year": 2010,
           "end": "2010-01-31",
           "value": 487807000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5859,7 +6391,8 @@
           "fiscal_year": 2010,
           "end": "2011-01-30",
           "value": 588684000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5867,7 +6400,8 @@
           "fiscal_year": 2010,
           "end": "2010-03-19",
           "value": 17.25,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5886,7 +6420,8 @@
           "fiscal_year": 2010,
           "end": "2011-01-30",
           "value": 675797000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5894,7 +6429,8 @@
           "fiscal_year": 2010,
           "end": "2011-01-30",
           "value": 588684000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5902,7 +6438,8 @@
           "fiscal_year": 2011,
           "end": "2011-03-18",
           "value": 17.62,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5921,7 +6458,8 @@
           "fiscal_year": 2011,
           "end": "2012-01-29",
           "value": 909156000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5929,7 +6467,8 @@
           "fiscal_year": 2011,
           "end": "2012-01-29",
           "value": 616371000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5937,7 +6476,8 @@
           "fiscal_year": 2012,
           "end": "2012-03-16",
           "value": 14.6,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5956,7 +6496,8 @@
           "fiscal_year": 2022,
           "end": "2022-01-30",
           "value": 9108000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5964,7 +6505,8 @@
           "fiscal_year": 2022,
           "end": "2022-01-30",
           "value": 2535000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -5972,7 +6514,8 @@
           "fiscal_year": 2022,
           "end": "2022-03-18",
           "value": 264.53,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -5991,7 +6534,8 @@
           "fiscal_year": 2023,
           "end": "2023-01-29",
           "value": 5641000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -5999,7 +6543,8 @@
           "fiscal_year": 2023,
           "end": "2023-01-29",
           "value": 25070000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -6007,7 +6552,8 @@
           "fiscal_year": 2023,
           "end": "2023-02-24",
           "value": 232.86,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -6026,7 +6572,8 @@
           "fiscal_year": 2024,
           "end": "2024-01-28",
           "value": 28090000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -6034,7 +6581,8 @@
           "fiscal_year": 2024,
           "end": "2024-01-28",
           "value": 24940000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -6042,7 +6590,8 @@
           "fiscal_year": 2024,
           "end": "2024-02-23",
           "value": 788.17,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -6061,7 +6610,8 @@
           "fiscal_year": 2025,
           "end": "2025-01-26",
           "value": 64089000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -6069,7 +6619,8 @@
           "fiscal_year": 2025,
           "end": "2025-01-26",
           "value": 24804000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -6077,7 +6628,8 @@
           "fiscal_year": 2025,
           "end": "2025-02-28",
           "value": 124.92,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -6096,7 +6648,8 @@
           "fiscal_year": 2026,
           "end": "2026-01-25",
           "value": 102718000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -6104,7 +6657,8 @@
           "fiscal_year": 2026,
           "end": "2026-01-25",
           "value": 24514000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -6112,7 +6666,160 @@
           "fiscal_year": 2026,
           "end": "2026-02-27",
           "value": 177.19,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "Rendimiento de FCF",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "end": "2012-10-28",
+      "value": 0.05082735936190337,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2012,
+          "end": "2012-10-28",
+          "value": 181485000,
+          "revision_type": "none",
+          "derived": true
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2012,
+          "end": "2012-10-28",
+          "value": 625973000,
+          "revision_type": "none",
+          "derived": false
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2012,
+          "end": "2012-11-23",
+          "value": 11.9,
+          "revision_type": "none",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "Rendimiento de FCF",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2013-04-28",
+      "value": 0.038601717813590175,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-04-28",
+          "value": 175650000,
+          "revision_type": "none",
+          "derived": false
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-04-28",
+          "value": 619302000,
+          "revision_type": "none",
+          "derived": false
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2013,
+          "end": "2013-05-24",
+          "value": 14.54,
+          "revision_type": "none",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "Rendimiento de FCF",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2013-07-28",
+      "value": 0.04381051057306317,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-07-28",
+          "value": 96469000,
+          "revision_type": "none",
+          "derived": true
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2013,
+          "end": "2013-07-28",
+          "value": 606051000,
+          "revision_type": "none",
+          "derived": false
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2013,
+          "end": "2013-08-23",
+          "value": 14.96,
+          "revision_type": "none",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "Rendimiento de FCF",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "end": "2013-10-27",
+      "value": 0.041980036917904626,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2013,
+          "end": "2013-10-27",
+          "value": 162315000,
+          "revision_type": "none",
+          "derived": true
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2013,
+          "end": "2013-10-27",
+          "value": 600108000,
+          "revision_type": "none",
+          "derived": false
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2013,
+          "end": "2013-11-22",
+          "value": 15.18,
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -6122,7 +6829,7 @@
       "period_type": "Q",
       "fiscal_year": 2014,
       "end": "2014-04-27",
-      "value": 0.028162436292072462,
+      "value": 0.03091806697952936,
       "unit": "ratio",
       "inputs": [
         {
@@ -6131,7 +6838,8 @@
           "fiscal_year": 2014,
           "end": "2014-04-27",
           "value": 151000000,
-          "revision_type": "precision_change"
+          "revision_type": "precision_change",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -6139,7 +6847,8 @@
           "fiscal_year": 2014,
           "end": "2014-04-27",
           "value": 570000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -6147,7 +6856,46 @@
           "fiscal_year": 2015,
           "end": "2015-05-22",
           "value": 20.86,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "Rendimiento de FCF",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "end": "2014-10-26",
+      "value": 0.024463632607895427,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2015,
+          "end": "2014-10-26",
+          "value": 216000000,
+          "revision_type": "none",
+          "derived": true
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2015,
+          "end": "2014-10-26",
+          "value": 566000000,
+          "revision_type": "material_restatement",
+          "derived": false
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2015,
+          "end": "2015-11-20",
+          "value": 31.39,
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -6157,7 +6905,7 @@
       "period_type": "Q",
       "fiscal_year": 2016,
       "end": "2015-04-26",
-      "value": 0.03459110366899383,
+      "value": 0.05394413460629549,
       "unit": "ratio",
       "inputs": [
         {
@@ -6166,7 +6914,8 @@
           "fiscal_year": 2016,
           "end": "2015-04-26",
           "value": 246000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -6174,7 +6923,8 @@
           "fiscal_year": 2016,
           "end": "2015-04-26",
           "value": 568000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -6182,7 +6932,84 @@
           "fiscal_year": 2015,
           "end": "2015-05-22",
           "value": 20.86,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "Rendimiento de FCF",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "end": "2015-07-26",
+      "value": 0.05410498849648524,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2015-07-26",
+          "value": 163000000,
+          "revision_type": "none",
+          "derived": true
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2016,
+          "end": "2015-07-26",
+          "value": 563000000,
+          "revision_type": "none",
+          "derived": false
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2015,
+          "end": "2015-08-21",
+          "value": 21.47,
+          "revision_type": "none",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "Rendimiento de FCF",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "end": "2015-10-25",
+      "value": 0.04357034658796089,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2016,
+          "end": "2015-10-25",
+          "value": 255000000,
+          "revision_type": "none",
+          "derived": true
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2016,
+          "end": "2015-10-25",
+          "value": 563000000,
+          "revision_type": "none",
+          "derived": false
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2015,
+          "end": "2015-11-20",
+          "value": 31.39,
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -6192,7 +7019,7 @@
       "period_type": "Q",
       "fiscal_year": 2017,
       "end": "2016-05-01",
-      "value": 0.008380001167578602,
+      "value": 0.010086843366505747,
       "unit": "ratio",
       "inputs": [
         {
@@ -6201,7 +7028,8 @@
           "fiscal_year": 2017,
           "end": "2016-05-01",
           "value": 319000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -6209,7 +7037,8 @@
           "fiscal_year": 2017,
           "end": "2016-05-01",
           "value": 599000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -6217,7 +7046,8 @@
           "fiscal_year": 2017,
           "end": "2017-05-26",
           "value": 141.84,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -6227,7 +7057,7 @@
       "period_type": "Q",
       "fiscal_year": 2018,
       "end": "2017-04-30",
-      "value": 0.009128960759107184,
+      "value": 0.009887874364382359,
       "unit": "ratio",
       "inputs": [
         {
@@ -6236,7 +7066,8 @@
           "fiscal_year": 2018,
           "end": "2017-04-30",
           "value": 282000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -6244,7 +7075,8 @@
           "fiscal_year": 2018,
           "end": "2017-04-30",
           "value": 641000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -6252,7 +7084,84 @@
           "fiscal_year": 2017,
           "end": "2017-05-26",
           "value": 141.84,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "Rendimiento de FCF",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "end": "2017-07-30",
+      "value": 0.012573436487901853,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2017-07-30",
+          "value": 705000000,
+          "revision_type": "none",
+          "derived": true
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2018,
+          "end": "2017-07-30",
+          "value": 637000000,
+          "revision_type": "none",
+          "derived": false
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2017,
+          "end": "2017-08-25",
+          "value": 163.81,
+          "revision_type": "none",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "Rendimiento de FCF",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "end": "2017-10-29",
+      "value": 0.015553132295991836,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2018,
+          "end": "2017-10-29",
+          "value": 1157000000,
+          "revision_type": "none",
+          "derived": true
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2018,
+          "end": "2017-10-29",
+          "value": 633000000,
+          "revision_type": "none",
+          "derived": false
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2017,
+          "end": "2017-11-24",
+          "value": 216.96,
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -6262,7 +7171,7 @@
       "period_type": "Q",
       "fiscal_year": 2019,
       "end": "2018-04-29",
-      "value": 0.013019953606738284,
+      "value": 0.021075050211595038,
       "unit": "ratio",
       "inputs": [
         {
@@ -6271,7 +7180,8 @@
           "fiscal_year": 2019,
           "end": "2018-04-29",
           "value": 1445000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -6279,7 +7189,8 @@
           "fiscal_year": 2019,
           "end": "2018-04-29",
           "value": 627000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -6287,7 +7198,84 @@
           "fiscal_year": 2018,
           "end": "2018-05-25",
           "value": 249.28,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "Rendimiento de FCF",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "end": "2018-07-29",
+      "value": 0.02508108356013799,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2018-07-29",
+          "value": 913000000,
+          "revision_type": "none",
+          "derived": true
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2019,
+          "end": "2018-07-29",
+          "value": 627000000,
+          "revision_type": "none",
+          "derived": false
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2018,
+          "end": "2018-08-17",
+          "value": 244.82,
+          "revision_type": "none",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "Rendimiento de FCF",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "end": "2018-10-28",
+      "value": 0.034352382778808546,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2019,
+          "end": "2018-10-28",
+          "value": 487000000,
+          "revision_type": "none",
+          "derived": true
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2019,
+          "end": "2018-10-28",
+          "value": 626000000,
+          "revision_type": "none",
+          "derived": false
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2018,
+          "end": "2018-11-16",
+          "value": 164.43,
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -6297,7 +7285,7 @@
       "period_type": "Q",
       "fiscal_year": 2020,
       "end": "2019-04-28",
-      "value": 0.02476334113448764,
+      "value": 0.03122378973406986,
       "unit": "ratio",
       "inputs": [
         {
@@ -6306,7 +7294,8 @@
           "fiscal_year": 2020,
           "end": "2019-04-28",
           "value": 720000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -6314,7 +7303,8 @@
           "fiscal_year": 2020,
           "end": "2020-04-26",
           "value": 622000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -6322,7 +7312,84 @@
           "fiscal_year": 2019,
           "end": "2019-05-17",
           "value": 156.53,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "Rendimiento de FCF",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "end": "2019-07-28",
+      "value": 0.006367671352629989,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2019-07-28",
+          "value": 936000000,
+          "revision_type": "none",
+          "derived": true
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2020,
+          "end": "2020-07-26",
+          "value": 2496000000,
+          "revision_type": "material_restatement",
+          "derived": false
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2019,
+          "end": "2019-08-16",
+          "value": 159.56,
+          "revision_type": "none",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "Rendimiento de FCF",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "end": "2019-10-27",
+      "value": 0.026106234834035704,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2019-10-27",
+          "value": 1640000000,
+          "revision_type": "none",
+          "derived": true
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2020,
+          "end": "2019-10-27",
+          "value": 617000000,
+          "revision_type": "none",
+          "derived": false
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2019,
+          "end": "2019-11-15",
+          "value": 204.19,
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -6332,7 +7399,7 @@
       "period_type": "Q",
       "fiscal_year": 2020,
       "end": "2020-04-26",
-      "value": 0.012917842787047959,
+      "value": 0.01650242170589443,
       "unit": "ratio",
       "inputs": [
         {
@@ -6341,7 +7408,8 @@
           "fiscal_year": 2020,
           "end": "2020-04-26",
           "value": 909000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -6349,7 +7417,8 @@
           "fiscal_year": 2020,
           "end": "2020-04-26",
           "value": 622000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -6357,7 +7426,46 @@
           "fiscal_year": 2020,
           "end": "2020-05-22",
           "value": 361.05,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "Rendimiento de FCF",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "end": "2020-07-26",
+      "value": 0.003525173529509872,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2020,
+          "end": "2020-07-26",
+          "value": 1567000000,
+          "revision_type": "none",
+          "derived": true
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2020,
+          "end": "2020-07-26",
+          "value": 2496000000,
+          "revision_type": "material_restatement",
+          "derived": false
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2020,
+          "end": "2020-08-21",
+          "value": 507.34,
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -6367,7 +7475,7 @@
       "period_type": "Q",
       "fiscal_year": 2022,
       "end": "2021-05-02",
-      "value": 0.0025866836720977813,
+      "value": 0.0031759775752727994,
       "unit": "ratio",
       "inputs": [
         {
@@ -6376,7 +7484,8 @@
           "fiscal_year": 2022,
           "end": "2021-05-02",
           "value": 1874000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -6384,7 +7493,8 @@
           "fiscal_year": 2022,
           "end": "2021-05-02",
           "value": 2528000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -6392,7 +7502,84 @@
           "fiscal_year": 2021,
           "end": "2021-05-28",
           "value": 649.78,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "Rendimiento de FCF",
+      "period_type": "Q",
+      "fiscal_year": 2022,
+      "end": "2021-08-01",
+      "value": 0.011737404904035555,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2021-08-01",
+          "value": 2682000000,
+          "revision_type": "none",
+          "derived": true
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2022,
+          "end": "2021-08-01",
+          "value": 2529000000,
+          "revision_type": "none",
+          "derived": false
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2021,
+          "end": "2021-08-20",
+          "value": 208.16,
+          "revision_type": "none",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "Rendimiento de FCF",
+      "period_type": "Q",
+      "fiscal_year": 2022,
+      "end": "2021-10-31",
+      "value": 0.0084271920941956,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2022,
+          "end": "2021-10-31",
+          "value": 1519000000,
+          "revision_type": "none",
+          "derived": true
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2022,
+          "end": "2021-10-31",
+          "value": 2532000000,
+          "revision_type": "none",
+          "derived": false
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2021,
+          "end": "2021-11-26",
+          "value": 315.03,
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -6402,7 +7589,7 @@
       "period_type": "Q",
       "fiscal_year": 2024,
       "end": "2023-04-30",
-      "value": 0.005759184223155653,
+      "value": 0.008285594491146943,
       "unit": "ratio",
       "inputs": [
         {
@@ -6411,7 +7598,8 @@
           "fiscal_year": 2024,
           "end": "2023-04-30",
           "value": 2911000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -6419,7 +7607,8 @@
           "fiscal_year": 2024,
           "end": "2023-04-30",
           "value": 2490000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -6427,7 +7616,8 @@
           "fiscal_year": 2023,
           "end": "2023-05-26",
           "value": 389.46,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -6437,7 +7627,7 @@
       "period_type": "Q",
       "fiscal_year": 2025,
       "end": "2024-04-28",
-      "value": 0.0007317961529246466,
+      "value": 0.0011060313331373009,
       "unit": "ratio",
       "inputs": [
         {
@@ -6446,7 +7636,8 @@
           "fiscal_year": 2025,
           "end": "2024-04-28",
           "value": 15345000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -6454,7 +7645,8 @@
           "fiscal_year": 2025,
           "end": "2024-04-28",
           "value": 24890000000,
-          "revision_type": "material_restatement"
+          "revision_type": "material_restatement",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -6462,7 +7654,84 @@
           "fiscal_year": 2024,
           "end": "2024-05-31",
           "value": 1096.33,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "Rendimiento de FCF",
+      "period_type": "Q",
+      "fiscal_year": 2025,
+      "end": "2024-07-28",
+      "value": 0.014281082347920967,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2024-07-28",
+          "value": 14488000000,
+          "revision_type": "none",
+          "derived": true
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2025,
+          "end": "2024-07-28",
+          "value": 24869000000,
+          "revision_type": "none",
+          "derived": false
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2024,
+          "end": "2024-08-30",
+          "value": 119.37,
+          "revision_type": "none",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "Rendimiento de FCF",
+      "period_type": "Q",
+      "fiscal_year": 2025,
+      "end": "2024-10-27",
+      "value": 0.016038633177503658,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2025,
+          "end": "2024-10-27",
+          "value": 17627000000,
+          "revision_type": "none",
+          "derived": true
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2025,
+          "end": "2024-10-27",
+          "value": 24837000000,
+          "revision_type": "none",
+          "derived": false
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2024,
+          "end": "2024-11-22",
+          "value": 141.95,
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -6472,7 +7741,7 @@
       "period_type": "Q",
       "fiscal_year": 2026,
       "end": "2025-04-27",
-      "value": 0.013651926680247289,
+      "value": 0.02166892304932251,
       "unit": "ratio",
       "inputs": [
         {
@@ -6481,7 +7750,8 @@
           "fiscal_year": 2026,
           "end": "2025-04-27",
           "value": 27414000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -6489,7 +7759,8 @@
           "fiscal_year": 2026,
           "end": "2025-04-27",
           "value": 24611000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -6497,7 +7768,84 @@
           "fiscal_year": 2025,
           "end": "2025-05-30",
           "value": 135.13,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "Rendimiento de FCF",
+      "period_type": "Q",
+      "fiscal_year": 2026,
+      "end": "2025-07-27",
+      "value": 0.01682868142482889,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2025-07-27",
+          "value": 15365000000,
+          "revision_type": "none",
+          "derived": true
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2026,
+          "end": "2025-07-27",
+          "value": 24571000000,
+          "revision_type": "none",
+          "derived": false
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2025,
+          "end": "2025-08-29",
+          "value": 174.18,
+          "revision_type": "none",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "Rendimiento de FCF",
+      "period_type": "Q",
+      "fiscal_year": 2026,
+      "end": "2025-10-26",
+      "value": 0.0176133746989025,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2026,
+          "end": "2025-10-26",
+          "value": 23751000000,
+          "revision_type": "none",
+          "derived": true
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-9M",
+          "fiscal_year": 2026,
+          "end": "2025-10-26",
+          "value": 24542000000,
+          "revision_type": "none",
+          "derived": false
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2025,
+          "end": "2025-11-21",
+          "value": 178.88,
+          "revision_type": "none",
+          "derived": false
         }
       ]
     },
@@ -6507,7 +7855,7 @@
       "period_type": "Q",
       "fiscal_year": 2027,
       "end": "2026-04-26",
-      "value": 0.017595391012483405,
+      "value": 0.022672013463500524,
       "unit": "ratio",
       "inputs": [
         {
@@ -6516,7 +7864,8 @@
           "fiscal_year": 2027,
           "end": "2026-04-26",
           "value": 50344000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "diluted_shares_outstanding",
@@ -6524,7 +7873,8 @@
           "fiscal_year": 2027,
           "end": "2026-04-26",
           "value": 24391000000,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
         },
         {
           "metric": "market_price",
@@ -6532,7 +7882,46 @@
           "fiscal_year": 2026,
           "end": "2026-05-22",
           "value": 215.33,
-          "revision_type": "none"
+          "revision_type": "none",
+          "derived": false
+        }
+      ]
+    },
+    {
+      "metric": "fcf_yield",
+      "label": "Rendimiento de FCF",
+      "period_type": "Q",
+      "fiscal_year": 2027,
+      "end": "2026-07-26",
+      "value": 0.02398723908948062,
+      "unit": "ratio",
+      "inputs": [
+        {
+          "metric": "cash_flow_from_operations",
+          "period_type": "Q",
+          "fiscal_year": 2027,
+          "end": "2026-07-26",
+          "value": 24077000000,
+          "revision_type": "none",
+          "derived": true
+        },
+        {
+          "metric": "diluted_shares_outstanding",
+          "period_type": "YTD-H1",
+          "fiscal_year": 2027,
+          "end": "2026-07-26",
+          "value": 24338000000,
+          "revision_type": "none",
+          "derived": false
+        },
+        {
+          "metric": "market_price",
+          "period_type": "weekly",
+          "fiscal_year": 2026,
+          "end": "2026-08-28",
+          "value": 217.55,
+          "revision_type": "none",
+          "derived": false
         }
       ]
     }

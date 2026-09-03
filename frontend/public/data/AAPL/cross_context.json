@@ -22,21 +22,24 @@
             "period_type": "FY",
             "fiscal_year": 2023,
             "end": "2023-09-30",
-            "value": 0.4413112957720756
+            "value": 0.4413112957720756,
+            "derived": false
           },
           {
             "metric": "gross_margin",
             "period_type": "FY",
             "fiscal_year": 2024,
             "end": "2024-09-28",
-            "value": 0.4620634981523393
+            "value": 0.4620634981523393,
+            "derived": false
           },
           {
             "metric": "gross_margin",
             "period_type": "FY",
             "fiscal_year": 2025,
             "end": "2025-09-27",
-            "value": 0.4690516410716045
+            "value": 0.4690516410716045,
+            "derived": false
           }
         ]
       },
@@ -55,21 +58,24 @@
             "period_type": "instant-FY",
             "fiscal_year": 2023,
             "end": "2023-09-30",
-            "value": 0.9880116717592975
+            "value": 0.9880116717592975,
+            "derived": false
           },
           {
             "metric": "current_ratio",
             "period_type": "instant-FY",
             "fiscal_year": 2024,
             "end": "2024-09-28",
-            "value": 0.8673125765340832
+            "value": 0.8673125765340832,
+            "derived": false
           },
           {
             "metric": "current_ratio",
             "period_type": "instant-FY",
             "fiscal_year": 2025,
             "end": "2025-09-27",
-            "value": 0.8932929222186667
+            "value": 0.8932929222186667,
+            "derived": false
           }
         ]
       }
@@ -96,21 +102,24 @@
             "period_type": "FY",
             "fiscal_year": 2023,
             "end": "2023-09-30",
-            "value": -0.028004605303199367
+            "value": -0.028004605303199367,
+            "derived": false
           },
           {
             "metric": "revenue_yoy_growth",
             "period_type": "FY",
             "fiscal_year": 2024,
             "end": "2024-09-28",
-            "value": 0.020219940775141214
+            "value": 0.020219940775141214,
+            "derived": false
           },
           {
             "metric": "revenue_yoy_growth",
             "period_type": "FY",
             "fiscal_year": 2025,
             "end": "2025-09-27",
-            "value": 0.0642551178283274
+            "value": 0.0642551178283274,
+            "derived": false
           }
         ]
       },
@@ -129,21 +138,24 @@
             "period_type": "FY",
             "fiscal_year": 2023,
             "end": "2023-09-30",
-            "value": 0.4413112957720756
+            "value": 0.4413112957720756,
+            "derived": false
           },
           {
             "metric": "gross_margin",
             "period_type": "FY",
             "fiscal_year": 2024,
             "end": "2024-09-28",
-            "value": 0.4620634981523393
+            "value": 0.4620634981523393,
+            "derived": false
           },
           {
             "metric": "gross_margin",
             "period_type": "FY",
             "fiscal_year": 2025,
             "end": "2025-09-27",
-            "value": 0.4690516410716045
+            "value": 0.4690516410716045,
+            "derived": false
           }
         ]
       }

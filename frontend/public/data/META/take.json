@@ -49,6 +49,12 @@
     "bull_case": [],
     "bear_case": [
       {
+        "topic": "cash_flow_health",
+        "headline": "El flujo de caja libre es positivo pero se est\u00e1 reduciendo",
+        "signal": "warning",
+        "weight": 1.5
+      },
+      {
         "topic": "leverage_trend",
         "headline": "El endeudamiento est\u00e1 aumentando",
         "signal": "warning",
@@ -63,21 +69,15 @@
         "weight": 1.5
       },
       {
-        "topic": "cash_flow_health",
-        "headline": "El flujo de caja libre es positivo pero inconsistente",
-        "signal": "neutral",
-        "weight": 1.5
-      },
-      {
         "topic": "current_ratio_health",
         "headline": "La liquidez corriente es saludable pero inconsistente",
         "signal": "neutral",
         "weight": 1.0
       }
     ],
-    "verdict_score": -0.1,
+    "verdict_score": -0.25,
     "verdict_label": "Fundamentos mixtos",
-    "basis": "revenue_growth: neutral x1.5, cash_flow_health: neutral x1.5, current_ratio_health: neutral x1, leverage_trend: warning x1 -> puntaje -0.10 (Fundamentos mixtos)",
+    "basis": "revenue_growth: neutral x1.5, cash_flow_health: warning x1.5, current_ratio_health: neutral x1, leverage_trend: warning x1 -> puntaje -0.25 (Fundamentos mixtos)",
     "dimensions_expected": 5,
     "dimensions_available": 4,
     "missing_dimensions": [

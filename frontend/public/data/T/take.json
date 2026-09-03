@@ -48,6 +48,12 @@
     "bull_case": [],
     "bear_case": [
       {
+        "topic": "revenue_growth",
+        "headline": "El crecimiento de ingresos se est\u00e1 desacelerando",
+        "signal": "warning",
+        "weight": 1.5
+      },
+      {
         "topic": "current_ratio_health",
         "headline": "La liquidez corriente est\u00e1 por debajo de 1,0 e inconsistente",
         "signal": "negative",
@@ -56,21 +62,15 @@
     ],
     "neutral_notes": [
       {
-        "topic": "revenue_growth",
-        "headline": "La tendencia del crecimiento de ingresos es mixta",
-        "signal": "neutral",
-        "weight": 1.5
-      },
-      {
         "topic": "cash_flow_health",
         "headline": "El flujo de caja libre es positivo pero inconsistente",
         "signal": "neutral",
         "weight": 1.5
       }
     ],
-    "verdict_score": -0.25,
-    "verdict_label": "Fundamentos mixtos",
-    "basis": "revenue_growth: neutral x1.5, cash_flow_health: neutral x1.5, current_ratio_health: negative x1 -> puntaje -0.25 (Fundamentos mixtos)",
+    "verdict_score": -0.4375,
+    "verdict_label": "Fundamentos d\u00e9biles",
+    "basis": "revenue_growth: warning x1.5, cash_flow_health: neutral x1.5, current_ratio_health: negative x1 -> puntaje -0.44 (Fundamentos d\u00e9biles)",
     "dimensions_expected": 5,
     "dimensions_available": 3,
     "missing_dimensions": [

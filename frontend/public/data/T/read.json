@@ -44,7 +44,7 @@
         "period_type": "Q",
         "fiscal_year": 2026,
         "end": "2026-06-30",
-        "quality": "mixed",
+        "quality": "weak",
         "dimensions_available": 3,
         "dimensions_expected": 5
       },
@@ -57,9 +57,9 @@
         "metrics_expected": 3,
         "missing_metrics": []
       },
-      "label": "Calidad del negocio mixta \u00b7 Valuaci\u00f3n en l\u00ednea con su propia historia"
+      "label": "Calidad del negocio d\u00e9bil \u00b7 Valuaci\u00f3n en l\u00ednea con su propia historia"
     },
-    "headline": "Calidad del negocio mixta \u00b7 Valuaci\u00f3n en l\u00ednea con su propia historia",
+    "headline": "Calidad del negocio d\u00e9bil \u00b7 Valuaci\u00f3n en l\u00ednea con su propia historia",
     "evidence_status": "Calidad del negocio basada en 3 de 5 dimensiones. Valuaci\u00f3n basada en 3 de 3 m\u00e9tricas.",
     "caveats": [
       "Margen bruto requiere 3 observaciones hist\u00f3ricas para poder compararse; actualmente s\u00f3lo hay 0 disponibles.",

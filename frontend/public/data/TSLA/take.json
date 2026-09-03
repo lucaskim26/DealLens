@@ -53,18 +53,18 @@
     "bull_case": [
       {
         "topic": "revenue_growth",
-        "headline": "El crecimiento de ingresos se est\u00e1 acelerando",
-        "signal": "positive",
-        "weight": 1.5
-      },
-      {
-        "topic": "cash_flow_health",
-        "headline": "El flujo de caja libre pas\u00f3 a ser positivo",
+        "headline": "El crecimiento de ingresos se est\u00e1 recuperando de una ca\u00edda previa",
         "signal": "positive",
         "weight": 1.5
       }
     ],
     "bear_case": [
+      {
+        "topic": "cash_flow_health",
+        "headline": "El flujo de caja libre es negativo e inconsistente, incluyendo un per\u00edodo de flujo positivo",
+        "signal": "negative",
+        "weight": 1.5
+      },
       {
         "topic": "current_ratio_health",
         "headline": "La liquidez corriente es saludable pero se est\u00e1 debilitando",
@@ -86,9 +86,9 @@
         "weight": 1.0
       }
     ],
-    "verdict_score": 0.3333333333333333,
+    "verdict_score": -0.16666666666666666,
     "verdict_label": "Fundamentos mixtos",
-    "basis": "revenue_growth: positive x1.5, margin_trend: neutral x1, cash_flow_health: positive x1.5, current_ratio_health: warning x1, leverage_trend: warning x1 -> puntaje +0.33 (Fundamentos mixtos)",
+    "basis": "revenue_growth: positive x1.5, margin_trend: neutral x1, cash_flow_health: negative x1.5, current_ratio_health: warning x1, leverage_trend: warning x1 -> puntaje -0.17 (Fundamentos mixtos)",
     "dimensions_expected": 5,
     "dimensions_available": 5,
     "missing_dimensions": []

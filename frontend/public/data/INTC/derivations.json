@@ -1,0 +1,5157 @@
+{
+  "count": 161,
+  "by_fact": {
+    "revenue|Q|2009-12-26": {
+      "metric": "revenue",
+      "label": "Revenue",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2009,
+      "fiscal_period": "Q4",
+      "start": "2009-09-27",
+      "end": "2009-12-26",
+      "value": 10569000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2009-12-26",
+          "value": 35127000000,
+          "accession_number": "0000950123-10-015237",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2009-09-26",
+          "value": 24558000000,
+          "accession_number": "0000950123-09-056321",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "revenue|Q|2010-12-25": {
+      "metric": "revenue",
+      "label": "Revenue",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "fiscal_period": "Q4",
+      "start": "2010-09-26",
+      "end": "2010-12-25",
+      "value": 11457000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2010-12-25",
+          "value": 43623000000,
+          "accession_number": "0000950123-11-015783",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2010-09-25",
+          "value": 32166000000,
+          "accession_number": "0000950123-10-099521",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "revenue|Q|2011-12-31": {
+      "metric": "revenue",
+      "label": "Revenue",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "fiscal_period": "Q4",
+      "start": "2011-10-02",
+      "end": "2011-12-31",
+      "value": 13887000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2011-12-31",
+          "value": 53999000000,
+          "accession_number": "0001193125-12-075534",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2011-10-01",
+          "value": 40112000000,
+          "accession_number": "0001193125-11-297669",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "revenue|Q|2012-12-29": {
+      "metric": "revenue",
+      "label": "Revenue",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "fiscal_period": "Q4",
+      "start": "2012-09-30",
+      "end": "2012-12-29",
+      "value": 13477000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2012-12-29",
+          "value": 53341000000,
+          "accession_number": "0001193125-13-065416",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2012-09-29",
+          "value": 39864000000,
+          "accession_number": "0001193125-12-444095",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "revenue|Q|2013-12-28": {
+      "metric": "revenue",
+      "label": "Revenue",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "fiscal_period": "Q4",
+      "start": "2013-09-29",
+      "end": "2013-12-28",
+      "value": 13834000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2013-12-28",
+          "value": 52708000000,
+          "accession_number": "0000050863-14-000020",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2013-09-28",
+          "value": 38874000000,
+          "accession_number": "0000050863-13-000104",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "revenue|Q|2014-12-27": {
+      "metric": "revenue",
+      "label": "Revenue",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "fiscal_period": "Q4",
+      "start": "2014-09-28",
+      "end": "2014-12-27",
+      "value": 14721000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2014-12-27",
+          "value": 55870000000,
+          "accession_number": "0000050863-15-000015",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2014-09-27",
+          "value": 41149000000,
+          "accession_number": "0000050863-14-000069",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "revenue|Q|2015-12-26": {
+      "metric": "revenue",
+      "label": "Revenue",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "fiscal_period": "Q4",
+      "start": "2015-09-27",
+      "end": "2015-12-26",
+      "value": 14914000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2015-12-26",
+          "value": 55355000000,
+          "accession_number": "0000050863-16-000105",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2015-09-26",
+          "value": 40441000000,
+          "accession_number": "0000050863-15-000072",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "revenue|Q|2016-12-31": {
+      "metric": "revenue",
+      "label": "Revenue",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "fiscal_period": "Q4",
+      "start": "2016-10-02",
+      "end": "2016-12-31",
+      "value": 16374000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2016-12-31",
+          "value": 59387000000,
+          "accession_number": "0000050863-19-000007",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2016-10-01",
+          "value": 43013000000,
+          "accession_number": "0000050863-16-000153",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "revenue|Q|2017-12-30": {
+      "metric": "revenue",
+      "label": "Revenue",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "fiscal_period": "Q4",
+      "start": "2017-10-01",
+      "end": "2017-12-30",
+      "value": 17053000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2017-12-30",
+          "value": 62761000000,
+          "accession_number": "0000050863-19-000007",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2017-09-30",
+          "value": 45708000000,
+          "accession_number": "0000050863-18-000029",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "revenue|Q|2018-12-29": {
+      "metric": "revenue",
+      "label": "Revenue",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "fiscal_period": "Q4",
+      "start": "2018-09-30",
+      "end": "2018-12-29",
+      "value": 18657000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2018-12-29",
+          "value": 70848000000,
+          "accession_number": "0000050863-19-000007",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2018-09-29",
+          "value": 52191000000,
+          "accession_number": "0000050863-18-000029",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "revenue|Q|2019-12-28": {
+      "metric": "revenue",
+      "label": "Revenue",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "fiscal_period": "Q4",
+      "start": "2019-09-29",
+      "end": "2019-12-28",
+      "value": 20209000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2019-12-28",
+          "value": 71965000000,
+          "accession_number": "0000050863-20-000011",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2019-09-28",
+          "value": 51756000000,
+          "accession_number": "0000050863-19-000029",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "revenue|Q|2020-12-26": {
+      "metric": "revenue",
+      "label": "Revenue",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "fiscal_period": "Q4",
+      "start": "2020-09-27",
+      "end": "2020-12-26",
+      "value": 19978000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2020-12-26",
+          "value": 77867000000,
+          "accession_number": "0000050863-21-000010",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2020-09-26",
+          "value": 57889000000,
+          "accession_number": "0000050863-20-000043",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "revenue|Q|2021-12-25": {
+      "metric": "revenue",
+      "label": "Revenue",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2021,
+      "fiscal_period": "Q4",
+      "start": "2021-09-26",
+      "end": "2021-12-25",
+      "value": 20528000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2021-12-25",
+          "value": 79024000000,
+          "accession_number": "0000050863-22-000007",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2021-09-25",
+          "value": 58496000000,
+          "accession_number": "0000050863-21-000038",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "revenue|Q|2022-12-31": {
+      "metric": "revenue",
+      "label": "Revenue",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2022,
+      "fiscal_period": "Q4",
+      "start": "2022-10-02",
+      "end": "2022-12-31",
+      "value": 14042000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2022-12-31",
+          "value": 63054000000,
+          "accession_number": "0000050863-23-000006",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2022-10-01",
+          "value": 49012000000,
+          "accession_number": "0000050863-22-000038",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "revenue|Q|2023-12-30": {
+      "metric": "revenue",
+      "label": "Revenue",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2023,
+      "fiscal_period": "Q4",
+      "start": "2023-10-01",
+      "end": "2023-12-30",
+      "value": 15406000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2023-12-30",
+          "value": 54228000000,
+          "accession_number": "0000050863-24-000010",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2023-09-30",
+          "value": 38822000000,
+          "accession_number": "0000050863-23-000103",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "revenue|Q|2024-12-28": {
+      "metric": "revenue",
+      "label": "Revenue",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2024,
+      "fiscal_period": "Q4",
+      "start": "2024-09-29",
+      "end": "2024-12-28",
+      "value": 14260000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2024-12-28",
+          "value": 53101000000,
+          "accession_number": "0000050863-25-000009",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2024-09-28",
+          "value": 38841000000,
+          "accession_number": "0000050863-24-000149",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "revenue|Q|2025-12-27": {
+      "metric": "revenue",
+      "label": "Revenue",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2025,
+      "fiscal_period": "Q4",
+      "start": "2025-09-28",
+      "end": "2025-12-27",
+      "value": 13674000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2025-12-27",
+          "value": 52853000000,
+          "accession_number": "0000050863-26-000011",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2025-09-27",
+          "value": 39179000000,
+          "accession_number": "0000050863-25-000179",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "gross_profit|Q|2009-12-26": {
+      "metric": "gross_profit",
+      "label": "Gross Profit",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2009,
+      "fiscal_period": "Q4",
+      "start": "2009-09-27",
+      "end": "2009-12-26",
+      "value": 6840000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2009-12-26",
+          "value": 19561000000,
+          "accession_number": "0000950123-10-015237",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2009-09-26",
+          "value": 12721000000,
+          "accession_number": "0000950123-09-056321",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "gross_profit|Q|2010-12-25": {
+      "metric": "gross_profit",
+      "label": "Gross Profit",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "fiscal_period": "Q4",
+      "start": "2010-09-26",
+      "end": "2010-12-25",
+      "value": 7406000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2010-12-25",
+          "value": 28491000000,
+          "accession_number": "0000950123-11-015783",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2010-09-25",
+          "value": 21085000000,
+          "accession_number": "0000950123-10-099521",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "gross_profit|Q|2011-12-31": {
+      "metric": "gross_profit",
+      "label": "Gross Profit",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "fiscal_period": "Q4",
+      "start": "2011-10-02",
+      "end": "2011-12-31",
+      "value": 8952000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2011-12-31",
+          "value": 33757000000,
+          "accession_number": "0001193125-12-075534",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2011-10-01",
+          "value": 24805000000,
+          "accession_number": "0001193125-11-297669",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "gross_profit|Q|2012-12-29": {
+      "metric": "gross_profit",
+      "label": "Gross Profit",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "fiscal_period": "Q4",
+      "start": "2012-09-30",
+      "end": "2012-12-29",
+      "value": 7817000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2012-12-29",
+          "value": 33151000000,
+          "accession_number": "0001193125-13-065416",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2012-09-29",
+          "value": 25334000000,
+          "accession_number": "0001193125-12-444095",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "gross_profit|Q|2013-12-28": {
+      "metric": "gross_profit",
+      "label": "Gross Profit",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "fiscal_period": "Q4",
+      "start": "2013-09-29",
+      "end": "2013-12-28",
+      "value": 8571000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2013-12-28",
+          "value": 31521000000,
+          "accession_number": "0000050863-14-000020",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2013-09-28",
+          "value": 22950000000,
+          "accession_number": "0000050863-13-000104",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "gross_profit|Q|2014-12-27": {
+      "metric": "gross_profit",
+      "label": "Gross Profit",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "fiscal_period": "Q4",
+      "start": "2014-09-28",
+      "end": "2014-12-27",
+      "value": 9621000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2014-12-27",
+          "value": 35609000000,
+          "accession_number": "0000050863-15-000015",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2014-09-27",
+          "value": 25988000000,
+          "accession_number": "0000050863-14-000069",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "gross_profit|Q|2015-12-26": {
+      "metric": "gross_profit",
+      "label": "Gross Profit",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "fiscal_period": "Q4",
+      "start": "2015-09-27",
+      "end": "2015-12-26",
+      "value": 9590000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2015-12-26",
+          "value": 34679000000,
+          "accession_number": "0000050863-16-000105",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2015-09-26",
+          "value": 25089000000,
+          "accession_number": "0000050863-15-000072",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "gross_profit|Q|2018-12-29": {
+      "metric": "gross_profit",
+      "label": "Gross Profit",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "fiscal_period": "Q4",
+      "start": "2018-09-30",
+      "end": "2018-12-29",
+      "value": 11227000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2018-12-29",
+          "value": 43737000000,
+          "accession_number": "0000050863-19-000007",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2018-09-29",
+          "value": 32510000000,
+          "accession_number": "0000050863-18-000029",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "gross_profit|Q|2019-12-28": {
+      "metric": "gross_profit",
+      "label": "Gross Profit",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "fiscal_period": "Q4",
+      "start": "2019-09-29",
+      "end": "2019-12-28",
+      "value": 11878000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2019-12-28",
+          "value": 42140000000,
+          "accession_number": "0000050863-20-000011",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2019-09-28",
+          "value": 30262000000,
+          "accession_number": "0000050863-19-000029",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "gross_profit|Q|2020-12-26": {
+      "metric": "gross_profit",
+      "label": "Gross Profit",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "fiscal_period": "Q4",
+      "start": "2020-09-27",
+      "end": "2020-12-26",
+      "value": 11348000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2020-12-26",
+          "value": 43612000000,
+          "accession_number": "0000050863-21-000010",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2020-09-26",
+          "value": 32264000000,
+          "accession_number": "0000050863-20-000043",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "gross_profit|Q|2021-12-25": {
+      "metric": "gross_profit",
+      "label": "Gross Profit",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2021,
+      "fiscal_period": "Q4",
+      "start": "2021-09-26",
+      "end": "2021-12-25",
+      "value": 11009000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2021-12-25",
+          "value": 43815000000,
+          "accession_number": "0000050863-22-000007",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2021-09-25",
+          "value": 32806000000,
+          "accession_number": "0000050863-21-000038",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "gross_profit|Q|2022-12-31": {
+      "metric": "gross_profit",
+      "label": "Gross Profit",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2022,
+      "fiscal_period": "Q4",
+      "start": "2022-10-02",
+      "end": "2022-12-31",
+      "value": 5500000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2022-12-31",
+          "value": 26866000000,
+          "accession_number": "0000050863-23-000006",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2022-10-01",
+          "value": 21366000000,
+          "accession_number": "0000050863-22-000038",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "gross_profit|Q|2023-12-30": {
+      "metric": "gross_profit",
+      "label": "Gross Profit",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2023,
+      "fiscal_period": "Q4",
+      "start": "2023-10-01",
+      "end": "2023-12-30",
+      "value": 7047000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2023-12-30",
+          "value": 21711000000,
+          "accession_number": "0000050863-24-000010",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2023-09-30",
+          "value": 14664000000,
+          "accession_number": "0000050863-23-000103",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "gross_profit|Q|2024-12-28": {
+      "metric": "gross_profit",
+      "label": "Gross Profit",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2024,
+      "fiscal_period": "Q4",
+      "start": "2024-09-29",
+      "end": "2024-12-28",
+      "value": 5584000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2024-12-28",
+          "value": 17345000000,
+          "accession_number": "0000050863-25-000009",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2024-09-28",
+          "value": 11761000000,
+          "accession_number": "0000050863-24-000149",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "gross_profit|Q|2025-12-27": {
+      "metric": "gross_profit",
+      "label": "Gross Profit",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2025,
+      "fiscal_period": "Q4",
+      "start": "2025-09-28",
+      "end": "2025-12-27",
+      "value": 4943000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2025-12-27",
+          "value": 18375000000,
+          "accession_number": "0000050863-26-000011",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2025-09-27",
+          "value": 13432000000,
+          "accession_number": "0000050863-25-000179",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "operating_income|Q|2009-12-26": {
+      "metric": "operating_income",
+      "label": "Operating Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2009,
+      "fiscal_period": "Q4",
+      "start": "2009-09-27",
+      "end": "2009-12-26",
+      "value": 2497000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2009-12-26",
+          "value": 5711000000,
+          "accession_number": "0000950123-10-015237",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2009-09-26",
+          "value": 3214000000,
+          "accession_number": "0000950123-09-056321",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "operating_income|Q|2010-12-25": {
+      "metric": "operating_income",
+      "label": "Operating Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "fiscal_period": "Q4",
+      "start": "2010-09-26",
+      "end": "2010-12-25",
+      "value": 4023000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2010-12-25",
+          "value": 15588000000,
+          "accession_number": "0000950123-11-015783",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2010-09-25",
+          "value": 11565000000,
+          "accession_number": "0000950123-10-099521",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "operating_income|Q|2011-12-31": {
+      "metric": "operating_income",
+      "label": "Operating Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "fiscal_period": "Q4",
+      "start": "2011-10-02",
+      "end": "2011-12-31",
+      "value": 4599000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2011-12-31",
+          "value": 17477000000,
+          "accession_number": "0001193125-12-075534",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2011-10-01",
+          "value": 12878000000,
+          "accession_number": "0001193125-11-297669",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "operating_income|Q|2012-12-29": {
+      "metric": "operating_income",
+      "label": "Operating Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "fiscal_period": "Q4",
+      "start": "2012-09-30",
+      "end": "2012-12-29",
+      "value": 3155000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2012-12-29",
+          "value": 14638000000,
+          "accession_number": "0001193125-13-065416",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2012-09-29",
+          "value": 11483000000,
+          "accession_number": "0001193125-12-444095",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "operating_income|Q|2013-12-28": {
+      "metric": "operating_income",
+      "label": "Operating Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "fiscal_period": "Q4",
+      "start": "2013-09-29",
+      "end": "2013-12-28",
+      "value": 3549000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2013-12-28",
+          "value": 12291000000,
+          "accession_number": "0000050863-14-000020",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2013-09-28",
+          "value": 8742000000,
+          "accession_number": "0000050863-13-000104",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "operating_income|Q|2014-12-27": {
+      "metric": "operating_income",
+      "label": "Operating Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "fiscal_period": "Q4",
+      "start": "2014-09-28",
+      "end": "2014-12-27",
+      "value": 4453000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2014-12-27",
+          "value": 15347000000,
+          "accession_number": "0000050863-15-000015",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2014-09-27",
+          "value": 10894000000,
+          "accession_number": "0000050863-14-000069",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "operating_income|Q|2015-12-26": {
+      "metric": "operating_income",
+      "label": "Operating Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "fiscal_period": "Q4",
+      "start": "2015-09-27",
+      "end": "2015-12-26",
+      "value": 4299000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2015-12-26",
+          "value": 14002000000,
+          "accession_number": "0000050863-16-000105",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2015-09-26",
+          "value": 9703000000,
+          "accession_number": "0000050863-15-000072",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "operating_income|Q|2018-12-29": {
+      "metric": "operating_income",
+      "label": "Operating Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "fiscal_period": "Q4",
+      "start": "2018-09-30",
+      "end": "2018-12-29",
+      "value": 6224000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2018-12-29",
+          "value": 23316000000,
+          "accession_number": "0000050863-19-000007",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2018-09-29",
+          "value": 17092000000,
+          "accession_number": "0000050863-18-000029",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "operating_income|Q|2019-12-28": {
+      "metric": "operating_income",
+      "label": "Operating Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "fiscal_period": "Q4",
+      "start": "2019-09-29",
+      "end": "2019-12-28",
+      "value": 6797000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2019-12-28",
+          "value": 22035000000,
+          "accession_number": "0000050863-20-000011",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2019-09-28",
+          "value": 15238000000,
+          "accession_number": "0000050863-19-000029",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "operating_income|Q|2020-12-26": {
+      "metric": "operating_income",
+      "label": "Operating Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "fiscal_period": "Q4",
+      "start": "2020-09-27",
+      "end": "2020-12-26",
+      "value": 5884000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2020-12-26",
+          "value": 23678000000,
+          "accession_number": "0000050863-21-000010",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2020-09-26",
+          "value": 17794000000,
+          "accession_number": "0000050863-20-000043",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "operating_income|Q|2021-12-25": {
+      "metric": "operating_income",
+      "label": "Operating Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2021,
+      "fiscal_period": "Q4",
+      "start": "2021-09-26",
+      "end": "2021-12-25",
+      "value": 4989000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2021-12-25",
+          "value": 19456000000,
+          "accession_number": "0000050863-22-000007",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2021-09-25",
+          "value": 14467000000,
+          "accession_number": "0000050863-21-000038",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "operating_income|Q|2022-12-31": {
+      "metric": "operating_income",
+      "label": "Operating Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2022,
+      "fiscal_period": "Q4",
+      "start": "2022-10-02",
+      "end": "2022-12-31",
+      "value": -1132000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2022-12-31",
+          "value": 2334000000,
+          "accession_number": "0000050863-23-000006",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2022-10-01",
+          "value": 3466000000,
+          "accession_number": "0000050863-22-000038",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "operating_income|Q|2023-12-30": {
+      "metric": "operating_income",
+      "label": "Operating Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2023,
+      "fiscal_period": "Q4",
+      "start": "2023-10-01",
+      "end": "2023-12-30",
+      "value": 2585000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2023-12-30",
+          "value": 93000000,
+          "accession_number": "0000050863-24-000010",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2023-09-30",
+          "value": -2492000000,
+          "accession_number": "0000050863-23-000103",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "operating_income|Q|2024-12-28": {
+      "metric": "operating_income",
+      "label": "Operating Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2024,
+      "fiscal_period": "Q4",
+      "start": "2024-09-29",
+      "end": "2024-12-28",
+      "value": 412000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2024-12-28",
+          "value": -11678000000,
+          "accession_number": "0000050863-25-000009",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2024-09-28",
+          "value": -12090000000,
+          "accession_number": "0000050863-24-000149",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "operating_income|Q|2025-12-27": {
+      "metric": "operating_income",
+      "label": "Operating Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2025,
+      "fiscal_period": "Q4",
+      "start": "2025-09-28",
+      "end": "2025-12-27",
+      "value": 580000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2025-12-27",
+          "value": -2214000000,
+          "accession_number": "0000050863-26-000011",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2025-09-27",
+          "value": -2794000000,
+          "accession_number": "0000050863-25-000179",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "net_income|Q|2009-12-26": {
+      "metric": "net_income",
+      "label": "Net Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2009,
+      "fiscal_period": "Q4",
+      "start": "2009-09-27",
+      "end": "2009-12-26",
+      "value": 2282000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2009-12-26",
+          "value": 4369000000,
+          "accession_number": "0000950123-10-015237",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2009-09-26",
+          "value": 2087000000,
+          "accession_number": "0000950123-09-056321",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "net_income|Q|2010-12-25": {
+      "metric": "net_income",
+      "label": "Net Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "fiscal_period": "Q4",
+      "start": "2010-09-26",
+      "end": "2010-12-25",
+      "value": 3180000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2010-12-25",
+          "value": 11464000000,
+          "accession_number": "0000950123-11-015783",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2010-09-25",
+          "value": 8284000000,
+          "accession_number": "0000950123-10-099521",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "net_income|Q|2011-12-31": {
+      "metric": "net_income",
+      "label": "Net Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "fiscal_period": "Q4",
+      "start": "2011-10-02",
+      "end": "2011-12-31",
+      "value": 3360000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2011-12-31",
+          "value": 12942000000,
+          "accession_number": "0001193125-12-075534",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2011-10-01",
+          "value": 9582000000,
+          "accession_number": "0001193125-11-297669",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "net_income|Q|2012-12-29": {
+      "metric": "net_income",
+      "label": "Net Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "fiscal_period": "Q4",
+      "start": "2012-09-30",
+      "end": "2012-12-29",
+      "value": 2468000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2012-12-29",
+          "value": 11005000000,
+          "accession_number": "0001193125-13-065416",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2012-09-29",
+          "value": 8537000000,
+          "accession_number": "0001193125-12-444095",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "net_income|Q|2013-12-28": {
+      "metric": "net_income",
+      "label": "Net Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "fiscal_period": "Q4",
+      "start": "2013-09-29",
+      "end": "2013-12-28",
+      "value": 2625000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2013-12-28",
+          "value": 9620000000,
+          "accession_number": "0000050863-14-000020",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2013-09-28",
+          "value": 6995000000,
+          "accession_number": "0000050863-13-000104",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "net_income|Q|2014-12-27": {
+      "metric": "net_income",
+      "label": "Net Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "fiscal_period": "Q4",
+      "start": "2014-09-28",
+      "end": "2014-12-27",
+      "value": 3661000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2014-12-27",
+          "value": 11704000000,
+          "accession_number": "0000050863-15-000015",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2014-09-27",
+          "value": 8043000000,
+          "accession_number": "0000050863-14-000069",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "net_income|Q|2015-12-26": {
+      "metric": "net_income",
+      "label": "Net Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "fiscal_period": "Q4",
+      "start": "2015-09-27",
+      "end": "2015-12-26",
+      "value": 3613000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2015-12-26",
+          "value": 11420000000,
+          "accession_number": "0000050863-16-000105",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2015-09-26",
+          "value": 7807000000,
+          "accession_number": "0000050863-15-000072",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "net_income|Q|2016-12-31": {
+      "metric": "net_income",
+      "label": "Net Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "fiscal_period": "Q4",
+      "start": "2016-10-02",
+      "end": "2016-12-31",
+      "value": 3562000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2016-12-31",
+          "value": 10316000000,
+          "accession_number": "0000050863-17-000012",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2016-10-01",
+          "value": 6754000000,
+          "accession_number": "0000050863-16-000153",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "net_income|Q|2017-12-30": {
+      "metric": "net_income",
+      "label": "Net Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "fiscal_period": "Q4",
+      "start": "2017-10-01",
+      "end": "2017-12-30",
+      "value": -687000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2017-12-30",
+          "value": 9601000000,
+          "accession_number": "0000050863-18-000007",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2017-09-30",
+          "value": 10288000000,
+          "accession_number": "0000050863-17-000048",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "net_income|Q|2018-12-29": {
+      "metric": "net_income",
+      "label": "Net Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "fiscal_period": "Q4",
+      "start": "2018-09-30",
+      "end": "2018-12-29",
+      "value": 5195000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2018-12-29",
+          "value": 21053000000,
+          "accession_number": "0000050863-19-000007",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2018-09-29",
+          "value": 15858000000,
+          "accession_number": "0000050863-18-000029",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "net_income|Q|2019-12-28": {
+      "metric": "net_income",
+      "label": "Net Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "fiscal_period": "Q4",
+      "start": "2019-09-29",
+      "end": "2019-12-28",
+      "value": 6905000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2019-12-28",
+          "value": 21048000000,
+          "accession_number": "0000050863-20-000011",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2019-09-28",
+          "value": 14143000000,
+          "accession_number": "0000050863-19-000029",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "net_income|Q|2020-12-26": {
+      "metric": "net_income",
+      "label": "Net Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "fiscal_period": "Q4",
+      "start": "2020-09-27",
+      "end": "2020-12-26",
+      "value": 5857000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2020-12-26",
+          "value": 20899000000,
+          "accession_number": "0000050863-21-000010",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2020-09-26",
+          "value": 15042000000,
+          "accession_number": "0000050863-20-000043",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "net_income|Q|2021-12-25": {
+      "metric": "net_income",
+      "label": "Net Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2021,
+      "fiscal_period": "Q4",
+      "start": "2021-09-26",
+      "end": "2021-12-25",
+      "value": 4623000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2021-12-25",
+          "value": 19868000000,
+          "accession_number": "0000050863-22-000007",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2021-09-25",
+          "value": 15245000000,
+          "accession_number": "0000050863-21-000038",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "net_income|Q|2022-12-31": {
+      "metric": "net_income",
+      "label": "Net Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2022,
+      "fiscal_period": "Q4",
+      "start": "2022-10-02",
+      "end": "2022-12-31",
+      "value": -664000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2022-12-31",
+          "value": 8014000000,
+          "accession_number": "0000050863-23-000006",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2022-10-01",
+          "value": 8678000000,
+          "accession_number": "0000050863-22-000038",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "net_income|Q|2023-12-30": {
+      "metric": "net_income",
+      "label": "Net Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2023,
+      "fiscal_period": "Q4",
+      "start": "2023-10-01",
+      "end": "2023-12-30",
+      "value": 2669000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2023-12-30",
+          "value": 1689000000,
+          "accession_number": "0000050863-24-000010",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2023-09-30",
+          "value": -980000000,
+          "accession_number": "0000050863-23-000103",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "net_income|Q|2024-12-28": {
+      "metric": "net_income",
+      "label": "Net Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2024,
+      "fiscal_period": "Q4",
+      "start": "2024-09-29",
+      "end": "2024-12-28",
+      "value": -126000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2024-12-28",
+          "value": -18756000000,
+          "accession_number": "0000050863-25-000009",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2024-09-28",
+          "value": -18630000000,
+          "accession_number": "0000050863-24-000149",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "net_income|Q|2025-12-27": {
+      "metric": "net_income",
+      "label": "Net Income",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2025,
+      "fiscal_period": "Q4",
+      "start": "2025-09-28",
+      "end": "2025-12-27",
+      "value": -591000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2025-12-27",
+          "value": -267000000,
+          "accession_number": "0000050863-26-000011",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2025-09-27",
+          "value": 324000000,
+          "accession_number": "0000050863-25-000179",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2009-09-26": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2009,
+      "fiscal_period": "Q3",
+      "start": "2009-06-28",
+      "end": "2009-09-26",
+      "value": 4003000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2009-09-26",
+          "value": 7765000000,
+          "accession_number": "0000950123-09-056321",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2009-06-27",
+          "value": 3762000000,
+          "accession_number": "0000950123-09-028975",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2009-12-26": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2009,
+      "fiscal_period": "Q4",
+      "start": "2009-09-27",
+      "end": "2009-12-26",
+      "value": 3405000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2009-12-26",
+          "value": 11170000000,
+          "accession_number": "0000950123-10-015237",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2009-09-26",
+          "value": 7765000000,
+          "accession_number": "0000950123-09-056321",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2010-06-26": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "fiscal_period": "Q2",
+      "start": "2010-03-28",
+      "end": "2010-06-26",
+      "value": 3486000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2010-06-26",
+          "value": 7565000000,
+          "accession_number": "0000950123-10-070570",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2010-03-27",
+          "value": 4079000000,
+          "accession_number": "0000950123-10-042822",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2010-09-25": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "fiscal_period": "Q3",
+      "start": "2010-06-27",
+      "end": "2010-09-25",
+      "value": 3577000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2010-09-25",
+          "value": 11142000000,
+          "accession_number": "0000950123-10-099521",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2010-06-26",
+          "value": 7565000000,
+          "accession_number": "0000950123-10-070570",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2010-12-25": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "fiscal_period": "Q4",
+      "start": "2010-09-26",
+      "end": "2010-12-25",
+      "value": 5550000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2010-12-25",
+          "value": 16692000000,
+          "accession_number": "0000950123-11-015783",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2010-09-25",
+          "value": 11142000000,
+          "accession_number": "0000950123-10-099521",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2011-07-02": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "fiscal_period": "Q2",
+      "start": "2011-04-03",
+      "end": "2011-07-02",
+      "value": 3971000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2011-07-02",
+          "value": 7984000000,
+          "accession_number": "0000950123-11-074495",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2011-04-02",
+          "value": 4013000000,
+          "accession_number": "0000950123-11-047498",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2011-10-01": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "fiscal_period": "Q3",
+      "start": "2011-07-03",
+      "end": "2011-10-01",
+      "value": 6349000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2011-10-01",
+          "value": 14333000000,
+          "accession_number": "0001193125-11-297669",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2011-07-02",
+          "value": 7984000000,
+          "accession_number": "0000950123-11-074495",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2011-12-31": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "fiscal_period": "Q4",
+      "start": "2011-10-02",
+      "end": "2011-12-31",
+      "value": 6630000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2011-12-31",
+          "value": 20963000000,
+          "accession_number": "0001193125-12-075534",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2011-10-01",
+          "value": 14333000000,
+          "accession_number": "0001193125-11-297669",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2012-06-30": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "fiscal_period": "Q2",
+      "start": "2012-04-01",
+      "end": "2012-06-30",
+      "value": 4739000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2012-06-30",
+          "value": 7711000000,
+          "accession_number": "0001193125-12-329132",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2012-03-31",
+          "value": 2972000000,
+          "accession_number": "0001193125-12-212253",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2012-09-29": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "fiscal_period": "Q3",
+      "start": "2012-07-01",
+      "end": "2012-09-29",
+      "value": 5147000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2012-09-29",
+          "value": 12858000000,
+          "accession_number": "0001193125-12-444095",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2012-06-30",
+          "value": 7711000000,
+          "accession_number": "0001193125-12-329132",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2012-12-29": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "fiscal_period": "Q4",
+      "start": "2012-09-30",
+      "end": "2012-12-29",
+      "value": 6026000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2012-12-29",
+          "value": 18884000000,
+          "accession_number": "0001193125-13-065416",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2012-09-29",
+          "value": 12858000000,
+          "accession_number": "0001193125-12-444095",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2013-06-29": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "fiscal_period": "Q2",
+      "start": "2013-03-31",
+      "end": "2013-06-29",
+      "value": 4722000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2013-06-29",
+          "value": 9007000000,
+          "accession_number": "0000050863-13-000087",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2013-03-30",
+          "value": 4285000000,
+          "accession_number": "0000050863-13-000043",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2013-09-28": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "fiscal_period": "Q3",
+      "start": "2013-06-30",
+      "end": "2013-09-28",
+      "value": 5731000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2013-09-28",
+          "value": 14738000000,
+          "accession_number": "0000050863-13-000104",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2013-06-29",
+          "value": 9007000000,
+          "accession_number": "0000050863-13-000087",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2013-12-28": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "fiscal_period": "Q4",
+      "start": "2013-09-29",
+      "end": "2013-12-28",
+      "value": 6038000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2013-12-28",
+          "value": 20776000000,
+          "accession_number": "0000050863-14-000020",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2013-09-28",
+          "value": 14738000000,
+          "accession_number": "0000050863-13-000104",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2014-06-28": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "fiscal_period": "Q2",
+      "start": "2014-03-30",
+      "end": "2014-06-28",
+      "value": 5453000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2014-06-28",
+          "value": 8954000000,
+          "accession_number": "0000050863-14-000058",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2014-03-29",
+          "value": 3501000000,
+          "accession_number": "0000050863-14-000032",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2014-09-27": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "fiscal_period": "Q3",
+      "start": "2014-06-29",
+      "end": "2014-09-27",
+      "value": 5693000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2014-09-27",
+          "value": 14647000000,
+          "accession_number": "0000050863-14-000069",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2014-06-28",
+          "value": 8954000000,
+          "accession_number": "0000050863-14-000058",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2014-12-27": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "fiscal_period": "Q4",
+      "start": "2014-09-28",
+      "end": "2014-12-27",
+      "value": 5771000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2014-12-27",
+          "value": 20418000000,
+          "accession_number": "0000050863-15-000015",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2014-09-27",
+          "value": 14647000000,
+          "accession_number": "0000050863-14-000069",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2015-06-27": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "fiscal_period": "Q2",
+      "start": "2015-03-29",
+      "end": "2015-06-27",
+      "value": 3440000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2015-06-27",
+          "value": 7855000000,
+          "accession_number": "0000050863-15-000055",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2015-03-28",
+          "value": 4415000000,
+          "accession_number": "0000050863-15-000028",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2015-09-26": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "fiscal_period": "Q3",
+      "start": "2015-06-28",
+      "end": "2015-09-26",
+      "value": 5735000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2015-09-26",
+          "value": 13590000000,
+          "accession_number": "0000050863-15-000072",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2015-06-27",
+          "value": 7855000000,
+          "accession_number": "0000050863-15-000055",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2016-07-02": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "fiscal_period": "Q2",
+      "start": "2016-04-03",
+      "end": "2016-07-02",
+      "value": 3845000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2016-07-02",
+          "value": 7900000000,
+          "accession_number": "0000050863-16-000142",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2016-04-02",
+          "value": 4055000000,
+          "accession_number": "0000050863-16-000125",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2016-10-01": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "fiscal_period": "Q3",
+      "start": "2016-07-03",
+      "end": "2016-10-01",
+      "value": 5758000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2016-10-01",
+          "value": 13658000000,
+          "accession_number": "0000050863-16-000153",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2016-07-02",
+          "value": 7900000000,
+          "accession_number": "0000050863-16-000142",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2016-12-31": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "fiscal_period": "Q4",
+      "start": "2016-10-02",
+      "end": "2016-12-31",
+      "value": 8150000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2016-12-31",
+          "value": 21808000000,
+          "accession_number": "0000050863-17-000012",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2016-10-01",
+          "value": 13658000000,
+          "accession_number": "0000050863-16-000153",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2017-07-01": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "fiscal_period": "Q2",
+      "start": "2017-04-02",
+      "end": "2017-07-01",
+      "value": 4707000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2017-07-01",
+          "value": 8605000000,
+          "accession_number": "0000050863-17-000041",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2017-04-01",
+          "value": 3898000000,
+          "accession_number": "0000050863-17-000029",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2017-09-30": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "fiscal_period": "Q3",
+      "start": "2017-07-02",
+      "end": "2017-09-30",
+      "value": 6264000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2017-09-30",
+          "value": 14869000000,
+          "accession_number": "0000050863-17-000048",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2017-07-01",
+          "value": 8605000000,
+          "accession_number": "0000050863-17-000041",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2017-12-30": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "fiscal_period": "Q4",
+      "start": "2017-10-01",
+      "end": "2017-12-30",
+      "value": 7241000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2017-12-30",
+          "value": 22110000000,
+          "accession_number": "0000050863-20-000011",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2017-09-30",
+          "value": 14869000000,
+          "accession_number": "0000050863-17-000048",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2018-06-30": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "fiscal_period": "Q2",
+      "start": "2018-04-01",
+      "end": "2018-06-30",
+      "value": 7413000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2018-06-30",
+          "value": 13697000000,
+          "accession_number": "0000050863-18-000022",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2018-03-31",
+          "value": 6284000000,
+          "accession_number": "0000050863-18-000013",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2018-09-29": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "fiscal_period": "Q3",
+      "start": "2018-07-01",
+      "end": "2018-09-29",
+      "value": 8835000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2018-09-29",
+          "value": 22532000000,
+          "accession_number": "0000050863-19-000029",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2018-06-30",
+          "value": 13697000000,
+          "accession_number": "0000050863-18-000022",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2018-12-29": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "fiscal_period": "Q4",
+      "start": "2018-09-30",
+      "end": "2018-12-29",
+      "value": 6900000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2018-12-29",
+          "value": 29432000000,
+          "accession_number": "0000050863-20-000011",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2018-09-29",
+          "value": 22532000000,
+          "accession_number": "0000050863-19-000029",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2019-06-29": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "fiscal_period": "Q2",
+      "start": "2019-03-31",
+      "end": "2019-06-29",
+      "value": 7587000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2019-06-29",
+          "value": 12546000000,
+          "accession_number": "0000050863-20-000026",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2019-03-30",
+          "value": 4959000000,
+          "accession_number": "0000050863-20-000017",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2019-09-28": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "fiscal_period": "Q3",
+      "start": "2019-06-30",
+      "end": "2019-09-28",
+      "value": 10711000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2019-09-28",
+          "value": 23257000000,
+          "accession_number": "0000050863-19-000029",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2019-06-29",
+          "value": 12546000000,
+          "accession_number": "0000050863-20-000026",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2019-12-28": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "fiscal_period": "Q4",
+      "start": "2019-09-29",
+      "end": "2019-12-28",
+      "value": 9888000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2019-12-28",
+          "value": 33145000000,
+          "accession_number": "0000050863-20-000011",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2019-09-28",
+          "value": 23257000000,
+          "accession_number": "0000050863-19-000029",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2020-06-27": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "fiscal_period": "Q2",
+      "start": "2020-03-29",
+      "end": "2020-06-27",
+      "value": 11157000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2020-06-27",
+          "value": 17315000000,
+          "accession_number": "0000050863-20-000026",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2020-03-28",
+          "value": 6158000000,
+          "accession_number": "0000050863-20-000017",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2020-09-26": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "fiscal_period": "Q3",
+      "start": "2020-06-28",
+      "end": "2020-09-26",
+      "value": 8179000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2020-09-26",
+          "value": 25494000000,
+          "accession_number": "0000050863-20-000043",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2020-06-27",
+          "value": 17315000000,
+          "accession_number": "0000050863-20-000026",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2022-07-02": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2022,
+      "fiscal_period": "Q2",
+      "start": "2022-04-03",
+      "end": "2022-07-02",
+      "value": 809000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2022-07-02",
+          "value": 6700000000,
+          "accession_number": "0000050863-22-000030",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2022-04-02",
+          "value": 5891000000,
+          "accession_number": "0000050863-22-000020",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2022-10-01": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2022,
+      "fiscal_period": "Q3",
+      "start": "2022-07-03",
+      "end": "2022-10-01",
+      "value": 1030000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2022-10-01",
+          "value": 7730000000,
+          "accession_number": "0000050863-22-000038",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2022-07-02",
+          "value": 6700000000,
+          "accession_number": "0000050863-22-000030",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2022-12-31": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2022,
+      "fiscal_period": "Q4",
+      "start": "2022-10-02",
+      "end": "2022-12-31",
+      "value": 7703000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2022-12-31",
+          "value": 15433000000,
+          "accession_number": "0000050863-23-000006",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2022-10-01",
+          "value": 7730000000,
+          "accession_number": "0000050863-22-000038",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2023-07-01": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2023,
+      "fiscal_period": "Q2",
+      "start": "2023-04-02",
+      "end": "2023-07-01",
+      "value": 2808000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2023-07-01",
+          "value": 1023000000,
+          "accession_number": "0000050863-23-000069",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2023-04-01",
+          "value": -1785000000,
+          "accession_number": "0000050863-23-000028",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2023-09-30": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2023,
+      "fiscal_period": "Q3",
+      "start": "2023-07-02",
+      "end": "2023-09-30",
+      "value": 5824000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2023-09-30",
+          "value": 6847000000,
+          "accession_number": "0000050863-23-000103",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2023-07-01",
+          "value": 1023000000,
+          "accession_number": "0000050863-23-000069",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2023-12-30": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2023,
+      "fiscal_period": "Q4",
+      "start": "2023-10-01",
+      "end": "2023-12-30",
+      "value": 4624000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2023-12-30",
+          "value": 11471000000,
+          "accession_number": "0000050863-24-000010",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2023-09-30",
+          "value": 6847000000,
+          "accession_number": "0000050863-23-000103",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2024-06-29": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2024,
+      "fiscal_period": "Q2",
+      "start": "2024-03-31",
+      "end": "2024-06-29",
+      "value": 2292000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2024-06-29",
+          "value": 1069000000,
+          "accession_number": "0000050863-24-000124",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2024-03-30",
+          "value": -1223000000,
+          "accession_number": "0000050863-24-000076",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2024-09-28": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2024,
+      "fiscal_period": "Q3",
+      "start": "2024-06-30",
+      "end": "2024-09-28",
+      "value": 4054000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2024-09-28",
+          "value": 5123000000,
+          "accession_number": "0000050863-24-000149",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2024-06-29",
+          "value": 1069000000,
+          "accession_number": "0000050863-24-000124",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2024-12-28": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2024,
+      "fiscal_period": "Q4",
+      "start": "2024-09-29",
+      "end": "2024-12-28",
+      "value": 3165000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2024-12-28",
+          "value": 8288000000,
+          "accession_number": "0000050863-25-000009",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2024-09-28",
+          "value": 5123000000,
+          "accession_number": "0000050863-24-000149",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2025-06-28": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2025,
+      "fiscal_period": "Q2",
+      "start": "2025-03-30",
+      "end": "2025-06-28",
+      "value": 2050000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2025-06-28",
+          "value": 2863000000,
+          "accession_number": "0000050863-25-000109",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2025-03-29",
+          "value": 813000000,
+          "accession_number": "0000050863-25-000074",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2025-09-27": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2025,
+      "fiscal_period": "Q3",
+      "start": "2025-06-29",
+      "end": "2025-09-27",
+      "value": 2546000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2025-09-27",
+          "value": 5409000000,
+          "accession_number": "0000050863-25-000179",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2025-06-28",
+          "value": 2863000000,
+          "accession_number": "0000050863-25-000109",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2025-12-27": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2025,
+      "fiscal_period": "Q4",
+      "start": "2025-09-28",
+      "end": "2025-12-27",
+      "value": 4288000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2025-12-27",
+          "value": 9697000000,
+          "accession_number": "0000050863-26-000011",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2025-09-27",
+          "value": 5409000000,
+          "accession_number": "0000050863-25-000179",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "cash_flow_from_operations|Q|2026-06-27": {
+      "metric": "cash_flow_from_operations",
+      "label": "Cash Flow from Operations",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2026,
+      "fiscal_period": "Q2",
+      "start": "2026-03-29",
+      "end": "2026-06-27",
+      "value": 7006000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2026-06-27",
+          "value": 8102000000,
+          "accession_number": "0000050863-26-000157",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2026-03-28",
+          "value": 1096000000,
+          "accession_number": "0000050863-26-000079",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2009-09-26": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2009,
+      "fiscal_period": "Q3",
+      "start": "2009-06-28",
+      "end": "2009-09-26",
+      "value": 944000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2009-09-26",
+          "value": 3434000000,
+          "accession_number": "0000950123-09-056321",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2009-06-27",
+          "value": 2490000000,
+          "accession_number": "0000950123-09-028975",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2009-12-26": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2009,
+      "fiscal_period": "Q4",
+      "start": "2009-09-27",
+      "end": "2009-12-26",
+      "value": 1081000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2009-12-26",
+          "value": 4515000000,
+          "accession_number": "0000950123-10-015237",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2009-09-26",
+          "value": 3434000000,
+          "accession_number": "0000950123-09-056321",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2010-06-26": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "fiscal_period": "Q2",
+      "start": "2010-03-28",
+      "end": "2010-06-26",
+      "value": 1048000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2010-06-26",
+          "value": 1976000000,
+          "accession_number": "0000950123-10-070570",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2010-03-27",
+          "value": 928000000,
+          "accession_number": "0000950123-10-042822",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2010-09-25": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "fiscal_period": "Q3",
+      "start": "2010-06-27",
+      "end": "2010-09-25",
+      "value": 1362000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2010-09-25",
+          "value": 3338000000,
+          "accession_number": "0000950123-10-099521",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2010-06-26",
+          "value": 1976000000,
+          "accession_number": "0000950123-10-070570",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2010-12-25": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2010,
+      "fiscal_period": "Q4",
+      "start": "2010-09-26",
+      "end": "2010-12-25",
+      "value": 1869000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2010-12-25",
+          "value": 5207000000,
+          "accession_number": "0000950123-11-015783",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2010-09-25",
+          "value": 3338000000,
+          "accession_number": "0000950123-10-099521",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2011-07-02": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "fiscal_period": "Q2",
+      "start": "2011-04-03",
+      "end": "2011-07-02",
+      "value": 2484000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2011-07-02",
+          "value": 5207000000,
+          "accession_number": "0000950123-11-074495",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2011-04-02",
+          "value": 2723000000,
+          "accession_number": "0000950123-11-047498",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2011-10-01": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "fiscal_period": "Q3",
+      "start": "2011-07-03",
+      "end": "2011-10-01",
+      "value": 2713000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2011-10-01",
+          "value": 7920000000,
+          "accession_number": "0001193125-11-297669",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2011-07-02",
+          "value": 5207000000,
+          "accession_number": "0000950123-11-074495",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2011-12-31": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2011,
+      "fiscal_period": "Q4",
+      "start": "2011-10-02",
+      "end": "2011-12-31",
+      "value": 2844000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2011-12-31",
+          "value": 10764000000,
+          "accession_number": "0001193125-12-075534",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2011-10-01",
+          "value": 7920000000,
+          "accession_number": "0001193125-11-297669",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2012-06-30": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "fiscal_period": "Q2",
+      "start": "2012-04-01",
+      "end": "2012-06-30",
+      "value": 2662000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2012-06-30",
+          "value": 5636000000,
+          "accession_number": "0001193125-12-329132",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2012-03-31",
+          "value": 2974000000,
+          "accession_number": "0001193125-12-212253",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2012-09-29": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "fiscal_period": "Q3",
+      "start": "2012-07-01",
+      "end": "2012-09-29",
+      "value": 2887000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2012-09-29",
+          "value": 8523000000,
+          "accession_number": "0001193125-12-444095",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2012-06-30",
+          "value": 5636000000,
+          "accession_number": "0001193125-12-329132",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2012-12-29": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2012,
+      "fiscal_period": "Q4",
+      "start": "2012-09-30",
+      "end": "2012-12-29",
+      "value": 2504000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2012-12-29",
+          "value": 11027000000,
+          "accession_number": "0001193125-13-065416",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2012-09-29",
+          "value": 8523000000,
+          "accession_number": "0001193125-12-444095",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2013-06-29": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "fiscal_period": "Q2",
+      "start": "2013-03-31",
+      "end": "2013-06-29",
+      "value": 2723000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2013-06-29",
+          "value": 4897000000,
+          "accession_number": "0000050863-13-000087",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2013-03-30",
+          "value": 2174000000,
+          "accession_number": "0000050863-13-000043",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2013-09-28": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "fiscal_period": "Q3",
+      "start": "2013-06-30",
+      "end": "2013-09-28",
+      "value": 2866000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2013-09-28",
+          "value": 7763000000,
+          "accession_number": "0000050863-13-000104",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2013-06-29",
+          "value": 4897000000,
+          "accession_number": "0000050863-13-000087",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2013-12-28": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2013,
+      "fiscal_period": "Q4",
+      "start": "2013-09-29",
+      "end": "2013-12-28",
+      "value": 2948000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2013-12-28",
+          "value": 10711000000,
+          "accession_number": "0000050863-14-000020",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2013-09-28",
+          "value": 7763000000,
+          "accession_number": "0000050863-13-000104",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2014-06-28": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "fiscal_period": "Q2",
+      "start": "2014-03-30",
+      "end": "2014-06-28",
+      "value": 2828000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2014-06-28",
+          "value": 5517000000,
+          "accession_number": "0000050863-14-000058",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2014-03-29",
+          "value": 2689000000,
+          "accession_number": "0000050863-14-000032",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2014-09-27": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "fiscal_period": "Q3",
+      "start": "2014-06-29",
+      "end": "2014-09-27",
+      "value": 2445000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2014-09-27",
+          "value": 7962000000,
+          "accession_number": "0000050863-14-000069",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2014-06-28",
+          "value": 5517000000,
+          "accession_number": "0000050863-14-000058",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2014-12-27": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2014,
+      "fiscal_period": "Q4",
+      "start": "2014-09-28",
+      "end": "2014-12-27",
+      "value": 2143000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2014-12-27",
+          "value": 10105000000,
+          "accession_number": "0000050863-15-000015",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2014-09-27",
+          "value": 7962000000,
+          "accession_number": "0000050863-14-000069",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2015-06-27": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "fiscal_period": "Q2",
+      "start": "2015-03-29",
+      "end": "2015-06-27",
+      "value": 1767000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2015-06-27",
+          "value": 3792000000,
+          "accession_number": "0000050863-15-000055",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2015-03-28",
+          "value": 2025000000,
+          "accession_number": "0000050863-15-000028",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2015-09-26": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "fiscal_period": "Q3",
+      "start": "2015-06-28",
+      "end": "2015-09-26",
+      "value": 1206000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2015-09-26",
+          "value": 4998000000,
+          "accession_number": "0000050863-15-000072",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2015-06-27",
+          "value": 3792000000,
+          "accession_number": "0000050863-15-000055",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2015-12-26": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2015,
+      "fiscal_period": "Q4",
+      "start": "2015-09-27",
+      "end": "2015-12-26",
+      "value": 2328000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2015-12-26",
+          "value": 7326000000,
+          "accession_number": "0000050863-16-000105",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2015-09-26",
+          "value": 4998000000,
+          "accession_number": "0000050863-15-000072",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2016-07-02": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "fiscal_period": "Q2",
+      "start": "2016-04-03",
+      "end": "2016-07-02",
+      "value": 2286000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2016-07-02",
+          "value": 3632000000,
+          "accession_number": "0000050863-16-000142",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2016-04-02",
+          "value": 1346000000,
+          "accession_number": "0000050863-16-000125",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2016-10-01": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "fiscal_period": "Q3",
+      "start": "2016-07-03",
+      "end": "2016-10-01",
+      "value": 2463000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2016-10-01",
+          "value": 6095000000,
+          "accession_number": "0000050863-16-000153",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2016-07-02",
+          "value": 3632000000,
+          "accession_number": "0000050863-16-000142",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2016-12-31": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2016,
+      "fiscal_period": "Q4",
+      "start": "2016-10-02",
+      "end": "2016-12-31",
+      "value": 3530000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2016-12-31",
+          "value": 9625000000,
+          "accession_number": "0000050863-17-000012",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2016-10-01",
+          "value": 6095000000,
+          "accession_number": "0000050863-16-000153",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2017-07-01": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "fiscal_period": "Q2",
+      "start": "2017-04-02",
+      "end": "2017-07-01",
+      "value": 2778000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2017-07-01",
+          "value": 4730000000,
+          "accession_number": "0000050863-17-000041",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2017-04-01",
+          "value": 1952000000,
+          "accession_number": "0000050863-17-000029",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2017-09-30": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "fiscal_period": "Q3",
+      "start": "2017-07-02",
+      "end": "2017-09-30",
+      "value": 2979000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2017-09-30",
+          "value": 7709000000,
+          "accession_number": "0000050863-17-000048",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2017-07-01",
+          "value": 4730000000,
+          "accession_number": "0000050863-17-000041",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2017-12-30": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2017,
+      "fiscal_period": "Q4",
+      "start": "2017-10-01",
+      "end": "2017-12-30",
+      "value": 4069000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2017-12-30",
+          "value": 11778000000,
+          "accession_number": "0000050863-18-000007",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2017-09-30",
+          "value": 7709000000,
+          "accession_number": "0000050863-17-000048",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2018-06-30": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "fiscal_period": "Q2",
+      "start": "2018-04-01",
+      "end": "2018-06-30",
+      "value": 4530000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2018-06-30",
+          "value": 7440000000,
+          "accession_number": "0000050863-18-000022",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2018-03-31",
+          "value": 2910000000,
+          "accession_number": "0000050863-18-000013",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2018-09-29": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "fiscal_period": "Q3",
+      "start": "2018-07-01",
+      "end": "2018-09-29",
+      "value": 3851000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2018-09-29",
+          "value": 11291000000,
+          "accession_number": "0000050863-18-000029",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2018-06-30",
+          "value": 7440000000,
+          "accession_number": "0000050863-18-000022",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2018-12-29": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2018,
+      "fiscal_period": "Q4",
+      "start": "2018-09-30",
+      "end": "2018-12-29",
+      "value": 3890000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2018-12-29",
+          "value": 15181000000,
+          "accession_number": "0000050863-19-000007",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2018-09-29",
+          "value": 11291000000,
+          "accession_number": "0000050863-18-000029",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2019-06-29": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "fiscal_period": "Q2",
+      "start": "2019-03-31",
+      "end": "2019-06-29",
+      "value": 3554000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2019-06-29",
+          "value": 6875000000,
+          "accession_number": "0000050863-19-000023",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2019-03-30",
+          "value": 3321000000,
+          "accession_number": "0000050863-19-000013",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2019-09-28": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "fiscal_period": "Q3",
+      "start": "2019-06-30",
+      "end": "2019-09-28",
+      "value": 4672000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2019-09-28",
+          "value": 11547000000,
+          "accession_number": "0000050863-19-000029",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2019-06-29",
+          "value": 6875000000,
+          "accession_number": "0000050863-19-000023",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2019-12-28": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2019,
+      "fiscal_period": "Q4",
+      "start": "2019-09-29",
+      "end": "2019-12-28",
+      "value": 4666000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2019-12-28",
+          "value": 16213000000,
+          "accession_number": "0000050863-20-000011",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2019-09-28",
+          "value": 11547000000,
+          "accession_number": "0000050863-19-000029",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2020-06-27": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "fiscal_period": "Q2",
+      "start": "2020-03-29",
+      "end": "2020-06-27",
+      "value": 3408000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2020-06-27",
+          "value": 6676000000,
+          "accession_number": "0000050863-20-000026",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2020-03-28",
+          "value": 3268000000,
+          "accession_number": "0000050863-20-000017",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2020-09-26": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "fiscal_period": "Q3",
+      "start": "2020-06-28",
+      "end": "2020-09-26",
+      "value": 3716000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2020-09-26",
+          "value": 10392000000,
+          "accession_number": "0000050863-20-000043",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2020-06-27",
+          "value": 6676000000,
+          "accession_number": "0000050863-20-000026",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2020-12-26": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2020,
+      "fiscal_period": "Q4",
+      "start": "2020-09-27",
+      "end": "2020-12-26",
+      "value": 3867000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2020-12-26",
+          "value": 14259000000,
+          "accession_number": "0000050863-21-000010",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2020-09-26",
+          "value": 10392000000,
+          "accession_number": "0000050863-20-000043",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2021-06-26": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2021,
+      "fiscal_period": "Q2",
+      "start": "2021-03-28",
+      "end": "2021-06-26",
+      "value": 3602000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2021-06-26",
+          "value": 7574000000,
+          "accession_number": "0000050863-21-000030",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2021-03-27",
+          "value": 3972000000,
+          "accession_number": "0000050863-21-000018",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2021-09-25": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2021,
+      "fiscal_period": "Q3",
+      "start": "2021-06-27",
+      "end": "2021-09-25",
+      "value": 4005000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2021-09-25",
+          "value": 11579000000,
+          "accession_number": "0000050863-21-000038",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2021-06-26",
+          "value": 7574000000,
+          "accession_number": "0000050863-21-000030",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2021-12-25": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2021,
+      "fiscal_period": "Q4",
+      "start": "2021-09-26",
+      "end": "2021-12-25",
+      "value": 7154000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2021-12-25",
+          "value": 18733000000,
+          "accession_number": "0000050863-22-000007",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2021-09-25",
+          "value": 11579000000,
+          "accession_number": "0000050863-21-000038",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2022-07-02": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2022,
+      "fiscal_period": "Q2",
+      "start": "2022-04-03",
+      "end": "2022-07-02",
+      "value": 7242000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2022-07-02",
+          "value": 11846000000,
+          "accession_number": "0000050863-22-000030",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2022-04-02",
+          "value": 4604000000,
+          "accession_number": "0000050863-22-000020",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2022-10-01": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2022,
+      "fiscal_period": "Q3",
+      "start": "2022-07-03",
+      "end": "2022-10-01",
+      "value": 7299000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2022-10-01",
+          "value": 19145000000,
+          "accession_number": "0000050863-22-000038",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2022-07-02",
+          "value": 11846000000,
+          "accession_number": "0000050863-22-000030",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2022-12-31": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2022,
+      "fiscal_period": "Q4",
+      "start": "2022-10-02",
+      "end": "2022-12-31",
+      "value": 5699000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2022-12-31",
+          "value": 24844000000,
+          "accession_number": "0000050863-23-000006",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2022-10-01",
+          "value": 19145000000,
+          "accession_number": "0000050863-22-000038",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2023-07-01": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2023,
+      "fiscal_period": "Q2",
+      "start": "2023-04-02",
+      "end": "2023-07-01",
+      "value": 5888000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2023-07-01",
+          "value": 13301000000,
+          "accession_number": "0000050863-23-000069",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2023-04-01",
+          "value": 7413000000,
+          "accession_number": "0000050863-23-000028",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2023-09-30": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2023,
+      "fiscal_period": "Q3",
+      "start": "2023-07-02",
+      "end": "2023-09-30",
+      "value": 5753000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2023-09-30",
+          "value": 19054000000,
+          "accession_number": "0000050863-23-000103",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2023-07-01",
+          "value": 13301000000,
+          "accession_number": "0000050863-23-000069",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2023-12-30": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2023,
+      "fiscal_period": "Q4",
+      "start": "2023-10-01",
+      "end": "2023-12-30",
+      "value": 6696000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2023-12-30",
+          "value": 25750000000,
+          "accession_number": "0000050863-24-000010",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2023-09-30",
+          "value": 19054000000,
+          "accession_number": "0000050863-23-000103",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2024-06-29": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2024,
+      "fiscal_period": "Q2",
+      "start": "2024-03-31",
+      "end": "2024-06-29",
+      "value": 5682000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2024-06-29",
+          "value": 11652000000,
+          "accession_number": "0000050863-24-000124",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2024-03-30",
+          "value": 5970000000,
+          "accession_number": "0000050863-24-000076",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2024-09-28": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2024,
+      "fiscal_period": "Q3",
+      "start": "2024-06-30",
+      "end": "2024-09-28",
+      "value": 6458000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2024-09-28",
+          "value": 18110000000,
+          "accession_number": "0000050863-24-000149",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2024-06-29",
+          "value": 11652000000,
+          "accession_number": "0000050863-24-000124",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2024-12-28": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2024,
+      "fiscal_period": "Q4",
+      "start": "2024-09-29",
+      "end": "2024-12-28",
+      "value": 5834000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2024-12-28",
+          "value": 23944000000,
+          "accession_number": "0000050863-25-000009",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2024-09-28",
+          "value": 18110000000,
+          "accession_number": "0000050863-24-000149",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2025-06-28": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2025,
+      "fiscal_period": "Q2",
+      "start": "2025-03-30",
+      "end": "2025-06-28",
+      "value": 3550000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2025-06-28",
+          "value": 8733000000,
+          "accession_number": "0000050863-25-000109",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2025-03-29",
+          "value": 5183000000,
+          "accession_number": "0000050863-25-000074",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2025-09-27": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2025,
+      "fiscal_period": "Q3",
+      "start": "2025-06-29",
+      "end": "2025-09-27",
+      "value": 2425000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2025-09-27",
+          "value": 11158000000,
+          "accession_number": "0000050863-25-000179",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2025-06-28",
+          "value": 8733000000,
+          "accession_number": "0000050863-25-000109",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2025-12-27": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2025,
+      "fiscal_period": "Q4",
+      "start": "2025-09-28",
+      "end": "2025-12-27",
+      "value": 3488000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "FY",
+          "fiscal_period": "FY",
+          "end": "2025-12-27",
+          "value": 14646000000,
+          "accession_number": "0000050863-26-000011",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "YTD-9M",
+          "fiscal_period": "Q3",
+          "end": "2025-09-27",
+          "value": 11158000000,
+          "accession_number": "0000050863-25-000179",
+          "revision_type": "none"
+        }
+      ]
+    },
+    "capital_expenditures|Q|2026-06-27": {
+      "metric": "capital_expenditures",
+      "label": "Capital Expenditures",
+      "unit": "USD",
+      "period_type": "Q",
+      "fiscal_year": 2026,
+      "fiscal_period": "Q2",
+      "start": "2026-03-29",
+      "end": "2026-06-27",
+      "value": 2556000000,
+      "method": "ytd_subtraction",
+      "operands": [
+        {
+          "role": "minuend",
+          "period_type": "YTD-H1",
+          "fiscal_period": "Q2",
+          "end": "2026-06-27",
+          "value": 6192000000,
+          "accession_number": "0000050863-26-000157",
+          "revision_type": "none"
+        },
+        {
+          "role": "subtrahend",
+          "period_type": "Q",
+          "fiscal_period": "Q1",
+          "end": "2026-03-28",
+          "value": 3636000000,
+          "accession_number": "0000050863-26-000079",
+          "revision_type": "none"
+        }
+      ]
+    }
+  }
+}

@@ -14,21 +14,24 @@
         "period_type": "FY",
         "fiscal_year": 2023,
         "end": "2023-12-30",
-        "value": 335.2075471698113
+        "value": 335.2075471698113,
+        "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "FY",
         "fiscal_year": 2024,
         "end": "2024-12-28",
-        "value": 107.56
+        "value": 107.56,
+        "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "FY",
         "fiscal_year": 2025,
         "end": "2025-12-27",
-        "value": 78.6566037735849
+        "value": 78.6566037735849,
+        "derived": false
       }
     ]
   },
@@ -47,21 +50,24 @@
         "period_type": "FY",
         "fiscal_year": 2023,
         "end": "2023-12-30",
-        "value": 5.165274100050096
+        "value": 5.165274100050096,
+        "derived": false
       },
       {
         "metric": "price_to_book",
         "period_type": "FY",
         "fiscal_year": 2024,
         "end": "2024-12-28",
-        "value": 3.0585693440800443
+        "value": 3.0585693440800443,
+        "derived": false
       },
       {
         "metric": "price_to_book",
         "period_type": "FY",
         "fiscal_year": 2025,
         "end": "2025-12-27",
-        "value": 5.412908776329783
+        "value": 5.412908776329783,
+        "derived": false
       }
     ]
   },
@@ -80,21 +86,24 @@
         "period_type": "FY",
         "fiscal_year": 2023,
         "end": "2023-12-30",
-        "value": 0.0038829570744464362
+        "value": 0.0038829570744464362,
+        "derived": false
       },
       {
         "metric": "fcf_yield",
         "period_type": "FY",
         "fiscal_year": 2024,
         "end": "2024-12-28",
-        "value": 0.01365889629757016
+        "value": 0.01365889629757016,
+        "derived": false
       },
       {
         "metric": "fcf_yield",
         "period_type": "FY",
         "fiscal_year": 2025,
         "end": "2025-12-27",
-        "value": 0.019750279055167765
+        "value": 0.019750279055167765,
+        "derived": false
       }
     ]
   },
@@ -113,84 +122,96 @@
         "period_type": "Q",
         "fiscal_year": 2022,
         "end": "2022-09-24",
-        "value": 38.388888888888886
+        "value": 38.388888888888886,
+        "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
         "fiscal_year": 2023,
         "end": "2023-04-01",
-        "value": 115.17948717948717
+        "value": 115.17948717948717,
+        "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
         "fiscal_year": 2023,
         "end": "2023-07-01",
-        "value": 482.5833333333333
+        "value": 482.5833333333333,
+        "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
         "fiscal_year": 2023,
         "end": "2023-09-30",
-        "value": 748.3333333333334
+        "value": 748.3333333333334,
+        "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
         "fiscal_year": 2024,
         "end": "2024-03-30",
-        "value": 836.6666666666666
+        "value": 836.6666666666666,
+        "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
         "fiscal_year": 2024,
         "end": "2024-06-29",
-        "value": 308.1395348837209
+        "value": 308.1395348837209,
+        "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
         "fiscal_year": 2024,
         "end": "2024-09-28",
-        "value": 161.20454545454547
+        "value": 161.20454545454547,
+        "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
         "fiscal_year": 2025,
         "end": "2025-03-29",
-        "value": 90.21052631578948
+        "value": 90.21052631578948,
+        "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
         "fiscal_year": 2025,
         "end": "2025-06-28",
-        "value": 107.30434782608694
+        "value": 107.30434782608694,
+        "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
         "fiscal_year": 2025,
         "end": "2025-09-27",
-        "value": 106.15454545454544
+        "value": 106.15454545454544,
+        "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
         "fiscal_year": 2026,
         "end": "2026-03-28",
-        "value": 177.11673151750975
+        "value": 177.11673151750975,
+        "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
         "fiscal_year": 2026,
         "end": "2026-06-27",
-        "value": 137.70940170940173
+        "value": 137.70940170940173,
+        "derived": false
       }
     ]
   },
@@ -209,84 +230,96 @@
         "period_type": "Q",
         "fiscal_year": 2022,
         "end": "2022-09-24",
-        "value": 1.7730455428843828
+        "value": 1.7730455428843828,
+        "derived": false
       },
       {
         "metric": "price_to_book",
         "period_type": "Q",
         "fiscal_year": 2023,
         "end": "2023-04-01",
-        "value": 2.646217866676418
+        "value": 2.646217866676418,
+        "derived": false
       },
       {
         "metric": "price_to_book",
         "period_type": "Q",
         "fiscal_year": 2023,
         "end": "2023-07-01",
-        "value": 3.386205745792223
+        "value": 3.386205745792223,
+        "derived": false
       },
       {
         "metric": "price_to_book",
         "period_type": "Q",
         "fiscal_year": 2023,
         "end": "2023-09-30",
-        "value": 3.3182872475895944
+        "value": 3.3182872475895944,
+        "derived": false
       },
       {
         "metric": "price_to_book",
         "period_type": "Q",
         "fiscal_year": 2024,
         "end": "2024-03-30",
-        "value": 4.39220968717748
+        "value": 4.39220968717748,
+        "derived": false
       },
       {
         "metric": "price_to_book",
         "period_type": "Q",
         "fiscal_year": 2024,
         "end": "2024-06-29",
-        "value": 3.8387456224132444
+        "value": 3.8387456224132444,
+        "derived": false
       },
       {
         "metric": "price_to_book",
         "period_type": "Q",
         "fiscal_year": 2024,
         "end": "2024-09-28",
-        "value": 4.077681495130298
+        "value": 4.077681495130298,
+        "derived": false
       },
       {
         "metric": "price_to_book",
         "period_type": "Q",
         "fiscal_year": 2025,
         "end": "2025-03-29",
-        "value": 2.8889936248509875
+        "value": 2.8889936248509875,
+        "derived": false
       },
       {
         "metric": "price_to_book",
         "period_type": "Q",
         "fiscal_year": 2025,
         "end": "2025-06-28",
-        "value": 4.713873795357412
+        "value": 4.713873795357412,
+        "derived": false
       },
       {
         "metric": "price_to_book",
         "period_type": "Q",
         "fiscal_year": 2025,
         "end": "2025-09-27",
-        "value": 6.269736469814114
+        "value": 6.269736469814114,
+        "derived": false
       },
       {
         "metric": "price_to_book",
         "period_type": "Q",
         "fiscal_year": 2026,
         "end": "2026-03-28",
-        "value": 11.6512596568521
+        "value": 11.6512596568521,
+        "derived": false
       },
       {
         "metric": "price_to_book",
         "period_type": "Q",
         "fiscal_year": 2026,
         "end": "2026-06-27",
-        "value": 11.899928596929668
+        "value": 11.899928596929668,
+        "derived": false
       }
     ]
   },
@@ -295,94 +328,106 @@
     "metric": "fcf_yield",
     "period_type": "Q",
     "fiscal_year": 2026,
-    "end": "2026-03-28",
-    "level": "low",
-    "headline": "El rendimiento del flujo de caja libre est\u00e1 deprimido respecto de su propia historia",
-    "detail": "Rendimiento de FCF a 28/03/2026: 0,01x vs. mediana de 12 per\u00edodos con datos de -0,01x (un rendimiento de flujo de caja libre m\u00e1s alto generalmente refleja un precio relativo m\u00e1s bajo, a diferencia del P/E o el precio/valor libro)",
+    "end": "2026-06-27",
+    "level": "fair",
+    "headline": "El rendimiento del flujo de caja libre est\u00e1 en l\u00ednea con su propia historia",
+    "detail": "Rendimiento de FCF a 27/06/2026: 0,01x vs. mediana de 12 per\u00edodos con datos de 0,01x (un rendimiento de flujo de caja libre m\u00e1s alto generalmente refleja un precio relativo m\u00e1s bajo, a diferencia del P/E o el precio/valor libro)",
     "evidence": [
       {
         "metric": "fcf_yield",
         "period_type": "Q",
-        "fiscal_year": 2015,
-        "end": "2015-03-28",
-        "value": -0.19105624739427557
-      },
-      {
-        "metric": "fcf_yield",
-        "period_type": "Q",
-        "fiscal_year": 2016,
-        "end": "2016-03-26",
-        "value": -0.23515620837255563
-      },
-      {
-        "metric": "fcf_yield",
-        "period_type": "Q",
-        "fiscal_year": 2017,
-        "end": "2017-04-01",
-        "value": -0.07651463992721179
-      },
-      {
-        "metric": "fcf_yield",
-        "period_type": "Q",
-        "fiscal_year": 2018,
-        "end": "2018-03-31",
-        "value": -0.025135928416150023
-      },
-      {
-        "metric": "fcf_yield",
-        "period_type": "Q",
-        "fiscal_year": 2019,
-        "end": "2019-03-30",
-        "value": -0.026495918073843928
-      },
-      {
-        "metric": "fcf_yield",
-        "period_type": "Q",
-        "fiscal_year": 2020,
-        "end": "2020-03-28",
-        "value": -0.014249886000911993
-      },
-      {
-        "metric": "fcf_yield",
-        "period_type": "Q",
-        "fiscal_year": 2021,
-        "end": "2021-03-27",
-        "value": 0.00282659571778711
-      },
-      {
-        "metric": "fcf_yield",
-        "period_type": "Q",
         "fiscal_year": 2022,
-        "end": "2022-03-26",
-        "value": 0.010124273410429563
+        "end": "2022-09-24",
+        "value": 0.03524103346812408,
+        "derived": true
       },
       {
         "metric": "fcf_yield",
         "period_type": "Q",
         "fiscal_year": 2023,
         "end": "2023-04-01",
-        "value": 0.013569886018484894
+        "value": 0.01740455340150888,
+        "derived": false
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2023,
+        "end": "2023-07-01",
+        "value": 0.009999901447141604,
+        "derived": true
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2023,
+        "end": "2023-09-30",
+        "value": 0.007247558677402776,
+        "derived": true
       },
       {
         "metric": "fcf_yield",
         "period_type": "Q",
         "fiscal_year": 2024,
         "end": "2024-03-30",
-        "value": 0.009978390282676494
+        "value": 0.004748141864107532,
+        "derived": false
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2024,
+        "end": "2024-06-29",
+        "value": 0.006252447761881724,
+        "derived": true
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2024,
+        "end": "2024-09-28",
+        "value": 0.006696312913710347,
+        "derived": true
       },
       {
         "metric": "fcf_yield",
         "period_type": "Q",
         "fiscal_year": 2025,
         "end": "2025-03-29",
-        "value": 0.01410136621786288
+        "value": 0.01646355436716561,
+        "derived": false
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2025,
+        "end": "2025-06-28",
+        "value": 0.014374943467325964,
+        "derived": true
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2025,
+        "end": "2025-09-27",
+        "value": 0.014294062233954128,
+        "derived": true
       },
       {
         "metric": "fcf_yield",
         "period_type": "Q",
         "fiscal_year": 2026,
         "end": "2026-03-28",
-        "value": 0.005325781375343097
+        "value": 0.011415812378047927,
+        "derived": false
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2026,
+        "end": "2026-06-27",
+        "value": 0.010504264708970739,
+        "derived": true
       }
     ]
   }
