@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { DerivationEntry } from "../types";
 import { useDealLensData } from "../data/DealLensDataContext";
 import { filingUrl, operandsByRole } from "../lib/derivations";
@@ -106,7 +106,64 @@ export function DerivationPopover({
   // and the imperative zero is what survives. That produced MORE clipping
   // than no fix at all. One owner for this value, and it is the DOM.
   const panelRef = useRef<HTMLSpanElement>(null);
+  const wrapRef = useRef<HTMLSpanElement>(null);
   const [below, setBelow] = useState(false);
+
+  // Reaching the SEC links.
+  //
+  // Hover-to-open alone made the panel unusable for its main purpose: an
+  // 8px gap sits between the trigger and the panel, so moving the pointer
+  // toward a link crossed outside the wrapper and fired mouseleave, and
+  // `onBlur` closed the panel the instant anything inside it took focus --
+  // including the link being clicked. The panel vanished on the way to the
+  // one control it exists to offer.
+  //
+  // So a click PINS it. Pinned, it ignores pointer-leave entirely and stays
+  // until dismissed on purpose: click elsewhere, or press Escape. Hover
+  // still previews it for a mouse user who is only skimming.
+  const [pinned, setPinned] = useState(false);
+  const closeTimer = useRef<number | null>(null);
+
+  const cancelClose = () => {
+    if (closeTimer.current !== null) {
+      window.clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+  // A short grace period on leaving, so a pointer travelling across the gap
+  // between trigger and panel does not dismiss what it is travelling to.
+  const scheduleClose = () => {
+    if (pinned) return;
+    cancelClose();
+    closeTimer.current = window.setTimeout(() => setOpen(false), 180);
+  };
+
+  useEffect(() => {
+    if (!pinned) return;
+    const onPointerDown = (e: MouseEvent | TouchEvent) => {
+      if (!wrapRef.current?.contains(e.target as Node)) {
+        setPinned(false);
+        setOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setPinned(false);
+      setOpen(false);
+      // Focus goes back where it came from, not nowhere.
+      wrapRef.current?.querySelector("button")?.focus();
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("touchstart", onPointerDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("touchstart", onPointerDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [pinned]);
+
+  useEffect(() => cancelClose, []);
 
   useLayoutEffect(() => {
     if (!open) {
@@ -146,18 +203,38 @@ export function DerivationPopover({
 
   return (
     <span
+      ref={wrapRef}
       className="relative inline-block"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
+      onMouseEnter={() => {
+        cancelClose();
+        setOpen(true);
+      }}
+      onMouseLeave={scheduleClose}
+      // Keyboard users get the same guarantee as mouse users: focus moving
+      // INTO the panel (tabbing to a SEC link) must not close it. Only focus
+      // leaving the wrapper altogether does.
+      onBlur={(e) => {
+        if (pinned) return;
+        if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false);
+      }}
     >
       <button
         type="button"
         className={derivedTextClasses}
         aria-expanded={open}
         aria-label={`${label} — ${DERIVED_POPOVER_TITLE}`}
-        onClick={() => setOpen((v) => !v)}
-        onFocus={() => setOpen(true)}
-        onBlur={() => setOpen(false)}
+        onClick={() => {
+          cancelClose();
+          // Click is the deliberate gesture: pin open, or unpin and close.
+          setPinned((wasPinned) => {
+            setOpen(!wasPinned);
+            return !wasPinned;
+          });
+        }}
+        onFocus={() => {
+          cancelClose();
+          setOpen(true);
+        }}
       >
         {children}
       </button>
@@ -170,7 +247,9 @@ export function DerivationPopover({
           // would replace it instead of composing with it. The value is set
           // by the effect above, never rendered from state.
           className={`fixed inset-x-2 bottom-4 sm:absolute sm:inset-x-auto sm:left-1/2 sm:bottom-auto sm:-translate-x-1/2 ${
-            below ? "sm:top-full sm:mt-2" : "sm:bottom-full sm:mb-2"
+            below
+              ? "sm:top-full sm:mt-2 sm:before:-top-3"
+              : "sm:bottom-full sm:mb-2 sm:before:-bottom-3"
           } ${popoverSurfaceClasses}`}
         >
           <span className={`${popoverLabelClasses} block`}>{DERIVED_POPOVER_TITLE}</span>

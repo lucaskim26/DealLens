@@ -145,9 +145,15 @@ export const DERIVED_POPOVER_UNAVAILABLE =
 // DerivationPopover: on a 320px phone the panel narrows instead of being
 // nudged around a width it can never fit. The nudge handles WHERE it sits;
 // this handles whether it can fit at all.
+// `before:` draws an invisible bridge across the 8px gap between trigger and
+// panel, so a pointer moving from one to the other never leaves the wrapper's
+// hover area. Without it the panel closes mid-journey and its links are
+// unreachable by mouse. Desktop only -- the mobile panel is viewport-anchored
+// and nowhere near its trigger, and touch has no hover to preserve.
 export const popoverSurfaceClasses =
-  "z-30 w-auto sm:w-72 rounded-lg border border-slate-200 " +
-  "bg-white p-3 text-left shadow-lg";
+  "z-30 w-auto sm:w-72 rounded-lg border border-slate-200 bg-white p-3 " +
+  "text-left shadow-lg sm:before:absolute sm:before:inset-x-0 sm:before:h-3 " +
+  "sm:before:content-['']";
 export const popoverLabelClasses = "text-[10px] font-semibold uppercase tracking-wide text-slate-400";
 export const popoverMathClasses = "font-mono text-xs text-slate-700";
 export const popoverLinkClasses = "font-mono text-[11px] text-blue-600 underline hover:text-blue-800";
