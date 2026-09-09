@@ -4327,35 +4327,6 @@
       "metric": "operating_margin",
       "label": "Margen operativo",
       "period_type": "Q",
-      "fiscal_year": 2010,
-      "end": "2011-01-30",
-      "value": 0.20282363240881973,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "operating_income",
-          "period_type": "Q",
-          "fiscal_year": 2010,
-          "end": "2011-01-30",
-          "value": 179778000,
-          "revision_type": "none",
-          "derived": true
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2010,
-          "end": "2011-01-30",
-          "value": 886376000,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "operating_margin",
-      "label": "Margen operativo",
-      "period_type": "Q",
       "fiscal_year": 2011,
       "end": "2011-05-01",
       "value": 0.16097268405958595,
@@ -14601,64 +14572,6 @@
       "metric": "revenue_yoy_growth",
       "label": "Crecimiento interanual de ingresos",
       "period_type": "Q",
-      "fiscal_year": 2010,
-      "end": "2010-08-01",
-      "value": -0.10185716215348437,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2010,
-          "end": "2010-08-01",
-          "value": 811208000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2009,
-          "end": "2009-10-25",
-          "value": 903206000,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Crecimiento interanual de ingresos",
-      "period_type": "Q",
-      "fiscal_year": 2010,
-      "end": "2010-10-31",
-      "value": -0.06564836814635863,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2010,
-          "end": "2010-10-31",
-          "value": 843912000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2009,
-          "end": "2009-10-25",
-          "value": 903206000,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Crecimiento interanual de ingresos",
-      "period_type": "Q",
       "fiscal_year": 2011,
       "end": "2011-07-31",
       "value": 0.014677389892125576,
@@ -14679,64 +14592,6 @@
           "fiscal_year": 2010,
           "end": "2010-05-02",
           "value": 1001813000,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Crecimiento interanual de ingresos",
-      "period_type": "Q",
-      "fiscal_year": 2011,
-      "end": "2011-10-30",
-      "value": 0.26337817213169146,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2011,
-          "end": "2011-10-30",
-          "value": 1066180000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2010,
-          "end": "2010-10-31",
-          "value": 843912000,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Crecimiento interanual de ingresos",
-      "period_type": "FY",
-      "fiscal_year": 2011,
-      "end": "2012-01-29",
-      "value": 0.1283040796046859,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "FY",
-          "fiscal_year": 2011,
-          "end": "2012-01-29",
-          "value": 3997930000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "revenue",
-          "period_type": "FY",
-          "fiscal_year": 2010,
-          "end": "2011-01-30",
-          "value": 3543309000,
           "revision_type": "none",
           "derived": false
         }
@@ -15443,64 +15298,6 @@
       "label": "Crecimiento interanual de ingresos",
       "period_type": "Q",
       "fiscal_year": 2020,
-      "end": "2019-04-28",
-      "value": -0.3077642656688494,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2020,
-          "end": "2019-04-28",
-          "value": 2220000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2019,
-          "end": "2018-04-29",
-          "value": 3207000000,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Crecimiento interanual de ingresos",
-      "period_type": "Q",
-      "fiscal_year": 2020,
-      "end": "2019-07-28",
-      "value": -0.17419148254883124,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2020,
-          "end": "2019-07-28",
-          "value": 2579000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2019,
-          "end": "2018-07-29",
-          "value": 3123000000,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Crecimiento interanual de ingresos",
-      "period_type": "Q",
-      "fiscal_year": 2020,
       "end": "2019-10-27",
       "value": -0.0524992140836215,
       "unit": "ratio",
@@ -15549,64 +15346,6 @@
           "fiscal_year": 2019,
           "end": "2019-01-27",
           "value": 11716000000,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Crecimiento interanual de ingresos",
-      "period_type": "Q",
-      "fiscal_year": 2020,
-      "end": "2020-04-26",
-      "value": -0.039600873090115375,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2020,
-          "end": "2020-04-26",
-          "value": 3080000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2019,
-          "end": "2018-04-29",
-          "value": 3207000000,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Crecimiento interanual de ingresos",
-      "period_type": "Q",
-      "fiscal_year": 2020,
-      "end": "2020-07-26",
-      "value": 0.23791226384886327,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2020,
-          "end": "2020-07-26",
-          "value": 3866000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2019,
-          "end": "2018-07-29",
-          "value": 3123000000,
           "revision_type": "none",
           "derived": false
         }
@@ -17560,35 +17299,6 @@
     {
       "metric": "free_cash_flow",
       "label": "Flujo de caja libre",
-      "period_type": "Q",
-      "fiscal_year": 2020,
-      "end": "2019-07-28",
-      "value": 823000000,
-      "unit": "USD",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "Q",
-          "fiscal_year": 2020,
-          "end": "2019-07-28",
-          "value": 936000000,
-          "revision_type": "none",
-          "derived": true
-        },
-        {
-          "metric": "capital_expenditures",
-          "period_type": "Q",
-          "fiscal_year": 2020,
-          "end": "2019-07-28",
-          "value": 113000000,
-          "revision_type": "none",
-          "derived": true
-        }
-      ]
-    },
-    {
-      "metric": "free_cash_flow",
-      "label": "Flujo de caja libre",
       "period_type": "YTD-H1",
       "fiscal_year": 2020,
       "end": "2019-07-28",
@@ -17612,35 +17322,6 @@
           "value": 241000000,
           "revision_type": "none",
           "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "free_cash_flow",
-      "label": "Flujo de caja libre",
-      "period_type": "Q",
-      "fiscal_year": 2020,
-      "end": "2019-10-27",
-      "value": 1537000000,
-      "unit": "USD",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "Q",
-          "fiscal_year": 2020,
-          "end": "2019-10-27",
-          "value": 1640000000,
-          "revision_type": "none",
-          "derived": true
-        },
-        {
-          "metric": "capital_expenditures",
-          "period_type": "Q",
-          "fiscal_year": 2020,
-          "end": "2019-10-27",
-          "value": 103000000,
-          "revision_type": "none",
-          "derived": true
         }
       ]
     },
@@ -17699,35 +17380,6 @@
           "value": 155000000,
           "revision_type": "none",
           "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "free_cash_flow",
-      "label": "Flujo de caja libre",
-      "period_type": "Q",
-      "fiscal_year": 2020,
-      "end": "2020-07-26",
-      "value": 1350000000,
-      "unit": "USD",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "Q",
-          "fiscal_year": 2020,
-          "end": "2020-07-26",
-          "value": 1567000000,
-          "revision_type": "none",
-          "derived": true
-        },
-        {
-          "metric": "capital_expenditures",
-          "period_type": "Q",
-          "fiscal_year": 2020,
-          "end": "2020-07-26",
-          "value": 217000000,
-          "revision_type": "none",
-          "derived": true
         }
       ]
     },

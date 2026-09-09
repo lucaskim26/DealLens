@@ -187,6 +187,7 @@ Four rules are implemented here, each documented where it's applied:
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 
 from .concept_map import METRIC_SPECS, MetricSpec
@@ -514,6 +515,70 @@ def extract_metric(company_facts: dict, spec: MetricSpec):
     )
 
 
+def suppress_ambiguous_fiscal_periods(
+    facts: list[NormalizedFact],
+) -> tuple[list[NormalizedFact], int]:
+    """Drop `fiscal_period` to None where two different periods claim it.
+
+    A fiscal year has exactly one Q1, one Q2, one Q3 and one Q4. When two
+    distinct periods inside one (fiscal_year, period_type) carry the SAME
+    fiscal_period label, at least one of them is wrong.
+
+    That happens because SEC's own `fp` field is sometimes wrong, and rule 5
+    above has no way to see it. `_derive_fiscal_labels` takes `fp` from a
+    promptly-filed occurrence and checks it against _EXPECTED_FISCAL_PERIODS,
+    but that check validates SHAPE, not IDENTITY -- any of "Q1".."Q4" is
+    structurally legal for a 90-day period, so a genuinely misfiled label
+    passes. Two real examples out of the 16 covered companies:
+
+        T     2021-07-01..2021-09-30  10-Q filed 2021-11-04  fp=Q2  (is Q3)
+        NVDA  2010-05-03..2010-08-01  10-Q filed 2010-08-30  fp=Q3  (is Q2)
+
+    NVDA's are systematically off by one across that era. Left alone, the
+    duplicate silently displaced a correct fact in calculations.py's YoY
+    index and produced growth figures measured against the wrong quarter.
+
+    Nothing here decides WHICH label is wrong. The evidence does not say,
+    and inferring it from period ordering would be exactly the confident
+    guess this module refuses to make elsewhere (see the docstring of
+    `_derive_fiscal_labels` on why there is no calendar fallback for "which
+    quarter"). So the whole ambiguous group drops to fiscal_period=None --
+    the same state normalize.py already uses for a label it cannot trust.
+
+    Values, periods, fiscal_year and period_type are untouched: only the
+    label is suppressed. No fact is dropped. Downstream, a fact with
+    fiscal_period=None is already excluded from anything that needs to know
+    which quarter it is (YoY matching, derive.py's guard 3) rather than
+    matched on a guess.
+
+    Returns (facts, count_suppressed).
+    """
+    groups: dict[tuple, list[NormalizedFact]] = {}
+    for fact in facts:
+        if fact.fiscal_period is None:
+            continue
+        groups.setdefault((fact.fiscal_year, fact.period_type, fact.fiscal_period), []).append(fact)
+
+    ambiguous: set[tuple] = set()
+    for group in groups.values():
+        # Identity is the period itself, not the end date alone: two facts
+        # sharing an end but differing in start are still distinct periods.
+        if len({(f.start, f.end) for f in group}) > 1:
+            ambiguous.update((f.period_type, f.start, f.end) for f in group)
+
+    if not ambiguous:
+        return facts, 0
+    return (
+        [
+            replace(f, fiscal_period=None)
+            if (f.period_type, f.start, f.end) in ambiguous
+            else f
+            for f in facts
+        ],
+        len(ambiguous),
+    )
+
+
 def normalize_all(
     company_facts: dict, derive: bool = True
 ) -> tuple[dict[str, list[NormalizedFact]], dict]:
@@ -554,6 +619,17 @@ def normalize_all(
             "unclassified_periods_dropped": unclassified,
             "fiscal_year_fallback_count": fy_fallback,
         }
+
+    # Before ANY consumer sees these facts, and before derivation, which
+    # must not build on a label that is known to be untrustworthy.
+    ambiguous_labels = 0
+    for spec in METRIC_SPECS:
+        facts_by_metric[spec.key], suppressed = suppress_ambiguous_fiscal_periods(
+            facts_by_metric[spec.key]
+        )
+        report["metrics"][spec.key]["ambiguous_fiscal_period_labels"] = suppressed
+        ambiguous_labels += suppressed
+    report["ambiguous_fiscal_period_labels"] = ambiguous_labels
 
     derivation_stats: dict | None = None
     if derive:

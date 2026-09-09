@@ -151,6 +151,36 @@
       "available_alternative": null
     },
     {
+      "metric": "price_to_book",
+      "period_type": "Q",
+      "reason_code": "missing_dependency",
+      "detail": "fiscal period label unavailable for this period; cannot reliably match diluted shares outstanding",
+      "topic": null,
+      "period_label": "Q 2021-06-30",
+      "source_system": null,
+      "missing_input": "trustworthy_fiscal_period_label",
+      "available_observations": null,
+      "required_observations": null,
+      "observed_value": null,
+      "condition": null,
+      "available_alternative": null
+    },
+    {
+      "metric": "price_to_book",
+      "period_type": "Q",
+      "reason_code": "missing_dependency",
+      "detail": "fiscal period label unavailable for this period; cannot reliably match diluted shares outstanding",
+      "topic": null,
+      "period_label": "Q 2021-09-30",
+      "source_system": null,
+      "missing_input": "trustworthy_fiscal_period_label",
+      "available_observations": null,
+      "required_observations": null,
+      "observed_value": null,
+      "condition": null,
+      "available_alternative": null
+    },
+    {
       "metric": "fcf_yield",
       "period_type": "FY",
       "reason_code": "missing_dependency",

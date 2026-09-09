@@ -245,11 +245,32 @@ def compute_yoy_growth(
     vs Q."""
     facts = facts_by_metric.get(metric_key, [])
     eligible = [f for f in facts if f.period_type in _YOY_ELIGIBLE_PERIOD_TYPES]
+    # Defence in depth against a label collision.
+    #
+    # `index[key] = f` on its own lets the LAST fact silently win when two
+    # periods carry the same label, and the displaced fact is then compared
+    # against the wrong quarter. That was a live bug: AT&T's YoY for the
+    # quarter ending 2022-06-30 was measured against 2021-09-30 rather than
+    # 2021-06-30, because SEC tagged the September quarter "Q2".
+    #
+    # normalize.suppress_ambiguous_fiscal_periods now clears those labels at
+    # the source, so nothing should reach here ambiguous. This stays anyway:
+    # the failure mode is a wrong number that looks entirely ordinary, and
+    # the cost of catching it twice is a few lines. On a collision BOTH
+    # facts are excluded -- picking first or last is choosing which of two
+    # contradictory labels to believe, with nothing to justify the choice.
     index: dict[tuple, NormalizedFact] = {}
+    ambiguous_keys: set[tuple] = set()
     for f in eligible:
         key = _yoy_key(f)
-        if key is not None:
-            index[key] = f
+        if key is None:
+            continue
+        seen = index.get(key)
+        if seen is not None and (seen.start, seen.end) != (f.start, f.end):
+            ambiguous_keys.add(key)
+        index[key] = f
+    for key in ambiguous_keys:
+        del index[key]
 
     result_metric = f"{metric_key}_yoy_growth"
     result_label = f"Crecimiento interanual de {label.lower()}"
@@ -259,6 +280,19 @@ def compute_yoy_growth(
 
     for current in sorted(eligible, key=lambda f: (f.end, f.period_type)):
         key = _yoy_key(current)
+        if key is not None and key in ambiguous_keys:
+            skipped.append(SkipReason(
+                metric=result_metric,
+                period_label=_period_label(current),
+                reason=(
+                    "two different periods carry this same fiscal-period label, "
+                    "so it cannot identify a prior-year comparable"
+                ),
+                reason_code="missing_dependency",
+                period_type=_skip_period_type(current.period_type),
+                missing_input="trustworthy_fiscal_period_label",
+            ))
+            continue
         if key is None:
             skipped.append(SkipReason(
                 metric=result_metric,

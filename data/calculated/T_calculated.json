@@ -10741,64 +10741,6 @@
     {
       "metric": "revenue_yoy_growth",
       "label": "Crecimiento interanual de ingresos",
-      "period_type": "Q",
-      "fiscal_year": 2021,
-      "end": "2021-06-30",
-      "value": -0.12722832722832722,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2021,
-          "end": "2021-06-30",
-          "value": 35740000000,
-          "revision_type": "material_restatement",
-          "derived": false
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2020,
-          "end": "2020-06-30",
-          "value": 40950000000,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Crecimiento interanual de ingresos",
-      "period_type": "Q",
-      "fiscal_year": 2021,
-      "end": "2021-09-30",
-      "value": -0.23501831501831502,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2021,
-          "end": "2021-09-30",
-          "value": 31326000000,
-          "revision_type": "material_restatement",
-          "derived": false
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2020,
-          "end": "2020-06-30",
-          "value": 40950000000,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Crecimiento interanual de ingresos",
       "period_type": "FY",
       "fiscal_year": 2021,
       "end": "2021-12-31",
@@ -10849,35 +10791,6 @@
           "fiscal_year": 2021,
           "end": "2021-03-31",
           "value": 35877000000,
-          "revision_type": "material_restatement",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "revenue_yoy_growth",
-      "label": "Crecimiento interanual de ingresos",
-      "period_type": "Q",
-      "fiscal_year": 2022,
-      "end": "2022-06-30",
-      "value": -0.05372533997318522,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2022,
-          "end": "2022-06-30",
-          "value": 29643000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "revenue",
-          "period_type": "Q",
-          "fiscal_year": 2021,
-          "end": "2021-09-30",
-          "value": 31326000000,
           "revision_type": "material_restatement",
           "derived": false
         }
