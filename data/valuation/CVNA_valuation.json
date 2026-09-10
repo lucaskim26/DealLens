@@ -356,44 +356,6 @@
     {
       "metric": "price_to_book",
       "label": "Precio/valor libro",
-      "period_type": "FY",
-      "fiscal_year": 2025,
-      "end": "2025-12-31",
-      "value": 21.940169642545772,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-FY",
-          "fiscal_year": 2025,
-          "end": "2025-12-31",
-          "value": 3441000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "FY",
-          "fiscal_year": 2025,
-          "end": "2025-12-31",
-          "value": 224277000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2026,
-          "end": "2026-02-20",
-          "value": 336.62,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
       "period_type": "Q",
       "fiscal_year": 2026,
       "end": "2026-06-30",
@@ -578,44 +540,6 @@
           "fiscal_year": 2025,
           "end": "2025-02-21",
           "value": 223.3,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "fcf_yield",
-      "label": "Rendimiento de FCF",
-      "period_type": "FY",
-      "fiscal_year": 2025,
-      "end": "2025-12-31",
-      "value": 0.01177543900216141,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "FY",
-          "fiscal_year": 2025,
-          "end": "2025-12-31",
-          "value": 1036000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "FY",
-          "fiscal_year": 2025,
-          "end": "2025-12-31",
-          "value": 224277000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2026,
-          "end": "2026-02-20",
-          "value": 336.62,
           "revision_type": "none",
           "derived": false
         }

@@ -3696,44 +3696,6 @@
     {
       "metric": "price_to_book",
       "label": "Precio/valor libro",
-      "period_type": "FY",
-      "fiscal_year": 2010,
-      "end": "2010-12-31",
-      "value": 9.81631035706222,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-FY",
-          "fiscal_year": 2010,
-          "end": "2010-12-31",
-          "value": 31003000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "FY",
-          "fiscal_year": 2010,
-          "end": "2010-12-31",
-          "value": 4667000000,
-          "revision_type": "material_restatement",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2011,
-          "end": "2011-03-04",
-          "value": 65.21,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
       "period_type": "Q",
       "fiscal_year": 2011,
       "end": "2011-04-01",
@@ -3764,44 +3726,6 @@
           "fiscal_year": 2011,
           "end": "2011-05-06",
           "value": 66.9,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
-      "period_type": "Q",
-      "fiscal_year": 2011,
-      "end": "2011-07-01",
-      "value": 4.427013260486028,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-Q",
-          "fiscal_year": 2011,
-          "end": "2011-07-01",
-          "value": 35142000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "YTD-H1",
-          "fiscal_year": 2011,
-          "end": "2011-07-01",
-          "value": 2330000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2011,
-          "end": "2011-08-05",
-          "value": 66.77,
           "revision_type": "none",
           "derived": false
         }
@@ -4649,7 +4573,7 @@
       "period_type": "Q",
       "fiscal_year": 2017,
       "end": "2017-03-31",
-      "value": 8.175034971148802e-06,
+      "value": 8.175034971148802,
       "unit": "ratio",
       "inputs": [
         {
@@ -4666,7 +4590,7 @@
           "period_type": "Q",
           "fiscal_year": 2017,
           "end": "2017-03-31",
-          "value": 4334,
+          "value": 4334000000,
           "revision_type": "material_restatement",
           "derived": false
         },
@@ -4687,7 +4611,7 @@
       "period_type": "Q",
       "fiscal_year": 2017,
       "end": "2017-06-30",
-      "value": 9.055192945775192e-06,
+      "value": 9.055192945775191,
       "unit": "ratio",
       "inputs": [
         {
@@ -4704,7 +4628,7 @@
           "period_type": "YTD-H1",
           "fiscal_year": 2017,
           "end": "2017-06-30",
-          "value": 4330,
+          "value": 4330000000,
           "revision_type": "material_restatement",
           "derived": false
         },
@@ -4725,7 +4649,7 @@
       "period_type": "Q",
       "fiscal_year": 2017,
       "end": "2017-09-29",
-      "value": 9.012382567023826e-06,
+      "value": 9.012382567023826,
       "unit": "ratio",
       "inputs": [
         {
@@ -4742,7 +4666,7 @@
           "period_type": "YTD-9M",
           "fiscal_year": 2017,
           "end": "2017-09-29",
-          "value": 4327,
+          "value": 4327000000,
           "revision_type": "material_restatement",
           "derived": false
         },
@@ -4790,44 +4714,6 @@
           "fiscal_year": 2018,
           "end": "2018-02-23",
           "value": 44.04,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
-      "period_type": "Q",
-      "fiscal_year": 2018,
-      "end": "2018-03-30",
-      "value": 9.301486996430393e-06,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-Q",
-          "fiscal_year": 2018,
-          "end": "2018-03-30",
-          "value": 19610000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "Q",
-          "fiscal_year": 2018,
-          "end": "2018-03-30",
-          "value": 4306,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2018,
-          "end": "2018-05-04",
-          "value": 42.36,
           "revision_type": "none",
           "derived": false
         }
@@ -6093,44 +5979,6 @@
       "metric": "fcf_yield",
       "label": "Rendimiento de FCF",
       "period_type": "FY",
-      "fiscal_year": 2010,
-      "end": "2010-12-31",
-      "value": 0.024042579121755503,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "FY",
-          "fiscal_year": 2010,
-          "end": "2010-12-31",
-          "value": 9532000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "FY",
-          "fiscal_year": 2010,
-          "end": "2010-12-31",
-          "value": 4667000000,
-          "revision_type": "material_restatement",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2011,
-          "end": "2011-03-04",
-          "value": 65.21,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "fcf_yield",
-      "label": "Rendimiento de FCF",
-      "period_type": "FY",
       "fiscal_year": 2011,
       "end": "2011-12-31",
       "value": 0.02044457753903935,
@@ -6854,44 +6702,6 @@
       "label": "Rendimiento de FCF",
       "period_type": "Q",
       "fiscal_year": 2011,
-      "end": "2011-07-01",
-      "value": 0.0408294182643512,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "Q",
-          "fiscal_year": 2011,
-          "end": "2011-07-01",
-          "value": 3184000000,
-          "revision_type": "none",
-          "derived": true
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "YTD-H1",
-          "fiscal_year": 2011,
-          "end": "2011-07-01",
-          "value": 2330000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2011,
-          "end": "2011-08-05",
-          "value": 66.77,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "fcf_yield",
-      "label": "Rendimiento de FCF",
-      "period_type": "Q",
-      "fiscal_year": 2011,
       "end": "2011-09-30",
       "value": 0.019662015160650154,
       "unit": "ratio",
@@ -7501,7 +7311,7 @@
       "period_type": "Q",
       "fiscal_year": 2017,
       "end": "2017-03-31",
-      "value": 29452.639695506332,
+      "value": 0.029452639695506332,
       "unit": "ratio",
       "inputs": [
         {
@@ -7518,7 +7328,7 @@
           "period_type": "Q",
           "fiscal_year": 2017,
           "end": "2017-03-31",
-          "value": 4334,
+          "value": 4334000000,
           "revision_type": "material_restatement",
           "derived": false
         },
@@ -7539,7 +7349,7 @@
       "period_type": "Q",
       "fiscal_year": 2017,
       "end": "2017-06-30",
-      "value": 38414.18147375332,
+      "value": 0.03841418147375332,
       "unit": "ratio",
       "inputs": [
         {
@@ -7556,7 +7366,7 @@
           "period_type": "YTD-H1",
           "fiscal_year": 2017,
           "end": "2017-06-30",
-          "value": 4330,
+          "value": 4330000000,
           "revision_type": "material_restatement",
           "derived": false
         },
@@ -7577,7 +7387,7 @@
       "period_type": "Q",
       "fiscal_year": 2017,
       "end": "2017-09-29",
-      "value": 35872.50217449768,
+      "value": 0.035872502174497674,
       "unit": "ratio",
       "inputs": [
         {
@@ -7594,7 +7404,7 @@
           "period_type": "YTD-9M",
           "fiscal_year": 2017,
           "end": "2017-09-29",
-          "value": 4327,
+          "value": 4327000000,
           "revision_type": "material_restatement",
           "derived": false
         },
@@ -7604,44 +7414,6 @@
           "fiscal_year": 2017,
           "end": "2017-10-27",
           "value": 46.07,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "fcf_yield",
-      "label": "Rendimiento de FCF",
-      "period_type": "Q",
-      "fiscal_year": 2018,
-      "end": "2018-03-30",
-      "value": 27757.34673317465,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "Q",
-          "fiscal_year": 2018,
-          "end": "2018-03-30",
-          "value": 613000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "Q",
-          "fiscal_year": 2018,
-          "end": "2018-03-30",
-          "value": 4306,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2018,
-          "end": "2018-05-04",
-          "value": 42.36,
           "revision_type": "none",
           "derived": false
         }

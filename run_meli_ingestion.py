@@ -43,6 +43,13 @@ CSV_FIELDS = [
     "derived", "derivation_method",
     "derivation_minuend_period_type", "derivation_minuend_end", "derivation_minuend_value",
     "derivation_subtrahend_period_type", "derivation_subtrahend_end", "derivation_subtrahend_value",
+    # Milestone 15.9. Same treatment as `derivation` above: the JSON keeps
+    # `scale_correction` as a nested object, CSV cannot, so it is flattened
+    # into these five columns rather than dropped. `scale_rejected_value`
+    # is the observation that was set aside -- kept visible so a reader can
+    # see both readings, not just the surviving one.
+    "scale_corrected", "scale_rule", "scale_factor",
+    "scale_selected_value", "scale_rejected_value",
 ]
 
 
@@ -52,6 +59,13 @@ def _csv_row(fact) -> dict:
     A reported fact leaves every derivation column empty -- not "false" or
     "n/a" -- so scanning the column shows derived rows and nothing else."""
     row = fact.to_dict()
+    correction = row.pop("scale_correction", None)
+    row["scale_corrected"] = bool(correction)
+    if correction:
+        row["scale_rule"] = correction["rule"]
+        row["scale_factor"] = correction["scale_factor"]
+        row["scale_selected_value"] = correction["selected_value"]
+        row["scale_rejected_value"] = correction["rejected_value"]
     derivation = row.pop("derivation", None)
     row["derived"] = bool(derivation)
     if derivation:

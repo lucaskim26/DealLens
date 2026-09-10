@@ -58,6 +58,7 @@ from __future__ import annotations
 
 from .calculations import SkipReason
 from .market_data import MarketPrice, find_price_on_or_after
+from .share_integrity import share_integrity_gaps
 from .models import CalculatedMetric, CalculationInput, NormalizedFact
 
 _TTM_QUARTERS = 4
@@ -183,6 +184,7 @@ def compute_price_to_book(
     results: list[CalculatedMetric] = []
     skipped: list[SkipReason] = []
     shares_index = _shares_index(facts_by_metric)
+    integrity_gaps = share_integrity_gaps(facts_by_metric)
 
     equity_facts = sorted(
         (f for f in facts_by_metric.get("shareholders_equity", []) if f.period_type in ("instant-FY", "instant-Q")),
@@ -218,6 +220,22 @@ def compute_price_to_book(
                 missing_input="diluted_shares_outstanding",
             ))
             continue
+        # Milestone 15.9. A share count on a suspect scale, or on a
+        # different split basis than the periods around it, cannot be
+        # multiplied by a market price -- the product is not this company's
+        # market capitalisation. AAPL FY2012 published a P/B of 32.29
+        # against neighbouring quarters near 4.7 for exactly this reason.
+        # The fact is untouched; only this calculation is withheld.
+        flaw = integrity_gaps.get((shares.period_type, shares.end))
+        if flaw is not None:
+            condition, detail = flaw
+            skipped.append(SkipReason(
+                metric="price_to_book", period_label=label,
+                reason=detail, reason_code="invalid_metric_condition",
+                period_type=period_type, condition=condition,
+                observed_value=shares.value, missing_input="diluted_shares_outstanding",
+            ))
+            continue
         price = find_price_on_or_after(prices, equity.filed)
         if price is None:
             skipped.append(SkipReason(
@@ -244,6 +262,7 @@ def _emit_fcf_yield(
     shares_index: dict[tuple[int, str], NormalizedFact],
     prices: list[MarketPrice],
     results: list[CalculatedMetric], skipped: list[SkipReason],
+    integrity_gaps: dict[tuple[str, str], tuple[str, str]],
 ) -> None:
     label = _period_label(fiscal_year, period_type, end)
     cfo = cfo_index.get((period_type, end))
@@ -270,6 +289,20 @@ def _emit_fcf_yield(
             reason="no matching diluted_shares_outstanding for this period",
             reason_code="missing_dependency", period_type=period_type,
             missing_input="diluted_shares_outstanding",
+        ))
+        return
+    # Milestone 15.9 -- same guard as price_to_book: market cap is only
+    # meaningful when the share count and the price share a basis and a
+    # scale. KO Q1 2017 published an FCF yield of 29,452 (2,945,264%)
+    # because its share count was tagged in millions.
+    flaw = integrity_gaps.get((shares.period_type, shares.end))
+    if flaw is not None:
+        condition, detail = flaw
+        skipped.append(SkipReason(
+            metric="fcf_yield", period_label=label,
+            reason=detail, reason_code="invalid_metric_condition",
+            period_type=period_type, condition=condition,
+            observed_value=shares.value, missing_input="diluted_shares_outstanding",
         ))
         return
     price = find_price_on_or_after(prices, cfo.filed)
@@ -313,6 +346,7 @@ def compute_fcf_yield(
     results: list[CalculatedMetric] = []
     skipped: list[SkipReason] = []
     shares_index = _shares_index(facts_by_metric)
+    integrity_gaps = share_integrity_gaps(facts_by_metric)
     cfo_index = {(f.period_type, f.end): f for f in facts_by_metric.get("cash_flow_from_operations", [])}
 
     fy_fcf = sorted(
@@ -320,7 +354,7 @@ def compute_fcf_yield(
         key=lambda f: f.end,
     )
     for f in fy_fcf:
-        _emit_fcf_yield(f.end, f.fiscal_year, "FY", f.value, cfo_index, shares_index, prices, results, skipped)
+        _emit_fcf_yield(f.end, f.fiscal_year, "FY", f.value, cfo_index, shares_index, prices, results, skipped, integrity_gaps)
 
     q_fcf = sorted(
         (f for f in calculated_by_metric.get("free_cash_flow", []) if f.period_type == "Q"),
@@ -330,7 +364,7 @@ def compute_fcf_yield(
         window = q_fcf[i - _TTM_QUARTERS + 1: i + 1]
         anchor = window[-1]
         ttm_fcf = sum(f.value for f in window)
-        _emit_fcf_yield(anchor.end, anchor.fiscal_year, "Q", ttm_fcf, cfo_index, shares_index, prices, results, skipped)
+        _emit_fcf_yield(anchor.end, anchor.fiscal_year, "Q", ttm_fcf, cfo_index, shares_index, prices, results, skipped, integrity_gaps)
 
     return results, skipped
 

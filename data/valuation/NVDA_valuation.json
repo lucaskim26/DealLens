@@ -3748,46 +3748,8 @@
       "label": "Precio/valor libro",
       "period_type": "Q",
       "fiscal_year": 2009,
-      "end": "2009-07-26",
-      "value": 3.374717103117412,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-Q",
-          "fiscal_year": 2009,
-          "end": "2009-07-26",
-          "value": 2247409000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "YTD-H1",
-          "fiscal_year": 2009,
-          "end": "2009-07-26",
-          "value": 544463000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2009,
-          "end": "2009-08-21",
-          "value": 13.93,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
-      "period_type": "Q",
-      "fiscal_year": 2009,
       "end": "2009-10-25",
-      "value": 0.0029100534115079207,
+      "value": 2.910053411507921,
       "unit": "ratio",
       "inputs": [
         {
@@ -3804,7 +3766,7 @@
           "period_type": "YTD-9M",
           "fiscal_year": 2009,
           "end": "2009-10-25",
-          "value": 546737,
+          "value": 546737000,
           "revision_type": "material_restatement",
           "derived": false
         },
@@ -3814,44 +3776,6 @@
           "fiscal_year": 2009,
           "end": "2009-11-20",
           "value": 12.9,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
-      "period_type": "Q",
-      "fiscal_year": 2010,
-      "end": "2010-05-02",
-      "value": 0.0026299634557940604,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-Q",
-          "fiscal_year": 2010,
-          "end": "2010-05-02",
-          "value": 2860645000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "Q",
-          "fiscal_year": 2010,
-          "end": "2010-05-02",
-          "value": 590997,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2010,
-          "end": "2010-05-21",
-          "value": 12.73,
           "revision_type": "none",
           "derived": false
         }
@@ -5114,44 +5038,6 @@
     {
       "metric": "price_to_book",
       "label": "Precio/valor libro",
-      "period_type": "FY",
-      "fiscal_year": 2020,
-      "end": "2020-01-26",
-      "value": 59.56580137659784,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-FY",
-          "fiscal_year": 2020,
-          "end": "2020-01-26",
-          "value": 12204000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "FY",
-          "fiscal_year": 2020,
-          "end": "2020-01-26",
-          "value": 2472000000,
-          "revision_type": "material_restatement",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2020,
-          "end": "2020-02-21",
-          "value": 294.07,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
       "period_type": "Q",
       "fiscal_year": 2021,
       "end": "2020-10-25",
@@ -5486,82 +5372,6 @@
           "fiscal_year": 2022,
           "end": "2022-11-18",
           "value": 154.09,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
-      "period_type": "FY",
-      "fiscal_year": 2023,
-      "end": "2023-01-29",
-      "value": 264.14190308130856,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-FY",
-          "fiscal_year": 2023,
-          "end": "2023-01-29",
-          "value": 22101000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "FY",
-          "fiscal_year": 2023,
-          "end": "2023-01-29",
-          "value": 25070000000,
-          "revision_type": "material_restatement",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2023,
-          "end": "2023-02-24",
-          "value": 232.86,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
-      "period_type": "Q",
-      "fiscal_year": 2024,
-      "end": "2023-04-30",
-      "value": 39.54956769983687,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-Q",
-          "fiscal_year": 2024,
-          "end": "2023-04-30",
-          "value": 24520000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "Q",
-          "fiscal_year": 2024,
-          "end": "2023-04-30",
-          "value": 2490000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2023,
-          "end": "2023-05-26",
-          "value": 389.46,
           "revision_type": "none",
           "derived": false
         }
@@ -6134,44 +5944,6 @@
           "fiscal_year": 2022,
           "end": "2022-03-18",
           "value": 264.53,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "fcf_yield",
-      "label": "Rendimiento de FCF",
-      "period_type": "FY",
-      "fiscal_year": 2023,
-      "end": "2023-01-29",
-      "value": 0.0006523005018225873,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "FY",
-          "fiscal_year": 2023,
-          "end": "2023-01-29",
-          "value": 5641000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "FY",
-          "fiscal_year": 2023,
-          "end": "2023-01-29",
-          "value": 25070000000,
-          "revision_type": "material_restatement",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2023,
-          "end": "2023-02-24",
-          "value": 232.86,
           "revision_type": "none",
           "derived": false
         }
@@ -7008,44 +6780,6 @@
           "fiscal_year": 2021,
           "end": "2021-11-26",
           "value": 315.03,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "fcf_yield",
-      "label": "Rendimiento de FCF",
-      "period_type": "Q",
-      "fiscal_year": 2024,
-      "end": "2023-04-30",
-      "value": 0.008285594491146943,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "Q",
-          "fiscal_year": 2024,
-          "end": "2023-04-30",
-          "value": 2911000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "Q",
-          "fiscal_year": 2024,
-          "end": "2023-04-30",
-          "value": 2490000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2023,
-          "end": "2023-05-26",
-          "value": 389.46,
           "revision_type": "none",
           "derived": false
         }

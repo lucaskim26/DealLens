@@ -3526,82 +3526,6 @@
     {
       "metric": "price_to_book",
       "label": "Precio/valor libro",
-      "period_type": "FY",
-      "fiscal_year": 2011,
-      "end": "2011-05-31",
-      "value": 7.708509751863576,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-FY",
-          "fiscal_year": 2011,
-          "end": "2011-05-31",
-          "value": 9793000000,
-          "revision_type": "material_restatement",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "FY",
-          "fiscal_year": 2011,
-          "end": "2011-05-31",
-          "value": 971300000,
-          "revision_type": "material_restatement",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2014,
-          "end": "2014-07-25",
-          "value": 77.72,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
-      "period_type": "Q",
-      "fiscal_year": 2012,
-      "end": "2011-08-31",
-      "value": 4.223612991211233,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-Q",
-          "fiscal_year": 2012,
-          "end": "2011-08-31",
-          "value": 9899000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "Q",
-          "fiscal_year": 2012,
-          "end": "2011-08-31",
-          "value": 474300000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2011,
-          "end": "2011-10-07",
-          "value": 88.15,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
       "period_type": "Q",
       "fiscal_year": 2012,
       "end": "2011-11-30",
@@ -3974,82 +3898,6 @@
           "fiscal_year": 2014,
           "end": "2014-04-11",
           "value": 71.25,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
-      "period_type": "FY",
-      "fiscal_year": 2014,
-      "end": "2014-05-31",
-      "value": 13.00790391722099,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-FY",
-          "fiscal_year": 2014,
-          "end": "2014-05-31",
-          "value": 10824000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "FY",
-          "fiscal_year": 2014,
-          "end": "2014-05-31",
-          "value": 1811600000,
-          "revision_type": "material_restatement",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2014,
-          "end": "2014-07-25",
-          "value": 77.72,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
-      "period_type": "Q",
-      "fiscal_year": 2015,
-      "end": "2014-08-31",
-      "value": 6.957926879783881,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-Q",
-          "fiscal_year": 2015,
-          "end": "2014-08-31",
-          "value": 11105000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "Q",
-          "fiscal_year": 2015,
-          "end": "2014-08-31",
-          "value": 886200000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2014,
-          "end": "2014-10-10",
-          "value": 87.19,
           "revision_type": "none",
           "derived": false
         }
@@ -5847,44 +5695,6 @@
       "metric": "fcf_yield",
       "label": "Rendimiento de FCF",
       "period_type": "FY",
-      "fiscal_year": 2011,
-      "end": "2011-05-31",
-      "value": 0.015492054074947392,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "FY",
-          "fiscal_year": 2011,
-          "end": "2011-05-31",
-          "value": 1812000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "FY",
-          "fiscal_year": 2011,
-          "end": "2011-05-31",
-          "value": 971300000,
-          "revision_type": "material_restatement",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2011,
-          "end": "2011-07-22",
-          "value": 91.71,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "fcf_yield",
-      "label": "Rendimiento de FCF",
-      "period_type": "FY",
       "fiscal_year": 2012,
       "end": "2012-05-31",
       "value": 0.014574402120551022,
@@ -5952,44 +5762,6 @@
           "fiscal_year": 2015,
           "end": "2015-07-24",
           "value": 112.99,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "fcf_yield",
-      "label": "Rendimiento de FCF",
-      "period_type": "FY",
-      "fiscal_year": 2014,
-      "end": "2014-05-31",
-      "value": 0.020754666530598567,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "FY",
-          "fiscal_year": 2014,
-          "end": "2014-05-31",
-          "value": 3013000000,
-          "revision_type": "material_restatement",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "FY",
-          "fiscal_year": 2014,
-          "end": "2014-05-31",
-          "value": 1811600000,
-          "revision_type": "material_restatement",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2016,
-          "end": "2016-07-22",
-          "value": 56.73,
           "revision_type": "none",
           "derived": false
         }
@@ -6570,44 +6342,6 @@
       "label": "Rendimiento de FCF",
       "period_type": "Q",
       "fiscal_year": 2012,
-      "end": "2011-08-31",
-      "value": 0.029419119485753792,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "Q",
-          "fiscal_year": 2012,
-          "end": "2011-08-31",
-          "value": 87000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "Q",
-          "fiscal_year": 2012,
-          "end": "2011-08-31",
-          "value": 474300000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2011,
-          "end": "2011-10-07",
-          "value": 88.15,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "fcf_yield",
-      "label": "Rendimiento de FCF",
-      "period_type": "Q",
-      "fiscal_year": 2012,
       "end": "2011-11-30",
       "value": 0.013658781620877658,
       "unit": "ratio",
@@ -6788,44 +6522,6 @@
           "fiscal_year": 2014,
           "end": "2014-10-10",
           "value": 87.19,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "fcf_yield",
-      "label": "Rendimiento de FCF",
-      "period_type": "Q",
-      "fiscal_year": 2015,
-      "end": "2014-08-31",
-      "value": 0.016157608958551516,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "Q",
-          "fiscal_year": 2015,
-          "end": "2014-08-31",
-          "value": 683000000,
-          "revision_type": "material_restatement",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "Q",
-          "fiscal_year": 2015,
-          "end": "2014-08-31",
-          "value": 886200000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2015,
-          "end": "2015-10-09",
-          "value": 124.94,
           "revision_type": "none",
           "derived": false
         }

@@ -90,6 +90,33 @@ class Derivation:
 
 
 @dataclass(frozen=True)
+class ScaleCorrection:
+    """Milestone 15.9: why this fact's value is NOT the one normalize.py's
+    duplicate resolution would otherwise have selected.
+
+    Filers sometimes tag one period twice at different scales -- KO's Q1
+    2017 diluted shares are 4,334,000,000 in the original 10-Q and 4,334 in
+    a 2018 comparative, same concept, same `unit: "shares"`. The ordinary
+    "a later filing corrects an earlier one" rule then picks whichever came
+    last, which is right roughly half the time.
+
+    A correction is recorded here only when the evidence decides it: two
+    readings of one period, a power-of-ten apart, with diluted EPS NOT
+    moving inversely between them (a stock split restates EPS by 1/k; a
+    mis-scaled share tag does not touch EPS at all). Both observations are
+    kept -- the rejected one is not deleted, only set aside, and this
+    record says which rule set it aside and why."""
+
+    rule: str  # "R1+R2" -- see src/share_integrity.py
+    scale_factor: float  # 1e3 / 1e6 / 1e9
+    selected_value: float
+    selected_accession_number: str
+    rejected_value: float
+    rejected_accession_number: str
+    evidence: str  # why the rejected observation was judged mis-scaled
+
+
+@dataclass(frozen=True)
 class NormalizedFact:
     metric: str  # e.g. "revenue"
     label: str  # e.g. "Revenue"
@@ -117,6 +144,14 @@ class NormalizedFact:
     # -- the default, so a fact is only ever derived by explicit intent.
     # See Derivation, and src/derive.py for the guards that gate it.
     derivation: Derivation | None = None
+
+    # Milestone 15.9. None means "no scale anomaly was found for this
+    # period" -- the default, so a value is only ever re-selected by
+    # explicit, evidenced intent. Deliberately NOT reusing `derivation`:
+    # that field means "this quarter was reconstructed by subtraction" and
+    # drives the frontend's "Trimestre derivado" marker, which would be a
+    # false label here. See src/share_integrity.py.
+    scale_correction: ScaleCorrection | None = None
 
     def to_dict(self) -> dict:
         return asdict(self)

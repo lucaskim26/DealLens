@@ -192,6 +192,7 @@ from datetime import date
 
 from .concept_map import METRIC_SPECS, MetricSpec
 from .derive import derive_quarterly_facts
+from .share_integrity import apply_confirmed_unit_corrections
 from .models import NormalizedFact
 
 _PRIMARY_STATEMENT_FORMS = {"10-K", "10-K/A", "10-Q", "10-Q/A"}
@@ -630,6 +631,14 @@ def normalize_all(
         report["metrics"][spec.key]["ambiguous_fiscal_period_labels"] = suppressed
         ambiguous_labels += suppressed
     report["ambiguous_fiscal_period_labels"] = ambiguous_labels
+
+    # Milestone 15.9. Before derivation and before any consumer: where two
+    # readings of one period differ by a power of ten and diluted EPS does
+    # not move inversely, the difference is a unit-scale tagging error, not
+    # a split. Selecting the correct-scale reading is a choice between two
+    # recorded observations, and the rejected one is preserved on the fact.
+    facts_by_metric, scale_stats = apply_confirmed_unit_corrections(facts_by_metric)
+    report["scale_corrections"] = scale_stats
 
     derivation_stats: dict | None = None
     if derive:

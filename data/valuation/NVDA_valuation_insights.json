@@ -229,16 +229,16 @@
         "metric": "price_to_book",
         "period_type": "Q",
         "fiscal_year": 2023,
-        "end": "2022-10-30",
-        "value": 18.166871047824255,
+        "end": "2022-07-31",
+        "value": 14.453197769485556,
         "derived": false
       },
       {
         "metric": "price_to_book",
         "period_type": "Q",
-        "fiscal_year": 2024,
-        "end": "2023-04-30",
-        "value": 39.54956769983687,
+        "fiscal_year": 2023,
+        "end": "2022-10-30",
+        "value": 18.166871047824255,
         "derived": false
       },
       {
@@ -336,6 +336,14 @@
       {
         "metric": "fcf_yield",
         "period_type": "Q",
+        "fiscal_year": 2019,
+        "end": "2018-10-28",
+        "value": 0.034352382778808546,
+        "derived": true
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
         "fiscal_year": 2022,
         "end": "2021-05-02",
         "value": 0.001983996725668785,
@@ -356,14 +364,6 @@
         "end": "2021-10-31",
         "value": 0.007680002792181232,
         "derived": true
-      },
-      {
-        "metric": "fcf_yield",
-        "period_type": "Q",
-        "fiscal_year": 2024,
-        "end": "2023-04-30",
-        "value": 0.008285594491146943,
-        "derived": false
       },
       {
         "metric": "fcf_yield",
