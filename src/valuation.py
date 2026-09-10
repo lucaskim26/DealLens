@@ -58,6 +58,7 @@ from __future__ import annotations
 
 from .calculations import SkipReason
 from .market_data import MarketPrice, find_price_on_or_after
+from .basis import BasisEvent, basis_adjustment, detect_basis_events, spans_event
 from .share_integrity import share_integrity_gaps
 from .models import CalculatedMetric, CalculationInput, NormalizedFact
 
@@ -177,6 +178,7 @@ def compute_pe_ratio(
 def compute_price_to_book(
     facts_by_metric: dict[str, list[NormalizedFact]],
     prices: list[MarketPrice],
+    basis_events: list[BasisEvent] | None = None,
 ) -> tuple[list[CalculatedMetric], list[SkipReason]]:
     """Price-to-Book = Market Cap / Shareholders' Equity, where
     Market Cap = price x diluted shares outstanding (matched to the equity
@@ -185,6 +187,7 @@ def compute_price_to_book(
     skipped: list[SkipReason] = []
     shares_index = _shares_index(facts_by_metric)
     integrity_gaps = share_integrity_gaps(facts_by_metric)
+    basis_events = basis_events or []
 
     equity_facts = sorted(
         (f for f in facts_by_metric.get("shareholders_equity", []) if f.period_type in ("instant-FY", "instant-Q")),
@@ -236,6 +239,25 @@ def compute_price_to_book(
                 observed_value=shares.value, missing_input="diluted_shares_outstanding",
             ))
             continue
+        # Milestone 15.10. A weighted-average share count for a period that
+        # CONTAINS a corporate action already incorporates it, so there is no
+        # single as-traded basis to put it on. Refuse rather than produce a
+        # tidy number with no meaning.
+        spanned = spans_event(shares, basis_events)
+        if spanned is not None:
+            skipped.append(SkipReason(
+                metric="price_to_book", period_label=label,
+                reason=f"this period contains the {spanned.ratio:g}:1 corporate action of "
+                       f"{spanned.date}, so its weighted-average share count has no single "
+                       f"basis comparable to a market price",
+                reason_code="invalid_metric_condition", period_type=period_type,
+                condition="share_basis_spans_corporate_action",
+                observed_value=shares.value, missing_input="diluted_shares_outstanding",
+            ))
+            continue
+        adjustment = basis_adjustment(shares, basis_events)
+        share_count = adjustment.comparable_value if adjustment else shares.value
+
         price = find_price_on_or_after(prices, equity.filed)
         if price is None:
             skipped.append(SkipReason(
@@ -246,7 +268,7 @@ def compute_price_to_book(
             ))
             continue
 
-        market_cap = price.close * shares.value
+        market_cap = price.close * share_count
         results.append(CalculatedMetric(
             metric="price_to_book", label="Precio/valor libro", period_type=period_type,
             fiscal_year=equity.fiscal_year, end=equity.end, value=market_cap / equity.value, unit="ratio",
@@ -263,6 +285,7 @@ def _emit_fcf_yield(
     prices: list[MarketPrice],
     results: list[CalculatedMetric], skipped: list[SkipReason],
     integrity_gaps: dict[tuple[str, str], tuple[str, str]],
+    basis_events: list[BasisEvent],
 ) -> None:
     label = _period_label(fiscal_year, period_type, end)
     cfo = cfo_index.get((period_type, end))
@@ -305,6 +328,21 @@ def _emit_fcf_yield(
             observed_value=shares.value, missing_input="diluted_shares_outstanding",
         ))
         return
+    spanned = spans_event(shares, basis_events)
+    if spanned is not None:
+        skipped.append(SkipReason(
+            metric="fcf_yield", period_label=label,
+            reason=f"this period contains the {spanned.ratio:g}:1 corporate action of "
+                   f"{spanned.date}, so its weighted-average share count has no single "
+                   f"basis comparable to a market price",
+            reason_code="invalid_metric_condition", period_type=period_type,
+            condition="share_basis_spans_corporate_action",
+            observed_value=shares.value, missing_input="diluted_shares_outstanding",
+        ))
+        return
+    adjustment = basis_adjustment(shares, basis_events)
+    share_count = adjustment.comparable_value if adjustment else shares.value
+
     price = find_price_on_or_after(prices, cfo.filed)
     if price is None:
         skipped.append(SkipReason(
@@ -315,7 +353,7 @@ def _emit_fcf_yield(
         ))
         return
 
-    market_cap = price.close * shares.value
+    market_cap = price.close * share_count
     if market_cap <= 0:
         skipped.append(SkipReason(
             metric="fcf_yield", period_label=label,
@@ -336,6 +374,7 @@ def compute_fcf_yield(
     facts_by_metric: dict[str, list[NormalizedFact]],
     calculated_by_metric: dict[str, list[CalculatedMetric]],
     prices: list[MarketPrice],
+    basis_events: list[BasisEvent] | None = None,
 ) -> tuple[list[CalculatedMetric], list[SkipReason]]:
     """FCF Yield = TTM Free Cash Flow / Market Cap. FY track uses that
     fiscal year's own FCF directly; Q track sums the trailing 4 quarters.
@@ -347,6 +386,7 @@ def compute_fcf_yield(
     skipped: list[SkipReason] = []
     shares_index = _shares_index(facts_by_metric)
     integrity_gaps = share_integrity_gaps(facts_by_metric)
+    basis_events = basis_events or []
     cfo_index = {(f.period_type, f.end): f for f in facts_by_metric.get("cash_flow_from_operations", [])}
 
     fy_fcf = sorted(
@@ -354,7 +394,7 @@ def compute_fcf_yield(
         key=lambda f: f.end,
     )
     for f in fy_fcf:
-        _emit_fcf_yield(f.end, f.fiscal_year, "FY", f.value, cfo_index, shares_index, prices, results, skipped, integrity_gaps)
+        _emit_fcf_yield(f.end, f.fiscal_year, "FY", f.value, cfo_index, shares_index, prices, results, skipped, integrity_gaps, basis_events)
 
     q_fcf = sorted(
         (f for f in calculated_by_metric.get("free_cash_flow", []) if f.period_type == "Q"),
@@ -364,7 +404,7 @@ def compute_fcf_yield(
         window = q_fcf[i - _TTM_QUARTERS + 1: i + 1]
         anchor = window[-1]
         ttm_fcf = sum(f.value for f in window)
-        _emit_fcf_yield(anchor.end, anchor.fiscal_year, "Q", ttm_fcf, cfo_index, shares_index, prices, results, skipped, integrity_gaps)
+        _emit_fcf_yield(anchor.end, anchor.fiscal_year, "Q", ttm_fcf, cfo_index, shares_index, prices, results, skipped, integrity_gaps, basis_events)
 
     return results, skipped
 
@@ -373,15 +413,21 @@ def calculate_all_valuation_metrics(
     facts_by_metric: dict[str, list[NormalizedFact]],
     calculated_by_metric: dict[str, list[CalculatedMetric]],
     prices: list[MarketPrice],
+    company_facts: dict | None = None,
 ) -> tuple[list[CalculatedMetric], list[SkipReason]]:
-    """Run every valuation calculation. Returns (results, skipped)."""
+    """Run every valuation calculation. Returns (results, skipped).
+
+    `company_facts` is optional so existing callers keep working unchanged;
+    without it no corporate-action events are detected and share counts are
+    used exactly as SEC reported them (the pre-M15.10 behaviour)."""
     results: list[CalculatedMetric] = []
     skipped: list[SkipReason] = []
+    events = detect_basis_events(company_facts, prices) if company_facts else []
 
     for fn_results, fn_skipped in (
         compute_pe_ratio(facts_by_metric, prices),
-        compute_price_to_book(facts_by_metric, prices),
-        compute_fcf_yield(facts_by_metric, calculated_by_metric, prices),
+        compute_price_to_book(facts_by_metric, prices, events),
+        compute_fcf_yield(facts_by_metric, calculated_by_metric, prices, events),
     ):
         results.extend(fn_results)
         skipped.extend(fn_skipped)

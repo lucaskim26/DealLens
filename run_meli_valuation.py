@@ -180,7 +180,7 @@ def main() -> None:
 
     prices = load_parsed_prices(prices_path)
 
-    results, skipped = calculate_all_valuation_metrics(facts_by_metric, calculated_by_metric, prices)
+    results, skipped = calculate_all_valuation_metrics(facts_by_metric, calculated_by_metric, prices, company_facts)
     save_valuation(results, valuation_json_path)
 
     valuation_by_metric = defaultdict(list)

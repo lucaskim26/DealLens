@@ -5041,7 +5041,7 @@
       "period_type": "Q",
       "fiscal_year": 2021,
       "end": "2020-10-25",
-      "value": 85.48774227207512,
+      "value": 21.37193556801878,
       "unit": "ratio",
       "inputs": [
         {
@@ -5079,7 +5079,7 @@
       "period_type": "FY",
       "fiscal_year": 2021,
       "end": "2021-01-31",
-      "value": 81.50925235304564,
+      "value": 20.37731308826141,
       "unit": "ratio",
       "inputs": [
         {
@@ -5117,7 +5117,7 @@
       "period_type": "Q",
       "fiscal_year": 2022,
       "end": "2021-05-02",
-      "value": 87.49567700010653,
+      "value": 21.87391925002663,
       "unit": "ratio",
       "inputs": [
         {
@@ -5144,120 +5144,6 @@
           "fiscal_year": 2021,
           "end": "2021-05-28",
           "value": 649.78,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
-      "period_type": "Q",
-      "fiscal_year": 2022,
-      "end": "2021-08-01",
-      "value": 24.89415236203717,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-Q",
-          "fiscal_year": 2022,
-          "end": "2021-08-01",
-          "value": 21147000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "YTD-H1",
-          "fiscal_year": 2022,
-          "end": "2021-08-01",
-          "value": 2529000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2021,
-          "end": "2021-08-20",
-          "value": 208.16,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
-      "period_type": "Q",
-      "fiscal_year": 2022,
-      "end": "2021-10-31",
-      "value": 33.51777292209429,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-Q",
-          "fiscal_year": 2022,
-          "end": "2021-10-31",
-          "value": 23798000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "YTD-9M",
-          "fiscal_year": 2022,
-          "end": "2021-10-31",
-          "value": 2532000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2021,
-          "end": "2021-11-26",
-          "value": 315.03,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
-      "period_type": "FY",
-      "fiscal_year": 2022,
-      "end": "2022-01-30",
-      "value": 25.19854013227115,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-FY",
-          "fiscal_year": 2022,
-          "end": "2022-01-30",
-          "value": 26612000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "FY",
-          "fiscal_year": 2022,
-          "end": "2022-01-30",
-          "value": 2535000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2022,
-          "end": "2022-03-18",
-          "value": 264.53,
           "revision_type": "none",
           "derived": false
         }
@@ -5383,7 +5269,7 @@
       "period_type": "Q",
       "fiscal_year": 2024,
       "end": "2023-07-30",
-      "value": 440.0576459037853,
+      "value": 44.00576459037853,
       "unit": "ratio",
       "inputs": [
         {
@@ -5421,7 +5307,7 @@
       "period_type": "Q",
       "fiscal_year": 2024,
       "end": "2023-10-29",
-      "value": 358.1943303772734,
+      "value": 35.81943303772734,
       "unit": "ratio",
       "inputs": [
         {
@@ -5459,7 +5345,7 @@
       "period_type": "FY",
       "fiscal_year": 2024,
       "end": "2024-01-28",
-      "value": 457.37260458839404,
+      "value": 45.73726045883941,
       "unit": "ratio",
       "inputs": [
         {
@@ -5497,7 +5383,7 @@
       "period_type": "Q",
       "fiscal_year": 2025,
       "end": "2024-04-28",
-      "value": 555.281708111188,
+      "value": 55.5281708111188,
       "unit": "ratio",
       "inputs": [
         {
@@ -5524,120 +5410,6 @@
           "fiscal_year": 2024,
           "end": "2024-05-31",
           "value": 1096.33,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
-      "period_type": "Q",
-      "fiscal_year": 2025,
-      "end": "2024-07-28",
-      "value": 51.04480165758206,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-Q",
-          "fiscal_year": 2025,
-          "end": "2024-07-28",
-          "value": 58157000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "YTD-H1",
-          "fiscal_year": 2025,
-          "end": "2024-07-28",
-          "value": 24869000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2024,
-          "end": "2024-08-30",
-          "value": 119.37,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
-      "period_type": "Q",
-      "fiscal_year": 2025,
-      "end": "2024-10-27",
-      "value": 53.50023748463557,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-Q",
-          "fiscal_year": 2025,
-          "end": "2024-10-27",
-          "value": 65899000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "YTD-9M",
-          "fiscal_year": 2025,
-          "end": "2024-10-27",
-          "value": 24837000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2024,
-          "end": "2024-11-22",
-          "value": 141.95,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
-      "period_type": "FY",
-      "fiscal_year": 2025,
-      "end": "2025-01-26",
-      "value": 39.06003857450805,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-FY",
-          "fiscal_year": 2025,
-          "end": "2025-01-26",
-          "value": 79327000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "FY",
-          "fiscal_year": 2025,
-          "end": "2025-01-26",
-          "value": 24804000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2025,
-          "end": "2025-02-28",
-          "value": 124.92,
           "revision_type": "none",
           "derived": false
         }
@@ -5915,47 +5687,9 @@
       "metric": "fcf_yield",
       "label": "Rendimiento de FCF",
       "period_type": "FY",
-      "fiscal_year": 2022,
-      "end": "2022-01-30",
-      "value": 0.012126751394363911,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "FY",
-          "fiscal_year": 2022,
-          "end": "2022-01-30",
-          "value": 9108000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "FY",
-          "fiscal_year": 2022,
-          "end": "2022-01-30",
-          "value": 2535000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2022,
-          "end": "2022-03-18",
-          "value": 264.53,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "fcf_yield",
-      "label": "Rendimiento de FCF",
-      "period_type": "FY",
       "fiscal_year": 2024,
       "end": "2024-01-28",
-      "value": 0.00137462762680117,
+      "value": 0.0137462762680117,
       "unit": "ratio",
       "inputs": [
         {
@@ -5982,44 +5716,6 @@
           "fiscal_year": 2024,
           "end": "2024-02-23",
           "value": 788.17,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "fcf_yield",
-      "label": "Rendimiento de FCF",
-      "period_type": "FY",
-      "fiscal_year": 2025,
-      "end": "2025-01-26",
-      "value": 0.01963940359985527,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "FY",
-          "fiscal_year": 2025,
-          "end": "2025-01-26",
-          "value": 64089000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "FY",
-          "fiscal_year": 2025,
-          "end": "2025-01-26",
-          "value": 24804000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2025,
-          "end": "2025-02-28",
-          "value": 124.92,
           "revision_type": "none",
           "derived": false
         }
@@ -6677,7 +6373,7 @@
       "period_type": "Q",
       "fiscal_year": 2022,
       "end": "2021-05-02",
-      "value": 0.001983996725668785,
+      "value": 0.00793598690267514,
       "unit": "ratio",
       "inputs": [
         {
@@ -6713,85 +6409,9 @@
       "metric": "fcf_yield",
       "label": "Rendimiento de FCF",
       "period_type": "Q",
-      "fiscal_year": 2022,
-      "end": "2021-08-01",
-      "value": 0.01029753552108379,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "Q",
-          "fiscal_year": 2022,
-          "end": "2021-08-01",
-          "value": 2682000000,
-          "revision_type": "none",
-          "derived": true
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "YTD-H1",
-          "fiscal_year": 2022,
-          "end": "2021-08-01",
-          "value": 2529000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2021,
-          "end": "2021-08-20",
-          "value": 208.16,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "fcf_yield",
-      "label": "Rendimiento de FCF",
-      "period_type": "Q",
-      "fiscal_year": 2022,
-      "end": "2021-10-31",
-      "value": 0.007680002792181232,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "Q",
-          "fiscal_year": 2022,
-          "end": "2021-10-31",
-          "value": 1519000000,
-          "revision_type": "none",
-          "derived": true
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "YTD-9M",
-          "fiscal_year": 2022,
-          "end": "2021-10-31",
-          "value": 2532000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2021,
-          "end": "2021-11-26",
-          "value": 315.03,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "fcf_yield",
-      "label": "Rendimiento de FCF",
-      "period_type": "Q",
       "fiscal_year": 2025,
       "end": "2024-04-28",
-      "value": 0.0011060313331373009,
+      "value": 0.011060313331373008,
       "unit": "ratio",
       "inputs": [
         {
@@ -6818,82 +6438,6 @@
           "fiscal_year": 2024,
           "end": "2024-05-31",
           "value": 1096.33,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "fcf_yield",
-      "label": "Rendimiento de FCF",
-      "period_type": "Q",
-      "fiscal_year": 2025,
-      "end": "2024-07-28",
-      "value": 0.014281082347920967,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "Q",
-          "fiscal_year": 2025,
-          "end": "2024-07-28",
-          "value": 14488000000,
-          "revision_type": "none",
-          "derived": true
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "YTD-H1",
-          "fiscal_year": 2025,
-          "end": "2024-07-28",
-          "value": 24869000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2024,
-          "end": "2024-08-30",
-          "value": 119.37,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "fcf_yield",
-      "label": "Rendimiento de FCF",
-      "period_type": "Q",
-      "fiscal_year": 2025,
-      "end": "2024-10-27",
-      "value": 0.016038633177503658,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "Q",
-          "fiscal_year": 2025,
-          "end": "2024-10-27",
-          "value": 17627000000,
-          "revision_type": "none",
-          "derived": true
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "YTD-9M",
-          "fiscal_year": 2025,
-          "end": "2024-10-27",
-          "value": 24837000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2024,
-          "end": "2024-11-22",
-          "value": 141.95,
           "revision_type": "none",
           "derived": false
         }

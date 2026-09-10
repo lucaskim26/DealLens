@@ -223,14 +223,22 @@
     "end": "2018-07-01",
     "level": "high",
     "headline": "El precio/valor libro est\u00e1 elevado respecto de su propia historia",
-    "detail": "Precio/valor libro a 01/07/2018: 18,45x vs. mediana de 12 per\u00edodos con datos de 15,19x",
+    "detail": "Precio/valor libro a 01/07/2018: 18,45x vs. mediana de 12 per\u00edodos con datos de 14,54x",
     "evidence": [
+      {
+        "metric": "price_to_book",
+        "period_type": "Q",
+        "fiscal_year": 2014,
+        "end": "2014-06-29",
+        "value": 11.601369554924242,
+        "derived": false
+      },
       {
         "metric": "price_to_book",
         "period_type": "Q",
         "fiscal_year": 2015,
         "end": "2014-12-28",
-        "value": 22.988105412612114,
+        "value": 11.494052706306057,
         "derived": false
       },
       {
@@ -238,15 +246,7 @@
         "period_type": "Q",
         "fiscal_year": 2015,
         "end": "2015-03-29",
-        "value": 12.694067435551784,
-        "derived": false
-      },
-      {
-        "metric": "price_to_book",
-        "period_type": "Q",
-        "fiscal_year": 2015,
-        "end": "2015-06-28",
-        "value": 14.99859284555622,
+        "value": 6.347033717775892,
         "derived": false
       },
       {

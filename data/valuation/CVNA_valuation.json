@@ -352,44 +352,6 @@
           "derived": false
         }
       ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
-      "period_type": "Q",
-      "fiscal_year": 2026,
-      "end": "2026-06-30",
-      "value": 11.459098967229394,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-Q",
-          "fiscal_year": 2026,
-          "end": "2026-06-30",
-          "value": 4028000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "YTD-H1",
-          "fiscal_year": 2026,
-          "end": "2026-06-30",
-          "value": 740174000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2026,
-          "end": "2026-07-31",
-          "value": 62.36,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
     }
   ],
   "fcf_yield": [
@@ -616,44 +578,6 @@
           "fiscal_year": 2023,
           "end": "2023-07-21",
           "value": 45.62,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "fcf_yield",
-      "label": "Rendimiento de FCF",
-      "period_type": "Q",
-      "fiscal_year": 2026,
-      "end": "2026-06-30",
-      "value": 0.02012684869914947,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "Q",
-          "fiscal_year": 2026,
-          "end": "2026-06-30",
-          "value": 238000000,
-          "revision_type": "none",
-          "derived": true
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "YTD-H1",
-          "fiscal_year": 2026,
-          "end": "2026-06-30",
-          "value": 740174000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2026,
-          "end": "2026-07-31",
-          "value": 62.36,
           "revision_type": "none",
           "derived": false
         }

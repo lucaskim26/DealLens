@@ -229,8 +229,8 @@
         "metric": "price_to_book",
         "period_type": "Q",
         "fiscal_year": 2022,
-        "end": "2022-09-30",
-        "value": 19.921168352111614,
+        "end": "2022-06-30",
+        "value": 28.337732296019354,
         "derived": false
       },
       {
@@ -329,16 +329,24 @@
     "period_type": "Q",
     "fiscal_year": 2026,
     "end": "2026-06-30",
-    "level": "high",
-    "headline": "El rendimiento del flujo de caja libre est\u00e1 elevado respecto de su propia historia",
-    "detail": "Rendimiento de FCF a 30/06/2026: 0,01x vs. mediana de 12 per\u00edodos con datos de 0,00x (un rendimiento de flujo de caja libre m\u00e1s alto generalmente refleja un precio relativo m\u00e1s bajo, a diferencia del P/E o el precio/valor libro)",
+    "level": "fair",
+    "headline": "El rendimiento del flujo de caja libre est\u00e1 en l\u00ednea con su propia historia",
+    "detail": "Rendimiento de FCF a 30/06/2026: 0,01x vs. mediana de 12 per\u00edodos con datos de 0,01x (un rendimiento de flujo de caja libre m\u00e1s alto generalmente refleja un precio relativo m\u00e1s bajo, a diferencia del P/E o el precio/valor libro)",
     "evidence": [
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2021,
+        "end": "2021-09-30",
+        "value": 0.0032624112724198126,
+        "derived": true
+      },
       {
         "metric": "fcf_yield",
         "period_type": "Q",
         "fiscal_year": 2022,
         "end": "2022-03-31",
-        "value": 0.002298828736504982,
+        "value": 0.006896486209514947,
         "derived": false
       },
       {
@@ -346,15 +354,7 @@
         "period_type": "Q",
         "fiscal_year": 2022,
         "end": "2022-06-30",
-        "value": 0.0022480629818514993,
-        "derived": true
-      },
-      {
-        "metric": "fcf_yield",
-        "period_type": "Q",
-        "fiscal_year": 2022,
-        "end": "2022-09-30",
-        "value": 0.011237236207737991,
+        "value": 0.006744188945554498,
         "derived": true
       },
       {

@@ -117,6 +117,43 @@ class ScaleCorrection:
 
 
 @dataclass(frozen=True)
+class BasisAdjustment:
+    """Milestone 15.10: why a share count used for market capitalisation is
+    not the number SEC reported.
+
+    Alpha Vantage prices are as-traded -- AAPL closes at 645.57 on
+    2014-06-06 and 91.28 a week later, across its 7:1 split. SEC share
+    counts are restated: a 2013 quarter re-reported in a 2015 filing
+    carries the post-split basis. Multiplying one by the other overstated
+    AAPL's market cap sevenfold and published a Price-to-Book of 32 where
+    its neighbours read 4.7.
+
+    This record makes the transformation auditable rather than silent. The
+    reported SEC value is preserved in `reported_value`; nothing on the
+    NormalizedFact is mutated, and `comparable_value` exists only to be
+    multiplied by a price of the same vintage.
+
+    Eligibility is deliberately narrow (see src/basis.py): the ratio comes
+    from SEC's own `StockholdersEquityNoteStockSplitConversionRatio1`, the
+    effective date comes from an independently observed price
+    discontinuity -- SEC's assertion is dated by the filing's period end,
+    not the event -- and the fact's own period must NOT contain the event,
+    because a weighted average spanning a split already incorporates it and
+    dividing again would produce a tidy number with no meaning."""
+
+    action: str  # "stock_split" -- the only type this milestone handles
+    event_date: str  # effective date, from the price series
+    sec_ratio: float  # asserted by the filer
+    price_ratio: float  # independently measured, corroborating
+    sec_accession_numbers: tuple[str, ...]
+    reported_value: float  # exactly what SEC reported
+    adjustment_factor: float  # product of every event between period and filing
+    comparable_value: float  # reported_value / adjustment_factor
+    period_spans_event: bool  # always False; a True case is never adjusted
+    eligibility: str  # why this transformation was permitted
+
+
+@dataclass(frozen=True)
 class NormalizedFact:
     metric: str  # e.g. "revenue"
     label: str  # e.g. "Revenue"

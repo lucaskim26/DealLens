@@ -4675,7 +4675,7 @@
       "period_type": "Q",
       "fiscal_year": 2013,
       "end": "2013-06-29",
-      "value": 23.502753562511145,
+      "value": 3.357536223215878,
       "unit": "ratio",
       "inputs": [
         {
@@ -4713,7 +4713,7 @@
       "period_type": "FY",
       "fiscal_year": 2013,
       "end": "2013-09-28",
-      "value": 27.450204607240853,
+      "value": 3.9214578010344074,
       "unit": "ratio",
       "inputs": [
         {
@@ -4751,7 +4751,7 @@
       "period_type": "Q",
       "fiscal_year": 2014,
       "end": "2013-12-28",
-      "value": 24.35818294161192,
+      "value": 3.479740420230274,
       "unit": "ratio",
       "inputs": [
         {
@@ -4789,7 +4789,7 @@
       "period_type": "Q",
       "fiscal_year": 2014,
       "end": "2014-03-29",
-      "value": 29.665315522678675,
+      "value": 4.237902217525525,
       "unit": "ratio",
       "inputs": [
         {
@@ -4816,82 +4816,6 @@
           "fiscal_year": 2014,
           "end": "2014-04-25",
           "value": 571.94,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
-      "period_type": "Q",
-      "fiscal_year": 2014,
-      "end": "2014-06-28",
-      "value": 4.985191963345461,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-Q",
-          "fiscal_year": 2014,
-          "end": "2014-06-28",
-          "value": 120940000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "YTD-9M",
-          "fiscal_year": 2014,
-          "end": "2014-06-28",
-          "value": 6172857000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2014,
-          "end": "2014-07-25",
-          "value": 97.671,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
-      "period_type": "FY",
-      "fiscal_year": 2014,
-      "end": "2014-09-27",
-      "value": 5.927972997929124,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-FY",
-          "fiscal_year": 2014,
-          "end": "2014-09-27",
-          "value": 111547000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "FY",
-          "fiscal_year": 2014,
-          "end": "2014-09-27",
-          "value": 6122663000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2014,
-          "end": "2014-10-31",
-          "value": 108.0,
           "revision_type": "none",
           "derived": false
         }
@@ -5549,7 +5473,7 @@
       "period_type": "FY",
       "fiscal_year": 2019,
       "end": "2019-09-28",
-      "value": 52.57204755127752,
+      "value": 13.14301188781938,
       "unit": "ratio",
       "inputs": [
         {
@@ -5587,7 +5511,7 @@
       "period_type": "Q",
       "fiscal_year": 2020,
       "end": "2019-12-28",
-      "value": 61.59853286202544,
+      "value": 15.39963321550636,
       "unit": "ratio",
       "inputs": [
         {
@@ -5625,7 +5549,7 @@
       "period_type": "Q",
       "fiscal_year": 2020,
       "end": "2020-03-28",
-      "value": 65.30969844271597,
+      "value": 16.327424610678992,
       "unit": "ratio",
       "inputs": [
         {
@@ -5663,7 +5587,7 @@
       "period_type": "Q",
       "fiscal_year": 2020,
       "end": "2020-06-27",
-      "value": 103.60373815223707,
+      "value": 25.900934538059268,
       "unit": "ratio",
       "inputs": [
         {
@@ -5690,44 +5614,6 @@
           "fiscal_year": 2020,
           "end": "2020-07-31",
           "value": 425.04,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "price_to_book",
-      "label": "Precio/valor libro",
-      "period_type": "FY",
-      "fiscal_year": 2020,
-      "end": "2020-09-26",
-      "value": 29.20340648066239,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "shareholders_equity",
-          "period_type": "instant-FY",
-          "fiscal_year": 2020,
-          "end": "2020-09-26",
-          "value": 65339000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "FY",
-          "fiscal_year": 2020,
-          "end": "2020-09-26",
-          "value": 17528214000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2020,
-          "end": "2020-10-30",
-          "value": 108.86,
           "revision_type": "none",
           "derived": false
         }
@@ -6729,7 +6615,7 @@
       "period_type": "FY",
       "fiscal_year": 2013,
       "end": "2013-09-28",
-      "value": 0.013416403800071893,
+      "value": 0.09391482660050325,
       "unit": "ratio",
       "inputs": [
         {
@@ -6756,44 +6642,6 @@
           "fiscal_year": 2013,
           "end": "2013-11-01",
           "value": 520.03,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "fcf_yield",
-      "label": "Rendimiento de FCF",
-      "period_type": "FY",
-      "fiscal_year": 2014,
-      "end": "2014-09-27",
-      "value": 0.0758293862944568,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "FY",
-          "fiscal_year": 2014,
-          "end": "2014-09-27",
-          "value": 59713000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "FY",
-          "fiscal_year": 2014,
-          "end": "2014-09-27",
-          "value": 6122663000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2014,
-          "end": "2014-10-31",
-          "value": 108.0,
           "revision_type": "none",
           "derived": false
         }
@@ -6919,7 +6767,7 @@
       "period_type": "FY",
       "fiscal_year": 2019,
       "end": "2019-09-28",
-      "value": 0.012380549436786964,
+      "value": 0.049522197747147854,
       "unit": "ratio",
       "inputs": [
         {
@@ -6946,44 +6794,6 @@
           "fiscal_year": 2019,
           "end": "2019-11-01",
           "value": 255.82,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "fcf_yield",
-      "label": "Rendimiento de FCF",
-      "period_type": "FY",
-      "fiscal_year": 2020,
-      "end": "2020-09-26",
-      "value": 0.03844881196827075,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "FY",
-          "fiscal_year": 2020,
-          "end": "2020-09-26",
-          "value": 80674000000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "FY",
-          "fiscal_year": 2020,
-          "end": "2020-09-26",
-          "value": 17528214000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2020,
-          "end": "2020-10-30",
-          "value": 108.86,
           "revision_type": "none",
           "derived": false
         }
@@ -7527,7 +7337,7 @@
       "period_type": "Q",
       "fiscal_year": 2013,
       "end": "2013-06-29",
-      "value": 0.014908808045717311,
+      "value": 0.10436165632002117,
       "unit": "ratio",
       "inputs": [
         {
@@ -7565,7 +7375,7 @@
       "period_type": "Q",
       "fiscal_year": 2014,
       "end": "2013-12-28",
-      "value": 0.014269991663629598,
+      "value": 0.09988994164540718,
       "unit": "ratio",
       "inputs": [
         {
@@ -7603,7 +7413,7 @@
       "period_type": "Q",
       "fiscal_year": 2014,
       "end": "2014-03-29",
-      "value": 0.013109413858950918,
+      "value": 0.09176589701265643,
       "unit": "ratio",
       "inputs": [
         {
@@ -7630,44 +7440,6 @@
           "fiscal_year": 2014,
           "end": "2014-04-25",
           "value": 571.94,
-          "revision_type": "none",
-          "derived": false
-        }
-      ]
-    },
-    {
-      "metric": "fcf_yield",
-      "label": "Rendimiento de FCF",
-      "period_type": "Q",
-      "fiscal_year": 2014,
-      "end": "2014-06-28",
-      "value": 0.08072692667033059,
-      "unit": "ratio",
-      "inputs": [
-        {
-          "metric": "cash_flow_from_operations",
-          "period_type": "Q",
-          "fiscal_year": 2014,
-          "end": "2014-06-28",
-          "value": 10255000000,
-          "revision_type": "none",
-          "derived": true
-        },
-        {
-          "metric": "diluted_shares_outstanding",
-          "period_type": "YTD-9M",
-          "fiscal_year": 2014,
-          "end": "2014-06-28",
-          "value": 6172857000,
-          "revision_type": "none",
-          "derived": false
-        },
-        {
-          "metric": "market_price",
-          "period_type": "weekly",
-          "fiscal_year": 2014,
-          "end": "2014-07-25",
-          "value": 97.671,
           "revision_type": "none",
           "derived": false
         }
@@ -8135,7 +7907,7 @@
       "period_type": "Q",
       "fiscal_year": 2020,
       "end": "2019-12-28",
-      "value": 0.011599320459736185,
+      "value": 0.04639728183894474,
       "unit": "ratio",
       "inputs": [
         {
@@ -8173,7 +7945,7 @@
       "period_type": "Q",
       "fiscal_year": 2020,
       "end": "2020-03-28",
-      "value": 0.013009982538592134,
+      "value": 0.05203993015436854,
       "unit": "ratio",
       "inputs": [
         {
@@ -8211,7 +7983,7 @@
       "period_type": "Q",
       "fiscal_year": 2020,
       "end": "2020-06-27",
-      "value": 0.009575245341362013,
+      "value": 0.03830098136544805,
       "unit": "ratio",
       "inputs": [
         {

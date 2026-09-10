@@ -677,6 +677,21 @@
     },
     {
       "metric": "price_to_book",
+      "period_type": "Q",
+      "reason_code": "invalid_metric_condition",
+      "detail": "this period contains the 5:1 corporate action of 2020-09-04, so its weighted-average share count has no single basis comparable to a market price",
+      "topic": null,
+      "period_label": "Q 2020-09-30",
+      "source_system": null,
+      "missing_input": "diluted_shares_outstanding",
+      "available_observations": null,
+      "required_observations": null,
+      "observed_value": 1059000000,
+      "condition": "share_basis_spans_corporate_action",
+      "available_alternative": null
+    },
+    {
+      "metric": "price_to_book",
       "period_type": "FY",
       "reason_code": "invalid_metric_condition",
       "detail": "the diluted share count for this period (3,249,000,000) differs from neighbouring periods (~1,119,000,000) by a factor of 2.9, indicating it is stated on a different post-split basis; combining it with a market price would misstate market capitalisation",
@@ -703,6 +718,36 @@
       "required_observations": null,
       "observed_value": 1126000000,
       "condition": "share_count_basis_mismatch",
+      "available_alternative": null
+    },
+    {
+      "metric": "price_to_book",
+      "period_type": "Q",
+      "reason_code": "invalid_metric_condition",
+      "detail": "this period contains the 3:1 corporate action of 2022-08-26, so its weighted-average share count has no single basis comparable to a market price",
+      "topic": null,
+      "period_label": "Q 2022-09-30",
+      "source_system": null,
+      "missing_input": "diluted_shares_outstanding",
+      "available_observations": null,
+      "required_observations": null,
+      "observed_value": 3474000000,
+      "condition": "share_basis_spans_corporate_action",
+      "available_alternative": null
+    },
+    {
+      "metric": "price_to_book",
+      "period_type": "FY",
+      "reason_code": "invalid_metric_condition",
+      "detail": "this period contains the 3:1 corporate action of 2022-08-26, so its weighted-average share count has no single basis comparable to a market price",
+      "topic": null,
+      "period_label": "FY2022",
+      "source_system": null,
+      "missing_input": "diluted_shares_outstanding",
+      "available_observations": null,
+      "required_observations": null,
+      "observed_value": 3475000000,
+      "condition": "share_basis_spans_corporate_action",
       "available_alternative": null
     },
     {
@@ -853,6 +898,21 @@
       "required_observations": null,
       "observed_value": 3249000000,
       "condition": "share_count_basis_mismatch",
+      "available_alternative": null
+    },
+    {
+      "metric": "fcf_yield",
+      "period_type": "FY",
+      "reason_code": "invalid_metric_condition",
+      "detail": "this period contains the 3:1 corporate action of 2022-08-26, so its weighted-average share count has no single basis comparable to a market price",
+      "topic": null,
+      "period_label": "FY2022",
+      "source_system": null,
+      "missing_input": "diluted_shares_outstanding",
+      "available_observations": null,
+      "required_observations": null,
+      "observed_value": 3475000000,
+      "condition": "share_basis_spans_corporate_action",
       "available_alternative": null
     },
     {
@@ -1143,6 +1203,21 @@
     {
       "metric": "fcf_yield",
       "period_type": "Q",
+      "reason_code": "invalid_metric_condition",
+      "detail": "this period contains the 5:1 corporate action of 2020-09-04, so its weighted-average share count has no single basis comparable to a market price",
+      "topic": null,
+      "period_label": "Q 2020-09-30",
+      "source_system": null,
+      "missing_input": "diluted_shares_outstanding",
+      "available_observations": null,
+      "required_observations": null,
+      "observed_value": 1059000000,
+      "condition": "share_basis_spans_corporate_action",
+      "available_alternative": null
+    },
+    {
+      "metric": "fcf_yield",
+      "period_type": "Q",
       "reason_code": "missing_dependency",
       "detail": "no matching diluted_shares_outstanding for this period",
       "topic": null,
@@ -1183,6 +1258,21 @@
       "required_observations": null,
       "observed_value": null,
       "condition": null,
+      "available_alternative": null
+    },
+    {
+      "metric": "fcf_yield",
+      "period_type": "Q",
+      "reason_code": "invalid_metric_condition",
+      "detail": "this period contains the 3:1 corporate action of 2022-08-26, so its weighted-average share count has no single basis comparable to a market price",
+      "topic": null,
+      "period_label": "Q 2022-09-30",
+      "source_system": null,
+      "missing_input": "diluted_shares_outstanding",
+      "available_observations": null,
+      "required_observations": null,
+      "observed_value": 3474000000,
+      "condition": "share_basis_spans_corporate_action",
       "available_alternative": null
     },
     {
