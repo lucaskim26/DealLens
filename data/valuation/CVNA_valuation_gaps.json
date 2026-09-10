@@ -723,16 +723,16 @@
     {
       "metric": "fcf_yield",
       "period_type": "Q",
-      "reason_code": "missing_dependency",
-      "detail": "no matching diluted_shares_outstanding for this period",
+      "reason_code": "invalid_metric_condition",
+      "detail": "2017-03-31 is followed by a period starting 2017-07-01, leaving a gap of 91 days; these four periods do not form twelve consecutive months",
       "topic": null,
       "period_label": "Q 2018-03-31",
       "source_system": null,
-      "missing_input": "diluted_shares_outstanding",
+      "missing_input": null,
       "available_observations": null,
       "required_observations": null,
       "observed_value": null,
-      "condition": null,
+      "condition": "ttm_window_not_contiguous",
       "available_alternative": null
     },
     {

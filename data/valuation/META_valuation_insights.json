@@ -336,57 +336,57 @@
       {
         "metric": "fcf_yield",
         "period_type": "Q",
-        "fiscal_year": 2022,
-        "end": "2022-03-31",
-        "value": 0.042453116285409084,
-        "derived": false
-      },
-      {
-        "metric": "fcf_yield",
-        "period_type": "Q",
-        "fiscal_year": 2022,
-        "end": "2022-06-30",
-        "value": 0.06296410345938667,
+        "fiscal_year": 2018,
+        "end": "2018-09-30",
+        "value": 0.039598267070909375,
         "derived": true
       },
       {
         "metric": "fcf_yield",
         "period_type": "Q",
-        "fiscal_year": 2022,
-        "end": "2022-09-30",
-        "value": 0.07979583541028745,
-        "derived": true
-      },
-      {
-        "metric": "fcf_yield",
-        "period_type": "Q",
-        "fiscal_year": 2023,
-        "end": "2023-03-31",
-        "value": 0.03326169883401484,
+        "fiscal_year": 2019,
+        "end": "2019-03-31",
+        "value": 0.028726677026254147,
         "derived": false
       },
       {
         "metric": "fcf_yield",
         "period_type": "Q",
-        "fiscal_year": 2024,
-        "end": "2024-03-31",
-        "value": 0.021451720844894613,
-        "derived": false
-      },
-      {
-        "metric": "fcf_yield",
-        "period_type": "Q",
-        "fiscal_year": 2024,
-        "end": "2024-06-30",
-        "value": 0.02466680724439294,
+        "fiscal_year": 2019,
+        "end": "2019-06-30",
+        "value": 0.031238142701000685,
         "derived": true
       },
       {
         "metric": "fcf_yield",
         "period_type": "Q",
-        "fiscal_year": 2024,
-        "end": "2024-09-30",
-        "value": 0.032151067133051776,
+        "fiscal_year": 2019,
+        "end": "2019-09-30",
+        "value": 0.0351131530609037,
+        "derived": true
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2020,
+        "end": "2020-03-31",
+        "value": 0.03996480945453207,
+        "derived": false
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2020,
+        "end": "2020-06-30",
+        "value": 0.02580066213520978,
+        "derived": true
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2020,
+        "end": "2020-09-30",
+        "value": 0.02529575887494146,
         "derived": true
       },
       {

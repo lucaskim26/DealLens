@@ -60,6 +60,7 @@ from .calculations import SkipReason
 from .market_data import MarketPrice, find_price_on_or_after
 from .basis import BasisEvent, basis_adjustment, detect_basis_events, spans_event
 from .share_integrity import share_integrity_gaps
+from .ttm import Period, evaluate_windows
 from .models import CalculatedMetric, CalculationInput, NormalizedFact
 
 _TTM_QUARTERS = 4
@@ -396,15 +397,41 @@ def compute_fcf_yield(
     for f in fy_fcf:
         _emit_fcf_yield(f.end, f.fiscal_year, "FY", f.value, cfo_index, shares_index, prices, results, skipped, integrity_gaps, basis_events)
 
+    # Milestone 15.11B. The quarterly track sums four quarters and calls the
+    # result "trailing twelve months", but previously took them BY POSITION
+    # with no check that they were consecutive -- 173 of 834 windows were
+    # not, and the worst spanned years.
+    #
+    # PAYLOAD CONVENTION, documented here rather than in ttm.py, which must
+    # not know what a free cash flow is: a Period's bounds come from the
+    # `cash_flow_from_operations` fact for that quarter, because
+    # CalculatedMetric carries no `start` of its own, and its payload is the
+    # free_cash_flow CalculatedMetric whose value the window sums. A quarter
+    # whose CFO fact is missing gets `start=None`, which ttm.py rejects as
+    # unbounded rather than guessing at consecutiveness.
     q_fcf = sorted(
         (f for f in calculated_by_metric.get("free_cash_flow", []) if f.period_type == "Q"),
         key=lambda f: f.end,
     )
-    for i in range(_TTM_QUARTERS - 1, len(q_fcf)):
-        window = q_fcf[i - _TTM_QUARTERS + 1: i + 1]
-        anchor = window[-1]
-        ttm_fcf = sum(f.value for f in window)
-        _emit_fcf_yield(anchor.end, anchor.fiscal_year, "Q", ttm_fcf, cfo_index, shares_index, prices, results, skipped, integrity_gaps, basis_events)
+    periods = []
+    for fcf in q_fcf:
+        source = cfo_index.get(("Q", fcf.end))
+        periods.append(Period(start=source.start if source else None, end=fcf.end, payload=fcf))
+
+    for window in evaluate_windows(periods):
+        anchor = window.periods[-1].payload
+        if not window.valid:
+            skipped.append(SkipReason(
+                metric="fcf_yield",
+                period_label=_period_label(anchor.fiscal_year, "Q", anchor.end),
+                reason=window.detail,
+                reason_code="invalid_metric_condition", period_type="Q",
+                condition=window.condition,
+            ))
+            continue
+        ttm_fcf = sum(p.payload.value for p in window.periods)
+        _emit_fcf_yield(anchor.end, anchor.fiscal_year, "Q", ttm_fcf, cfo_index, shares_index,
+                        prices, results, skipped, integrity_gaps, basis_events)
 
     return results, skipped
 

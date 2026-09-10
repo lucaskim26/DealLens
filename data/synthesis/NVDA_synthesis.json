@@ -39,9 +39,11 @@
       "fiscal_year": 2027,
       "end": "2026-07-26",
       "direction": "cheap",
-      "metrics_available": 3,
+      "metrics_available": 2,
       "metrics_expected": 3,
-      "missing_metrics": []
+      "missing_metrics": [
+        "fcf_yield"
+      ]
     },
     "label": "Calidad del negocio mixta \u00b7 Cotiza barata respecto de su propia historia"
   }

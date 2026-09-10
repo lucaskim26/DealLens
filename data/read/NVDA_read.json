@@ -51,14 +51,18 @@
         "fiscal_year": 2027,
         "end": "2026-07-26",
         "direction": "cheap",
-        "metrics_available": 3,
+        "metrics_available": 2,
         "metrics_expected": 3,
-        "missing_metrics": []
+        "missing_metrics": [
+          "fcf_yield"
+        ]
       },
       "label": "Calidad del negocio mixta \u00b7 Cotiza barata respecto de su propia historia"
     },
     "headline": "Calidad del negocio mixta \u00b7 Cotiza barata respecto de su propia historia",
-    "evidence_status": "Calidad del negocio basada en 5 de 5 dimensiones. Valuaci\u00f3n basada en 3 de 3 m\u00e9tricas.",
-    "caveats": []
+    "evidence_status": "Calidad del negocio basada en 5 de 5 dimensiones. Valuaci\u00f3n basada en 2 de 3 m\u00e9tricas.",
+    "caveats": [
+      "Rendimiento de flujo de caja libre requiere 12 observaciones hist\u00f3ricas para poder compararse; actualmente s\u00f3lo hay 6 disponibles, principalmente porque la m\u00e9trica estuvo matem\u00e1ticamente indefinida durante buena parte de la historia de la empresa."
+    ]
   }
 }

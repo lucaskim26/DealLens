@@ -336,18 +336,18 @@
       {
         "metric": "fcf_yield",
         "period_type": "Q",
-        "fiscal_year": 2022,
-        "end": "2022-09-30",
-        "value": 0.10860328042054612,
+        "fiscal_year": 2016,
+        "end": "2016-06-30",
+        "value": 0.06583489056899573,
         "derived": true
       },
       {
         "metric": "fcf_yield",
         "period_type": "Q",
-        "fiscal_year": 2023,
-        "end": "2023-03-31",
-        "value": 0.10957074534945674,
-        "derived": false
+        "fiscal_year": 2016,
+        "end": "2016-09-30",
+        "value": 0.07630165750990722,
+        "derived": true
       },
       {
         "metric": "fcf_yield",

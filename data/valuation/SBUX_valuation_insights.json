@@ -336,6 +336,22 @@
       {
         "metric": "fcf_yield",
         "period_type": "Q",
+        "fiscal_year": 2021,
+        "end": "2021-06-27",
+        "value": 0.03217197588727021,
+        "derived": true
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
+        "fiscal_year": 2022,
+        "end": "2022-01-02",
+        "value": 0.039916082915089864,
+        "derived": false
+      },
+      {
+        "metric": "fcf_yield",
+        "period_type": "Q",
         "fiscal_year": 2022,
         "end": "2022-04-03",
         "value": 0.04047056214108789,
@@ -356,22 +372,6 @@
         "end": "2023-01-01",
         "value": 0.01811514204831087,
         "derived": false
-      },
-      {
-        "metric": "fcf_yield",
-        "period_type": "Q",
-        "fiscal_year": 2024,
-        "end": "2023-12-31",
-        "value": 0.04397045817279643,
-        "derived": false
-      },
-      {
-        "metric": "fcf_yield",
-        "period_type": "Q",
-        "fiscal_year": 2024,
-        "end": "2024-03-31",
-        "value": 0.04755816102995246,
-        "derived": true
       },
       {
         "metric": "fcf_yield",

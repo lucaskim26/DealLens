@@ -357,14 +357,23 @@ class ComputeFcfYieldTests(unittest.TestCase):
     def test_q_track_sums_trailing_four_quarters(self):
         facts = {
             "cash_flow_from_operations": [
+                # Each quarter needs its OWN start: `_fact` defaults every
+                # fact to start="2024-01-01", which would make these four
+                # cumulative year-to-date periods rather than four
+                # consecutive quarters -- not a trailing twelve months at
+                # all. The positional window never noticed; ttm.py does.
                 _fact(metric="cash_flow_from_operations", period_type="Q", fiscal_period="Q1",
-                      fiscal_year=2024, end="2024-03-31", value=100.0, filed="2024-05-01"),
+                      fiscal_year=2024, start="2024-01-01", end="2024-03-31", value=100.0,
+                      filed="2024-05-01"),
                 _fact(metric="cash_flow_from_operations", period_type="Q", fiscal_period="Q2",
-                      fiscal_year=2024, end="2024-06-30", value=100.0, filed="2024-08-01"),
+                      fiscal_year=2024, start="2024-04-01", end="2024-06-30", value=100.0,
+                      filed="2024-08-01"),
                 _fact(metric="cash_flow_from_operations", period_type="Q", fiscal_period="Q3",
-                      fiscal_year=2024, end="2024-09-30", value=100.0, filed="2024-11-01"),
+                      fiscal_year=2024, start="2024-07-01", end="2024-09-30", value=100.0,
+                      filed="2024-11-01"),
                 _fact(metric="cash_flow_from_operations", period_type="Q", fiscal_period="Q4",
-                      fiscal_year=2024, end="2024-12-31", value=100.0, filed="2025-02-15"),
+                      fiscal_year=2024, start="2024-10-01", end="2024-12-31", value=100.0,
+                      filed="2025-02-15"),
             ],
             "diluted_shares_outstanding": [
                 _fact(metric="diluted_shares_outstanding", period_type="Q", fiscal_period="Q4",
