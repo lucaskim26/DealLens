@@ -16,7 +16,9 @@ not daily -- Alpha Vantage's free tier doesn't support full daily history).
 Pairing period-end price with fundamentals not yet public on that date
 would be look-ahead bias -- the market didn't know a quarter's EPS on the
 day the quarter ended, only once the 10-Q/10-K was filed, often 30-90 days
-later.
+later. Milestone 15.12 refines "filing date" to the date every input FIRST
+became public, and refuses prices too far from the period to stand for it --
+see src/price_vintage.py.
 
 P/E and FCF Yield need a TRAILING TWELVE MONTH (TTM) figure for their
 quarterly track: a single quarter's EPS or FCF isn't annualized, and
@@ -57,7 +59,8 @@ rules required (see context.py's _INSTANT_PERIOD_TYPE).
 from __future__ import annotations
 
 from .calculations import SkipReason
-from .market_data import MarketPrice, find_price_on_or_after
+from .market_data import MarketPrice
+from .price_vintage import STALE_PRICE_VINTAGE, PriceVintage, select_price
 from .basis import BasisEvent, basis_adjustment, detect_basis_events, spans_event
 from .share_integrity import share_integrity_gaps
 from .ttm import Period, evaluate_windows
@@ -97,6 +100,28 @@ def _period_label(fiscal_year: int, period_type: str, end: str) -> str:
     return f"FY{fiscal_year}" if period_type == "FY" else f"Q {end}"
 
 
+def _price_skip(metric: str, label: str, period_type: str, vintage: PriceVintage) -> SkipReason | None:
+    """Milestone 15.12. The EvidenceGap for a period with no usable price,
+    or None when `vintage.price` may be used. Every valuation metric goes
+    through here, so all three share one price-vintage rule."""
+    if vintage.price is None:
+        return SkipReason(
+            metric=metric, period_label=label,
+            reason=f"no cached market price on or after the filing date ({vintage.anchor})",
+            reason_code="source_data_missing", period_type=period_type,
+            source_system="market_data", missing_input="market_price",
+        )
+    if vintage.stale:
+        return SkipReason(
+            metric=metric, period_label=label,
+            reason=vintage.stale_detail(),
+            reason_code="invalid_metric_condition", period_type=period_type,
+            condition=STALE_PRICE_VINTAGE, observed_value=float(vintage.lag_days),
+            missing_input="market_price",
+        )
+    return None
+
+
 def _shares_index(facts_by_metric: dict[str, list[NormalizedFact]]) -> dict[tuple[int, str], NormalizedFact]:
     """(fiscal_year, fiscal_period) -> diluted_shares_outstanding fact.
 
@@ -117,7 +142,7 @@ def _shares_index(facts_by_metric: dict[str, list[NormalizedFact]]) -> dict[tupl
 
 
 def _emit_pe(
-    end: str, fiscal_year: int, period_type: str, eps_value: float, filed: str,
+    end: str, fiscal_year: int, period_type: str, eps_value: float,
     source_facts: tuple[NormalizedFact, ...],
     results: list[CalculatedMetric], skipped: list[SkipReason], prices: list[MarketPrice],
 ) -> None:
@@ -130,15 +155,12 @@ def _emit_pe(
             condition="non_positive_ttm_eps", observed_value=eps_value,
         ))
         return
-    price = find_price_on_or_after(prices, filed)
-    if price is None:
-        skipped.append(SkipReason(
-            metric="pe_ratio", period_label=label,
-            reason=f"no cached market price on or after the filing date ({filed})",
-            reason_code="source_data_missing", period_type=period_type,
-            source_system="market_data", missing_input="market_price",
-        ))
+    vintage = select_price(prices, end, source_facts)
+    gap = _price_skip("pe_ratio", label, period_type, vintage)
+    if gap is not None:
+        skipped.append(gap)
         return
+    price = vintage.price
     results.append(CalculatedMetric(
         metric="pe_ratio", label="P/E", period_type=period_type,
         fiscal_year=fiscal_year, end=end, value=price.close / eps_value, unit="ratio",
@@ -161,7 +183,7 @@ def compute_pe_ratio(
         key=lambda f: f.end,
     )
     for f in fy_facts:
-        _emit_pe(f.end, f.fiscal_year, "FY", f.value, f.filed, (f,), results, skipped, prices)
+        _emit_pe(f.end, f.fiscal_year, "FY", f.value, (f,), results, skipped, prices)
 
     q_facts = sorted(
         (f for f in facts_by_metric.get("diluted_eps", []) if f.period_type == "Q"),
@@ -171,7 +193,7 @@ def compute_pe_ratio(
         window = tuple(q_facts[i - _TTM_QUARTERS + 1: i + 1])
         anchor = window[-1]
         ttm_eps = sum(f.value for f in window)
-        _emit_pe(anchor.end, anchor.fiscal_year, "Q", ttm_eps, anchor.filed, window, results, skipped, prices)
+        _emit_pe(anchor.end, anchor.fiscal_year, "Q", ttm_eps, window, results, skipped, prices)
 
     return results, skipped
 
@@ -259,15 +281,12 @@ def compute_price_to_book(
         adjustment = basis_adjustment(shares, basis_events)
         share_count = adjustment.comparable_value if adjustment else shares.value
 
-        price = find_price_on_or_after(prices, equity.filed)
-        if price is None:
-            skipped.append(SkipReason(
-                metric="price_to_book", period_label=label,
-                reason=f"no cached market price on or after the filing date ({equity.filed})",
-                reason_code="source_data_missing", period_type=period_type,
-                source_system="market_data", missing_input="market_price",
-            ))
+        vintage = select_price(prices, equity.end, (equity, shares))
+        gap = _price_skip("price_to_book", label, period_type, vintage)
+        if gap is not None:
+            skipped.append(gap)
             continue
+        price = vintage.price
 
         market_cap = price.close * share_count
         results.append(CalculatedMetric(
@@ -287,6 +306,8 @@ def _emit_fcf_yield(
     results: list[CalculatedMetric], skipped: list[SkipReason],
     integrity_gaps: dict[tuple[str, str], tuple[str, str]],
     basis_events: list[BasisEvent],
+    capex_index: dict[tuple[str, str | None, str], NormalizedFact],
+    window_ends: tuple[str, ...] | None = None,
 ) -> None:
     label = _period_label(fiscal_year, period_type, end)
     cfo = cfo_index.get((period_type, end))
@@ -344,15 +365,25 @@ def _emit_fcf_yield(
     adjustment = basis_adjustment(shares, basis_events)
     share_count = adjustment.comparable_value if adjustment else shares.value
 
-    price = find_price_on_or_after(prices, cfo.filed)
-    if price is None:
-        skipped.append(SkipReason(
-            metric="fcf_yield", period_label=label,
-            reason=f"no cached market price on or after the filing date ({cfo.filed})",
-            reason_code="source_data_missing", period_type=period_type,
-            source_system="market_data", missing_input="market_price",
-        ))
+    # Milestone 15.12. The price may not precede ANY figure the yield is
+    # built from: every quarter's CFO and CapEx in the window, and the share
+    # count. The window was already validated as bounded, so each end has
+    # its CFO; a CapEx lookup that misses is simply not an input.
+    flows: list[NormalizedFact] = []
+    for window_end in window_ends or (end,):
+        flow_cfo = cfo_index.get((period_type, window_end))
+        if flow_cfo is None:
+            continue
+        flows.append(flow_cfo)
+        capex = capex_index.get((period_type, flow_cfo.start, window_end))
+        if capex is not None:
+            flows.append(capex)
+    vintage = select_price(prices, end, (*flows, shares))
+    gap = _price_skip("fcf_yield", label, period_type, vintage)
+    if gap is not None:
+        skipped.append(gap)
         return
+    price = vintage.price
 
     market_cap = price.close * share_count
     if market_cap <= 0:
@@ -389,13 +420,17 @@ def compute_fcf_yield(
     integrity_gaps = share_integrity_gaps(facts_by_metric)
     basis_events = basis_events or []
     cfo_index = {(f.period_type, f.end): f for f in facts_by_metric.get("cash_flow_from_operations", [])}
+    capex_index = {
+        (f.period_type, f.start, f.end): f for f in facts_by_metric.get("capital_expenditures", [])
+    }
 
     fy_fcf = sorted(
         (f for f in calculated_by_metric.get("free_cash_flow", []) if f.period_type == "FY"),
         key=lambda f: f.end,
     )
     for f in fy_fcf:
-        _emit_fcf_yield(f.end, f.fiscal_year, "FY", f.value, cfo_index, shares_index, prices, results, skipped, integrity_gaps, basis_events)
+        _emit_fcf_yield(f.end, f.fiscal_year, "FY", f.value, cfo_index, shares_index,
+                        prices, results, skipped, integrity_gaps, basis_events, capex_index)
 
     # Milestone 15.11B. The quarterly track sums four quarters and calls the
     # result "trailing twelve months", but previously took them BY POSITION
@@ -431,7 +466,8 @@ def compute_fcf_yield(
             continue
         ttm_fcf = sum(p.payload.value for p in window.periods)
         _emit_fcf_yield(anchor.end, anchor.fiscal_year, "Q", ttm_fcf, cfo_index, shares_index,
-                        prices, results, skipped, integrity_gaps, basis_events)
+                        prices, results, skipped, integrity_gaps, basis_events, capex_index,
+                        window_ends=tuple(p.end for p in window.periods))
 
     return results, skipped
 
