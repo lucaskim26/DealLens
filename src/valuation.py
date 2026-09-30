@@ -61,7 +61,14 @@ from __future__ import annotations
 from .calculations import SkipReason
 from .market_data import MarketPrice
 from .price_vintage import STALE_PRICE_VINTAGE, PriceVintage, select_price
-from .basis import BasisEvent, basis_adjustment, detect_basis_events, spans_event
+from .basis import (
+    UNCONFIRMED_SPLIT_SIZED_EPS_RESTATEMENT,
+    BasisEvent,
+    basis_adjustment,
+    detect_basis_events,
+    spans_event,
+    unconfirmed_split_sized_restatement,
+)
 from .share_integrity import share_integrity_gaps
 from .ttm import Period, evaluate_windows
 from .models import CalculatedMetric, CalculationInput, NormalizedFact
@@ -145,6 +152,7 @@ def _emit_pe(
     end: str, fiscal_year: int, period_type: str, eps_value: float,
     source_facts: tuple[NormalizedFact, ...],
     results: list[CalculatedMetric], skipped: list[SkipReason], prices: list[MarketPrice],
+    basis_events: list[BasisEvent],
 ) -> None:
     label = _period_label(fiscal_year, period_type, end)
     if eps_value <= 0:
@@ -161,9 +169,40 @@ def _emit_pe(
         skipped.append(gap)
         return
     price = vintage.price
+
+    # Milestone 15.12.1. Every EPS in the window must be on the share basis
+    # of THIS price. A split-restated EPS against a pre-split price read
+    # NVDA's P/E as 537 instead of 84. See src/basis.py.
+    comparable_eps = 0.0
+    for fact in source_facts:
+        ratio = unconfirmed_split_sized_restatement(fact, basis_events, price.date)
+        if ratio is not None:
+            skipped.append(SkipReason(
+                metric="pe_ratio", period_label=label,
+                reason=f"diluted EPS for the period ending {fact.end} was restated by a factor of "
+                       f"{ratio:.2f} ({fact.original_value:g} filed {fact.original_filed}, "
+                       f"{fact.value:g} filed {fact.filed}), the size of a stock split, but no "
+                       f"split is confirmed; the price ({price.date}) predates the restatement, so "
+                       f"the two may be on different share bases and cannot be combined",
+                reason_code="invalid_metric_condition", period_type=period_type,
+                condition=UNCONFIRMED_SPLIT_SIZED_EPS_RESTATEMENT, observed_value=ratio,
+                missing_input="diluted_eps",
+            ))
+            return
+        adjustment = basis_adjustment(fact, basis_events, price.date)
+        comparable_eps += adjustment.comparable_value if adjustment else fact.value
+    if comparable_eps <= 0:
+        skipped.append(SkipReason(
+            metric="pe_ratio", period_label=label,
+            reason=f"TTM diluted EPS on the price's share basis is not positive ({comparable_eps:.2f}); P/E undefined",
+            reason_code="invalid_metric_condition", period_type=period_type,
+            condition="non_positive_ttm_eps", observed_value=comparable_eps,
+        ))
+        return
+
     results.append(CalculatedMetric(
         metric="pe_ratio", label="P/E", period_type=period_type,
-        fiscal_year=fiscal_year, end=end, value=price.close / eps_value, unit="ratio",
+        fiscal_year=fiscal_year, end=end, value=price.close / comparable_eps, unit="ratio",
         inputs=tuple(_fact_input(f) for f in source_facts) + (_price_input(price),),
     ))
 
@@ -171,19 +210,21 @@ def _emit_pe(
 def compute_pe_ratio(
     facts_by_metric: dict[str, list[NormalizedFact]],
     prices: list[MarketPrice],
+    basis_events: list[BasisEvent] | None = None,
 ) -> tuple[list[CalculatedMetric], list[SkipReason]]:
     """P/E = price / TTM diluted EPS. FY track uses that fiscal year's own
     (already annual) diluted EPS directly; Q track sums the trailing 4
     quarters' diluted EPS first."""
     results: list[CalculatedMetric] = []
     skipped: list[SkipReason] = []
+    basis_events = basis_events or []
 
     fy_facts = sorted(
         (f for f in facts_by_metric.get("diluted_eps", []) if f.period_type == "FY"),
         key=lambda f: f.end,
     )
     for f in fy_facts:
-        _emit_pe(f.end, f.fiscal_year, "FY", f.value, (f,), results, skipped, prices)
+        _emit_pe(f.end, f.fiscal_year, "FY", f.value, (f,), results, skipped, prices, basis_events)
 
     q_facts = sorted(
         (f for f in facts_by_metric.get("diluted_eps", []) if f.period_type == "Q"),
@@ -193,7 +234,7 @@ def compute_pe_ratio(
         window = tuple(q_facts[i - _TTM_QUARTERS + 1: i + 1])
         anchor = window[-1]
         ttm_eps = sum(f.value for f in window)
-        _emit_pe(anchor.end, anchor.fiscal_year, "Q", ttm_eps, window, results, skipped, prices)
+        _emit_pe(anchor.end, anchor.fiscal_year, "Q", ttm_eps, window, results, skipped, prices, basis_events)
 
     return results, skipped
 
@@ -278,15 +319,16 @@ def compute_price_to_book(
                 observed_value=shares.value, missing_input="diluted_shares_outstanding",
             ))
             continue
-        adjustment = basis_adjustment(shares, basis_events)
-        share_count = adjustment.comparable_value if adjustment else shares.value
-
         vintage = select_price(prices, equity.end, (equity, shares))
         gap = _price_skip("price_to_book", label, period_type, vintage)
         if gap is not None:
             skipped.append(gap)
             continue
         price = vintage.price
+        # Milestone 15.12.1: onto the basis of the price just selected, not
+        # of the period end.
+        adjustment = basis_adjustment(shares, basis_events, price.date)
+        share_count = adjustment.comparable_value if adjustment else shares.value
 
         market_cap = price.close * share_count
         results.append(CalculatedMetric(
@@ -362,9 +404,6 @@ def _emit_fcf_yield(
             observed_value=shares.value, missing_input="diluted_shares_outstanding",
         ))
         return
-    adjustment = basis_adjustment(shares, basis_events)
-    share_count = adjustment.comparable_value if adjustment else shares.value
-
     # Milestone 15.12. The price may not precede ANY figure the yield is
     # built from: every quarter's CFO and CapEx in the window, and the share
     # count. The window was already validated as bounded, so each end has
@@ -384,6 +423,8 @@ def _emit_fcf_yield(
         skipped.append(gap)
         return
     price = vintage.price
+    adjustment = basis_adjustment(shares, basis_events, price.date)  # M15.12.1
+    share_count = adjustment.comparable_value if adjustment else shares.value
 
     market_cap = price.close * share_count
     if market_cap <= 0:
@@ -488,7 +529,7 @@ def calculate_all_valuation_metrics(
     events = detect_basis_events(company_facts, prices) if company_facts else []
 
     for fn_results, fn_skipped in (
-        compute_pe_ratio(facts_by_metric, prices),
+        compute_pe_ratio(facts_by_metric, prices, events),
         compute_price_to_book(facts_by_metric, prices, events),
         compute_fcf_yield(facts_by_metric, calculated_by_metric, prices, events),
     ):

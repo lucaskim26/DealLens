@@ -139,7 +139,13 @@ class BasisAdjustment:
     discontinuity -- SEC's assertion is dated by the filing's period end,
     not the event -- and the fact's own period must NOT contain the event,
     because a weighted average spanning a split already incorporates it and
-    dividing again would produce a tidy number with no meaning."""
+    dividing again would produce a tidy number with no meaning.
+
+    Milestone 15.12.1 widened this from share counts to every per-share
+    input (diluted EPS too), and moved the target basis from the period end
+    to the date of the price the value is combined with. For a share COUNT
+    the span refusal above still holds; for a per-share AMOUNT it does not,
+    on filing evidence documented in src/basis.py."""
 
     action: str  # "stock_split" -- the only type this milestone handles
     event_date: str  # effective date, from the price series
@@ -147,10 +153,16 @@ class BasisAdjustment:
     price_ratio: float  # independently measured, corroborating
     sec_accession_numbers: tuple[str, ...]
     reported_value: float  # exactly what SEC reported
-    adjustment_factor: float  # product of every event between period and filing
-    comparable_value: float  # reported_value / adjustment_factor
-    period_spans_event: bool  # always False; a True case is never adjusted
+    adjustment_factor: float  # comparable_value = reported_value / adjustment_factor
+    comparable_value: float  # on the basis of the price it is combined with
+    # A share count spanning an event is never adjusted, so this is False for
+    # shares. M15.12.1: a per-share AMOUNT (EPS) may be True -- see basis.py.
+    period_spans_event: bool
     eligibility: str  # why this transformation was permitted
+    # Milestone 15.12.1: the basis is converted FROM the filing that supplied
+    # the value TO the date of the price it meets.
+    basis_from: str | None = None
+    basis_to: str | None = None
 
 
 @dataclass(frozen=True)

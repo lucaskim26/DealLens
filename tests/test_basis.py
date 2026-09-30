@@ -104,7 +104,8 @@ class AdjustmentTests(unittest.TestCase):
             facts_with_split(), prices([("2014-06-06", 645.57), ("2014-06-13", 91.28)]))
 
     def test_fact_filed_after_the_event_is_transformed(self):
-        adj = basis_adjustment(share_fact(), self.events)
+        # Priced before the split, as M15.10's period-end basis assumed.
+        adj = basis_adjustment(share_fact(), self.events, "2013-01-25")
         self.assertIsNotNone(adj)
         self.assertEqual(adj.action, "stock_split")
         self.assertEqual(adj.adjustment_factor, 7.0)
@@ -114,26 +115,27 @@ class AdjustmentTests(unittest.TestCase):
         # Provenance must name the event and both corroborating ratios.
         self.assertIn("7:1", adj.eligibility)
         self.assertIn("2014-06-13", adj.eligibility)
+        self.assertEqual((adj.basis_from, adj.basis_to), ("2014-10-27", "2013-01-25"))
 
     def test_fact_filed_before_the_event_is_already_as_traded(self):
-        self.assertIsNone(basis_adjustment(share_fact(filed="2013-01-24"), self.events))
+        self.assertIsNone(basis_adjustment(share_fact(filed="2013-01-24"), self.events, "2013-01-25"))
 
     def test_period_spanning_the_event_is_never_transformed(self):
         # The invariant: a weighted average over a period CONTAINING the
         # split already incorporates it. Dividing again is tidy and wrong.
         spanning = share_fact(start="2014-04-01", end="2014-06-30", filed="2015-01-28")
         self.assertIsNotNone(spans_event(spanning, self.events))
-        self.assertIsNone(basis_adjustment(spanning, self.events))
+        self.assertIsNone(basis_adjustment(spanning, self.events, "2015-01-30"))
 
     def test_instant_facts_cannot_span(self):
         instant = share_fact(start=None, end="2014-06-30")
         self.assertIsNone(spans_event(instant, self.events))
 
     def test_no_events_means_no_adjustment(self):
-        self.assertIsNone(basis_adjustment(share_fact(), []))
+        self.assertIsNone(basis_adjustment(share_fact(), [], "2013-01-25"))
 
     def test_the_reported_value_is_always_preserved(self):
-        adj = basis_adjustment(share_fact(), self.events)
+        adj = basis_adjustment(share_fact(), self.events, "2013-01-25")
         self.assertEqual(adj.reported_value, share_fact().value)
         self.assertNotEqual(adj.comparable_value, adj.reported_value)
 
@@ -182,7 +184,8 @@ class RealDataTests(unittest.TestCase):
                   if f["period_type"] == "FY" and f["end"] == "2012-09-29"][0]
         fact = NormalizedFact(**{k: v for k, v in fy2012.items()
                                  if k not in ("derivation", "scale_correction")})
-        adj = basis_adjustment(fact, self.events["AAPL"])
+        # FY2012's P/B is priced at 2012-11-02, before the 2014 split.
+        adj = basis_adjustment(fact, self.events["AAPL"], "2012-11-02")
         self.assertIsNotNone(adj)
         self.assertEqual(adj.adjustment_factor, 7.0)
         # Its neighbouring quarters sit at ~944.9M, filed before the split.

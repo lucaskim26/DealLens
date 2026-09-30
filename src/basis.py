@@ -51,12 +51,62 @@ their neighbours (SBUX within 0.3%), and market-cap discontinuity falls from
 5.94x to 1.18x on AAPL's 7:1.
 
 NOTHING HERE MUTATES A FACT. `BasisAdjustment` carries the reported value
-alongside the comparable one, and valuation.py chooses the comparable value
-only for market capitalisation.
+alongside the comparable one, and valuation.py uses the comparable value only
+where a per-share input meets a price.
+
+MILESTONE 15.12.1: EVERY PER-SHARE INPUT, ON THE PRICE'S BASIS
+-------------------------------------------------------------
+M15.10 put share counts on the basis of their PERIOD END, which was right
+only while the price happened to sit on that basis too. Diluted EPS was
+never covered: P/E priced it at the same filing that supplied it, so a
+split-restated EPS met a post-split price and the two agreed by accident.
+M15.12 moved prices to the date figures were first public and exposed both:
+
+    NVDA P/E Q 2024-04-28   537.4  (restated for the 10:1 split, pre-split price)
+    NKE  P/B Q 2012-11-30     2.44 (split between period end and price; neighbours ~4.4)
+
+The rule is now one rule:
+
+    A per-share figure is on the share basis in force on the date of the
+    filing that supplied it (`filed`), and is converted to the basis in
+    force on the date of the price it is combined with.
+
+`filed`, not `original_filed` and not the period end, because the value
+being used IS the one that filing reported. Measured, not assumed: of 77
+split-sized EPS restatements, 76 are exactly the confirmed splits dated
+between the two filings (the 77th is cent rounding), and 63 of 63 share
+restatements are. A quarter filed just after a split already carries the
+post-split basis even though its period ended before it.
+
+Direction. The same basis change moves the two inputs opposite ways:
+
+    10:1 split between the filing and the price
+        diluted shares  100M  -> 1B     (x 10)
+        diluted EPS     1.70  -> 0.17   (/ 10)
+
+Validated against an independent benchmark that involves no
+transformation -- the EPS as originally filed, when that filing already sat
+on the price's basis: 50 of 51 affected P/E outputs agree within 2%, the
+51st within 2.3% (cent rounding multiplied by 10).
+
+A PERIOD CONTAINING A SPLIT is still refused for SHARE COUNTS -- M15.10's
+span guard is unchanged here and reopening it is its own milestone. For
+EPS it is permitted, on filing evidence rather than inference: in every
+verifiable case the filing covering such a quarter reports its diluted
+shares on the fully post-split basis (AAPL 6.88x the prior quarter across
+a 7:1, NVDA 9.98x across a 10:1), and its EPS equals net income over those
+shares. Both affected outputs match the originally filed EPS within 2%.
+
+A SPLIT-SIZED RESTATEMENT WITH NO CONFIRMED EVENT is not adjusted. KO
+restated its EPS exactly 2:1 in 2012, but never tagged the SEC split
+concept, so M15.10 cannot confirm the event. A 2x restatement alone does not
+prove a split happened; it is refused, not repaired (see
+`unconfirmed_split_sized_restatement`).
 """
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 from .market_data import MarketPrice
@@ -73,6 +123,20 @@ _RATIO_TOLERANCE = 0.25
 # most of a year. Generous window, because the RATIO match carries the
 # identification and the price jump carries the date.
 _ASSERTION_WINDOW_DAYS = 400
+
+# Milestone 15.12.1. Which per-share inputs a split rebases, and how. A share
+# count scales WITH the split ratio; an amount per share scales against it.
+_SHARE_COUNT = "share_count"
+_PER_SHARE_AMOUNT = "per_share_amount"
+_PER_SHARE_INPUTS = {
+    "diluted_shares_outstanding": _SHARE_COUNT,
+    "diluted_eps": _PER_SHARE_AMOUNT,
+}
+# A restatement at least this large between two filings of the same period
+# is the size of a split. Same threshold as the price jump that dates one.
+_SPLIT_SIZED_RATIO = _PRICE_JUMP
+
+UNCONFIRMED_SPLIT_SIZED_EPS_RESTATEMENT = "unconfirmed_split_sized_eps_restatement"
 
 
 @dataclass(frozen=True)
@@ -160,31 +224,56 @@ def spans_event(fact: NormalizedFact, events: list[BasisEvent]) -> BasisEvent | 
 
 
 def basis_adjustment(
-    fact: NormalizedFact, events: list[BasisEvent]
+    fact: NormalizedFact, events: list[BasisEvent], price_date: str
 ) -> BasisAdjustment | None:
-    """The transformation putting this share count on its period's as-traded
-    basis, or None when none is needed or permitted.
+    """The transformation putting a per-share input on the basis of the
+    price dated `price_date`, or None when none is needed or permitted.
+
+    Select the price FIRST: the target basis is the price's, and this module
+    must not guess which price valuation will use.
 
     None means one of three things, and the caller must not conflate them
-    with "no problem": no event lies between the period and its filing (the
-    value is already as-traded), or the period spans an event (ineligible --
-    check `spans_event` first and gap), or there are no events at all.
+    with "no problem": no confirmed event lies between the fact's filing and
+    the price (the value is already comparable), or the fact is a SHARE
+    COUNT whose period spans an event (ineligible -- check `spans_event`
+    first and gap), or there are no events at all.
     """
+    kind = _PER_SHARE_INPUTS.get(fact.metric)
+    if kind is None:
+        raise ValueError(f"{fact.metric} is not a per-share input")
     if not events:
         return None
-    if spans_event(fact, events) is not None:
+    spanned = spans_event(fact, events)
+    if kind == _SHARE_COUNT and spanned is not None:
         return None  # caller must gap; never silently pass through
-    applicable = [e for e in events if fact.end < e.date <= fact.filed]
+
+    # The two lists are mutually exclusive: one needs the price before the
+    # filing, the other after it.
+    price_behind = [e for e in events if price_date < e.date <= fact.filed]
+    price_ahead = [e for e in events if fact.filed < e.date <= price_date]
+    applicable = price_behind or price_ahead
     if not applicable:
         return None
 
-    factor = 1.0
-    for event in applicable:
-        factor *= event.ratio
-    if factor == 1.0:
-        return None
+    ratio = math.prod(e.ratio for e in applicable)
+    # How many post-basis shares one filed-basis share has become, from the
+    # fact's basis to the price's: > 1 when the price has seen splits the
+    # fact has not.
+    shares_per_share = ratio if price_ahead else 1 / ratio
+    multiplier = shares_per_share if kind == _SHARE_COUNT else 1 / shares_per_share
+    comparable = fact.value * multiplier
 
     last = applicable[-1]
+    if price_ahead:
+        timing = (f"the price ({price_date}) is after the split and the value was filed "
+                  f"{fact.filed}, before it, so the value is still on the pre-split basis")
+    else:
+        timing = (f"the value was filed {fact.filed}, after the split, so it carries the "
+                  f"restated basis, while the price ({price_date}) predates the split")
+    span_note = ""
+    if spanned is not None:
+        span_note = ("; this period contains a split, which for a per-share amount is "
+                     "permitted because its filing reports it on the fully post-split basis")
     return BasisAdjustment(
         action="stock_split",
         event_date=last.date,
@@ -192,13 +281,41 @@ def basis_adjustment(
         price_ratio=last.price_ratio,
         sec_accession_numbers=tuple(a for e in applicable for a in e.accessions),
         reported_value=fact.value,
-        adjustment_factor=factor,
-        comparable_value=fact.value / factor,
-        period_spans_event=False,
+        adjustment_factor=1 / multiplier,
+        comparable_value=comparable,
+        period_spans_event=spanned is not None,
         eligibility=(
             f"the filer asserted a {last.ratio:g}:1 split and the price series shows an "
-            f"independent {last.price_ratio:.2f}x discontinuity at {last.date}; this fact "
-            f"was filed {fact.filed}, after the event, so it carries the restated basis, "
-            f"and its own period ends {fact.end}, before the event, so it does not span it"
+            f"independent {last.price_ratio:.2f}x discontinuity at {last.date}; {timing}"
+            f"{span_note}"
         ),
+        basis_from=fact.filed,
+        basis_to=price_date,
     )
+
+
+def unconfirmed_split_sized_restatement(
+    fact: NormalizedFact, events: list[BasisEvent], price_date: str
+) -> float | None:
+    """The restatement ratio when a per-share figure was restated by a
+    split-sized factor that no confirmed event explains, and the price
+    predates the restating filing -- otherwise None.
+
+    Such a value may be on a different basis from its price, but nothing
+    confirms which, so the caller must gap rather than adjust. A price after
+    the restating filing is not affected: it and the value share whatever
+    basis that filing used.
+    """
+    if not fact.original_value or not fact.value or fact.original_filed is None:
+        return None
+    if price_date >= fact.filed:
+        return None
+    ratio = fact.original_value / fact.value
+    if ratio <= 0:
+        return None
+    ratio = max(ratio, 1 / ratio)
+    if ratio < _SPLIT_SIZED_RATIO:
+        return None
+    if any(fact.original_filed < e.date <= fact.filed for e in events):
+        return None  # confirmed; `basis_adjustment` handles it
+    return ratio
