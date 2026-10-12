@@ -4,6 +4,7 @@ import { useDealLensData } from "../data/DealLensDataContext";
 import { derivationSentence, derivationsForInputs, hasDerivedInput } from "../lib/derivations";
 import { formatUsdCompact } from "../lib/format";
 import { derivedMetricLabel } from "../lib/derivedStyles";
+import { INSTANT_PERIOD_TYPE } from "../lib/periods";
 import type { DerivationIndex } from "../types";
 import { MetricChart } from "./MetricChart";
 import { MetricsTable, type MetricsTableRow } from "./MetricsTable";
@@ -22,7 +23,8 @@ const TABLE_ROW_LIMIT = 8;
 // for the same mapping). Every other metric here matches the toggle's
 // period_type directly.
 const INSTANT_METRICS = new Set(["current_ratio", "leverage_ratio"]);
-const INSTANT_PERIOD_TYPE: Record<"FY" | "Q", PeriodType> = { FY: "instant-FY", Q: "instant-Q" };
+// INSTANT_PERIOD_TYPE moved to lib/periods.ts in M16.0 step 2, so the
+// analysis modules share one definition of this translation.
 
 function periodTypeFor(key: string, periodType: "FY" | "Q"): PeriodType {
   return INSTANT_METRICS.has(key) ? INSTANT_PERIOD_TYPE[periodType] : periodType;

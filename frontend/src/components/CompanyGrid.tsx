@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import type { CompanyInfo, SynthesisByPeriod, SynthesisResult } from "../types";
-import { useDealLensData } from "../data/DealLensDataContext";
 import { businessQualityStyle, VALUATION_DIRECTION_STYLES } from "../lib/signalStyles";
 import { BUSINESS_QUALITY_LABEL, VALUATION_DIRECTION_LABEL } from "../lib/format";
 
-// Milestone 15.6: the landing screen. Someone arriving cold should see the
+// Milestone 15.6: the covered universe as a grid of cards. Someone arriving cold should see the
 // whole covered universe -- and what DealLens actually says about each
 // company -- before being dropped into one company's detail page.
 //
@@ -24,11 +24,9 @@ function pickPeriod(s: SynthesisByPeriod | null): SynthesisResult | null {
 function CompanyCard({
   company,
   synthesis,
-  onOpen,
 }: {
   company: CompanyInfo;
   synthesis: SynthesisResult | null;
-  onOpen: () => void;
 }) {
   const bq = synthesis?.business_quality ?? null;
   const val = synthesis?.valuation ?? null;
@@ -36,35 +34,37 @@ function CompanyCard({
   const valStyle = val ? VALUATION_DIRECTION_STYLES[val.direction] : null;
 
   return (
-    <button
-      onClick={onOpen}
-      className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition-shadow hover:border-slate-300 hover:shadow-md focus:ring-2 focus:ring-slate-300 focus:outline-none"
+    // Milestone 16.0: a Link, not a button -- a company is a place now, so
+    // it must be openable in a new tab and shareable.
+    <Link
+      to={`/${company.ticker}`}
+      className="card card-interactive flex h-full flex-col p-5 text-left"
     >
       <div className="flex items-baseline justify-between gap-2">
-        <span className="font-mono text-sm font-semibold text-slate-900">{company.ticker}</span>
+        <span className="figure text-sm font-semibold">{company.ticker}</span>
         {synthesis && (
-          <span className="font-mono text-[11px] text-slate-400">
+          <span className="figure text-[11px] text-slate-500">
             {synthesis.period_type === "FY" ? `FY${synthesis.fiscal_year}` : "Trim."}
           </span>
         )}
       </div>
-      <p className="mt-0.5 truncate text-xs text-slate-400">{company.name}</p>
+      <p className="mt-0.5 truncate text-xs text-slate-500">{company.name}</p>
 
       <div className="mt-4 space-y-2">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Negocio</p>
+          <p className="eyebrow">Negocio</p>
           {bq && bqStyle ? (
             <p className={`text-lg font-semibold ${bqStyle.text}`}>{BUSINESS_QUALITY_LABEL[bq.quality]}</p>
           ) : (
-            <p className="text-sm font-medium text-slate-400">Sin evidencia</p>
+            <p className="text-sm font-medium text-slate-500">Sin evidencia</p>
           )}
         </div>
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Valuación</p>
+          <p className="eyebrow">Valuación</p>
           {val && valStyle ? (
             <p className={`text-lg font-semibold ${valStyle.text}`}>{VALUATION_DIRECTION_LABEL[val.direction]}</p>
           ) : (
-            <p className="text-sm font-medium text-slate-400">Sin evidencia</p>
+            <p className="text-sm font-medium text-slate-500">Sin evidencia</p>
           )}
         </div>
       </div>
@@ -74,16 +74,15 @@ function CompanyCard({
           5-of-5 one. `mt-auto` pins it to the card's bottom edge so its
           presence or absence never shifts the rows above it. */}
       {bq && bq.dimensions_available < bq.dimensions_expected && (
-        <p className="mt-auto pt-3 text-[11px] text-slate-400">
+        <p className="mt-auto pt-3 text-[11px] text-slate-500">
           {bq.dimensions_available} de {bq.dimensions_expected} dimensiones
         </p>
       )}
-    </button>
+    </Link>
   );
 }
 
-export function CompanyIndex() {
-  const { companies, openCompany } = useDealLensData();
+export function CompanyGrid({ companies }: { companies: CompanyInfo[] }) {
   const [synthesisByTicker, setSynthesisByTicker] = useState<Record<string, SynthesisByPeriod>>({});
 
   useEffect(() => {
@@ -109,34 +108,15 @@ export function CompanyIndex() {
     };
   }, [companies]);
 
-  if (companies.length === 0) {
-    return (
-      <div className="flex min-h-[60vh] items-center justify-center text-slate-400">
-        Cargando empresas&hellip;
-      </div>
-    );
-  }
-
   return (
-    <section className="mx-auto max-w-5xl px-6 pt-12 pb-10">
-      <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-        Empresas analizadas
-      </h1>
-      <p className="mt-2 max-w-2xl text-sm text-slate-500">
-        {companies.length} empresas, cada una evaluada en dos ejes independientes a partir de sus
-        balances ante la SEC y de precios de mercado. Elegí una para ver el análisis completo.
-      </p>
-
-      <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-        {companies.map((c) => (
-          <CompanyCard
-            key={c.ticker}
-            company={c}
-            synthesis={pickPeriod(synthesisByTicker[c.ticker] ?? null)}
-            onOpen={() => openCompany(c.ticker)}
-          />
-        ))}
-      </div>
-    </section>
+    <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      {companies.map((c) => (
+        <CompanyCard
+          key={c.ticker}
+          company={c}
+          synthesis={pickPeriod(synthesisByTicker[c.ticker] ?? null)}
+        />
+      ))}
+    </div>
   );
 }

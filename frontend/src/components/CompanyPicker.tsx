@@ -1,4 +1,5 @@
-import { useDealLensData } from "../data/DealLensDataContext";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useCompanies } from "../data/CompaniesContext";
 
 // Milestone 15.6: a native <select>, not the button group this started as.
 // The original design (one pill per company, modeled on PeriodToggle) was
@@ -11,17 +12,33 @@ import { useDealLensData } from "../data/DealLensDataContext";
 // is keyboard- and screen-reader-accessible for free, and on iOS/Android
 // opens the platform's own picker -- a better mobile experience than a
 // horizontally-scrolling pill strip would have been.
+//
+// Milestone 16.0: switching company is a navigation now, and it keeps you on
+// the same screen -- swapping only the ticker segment of the path, so
+// comparing two companies' Risk modules does not send you back to an
+// overview each time.
 export function CompanyPicker() {
-  const { ticker, setTicker, companies } = useDealLensData();
+  const { ticker } = useParams();
+  const { companies } = useCompanies();
+  const navigate = useNavigate();
+  const location = useLocation();
 
-  if (companies.length < 2) return null;
+  if (companies.length < 2 || !ticker) return null;
+
+  const onChange = (next: string) => {
+    const rest = location.pathname.split("/").slice(2).join("/");
+    navigate(`/${next}${rest ? `/${rest}` : ""}`);
+  };
 
   return (
     <select
       aria-label="Elegir empresa"
       value={ticker}
-      onChange={(e) => setTicker(e.target.value)}
-      className="max-w-[15rem] cursor-pointer truncate rounded-full border border-slate-200 bg-slate-100 py-1.5 pr-8 pl-3 font-mono text-sm font-medium text-slate-900 transition-colors hover:border-slate-300 focus:ring-2 focus:ring-slate-300 focus:outline-none"
+      onChange={(e) => onChange(e.target.value)}
+      // w-full inside a min-w-0 flex child: on a 375px phone the 240px
+      // select used to push the header to 510px and scroll the whole page
+      // sideways. It truncates instead.
+      className="w-full max-w-[9rem] cursor-pointer truncate rounded-control border border-slate-300 bg-white py-1.5 pr-8 pl-3 font-mono text-sm font-medium text-slate-900 transition-colors hover:border-slate-400 sm:max-w-[15rem]"
     >
       {companies.map((company) => (
         <option key={company.ticker} value={company.ticker}>

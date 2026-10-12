@@ -1,100 +1,130 @@
-import { DealLensDataProvider, useDealLensData } from "./data/DealLensDataContext";
-import { Header } from "./components/Header";
-import { PeriodToggle } from "./components/PeriodToggle";
-import { VerdictHero } from "./components/VerdictHero";
-import { VerdictBasis } from "./components/VerdictBasis";
-import { SignalColumns } from "./components/SignalColumns";
-import { NeutralNotes } from "./components/NeutralNotes";
-import { InsightDetails } from "./components/InsightDetails";
-import { SynthesisSection } from "./components/SynthesisSection";
-import { WhatChangedSection } from "./components/WhatChangedSection";
-import { CrossMetricSection } from "./components/CrossMetricSection";
-import { ValuationSection } from "./components/ValuationSection";
-import { MetricsExplorer } from "./components/MetricsExplorer";
-import { CompanyIndex } from "./components/CompanyIndex";
-import { Footer } from "./components/Footer";
+import { lazy, Suspense } from "react";
+import {
+  Navigate,
+  Outlet,
+  Route,
+  Routes,
+  useLocation,
+  useParams,
+} from "react-router-dom";
+import { AppShell } from "./components/AppShell";
+import { CompaniesProvider, useCompanies } from "./data/CompaniesContext";
+import { AnalysisStoreProvider } from "./data/AnalysisStoreContext";
+import { DealLensDataProvider } from "./data/DealLensDataContext";
+import { MODULES } from "./lib/modules";
+import { AnalysisScreen } from "./screens/AnalysisScreen";
+import { CompanyScreen } from "./screens/CompanyScreen";
+import { HomeScreen } from "./screens/HomeScreen";
+import { JournalScreen } from "./screens/JournalScreen";
+import { JournalEntryScreen } from "./screens/JournalEntryScreen";
+import { NotFoundScreen } from "./screens/NotFoundScreen";
+import { ThesisScreen } from "./screens/ThesisScreen";
+import { PanelSkeleton } from "./components/Skeleton";
 
-function Dashboard() {
-  const { state, period, setView } = useDealLensData();
+// Milestone 16.0 step 5: the full dashboard is the only screen that needs
+// the charting library's full surface, and it is the screen people visit
+// least. Loading it on demand keeps Recharts out of the bundle the wizard
+// and the journal pay for.
+const DataScreen = lazy(() =>
+  import("./screens/DataScreen").then((m) => ({ default: m.DataScreen })),
+);
 
-  if (state.status === "loading") {
+// Milestone 16.0: real URLs.
+//
+// Navigation used to be component state, which M10 chose deliberately
+// ("nothing here needs to be linkable yet"). The pivot changes that: an
+// analysis you return to in six months, and a journal entry that points at
+// one, both need an address. Hence react-router.
+//
+//     /                       the covered universe, searchable
+//     /diario                 saved analyses
+//     /:ticker                the company's front door
+//     /:ticker/analizar/:paso one dimension of the analysis
+//     /:ticker/tesis          your conclusion
+//     /:ticker/datos          the full dashboard (the pre-pivot app)
+//
+// Deep links only survive a page refresh because vercel.json rewrites
+// unknown paths to index.html. Without that rule /AAPL/datos would 404 on
+// reload -- the kind of half-working link that makes an app feel unfinished.
+
+/** Loads one company's artifacts for every screen nested under /:ticker, so
+ * they are already in flight while you read the front door. */
+function CompanyLayout() {
+  const { ticker = "" } = useParams();
+  const { companies, loading } = useCompanies();
+  const location = useLocation();
+
+  // Tickers are uppercase everywhere in the data, so /aapl becomes /AAPL
+  // rather than a 404 a visitor cannot diagnose. The rest of the path is
+  // carried along: /aapl/analizar/fase must land on that step, not drop the
+  // reader back on the overview.
+  if (ticker !== ticker.toUpperCase()) {
+    const rest = location.pathname.split("/").slice(2).join("/");
     return (
-      <div className="flex min-h-[60vh] items-center justify-center text-slate-400">
-        Cargando datos de DealLens&hellip;
-      </div>
+      <Navigate
+        to={`/${ticker.toUpperCase()}${rest ? `/${rest}` : ""}`}
+        replace
+      />
     );
   }
 
-  if (state.status === "error") {
+  // Only judge an unknown ticker once the list has actually arrived.
+  if (
+    !loading &&
+    companies.length > 0 &&
+    !companies.some((c) => c.ticker === ticker)
+  ) {
     return (
-      <div className="mx-auto max-w-5xl px-6 py-16 text-center">
-        <p className="font-medium text-rose-600">No se pudieron cargar los datos de DealLens</p>
-        <p className="mt-2 text-sm text-slate-500">{state.message}</p>
-        <p className="mt-4 text-xs text-slate-400">
-          Ejecutá <code className="rounded bg-slate-100 px-1 py-0.5 text-slate-500">python3 sync_data.py</code> desde la
-          raíz del repositorio y recargá la página.
-        </p>
-      </div>
-    );
-  }
-
-  const { takes, insights, calculated, valuationInsights, synthesis, read, crossContext, diff } = state.data;
-  const take = takes[period];
-  const periodInsights = insights.filter((i) => i.period_type === period);
-  const periodValuationInsights = (valuationInsights ?? []).filter((i) => i.period_type === period);
-  const periodSynthesis = synthesis?.[period] ?? null;
-  const periodRead = read?.[period] ?? null;
-  const periodCrossMetricInsights = crossContext?.[period] ?? [];
-  const periodDiff = diff?.[period] ?? null;
-
-  if (!take) {
-    return (
-      <div className="mx-auto max-w-5xl px-6 py-16 text-center text-slate-400">
-        No hay datos disponibles para este período.
-      </div>
+      <NotFoundScreen
+        detail={`DealLens todavía no cubre «${ticker}». Hay ${companies.length} empresas disponibles.`}
+      />
     );
   }
 
   return (
-    <>
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-6 pt-6">
-        <button
-          onClick={() => setView("index")}
-          className="text-sm font-medium text-slate-400 transition-colors hover:text-slate-600"
-        >
-          &larr; Todas las empresas
-        </button>
-        <PeriodToggle />
-      </div>
-      <VerdictHero take={take} />
-      <SynthesisSection synthesis={periodSynthesis} read={periodRead} />
-      <WhatChangedSection diff={periodDiff} />
-      <CrossMetricSection insights={periodCrossMetricInsights} />
-      <SignalColumns bullCase={take.bull_case} bearCase={take.bear_case} />
-      <ValuationSection insights={periodValuationInsights} />
-      <NeutralNotes signals={take.neutral_notes} />
-      <VerdictBasis basis={take.basis} />
-      <InsightDetails insights={periodInsights} />
-      <MetricsExplorer calculated={calculated} periodType={period} />
-    </>
+    <DealLensDataProvider ticker={ticker}>
+      <Outlet />
+    </DealLensDataProvider>
   );
-}
-
-function Router() {
-  const { view } = useDealLensData();
-  return view === "index" ? <CompanyIndex /> : <Dashboard />;
 }
 
 export default function App() {
   return (
-    <DealLensDataProvider>
-      <div className="min-h-screen bg-slate-50 text-slate-700 antialiased">
-        <Header />
-        <main className="pb-8">
-          <Router />
-        </main>
-        <Footer />
-      </div>
-    </DealLensDataProvider>
+    <CompaniesProvider>
+      <AnalysisStoreProvider>
+        <Routes>
+          <Route element={<AppShell />}>
+            <Route index element={<HomeScreen />} />
+            <Route path="diario" element={<JournalScreen />} />
+            <Route path="diario/:id" element={<JournalEntryScreen />} />
+            <Route path=":ticker" element={<CompanyLayout />}>
+              <Route index element={<CompanyScreen />} />
+              <Route
+                path="datos"
+                element={
+                  <Suspense
+                    fallback={
+                      <div className="mx-auto max-w-5xl space-y-4 px-4 pt-8 sm:px-6">
+                        <PanelSkeleton />
+                        <PanelSkeleton />
+                      </div>
+                    }
+                  >
+                    <DataScreen />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="analizar"
+                element={<Navigate to={MODULES[0].slug} replace />}
+              />
+              <Route path="analizar/:paso" element={<AnalysisScreen />} />
+              <Route path="tesis" element={<ThesisScreen />} />
+            </Route>
+            <Route path="*" element={<NotFoundScreen />} />
+          </Route>
+        </Routes>
+      </AnalysisStoreProvider>
+    </CompaniesProvider>
   );
 }

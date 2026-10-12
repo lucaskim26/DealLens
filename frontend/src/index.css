@@ -1,7 +1,190 @@
 @import "tailwindcss";
 
-body {
-  margin: 0;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ===========================================================================
+   Milestone 16.0 -- DealLens design tokens.
+   ---------------------------------------------------------------------------
+   This file is the whole design system. Screens compose tokens and the
+   primitives below; they never invent a radius, a shadow or a spacing value.
+
+   SPACING: Tailwind's default 4px scale, used as-is. Section rhythm is
+   py-8 / py-12; inside a surface it is p-5 with gap-4. No arbitrary values.
+
+   TYPE: one family (the system UI stack -- no webfont, so no flash of
+   unstyled text and no third-party request) plus one mono, reserved for
+   figures, tickers and dates. The ramp is fixed:
+       page title   text-2xl font-semibold tracking-tight   slate-900
+       panel title  text-base font-semibold                 slate-900
+       eyebrow      .eyebrow (11px caps)                    slate-500
+       body         text-sm leading-6                       slate-600
+       meta         text-xs                                 slate-500
+       figure       .figure (mono, tabular)                 slate-900
+
+   COLOR: slate carries structure; emerald / amber / rose carry meaning only
+   -- never decoration. There is no brand gradient and no accent that exists
+   for novelty.
+
+   RADIUS: exactly three. rounded-control (8px) for buttons, inputs and
+   pills; rounded-surface (16px) for cards and panels; rounded-full for dots
+   and bars.
+
+   ELEVATION: one -- shadow-sm. Hover changes the BORDER, never the shadow
+   or the position, so nothing moves under the pointer and no row can fall
+   out of alignment.
+
+   MOTION: 150ms on color and border only. No transforms, no bounce.
+   Respects prefers-reduced-motion.
+   =========================================================================== */
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --radius-control: 0.5rem;
+  --radius-surface: 1rem;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* One focus treatment for every interactive element in the app. */
+  :focus-visible {
+    outline: 2px solid var(--color-slate-900);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* --- text ---------------------------------------------------------- */
+  .eyebrow {
+    font-size: 11px;
+    line-height: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-slate-500);
+  }
+
+  .figure {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-slate-900);
+  }
+
+  /* --- surfaces ------------------------------------------------------ */
+  .card {
+    border-radius: var(--radius-surface);
+    border: 1px solid var(--color-slate-200);
+    background-color: #fff;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  }
+
+  /* A card that is also a link or button: the border darkens, nothing
+     moves. */
+  .card-interactive {
+    transition: border-color 150ms ease;
+  }
+  .card-interactive:hover {
+    border-color: var(--color-slate-400);
+  }
+
+  /* --- controls ------------------------------------------------------ */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-control);
+    border: 1px solid transparent;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background-color: var(--color-slate-900);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--color-slate-700);
+  }
+
+  .btn-secondary {
+    border-color: var(--color-slate-300);
+    background-color: #fff;
+    color: var(--color-slate-700);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    border-color: var(--color-slate-400);
+    color: var(--color-slate-900);
+  }
+
+  .btn-quiet {
+    color: var(--color-slate-500);
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .btn-quiet:hover:not(:disabled) {
+    color: var(--color-slate-900);
+  }
+
+  .field {
+    width: 100%;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--color-slate-300);
+    background-color: #fff;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    color: var(--color-slate-900);
+    transition: border-color 150ms ease;
+  }
+  .field::placeholder {
+    color: var(--color-slate-400);
+  }
+  .field:hover {
+    border-color: var(--color-slate-400);
+  }
+
+  /* --- loading ------------------------------------------------------- */
+  /* Every async area renders this at the shape and size of the content it
+     replaces, so nothing appears out of nowhere and the layout never
+     jumps. */
+  .skeleton {
+    background-color: var(--color-slate-200);
+    border-radius: var(--radius-control);
+    animation: skeleton-pulse 1.6s ease-in-out infinite;
+  }
+
+  @keyframes skeleton-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton {
+      animation: none;
+    }
+    .btn,
+    .card-interactive,
+    .field {
+      transition: none;
+    }
+  }
 }
