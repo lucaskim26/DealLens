@@ -67,6 +67,10 @@ class SkipReason:
     reason_code: str
     period_type: str  # "FY" | "Q" -- translated from instant-FY/instant-Q, see _skip_period_type
 
+    # Milestone 16.1. The ISO period end, carried so a consumer can join
+    # this gap to the series it explains without parsing `period_label`.
+    # See EvidenceGap.end for why the label cannot serve as the key.
+    end: str | None = None
     source_system: str | None = None
     missing_input: str | None = None
     observed_value: float | None = None
@@ -80,6 +84,7 @@ class SkipReason:
             reason_code=self.reason_code,
             detail=self.reason,
             period_label=self.period_label,
+            end=self.end,
             source_system=self.source_system,
             missing_input=self.missing_input,
             observed_value=self.observed_value,
@@ -146,6 +151,7 @@ def compute_margin(
             skipped.append(SkipReason(
                 metric=metric_key,
                 period_label=_period_label(num_fact),
+                end=num_fact.end,
                 reason=f"no matching {denominator_key} for this exact period",
                 reason_code="missing_dependency",
                 period_type=_skip_period_type(num_fact.period_type),
@@ -156,6 +162,7 @@ def compute_margin(
             skipped.append(SkipReason(
                 metric=metric_key,
                 period_label=_period_label(num_fact),
+                end=num_fact.end,
                 reason=f"{denominator_key} is zero; margin undefined",
                 reason_code="invalid_metric_condition",
                 period_type=_skip_period_type(num_fact.period_type),
@@ -284,6 +291,7 @@ def compute_yoy_growth(
             skipped.append(SkipReason(
                 metric=result_metric,
                 period_label=_period_label(current),
+                end=current.end,
                 reason=(
                     "two different periods carry this same fiscal-period label, "
                     "so it cannot identify a prior-year comparable"
@@ -297,6 +305,7 @@ def compute_yoy_growth(
             skipped.append(SkipReason(
                 metric=result_metric,
                 period_label=_period_label(current),
+                end=current.end,
                 reason="fiscal period label unavailable for this period; cannot reliably match a prior-year comparable",
                 reason_code="missing_dependency",
                 period_type=_skip_period_type(current.period_type),
@@ -311,6 +320,7 @@ def compute_yoy_growth(
             skipped.append(SkipReason(
                 metric=result_metric,
                 period_label=_period_label(current),
+                end=current.end,
                 reason=f"no comparable {period_type} period found for {fiscal_year - 1}",
                 reason_code="source_data_missing",
                 period_type=_skip_period_type(current.period_type),
@@ -322,6 +332,7 @@ def compute_yoy_growth(
             skipped.append(SkipReason(
                 metric=result_metric,
                 period_label=_period_label(current),
+                end=current.end,
                 reason="prior-year value is zero; growth undefined",
                 reason_code="invalid_metric_condition",
                 period_type=_skip_period_type(current.period_type),
@@ -333,6 +344,7 @@ def compute_yoy_growth(
             skipped.append(SkipReason(
                 metric=result_metric,
                 period_label=_period_label(current),
+                end=current.end,
                 reason="prior-year value is negative; percentage growth not meaningful",
                 reason_code="invalid_metric_condition",
                 period_type=_skip_period_type(current.period_type),
@@ -377,6 +389,7 @@ def compute_free_cash_flow(
             skipped.append(SkipReason(
                 metric="free_cash_flow",
                 period_label=_period_label(cfo_fact),
+                end=cfo_fact.end,
                 reason="no matching capital_expenditures for this exact period",
                 reason_code="missing_dependency",
                 period_type=_skip_period_type(cfo_fact.period_type),
@@ -451,6 +464,7 @@ def detect_ytd_only_periods(
         gaps.append(SkipReason(
             metric=metric_key,
             period_label=f"Q {f.end}",
+            end=f.end,
             reason=(
                 f"a {f.period_type} cumulative figure exists ({f.value:,.0f}) for this period, but "
                 f"DealLens does not derive a discrete {expected_fp} value from it -- see calculations.py"

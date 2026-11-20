@@ -1,6 +1,15 @@
-import type { BusinessQualityRead, DealLensRead, SynthesisResult, ValuationRead } from "../types";
+import type {
+  BusinessQualityRead,
+  CalculatedByMetric,
+  DealLensRead,
+  SynthesisResult,
+  ValuationRead,
+} from "../types";
 import { businessQualityStyle, VALUATION_DIRECTION_STYLES } from "../lib/signalStyles";
 import { BUSINESS_QUALITY_LABEL, VALUATION_DIRECTION_LABEL } from "../lib/format";
+import { METRIC_LABEL } from "../lib/metricLabels";
+import { flaggedValuationMetrics } from "../lib/provenanceFlags";
+import { AggregateProvenanceNote } from "./ProvenanceNote";
 
 function BusinessQualityCard({ businessQuality }: { businessQuality: BusinessQualityRead | null }) {
   if (!businessQuality) {
@@ -27,7 +36,16 @@ function BusinessQualityCard({ businessQuality }: { businessQuality: BusinessQua
   );
 }
 
-function ValuationCard({ valuation }: { valuation: ValuationRead | null }) {
+function ValuationCard({
+  valuation,
+  disclosedMetrics,
+}: {
+  valuation: ValuationRead | null;
+  // Milestone 16.2. Which of the metrics behind this reading carry a
+  // provenance limitation. `null`/`undefined` is NOT ASSESSED and says so;
+  // it is never rendered as "none".
+  disclosedMetrics: string[] | null | undefined;
+}) {
   if (!valuation) {
     return (
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -45,9 +63,18 @@ function ValuationCard({ valuation }: { valuation: ValuationRead | null }) {
       <p className={`mt-2 text-2xl font-semibold ${style.text}`}>
         {VALUATION_DIRECTION_LABEL[valuation.direction]}
       </p>
+      {/* The coverage line and the disclosure sit together on purpose: a
+          reader who learns this reading rests on 3 of 3 metrics must learn
+          in the same breath that one of those three carries a limitation.
+          The count is unchanged -- nothing was excluded. */}
       <p className="mt-2 text-xs text-slate-400">
         Basado en {valuation.metrics_available} de {valuation.metrics_expected} métricas disponibles
       </p>
+      <AggregateProvenanceNote
+        disclosedMetrics={disclosedMetrics}
+        labelFor={(m) => METRIC_LABEL[m] ?? m}
+        className="mt-2"
+      />
     </div>
   );
 }
@@ -82,11 +109,27 @@ function CaveatsDisclosure({ read }: { read: DealLensRead | null }) {
 export function SynthesisSection({
   synthesis,
   read,
+  valuation,
+  periodType,
 }: {
   synthesis: SynthesisResult | null;
   read: DealLensRead | null;
+  // Milestone 16.2. The published valuation figures. Preferred over the
+  // reading's own `disclosed_metrics` when present, because this screen has
+  // the figures themselves and so does not depend on the synthesis artifact
+  // having been regenerated. Falls back to the recorded field, and to "not
+  // assessed" when neither is available.
+  valuation?: CalculatedByMetric | null;
+  periodType?: "FY" | "Q";
 }) {
   if (!synthesis) return null;
+
+  const fromFigures =
+    valuation && periodType
+      ? flaggedValuationMetrics(valuation, periodType)
+      : undefined;
+  const disclosedMetrics =
+    fromFigures ?? synthesis.valuation?.disclosed_metrics;
 
   return (
     <section className="mx-auto mt-10 max-w-5xl px-6">
@@ -106,7 +149,10 @@ export function SynthesisSection({
         <span className="hidden text-center text-2xl font-light text-slate-300 sm:block" aria-hidden="true">
           &times;
         </span>
-        <ValuationCard valuation={synthesis.valuation} />
+        <ValuationCard
+          valuation={synthesis.valuation}
+          disclosedMetrics={disclosedMetrics}
+        />
       </div>
 
       <CaveatsDisclosure read={read} />

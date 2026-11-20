@@ -1,7 +1,9 @@
-import type { ValuationInsight, ValuationLevel } from "../types";
+import type { CalculatedByMetric, ValuationInsight, ValuationLevel } from "../types";
 import { hasDerivedEvidence } from "../lib/derivations";
+import { collectFlags, seriesProvenance } from "../lib/provenanceFlags";
 import { ValuationInsightCard } from "./ValuationInsightCard";
 import { DerivedLegend } from "./DerivedLegend";
+import { ProvenanceNote } from "./ProvenanceNote";
 
 // Whether "high"/"low" reads as expensive or cheap depends on the metric:
 // P/E and Price-to-Book are price/fundamental (high = rich), but FCF Yield
@@ -30,12 +32,36 @@ function summarizeDirection(insights: ValuationInsight[]): string | null {
   return "Señales mixtas respecto de su propia historia";
 }
 
-export function ValuationSection({ insights }: { insights: ValuationInsight[] }) {
+export function ValuationSection({
+  insights,
+  valuation,
+}: {
+  insights: ValuationInsight[];
+  // Milestone 16.2. The published valuation figures, which carry the
+  // provenance flags the insights do not. Optional because its absence is
+  // a real state -- a company with no market-data run has no valuation.json
+  // -- and is reported as "not assessed", never as clean.
+  valuation?: CalculatedByMetric | null;
+}) {
   // Deliberately never returns null: a company without a market-data run
   // yet (AAPL/CVNA/KO today) should still read as a complete, intentional
   // page -- an explicit "not available" state, not a silent gap where this
   // whole section used to just be missing.
   const summary = insights.length > 0 ? summarizeDirection(insights) : null;
+
+  // The section-level note covers the multiples on display as a group; each
+  // card then repeats it for its own metric. Both, deliberately: the
+  // summary line above speaks for all three together, so a reader who takes
+  // only that away must still see the limitation.
+  const perMetric = insights.map((i) => seriesProvenance(valuation?.[i.metric]));
+  const sectionProvenance = perMetric.some((p) => !p.assessed)
+    ? { assessed: false as const }
+    : {
+        assessed: true as const,
+        flags: collectFlags(
+          perMetric.map((p) => (p.assessed ? p.flags : [])),
+        ),
+      };
 
   return (
     <section className="mx-auto mt-12 max-w-5xl px-6">
@@ -58,9 +84,18 @@ export function ValuationSection({ insights }: { insights: ValuationInsight[] })
             de fundamentos de arriba.
           </p>
           <DerivedLegend show={hasDerivedEvidence(insights)} className="mt-2" />
+          <ProvenanceNote
+            provenance={sectionProvenance}
+            subject="estos múltiplos"
+            className="mt-3"
+          />
           <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-3">
             {insights.map((insight) => (
-              <ValuationInsightCard key={insight.topic} insight={insight} />
+              <ValuationInsightCard
+                key={insight.topic}
+                insight={insight}
+                series={valuation?.[insight.metric]}
+              />
             ))}
           </div>
         </>

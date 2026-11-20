@@ -97,17 +97,27 @@ export function JournalScreen() {
                     {formatDate(analysis.updatedAt.slice(0, 10))}
                   </p>
 
+                  {/* Milestone 16.1. A withheld snapshot is reported as a
+                      refusal, never as absence: leaving the line out would
+                      make it indistinguishable from an analysis that was
+                      never concluded. */}
+                  {analysis.snapshotWithheld && (
+                    <p className="mt-2 border-t border-slate-200 pt-2 text-xs text-amber-700">
+                      Múltiplos no congelados: no se pudo verificar la
+                      procedencia de los datos publicados.
+                    </p>
+                  )}
                   {analysis.snapshot && (
                     <p className="mt-2 border-t border-slate-200 pt-2 text-xs text-slate-500">
                       Al decidir:{" "}
                       <span className="figure text-slate-600">
                         {[
-                          analysis.snapshot.peRatio !== null &&
-                            `P/E ${formatRatioAsMultiple(analysis.snapshot.peRatio)}`,
-                          analysis.snapshot.pbRatio !== null &&
-                            `P/VL ${formatRatioAsMultiple(analysis.snapshot.pbRatio)}`,
-                          analysis.snapshot.fcfYield !== null &&
-                            `FCF ${formatRatioAsPercent(analysis.snapshot.fcfYield)}`,
+                          analysis.snapshot.pe.value !== null &&
+                            `P/E ${formatRatioAsMultiple(analysis.snapshot.pe.value)}`,
+                          analysis.snapshot.pb.value !== null &&
+                            `P/VL ${formatRatioAsMultiple(analysis.snapshot.pb.value)}`,
+                          analysis.snapshot.fcfYield.value !== null &&
+                            `FCF ${formatRatioAsPercent(analysis.snapshot.fcfYield.value)}`,
                         ]
                           .filter(Boolean)
                           .join(" · ")}

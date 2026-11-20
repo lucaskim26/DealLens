@@ -20,7 +20,7 @@ import {
   type StoredAnalysis,
   type ThesisField,
   type UnreadableReason,
-  type ValuationSnapshot,
+  type ConclusionOutcome,
 } from "../lib/analysisStore";
 import { PendingWrites } from "../lib/pendingWrites";
 
@@ -62,11 +62,17 @@ interface AnalysisStoreValue {
     assessment: Assessment,
   ) => void;
   setNotes: (ticker: string, module: ModuleSlug, notes: string) => void;
-  /** Records the reader's own conclusion and freezes the multiples with it. */
+  /** Records the reader's own conclusion.
+   *
+   * Milestone 16.1, decision D1. The multiples are frozen only when the
+   * published artifacts' provenance was verified. When it was not, the
+   * conclusion is still recorded -- research is not blocked by a
+   * publication problem -- and the refusal is recorded with it, so the
+   * entry can never be read later as though the numbers had been checked. */
   setConclusion: (
     ticker: string,
     conclusion: Conclusion,
-    snapshot: ValuationSnapshot,
+    outcome: ConclusionOutcome,
   ) => void;
   setThesis: (ticker: string, field: ThesisField, value: string) => void;
   /** Deliberately opens a SECOND analysis of a company already judged. Only
@@ -217,14 +223,22 @@ export function AnalysisStoreProvider({ children }: { children: ReactNode }) {
   );
 
   const setConclusion = useCallback(
-    (ticker: string, conclusion: Conclusion, snapshot: ValuationSnapshot) => {
+    (ticker: string, conclusion: Conclusion, outcome: ConclusionOutcome) => {
       edit(ticker, (analysis) => ({
         ...analysis,
         conclusion,
         // The snapshot belongs to the MOMENT OF THE FIRST conclusion and is
         // never refreshed: changing your mind in March must not silently
-        // restate what the multiples were in October.
-        snapshot: analysis.snapshot ?? snapshot,
+        // restate what the multiples were in October. The same holds for a
+        // refusal -- re-concluding later does not retro-fill numbers that
+        // were never verified.
+        snapshot:
+          analysis.snapshot ?? ("snapshot" in outcome ? outcome.snapshot : null),
+        snapshotWithheld:
+          analysis.snapshot !== null
+            ? analysis.snapshotWithheld
+            : (analysis.snapshotWithheld ??
+              ("withheld" in outcome ? outcome.withheld : null)),
         concludedAt: analysis.concludedAt ?? new Date().toISOString(),
         completedAt: analysis.completedAt ?? new Date().toISOString(),
       }));

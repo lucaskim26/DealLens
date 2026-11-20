@@ -72,6 +72,7 @@ export function DataScreen() {
     takes,
     insights,
     calculated,
+    valuation,
     valuationInsights,
     synthesis,
     read,
@@ -98,6 +99,8 @@ export function DataScreen() {
       <SynthesisSection
         synthesis={synthesis?.[period] ?? null}
         read={read?.[period] ?? null}
+        valuation={valuation}
+        periodType={period}
       />
       <WhatChangedSection diff={diff?.[period] ?? null} />
       <CrossMetricSection insights={crossContext?.[period] ?? []} />
@@ -106,6 +109,7 @@ export function DataScreen() {
         insights={(valuationInsights ?? []).filter(
           (i) => i.period_type === period,
         )}
+        valuation={valuation}
       />
       <NeutralNotes signals={take.neutral_notes} />
       <VerdictBasis basis={take.basis} />

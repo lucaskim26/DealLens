@@ -7,6 +7,7 @@ Run with:
 
 from __future__ import annotations
 
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -14,7 +15,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.market_data import MarketPrice, find_price_on_or_after
-from src.models import CalculatedMetric, Derivation, DerivationOperand, NormalizedFact
+from src.models import (
+    PROVENANCE_FLAGS,
+    RESTATED_VALUE_PRE_RESTATEMENT_PRICE as FLAG,
+    CalculatedMetric,
+    Derivation,
+    DerivationOperand,
+    NormalizedFact,
+)
 from src.price_vintage import (
     PRICE_VINTAGE_MAX_DAYS,
     STALE_PRICE_VINTAGE,
@@ -174,7 +182,14 @@ class StalenessTests(unittest.TestCase):
         # Pricing at 2025-02-17 would be look-ahead on Q2; the first price
         # after Q2 is 213 days past the window end.
         self.assertEqual(results, [])
-        self.assertEqual(skipped[0].condition, STALE_PRICE_VINTAGE)
+        # Milestone 16.2: selected by period rather than by position. The
+        # three quarters before the anchor now record their own reason for
+        # having no twelve-month window behind them, so the anchor's
+        # stale-price gap is no longer `skipped[0]`. Asserting on the period
+        # under test says what this test means in any case.
+        anchor = [s for s in skipped if s.end == "2024-12-31"]
+        self.assertEqual(len(anchor), 1)
+        self.assertEqual(anchor[0].condition, STALE_PRICE_VINTAGE)
 
 
 class SameRuleAcrossMetricsTests(unittest.TestCase):
@@ -247,6 +262,127 @@ class NoUnintendedChangeTests(unittest.TestCase):
         self.assertEqual(_price_date(pe[0]), legacy.date)
         self.assertEqual(_price_date(pb[0]), legacy.date)
         self.assertAlmostEqual(pe[0].value, 95.0 / 2.0)
+
+
+class RestatedValueDisclosureTests(unittest.TestCase):
+    """S6. The residual this module's docstring calls deliberately unsolved,
+    made visible at the point of use.
+
+    The price is correctly anchored to when the figures were FIRST public,
+    so there is no look-ahead on the price. But the VALUE used is the one a
+    later filing reported, and on the price's date that number did not
+    exist. Nothing here changes the number; it records that the number and
+    its price came from different states of the world.
+    """
+
+    def _pe(self, fact, prices=None, events=None):
+        results, _skipped = compute_pe_ratio(
+            {"diluted_eps": [fact]}, prices or _PRICES, events or []
+        )
+        return results
+
+    def test_a_restated_value_paired_with_an_earlier_price_is_flagged(self):
+        # Filed 2027, first public 2025: the 2025 price predates the
+        # restatement, so the two describe different states of the world.
+        results = self._pe(_fact(filed="2027-02-18", original_filed="2025-02-16"))
+        self.assertEqual(len(results), 1)
+        self.assertEqual(_price_date(results[0]), "2025-02-17")
+        self.assertIn(FLAG, results[0].provenance_flags)
+
+    def test_a_price_after_the_restating_filing_is_not_flagged(self):
+        """The price and the value then share whatever state that filing
+        described -- nothing is inconsistent, so nothing is disclosed."""
+        results = self._pe(_fact(filed="2025-02-15", original_filed="2025-02-14"))
+        self.assertEqual(len(results), 1)
+        self.assertGreaterEqual(_price_date(results[0]), "2025-02-15")
+        self.assertEqual(results[0].provenance_flags, ())
+
+    def test_an_unrevised_value_is_not_flagged(self):
+        results = self._pe(_fact())
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0].provenance_flags, ())
+
+    def test_a_precision_change_is_not_a_material_restatement(self):
+        """A rounding change is not a different number, and flagging it
+        would train a reader to ignore the flag."""
+        results = self._pe(_fact(
+            filed="2027-02-18", original_filed="2025-02-16",
+            revision_type="precision_change",
+        ))
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0].provenance_flags, ())
+
+    def test_a_fact_with_no_earlier_filing_is_not_flagged(self):
+        """With no original_filed there is no "before the restatement" for
+        a price to fall inside."""
+        results = self._pe(_fact(
+            filed="2025-02-15", original_filed=None,
+            revision_type="material_restatement",
+        ))
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0].provenance_flags, ())
+
+    def test_the_flag_never_changes_the_value_or_the_price(self):
+        """A disclosure, not a correction: the arithmetic is byte-for-byte
+        what it would have been without this milestone."""
+        fact = _fact(filed="2027-02-18", original_filed="2025-02-16")
+        results = self._pe(fact)
+        self.assertEqual(len(results), 1)
+        self.assertIn(FLAG, results[0].provenance_flags)
+        self.assertAlmostEqual(results[0].value, 100.0 / fact.value)
+        self.assertEqual(_price_date(results[0]), "2025-02-17")
+
+    def test_only_a_known_flag_is_ever_emitted(self):
+        results = self._pe(_fact(filed="2027-02-18", original_filed="2025-02-16"))
+        for flag in results[0].provenance_flags:
+            self.assertIn(flag, PROVENANCE_FLAGS)
+
+    def test_price_to_book_discloses_a_restated_equity(self):
+        """Equity is not a per-share input, so no basis conversion can
+        explain its restatement away -- a different number is the finding."""
+        facts = {
+            "shareholders_equity": [_fact(
+                metric="shareholders_equity", period_type="instant-FY", value=1000.0,
+                filed="2027-02-18", original_filed="2025-02-16",
+            )],
+            "diluted_shares_outstanding": [_fact(
+                metric="diluted_shares_outstanding", period_type="FY", value=100.0,
+                filed="2025-02-15",
+            )],
+        }
+        results, _skipped = compute_price_to_book(facts, _PRICES, [])
+        self.assertEqual(len(results), 1)
+        self.assertIn(FLAG, results[0].provenance_flags)
+
+    def test_fcf_yield_discloses_a_restated_cash_flow(self):
+        cfo = _fact(metric="cash_flow_from_operations", value=500.0,
+                    filed="2027-02-18", original_filed="2025-02-16")
+        facts = {
+            "cash_flow_from_operations": [cfo],
+            "capital_expenditures": [_fact(metric="capital_expenditures", value=100.0,
+                                           filed="2025-02-15")],
+            "diluted_shares_outstanding": [_fact(metric="diluted_shares_outstanding",
+                                                 value=100.0, filed="2025-02-15")],
+        }
+        fcf = CalculatedMetric(
+            metric="free_cash_flow", label="FCF", period_type="FY", fiscal_year=2024,
+            end="2024-12-31", value=400.0, unit="USD", inputs=(),
+        )
+        results, _skipped = compute_fcf_yield(facts, {"free_cash_flow": [fcf]}, _PRICES, [])
+        self.assertEqual(len(results), 1)
+        self.assertIn(FLAG, results[0].provenance_flags)
+
+    def test_an_unflagged_output_carries_an_empty_tuple_not_none(self):
+        """Empty means "no flag was raised". It must be a real, iterable
+        value so no consumer has to guard, and it must never be read as
+        "verified clean"."""
+        results = self._pe(_fact())
+        self.assertEqual(results[0].provenance_flags, ())
+        # What a consumer actually receives: asdict keeps the tuple, and
+        # JSON renders it as an array, so the field is always present and
+        # always iterable rather than sometimes absent.
+        published = json.loads(json.dumps(results[0].to_dict()))
+        self.assertEqual(published["provenance_flags"], [])
 
 
 if __name__ == "__main__":

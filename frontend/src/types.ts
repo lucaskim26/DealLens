@@ -39,6 +39,11 @@ export interface CalculatedMetric {
   value: number;
   unit: "ratio" | "USD";
   inputs: CalculationInput[];
+  // Milestone 16.1. Named limitations of this figure's PROVENANCE, not of
+  // its arithmetic. Optional because every artifact published before this
+  // milestone lacks it -- and absent means "no information", never
+  // "verified clean".
+  provenance_flags?: string[];
 }
 
 // calculated.json: metric key -> its CalculatedMetric history
@@ -146,6 +151,16 @@ export interface ValuationRead {
   metrics_available: number;
   metrics_expected: number;
   missing_metrics: string[];
+  // Milestone 16.2. Which of the metrics behind this reading carry a
+  // provenance limitation. The reading itself is unchanged -- a flagged
+  // metric still counts in `metrics_available` and still contributes its
+  // direction -- so this discloses rather than excludes.
+  //
+  // THREE STATES, mirroring src/models.py. Absent or null means NOT
+  // ASSESSED: a record written before this field existed, or a run that did
+  // not look. An empty array means assessed and nothing flagged. A consumer
+  // must never read the first as the second.
+  disclosed_metrics?: string[] | null;
 }
 
 // Milestone 09: describes the RELATIONSHIP between Business Quality and
@@ -306,4 +321,49 @@ export interface DerivationIndex {
   count: number;
   // Keyed by `${metric}|${period_type}|${end}` -- see lib/derivations.ts.
   by_fact: Record<string, DerivationEntry>;
+}
+
+
+// --- Milestone 16.1: evidence gaps, as published ------------------------
+//
+// Mirrors src/models.py's EvidenceGap exactly, including `end`, which is
+// the MACHINE key a consumer joins on. `period_label` is the human string
+// and is only ever displayed, never parsed: it reads "Q 2009-12-31" for a
+// quarter but "FY2008" for a year, and a fiscal year is not the calendar
+// year of `end` for AAPL, NKE, MU or SBUX -- parsing it would mis-join
+// exactly those companies, silently.
+
+export interface EvidenceGap {
+  metric: string;
+  period_type: "FY" | "Q";
+  reason_code: string;
+  detail: string;
+  topic: string | null;
+  period_label: string | null;
+  /** The ISO period end. null for a topic-level gap, which names no single
+   * period, and for the few sites that fail before a period is identified.
+   * A consumer must read null as "no reason recorded for this period",
+   * never as a match. */
+  end: string | null;
+  source_system: string | null;
+  missing_input: string | null;
+  available_observations: number | null;
+  required_observations: number | null;
+  observed_value: number | null;
+  condition: string | null;
+  available_alternative: string | null;
+}
+
+export interface GapStage {
+  source: string;
+  /** False when the stage never ran. Distinct from an empty list, which
+   * means it ran and recorded nothing. */
+  present: boolean;
+  period_level: EvidenceGap[];
+  topic_level: EvidenceGap[];
+}
+
+export interface GapsByStage {
+  schema: number;
+  stages: Record<string, GapStage>;
 }

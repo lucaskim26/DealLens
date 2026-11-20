@@ -16,8 +16,11 @@ import type {
   ReadByPeriod,
   SynthesisByPeriod,
   TakesByPeriod,
+  GapsByStage,
   ValuationInsight,
 } from "../types";
+import type { PublicationRecord, TickerManifest, Provenance } from "../lib/provenance";
+import { expectedCommit, readProvenance } from "../lib/provenance";
 
 interface DealLensData {
   company: CompanyInfo;
@@ -59,6 +62,18 @@ interface DealLensData {
   // for a blank page, and would also mean any deploy of data synced before
   // this milestone takes the whole app down.
   derivations: DerivationIndex | null;
+  // Milestone 16.1. What produced these artifacts, and whether this build
+  // agrees. Both OPTIONAL fetches, for the same reason derivations.json is:
+  // any deploy published before this milestone has neither file, and making
+  // them required would take the whole app down rather than degrade it. A
+  // missing record is reported as "unknown" provenance -- which suppresses
+  // valuation figures and refuses to freeze a snapshot -- never as fine.
+  publication: PublicationRecord | null;
+  manifest: TickerManifest | null;
+  // Milestone 16.1. Every EvidenceGap the engine recorded for this company.
+  // Optional too: without it the quality badge keeps saying that the reason
+  // a period is missing is not published, which is exactly true.
+  gaps: GapsByStage | null;
 }
 
 type LoadState =
@@ -71,6 +86,9 @@ interface DealLensDataContextValue {
   period: "FY" | "Q";
   setPeriod: (period: "FY" | "Q") => void;
   availablePeriods: ("FY" | "Q")[];
+  /** Whether these figures may be presented as verified. Derived here so
+   * every screen reads one answer rather than re-deciding. */
+  provenance: Provenance;
   // Which company these artifacts belong to. Read-only now: Milestone 16.0
   // moved it to the URL, so it is a route parameter passed in as a prop
   // rather than state this provider owns. Switching companies is a
@@ -138,6 +156,9 @@ export function DealLensDataProvider({
       ),
       fetchJsonOptional<DiffByPeriod>(`/data/${ticker}/diff.json`),
       fetchJsonOptional<DerivationIndex>(`/data/${ticker}/derivations.json`),
+      fetchJsonOptional<PublicationRecord>(`/data/publication.json`),
+      fetchJsonOptional<TickerManifest>(`/data/${ticker}/manifest.json`),
+      fetchJsonOptional<GapsByStage>(`/data/${ticker}/gaps.json`),
     ])
       .then(
         ([
@@ -152,6 +173,9 @@ export function DealLensDataProvider({
           crossContext,
           diff,
           derivations,
+          publication,
+          manifest,
+          gaps,
         ]) => {
           if (cancelled) return;
           setState({
@@ -168,6 +192,9 @@ export function DealLensDataProvider({
               crossContext,
               diff,
               derivations,
+              publication,
+              manifest,
+              gaps,
             },
           });
           // Keep the current period if the new company has data for it
@@ -193,11 +220,23 @@ export function DealLensDataProvider({
     );
   }, [state]);
 
+  const provenance = useMemo<Provenance>(
+    () =>
+      readProvenance({
+        ticker,
+        record: state.status === "ready" ? state.data.publication : null,
+        manifest: state.status === "ready" ? state.data.manifest : null,
+        expectedCommit: expectedCommit(),
+      }),
+    [state, ticker],
+  );
+
   const value: DealLensDataContextValue = {
     state,
     period,
     setPeriod,
     availablePeriods,
+    provenance,
     ticker,
   };
 

@@ -26,15 +26,76 @@ export interface ModuleEntry {
   updatedAt: string;
 }
 
-export interface ValuationSnapshot {
+/** One multiple, with the price and period it was actually built from.
+ *
+ * Milestone 16.1. The previous shape carried ONE price and ONE periodEnd
+ * for all three multiples, taken from whichever existed first. That was
+ * wrong for two of the sixteen published companies: SBUX would have frozen
+ * a 2025 price beside a Price-to-Book computed from a 2018 one, under a
+ * card labelled with the 2025 period. INTC the same with a 2023 P/E.
+ *
+ * Per-multiple provenance is the same rule src/basis.py applies one layer
+ * down -- every per-share input on the basis of its OWN price. Collapsing
+ * three multiples onto one price is that error repeated at the top of the
+ * stack.
+ */
+export interface MultipleSnapshot {
+  value: number | null;
+  periodEnd: string | null;
   price: number | null;
   priceDate: string | null;
-  peRatio: number | null;
-  pbRatio: number | null;
-  fcfYield: number | null;
-  periodEnd: string | null;
-  periodType: "FY" | "Q";
+  /** Named limitations of this figure's provenance, frozen WITH it. A
+   * journal entry read six months from now must still disclose what it
+   * disclosed the day it was written, so this cannot be looked up live. */
+  provenanceFlags: string[];
 }
+
+export interface ValuationSnapshot {
+  periodType: "FY" | "Q";
+  pe: MultipleSnapshot;
+  pb: MultipleSnapshot;
+  fcfYield: MultipleSnapshot;
+  /** True for a record written before per-multiple provenance existed.
+   * Its three multiples share one price and period because that is all
+   * that was stored -- NOT because they were verified to agree. Such a
+   * record is never presented as though its provenance were checked. */
+  legacyFlatProvenance?: boolean;
+}
+
+export const EMPTY_MULTIPLE: MultipleSnapshot = {
+  value: null,
+  periodEnd: null,
+  price: null,
+  priceDate: null,
+  provenanceFlags: [],
+};
+
+/** Why a conclusion was recorded without freezing the multiples.
+ *
+ * Milestone 16.1, decision D1. Unverifiable provenance must not block the
+ * research workflow -- assessments, notes and the thesis all still save --
+ * but it must stop unverified multiples being frozen into a permanent
+ * record and presented later as what the reader knew. */
+export type SnapshotWithheldReason =
+  | "provenance_unknown"
+  | "provenance_incomplete"
+  | "provenance_incompatible"
+  | "provenance_mismatched"
+  | "provenance_stale_by_validation";
+
+export interface SnapshotWithheld {
+  reason: SnapshotWithheldReason;
+  at: string;
+  /** What the published data claimed, when it claimed anything. */
+  engineCommit: string | null;
+}
+
+/** What recording a conclusion does about the multiples: freeze them, or
+ * refuse and say why. Exactly one of the two, never both and never
+ * neither, so a caller cannot forget to decide. */
+export type ConclusionOutcome =
+  | { snapshot: ValuationSnapshot }
+  | { withheld: SnapshotWithheld };
 
 /** The three prompts, kept as separate fields rather than one blob: on a
  * revisit "what would change my mind" is the paragraph you go looking for,
@@ -63,8 +124,20 @@ export interface StoredAnalysis {
   conclusion: Conclusion | null;
   thesis: ThesisText;
   /** Frozen when the conclusion is first recorded, and never recomputed:
-   * the point of the journal is what you believed WITH THE NUMBERS YOU HAD. */
+   * the point of the journal is what you believed WITH THE NUMBERS YOU HAD.
+   *
+   * null means one of TWO different things, and they must not be
+   * conflated -- see `snapshotWithheld`. */
   snapshot: ValuationSnapshot | null;
+  /** Set when the conclusion was recorded but the multiples could not be
+   * frozen, because the published artifacts' provenance was not verified.
+   *
+   * This is the distinction that makes D1 safe. A snapshot whose VALUES are
+   * all null is a company with no market-data run -- a pre-existing, honest
+   * state. A withheld snapshot is a refusal. Rendering either as "—" would
+   * make missing data and untrustworthy data look identical, which is the
+   * confusion this whole milestone exists to remove. */
+  snapshotWithheld: SnapshotWithheld | null;
   /** When the conclusion was recorded, so the thesis can be dated. */
   concludedAt: string | null;
 }
@@ -205,7 +278,71 @@ function normalize(raw: StoredAnalysis): StoredAnalysis {
         : { ...EMPTY_THESIS, ...(thesis as Partial<ThesisText> | null) },
     concludedAt: raw.concludedAt ?? null,
     conclusion: raw.conclusion ?? null,
-    snapshot: raw.snapshot ?? null,
+    snapshot: migrateSnapshot(raw.snapshot as unknown),
+    snapshotWithheld: raw.snapshotWithheld ?? null,
+  };
+}
+
+/** The flat snapshot shape, as records written before Milestone 16.1 hold
+ * it. Declared rather than inferred so the migration below reads as the
+ * translation it is. */
+interface LegacyFlatSnapshot {
+  price: number | null;
+  priceDate: string | null;
+  peRatio: number | null;
+  pbRatio: number | null;
+  fcfYield: number | null;
+  periodEnd: string | null;
+  periodType: "FY" | "Q";
+}
+
+/**
+ * Carry a stored snapshot forward, whatever shape it is in.
+ *
+ * The journal is the part of DealLens worth keeping, so a shape change may
+ * never cost somebody an analysis. The storage key is deliberately NOT
+ * bumped for this: `dealLens.analyses.v2` would start empty and strand
+ * every existing record, and the comment on KEY reserves that for a shape
+ * that cannot be read at all. This one can be read.
+ *
+ * LEGACY PROVENANCE IS NEVER UPGRADED TO VERIFIED PROVENANCE. A flat
+ * record's three multiples shared one price because that is all that was
+ * stored, not because anything checked that they agreed -- and for SBUX and
+ * INTC they demonstrably did not. The migration therefore sets
+ * `legacyFlatProvenance`, and every surface that reads a snapshot says so
+ * rather than attributing one price to three figures.
+ */
+export function migrateSnapshot(raw: unknown): ValuationSnapshot | null {
+  if (raw === null || raw === undefined || typeof raw !== "object") return null;
+
+  // Already the current shape: trust it, but make sure the three multiples
+  // exist so no consumer has to guard them.
+  if ("pe" in raw || "pb" in raw) {
+    const current = raw as Partial<ValuationSnapshot>;
+    return {
+      periodType: current.periodType === "Q" ? "Q" : "FY",
+      pe: { ...EMPTY_MULTIPLE, ...(current.pe ?? {}) },
+      pb: { ...EMPTY_MULTIPLE, ...(current.pb ?? {}) },
+      fcfYield: { ...EMPTY_MULTIPLE, ...(current.fcfYield ?? {}) },
+      ...(current.legacyFlatProvenance ? { legacyFlatProvenance: true } : {}),
+    };
+  }
+
+  const flat = raw as Partial<LegacyFlatSnapshot>;
+  const shared = {
+    periodEnd: flat.periodEnd ?? null,
+    price: flat.price ?? null,
+    priceDate: flat.priceDate ?? null,
+    // A legacy record carries no flags. That is an absence of information,
+    // never evidence that there was nothing to disclose.
+    provenanceFlags: [],
+  };
+  return {
+    periodType: flat.periodType === "Q" ? "Q" : "FY",
+    pe: { ...shared, value: flat.peRatio ?? null },
+    pb: { ...shared, value: flat.pbRatio ?? null },
+    fcfYield: { ...shared, value: flat.fcfYield ?? null },
+    legacyFlatProvenance: true,
   };
 }
 
@@ -260,6 +397,7 @@ export function newAnalysis(ticker: string): StoredAnalysis {
     conclusion: null,
     thesis: { ...EMPTY_THESIS },
     snapshot: null,
+    snapshotWithheld: null,
     concludedAt: null,
   };
 }
@@ -293,37 +431,73 @@ export function previousAnalyses(analyses: StoredAnalysis[], ticker: string): St
     .sort((a, b) => b.startedAt.localeCompare(a.startedAt));
 }
 
+/** One entry of a published valuation series, as much of it as a snapshot
+ * needs. Structural rather than imported from types.ts so this module stays
+ * testable without the artifact types. */
+interface ValuationRow {
+  metric: string;
+  period_type: string;
+  end: string;
+  value: number;
+  inputs: { metric: string; end: string; value: number }[];
+  provenance_flags?: string[];
+}
+
 /** The multiples as they stand right now, to be frozen with a conclusion.
  *
  * Reads the already-computed valuation series rather than recomputing
- * anything: the snapshot must be exactly what the reader was looking at. The
- * price comes from the market_price input the engine recorded on the metric
- * itself, so a snapshot can never pair a figure with a price it was not
- * built from. */
+ * anything: the snapshot must be exactly what the reader was looking at.
+ *
+ * EACH MULTIPLE CARRIES ITS OWN PRICE AND PERIOD. The previous version took
+ * the price from whichever of the three existed first and showed it beside
+ * all three, while its own comment claimed a snapshot "can never pair a
+ * figure with a price it was not built from". That held for the anchor
+ * only: measured across the sixteen published companies, SBUX would have
+ * shown a 2025 price next to a Price-to-Book built from a 2018 one, and
+ * INTC a 2026 price next to a 2023 P/E -- then written that into a
+ * permanent journal entry.
+ */
 export function buildSnapshot(
-  valuation: Record<string, { metric: string; period_type: string; end: string; value: number; inputs: { metric: string; end: string; value: number }[] }[]> | null,
+  valuation: Record<string, ValuationRow[]> | null,
   periodType: "FY" | "Q",
 ): ValuationSnapshot {
-  const latestOf = (key: string) => {
+  const multipleOf = (key: string): MultipleSnapshot => {
     const series = (valuation?.[key] ?? [])
       .filter((m) => m.period_type === periodType)
       .sort((a, b) => a.end.localeCompare(b.end));
-    return series.length > 0 ? series[series.length - 1] : null;
+    const latest = series.length > 0 ? series[series.length - 1] : null;
+    if (latest === null) return { ...EMPTY_MULTIPLE };
+    const price = latest.inputs.find((i) => i.metric === "market_price") ?? null;
+    return {
+      value: latest.value,
+      periodEnd: latest.end,
+      price: price?.value ?? null,
+      priceDate: price?.end ?? null,
+      // Frozen with the figure, so the disclosure survives a republish.
+      provenanceFlags: [...(latest.provenance_flags ?? [])],
+    };
   };
-
-  const pe = latestOf("pe_ratio");
-  const pb = latestOf("price_to_book");
-  const fcf = latestOf("fcf_yield");
-  const anchor = pe ?? pb ?? fcf;
-  const price = anchor?.inputs.find((i) => i.metric === "market_price") ?? null;
 
   return {
-    price: price?.value ?? null,
-    priceDate: price?.end ?? null,
-    peRatio: pe?.value ?? null,
-    pbRatio: pb?.value ?? null,
-    fcfYield: fcf?.value ?? null,
-    periodEnd: anchor?.end ?? null,
     periodType,
+    pe: multipleOf("pe_ratio"),
+    pb: multipleOf("price_to_book"),
+    fcfYield: multipleOf("fcf_yield"),
   };
+}
+
+/** True when every non-null multiple shares one price and one period.
+ *
+ * Not used to gate anything -- a disagreement is now rendered honestly
+ * rather than hidden -- but the invariant a test can assert over the whole
+ * published corpus. */
+export function snapshotIsInternallyConsistent(snapshot: ValuationSnapshot): boolean {
+  const present = [snapshot.pe, snapshot.pb, snapshot.fcfYield].filter(
+    (m) => m.value !== null,
+  );
+  if (present.length < 2) return true;
+  const first = present[0];
+  return present.every(
+    (m) => m.periodEnd === first.periodEnd && m.priceDate === first.priceDate,
+  );
 }

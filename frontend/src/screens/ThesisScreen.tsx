@@ -11,6 +11,7 @@ import {
   type ThesisField,
 } from "../lib/analysisStore";
 import { SnapshotCard } from "../components/analysis/SnapshotCard";
+import { withheldReasonFor } from "../lib/provenance";
 import { formatDate } from "../lib/format";
 
 // Milestone 16.0 step 4: where an analysis ends -- in YOUR conclusion.
@@ -59,7 +60,7 @@ const PROMPTS: { field: ThesisField; label: string; placeholder: string }[] = [
 export function ThesisScreen() {
   const { ticker = "" } = useParams();
   const store = useAnalysisStore();
-  const { state, period } = useDealLensData();
+  const { state, period, provenance } = useDealLensData();
   const analysis = store.current(ticker);
   const done = completedCount(analysis);
   const last = MODULES[MODULES.length - 1];
@@ -78,8 +79,31 @@ export function ThesisScreen() {
 
   const valuation = state.status === "ready" ? state.data.valuation : null;
 
+  // Milestone 16.1, decision D1. The conclusion is ALWAYS recorded. The
+  // multiples are frozen only when the published artifacts' provenance was
+  // verified; otherwise the refusal is recorded in their place, so this
+  // entry can never be read later as though the numbers had been checked.
+  //
+  // Nothing else on this screen is gated. Writing and saving a thesis is
+  // the reader's work and does not depend on whether a publication record
+  // was stamped.
   const recordConclusion = (conclusion: Conclusion) => {
-    store.setConclusion(ticker, conclusion, buildSnapshot(valuation, period));
+    // `mayFreezeSnapshot` is true for exactly one status, but narrowing on
+    // the status itself is what lets withheldReasonFor stay total -- it has
+    // no "ok" case to invent a reason for.
+    if (provenance.status === "ok") {
+      store.setConclusion(ticker, conclusion, {
+        snapshot: buildSnapshot(valuation, period),
+      });
+      return;
+    }
+    store.setConclusion(ticker, conclusion, {
+      withheld: {
+        reason: withheldReasonFor(provenance.status),
+        at: new Date().toISOString(),
+        engineCommit: provenance.publishedCommit,
+      },
+    });
   };
 
   const writeThesis = (field: ThesisField, value: string) => {
@@ -225,7 +249,10 @@ export function ThesisScreen() {
 
       {/* 4. The frozen numbers -------------------------------------------- */}
       <div className="mt-4">
-        <SnapshotCard snapshot={analysis?.snapshot ?? null} />
+        <SnapshotCard
+          snapshot={analysis?.snapshot ?? null}
+          withheld={analysis?.snapshotWithheld ?? null}
+        />
       </div>
 
       <p className="mt-4 text-xs leading-5 text-slate-500">

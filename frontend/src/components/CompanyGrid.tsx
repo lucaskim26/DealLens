@@ -66,6 +66,31 @@ function CompanyCard({
           ) : (
             <p className="text-sm font-medium text-slate-500">Sin evidencia</p>
           )}
+          {/* Milestone 16.2. The index shows the same Valuación reading the
+              detail page does, so it owes the same disclosure -- the audit
+              of 16.1 found this card presenting flagged readings as clean
+              while /:ticker/analisis qualified them.
+
+              A marker, not the full sentence: this is a dense 16-card grid,
+              and the card links to the page that explains it. `title`
+              carries the reason for anyone who stops on it. Rendered only
+              when the field is PRESENT and non-empty -- a legacy
+              synthesis.json with no field says nothing here rather than
+              implying either answer, which the detail page then reports
+              properly as "no evaluada". */}
+          {val && val.disclosed_metrics && val.disclosed_metrics.length > 0 && (
+            <p
+              className="mt-0.5 text-[11px] text-amber-700"
+              title={
+                "Una o más de las métricas detrás de esta lectura tiene una " +
+                "limitación de procedencia informada. El cálculo no cambia. " +
+                "Abrí la empresa para ver el detalle."
+              }
+              data-testid="grid-provenance-marker"
+            >
+              Con limitación de procedencia informada
+            </p>
+          )}
         </div>
       </div>
 

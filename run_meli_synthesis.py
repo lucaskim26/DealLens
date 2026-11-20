@@ -130,8 +130,11 @@ def main() -> None:
             file=sys.stderr,
         )
         valuation_insights = []
+        valuation_results = []
 
-    results = synthesize_all(takes, valuation_insights)
+    # M16.2: the figures, not just the insights, so the Valuation reading
+    # can disclose a flag carried by a metric it rests on.
+    results = synthesize_all(takes, valuation_insights, valuation_results)
     save_synthesis(results, synthesis_json_path)
     print_report(entity, results, synthesis_json_path)
 

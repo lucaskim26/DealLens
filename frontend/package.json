@@ -8,10 +8,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "node scripts/verify_publication.mjs && tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "verify:publication": "node scripts/verify_publication.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

@@ -172,35 +172,55 @@ class ComputePeRatioTests(unittest.TestCase):
         self.assertIn("zero", skipped[0].reason)
 
     def test_q_track_sums_trailing_four_quarters_not_a_single_quarter(self):
+        # Milestone 16.2 gave these quarters their real bounds. They
+        # previously all carried _fact's default start of 2024-01-01, which
+        # made the fixture four quarters that all begin on the same day --
+        # something no filer reports, and which only passed because the
+        # window was taken by POSITION without checking consecutiveness.
         facts = {
             "diluted_eps": [
-                _fact(period_type="Q", fiscal_period="Q1", fiscal_year=2024, end="2024-03-31", value=0.5, filed="2024-05-01"),
-                _fact(period_type="Q", fiscal_period="Q2", fiscal_year=2024, end="2024-06-30", value=0.6, filed="2024-08-01"),
-                _fact(period_type="Q", fiscal_period="Q3", fiscal_year=2024, end="2024-09-30", value=0.4, filed="2024-11-01"),
-                _fact(period_type="Q", fiscal_period="Q4", fiscal_year=2024, end="2024-12-31", value=0.5, filed="2025-02-15"),
+                _fact(period_type="Q", fiscal_period="Q1", fiscal_year=2024, start="2024-01-01", end="2024-03-31", value=0.5, filed="2024-05-01"),
+                _fact(period_type="Q", fiscal_period="Q2", fiscal_year=2024, start="2024-04-01", end="2024-06-30", value=0.6, filed="2024-08-01"),
+                _fact(period_type="Q", fiscal_period="Q3", fiscal_year=2024, start="2024-07-01", end="2024-09-30", value=0.4, filed="2024-11-01"),
+                _fact(period_type="Q", fiscal_period="Q4", fiscal_year=2024, start="2024-10-01", end="2024-12-31", value=0.5, filed="2025-02-15"),
             ]
         }
         prices = [_price("2025-02-17", 100.0)]
         results, skipped = compute_pe_ratio(facts, prices)
 
         self.assertEqual(len(results), 1)
-        self.assertEqual(skipped, [])
         # TTM EPS = 0.5+0.6+0.4+0.5 = 2.0 -> P/E = 100/2.0 = 50, using the
         # 4th (anchor) quarter's own filing date, NOT its single-quarter EPS.
         self.assertAlmostEqual(results[0].value, 50.0)
         self.assertEqual(results[0].period_type, "Q")
         self.assertEqual(results[0].end, "2024-12-31")
+        # The three earlier quarters cannot anchor a twelve-month window --
+        # there is not enough history behind them -- and each says so.
+        self.assertEqual(
+            [s.end for s in skipped], ["2024-03-31", "2024-06-30", "2024-09-30"],
+        )
 
-    def test_fewer_than_four_quarters_produces_no_q_result(self):
+    def test_fewer_than_four_quarters_records_why_rather_than_going_silent(self):
+        # Milestone 16.2 changed this expectation deliberately. Two quarters
+        # cannot form a trailing-twelve-month window, which was true before;
+        # what was wrong is that the period produced NOTHING AT ALL -- no
+        # value and no EvidenceGap -- so the evidence-quality badge could
+        # only say the period was missing, never why. The engine's own rule
+        # is that an abstention is a statement.
         facts = {
             "diluted_eps": [
-                _fact(period_type="Q", fiscal_period="Q1", fiscal_year=2024, end="2024-03-31", value=0.5, filed="2024-05-01"),
-                _fact(period_type="Q", fiscal_period="Q2", fiscal_year=2024, end="2024-06-30", value=0.6, filed="2024-08-01"),
+                _fact(period_type="Q", fiscal_period="Q1", fiscal_year=2024, start="2024-01-01", end="2024-03-31", value=0.5, filed="2024-05-01"),
+                _fact(period_type="Q", fiscal_period="Q2", fiscal_year=2024, start="2024-04-01", end="2024-06-30", value=0.6, filed="2024-08-01"),
             ]
         }
         results, skipped = compute_pe_ratio(facts, [_price("2024-08-02", 100.0)])
         self.assertEqual(results, [])
-        self.assertEqual(skipped, [])
+        self.assertEqual(len(skipped), 2)
+        self.assertEqual(
+            [s.condition for s in skipped],
+            ["ttm_window_no_contiguous_predecessor"] * 2,
+        )
+        self.assertIn("found 2 of 4 consecutive periods", skipped[1].reason)
 
     def test_no_cached_price_covering_filing_date_is_skipped(self):
         facts = {

@@ -128,8 +128,11 @@ def main() -> None:
             file=sys.stderr,
         )
         valuation_insights = []
+        valuation_results = []
 
-    synthesis_by_period = synthesize_all(takes, valuation_insights)
+    # M16.2: see run_meli_synthesis.py -- the reading carries its own
+    # provenance disclosure, so the figures have to reach it.
+    synthesis_by_period = synthesize_all(takes, valuation_insights, valuation_results)
     reads = generate_reads_all(synthesis_by_period, topic_level_gaps, period_level_gaps)
     save_reads(reads, read_json_path)
     print_report(entity, reads, read_json_path)

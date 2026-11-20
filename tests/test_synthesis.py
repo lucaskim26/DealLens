@@ -15,8 +15,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from src.models import DealLensTake, SynthesisResult, ValuationInsight
-from src.synthesis import classify_business_quality, classify_valuation, synthesize, synthesize_all
+from src.models import CalculatedMetric, DealLensTake, SynthesisResult, ValuationInsight
+from src.synthesis import (
+    classify_business_quality,
+    classify_valuation,
+    flagged_valuation_metrics,
+    synthesize,
+    synthesize_all,
+)
 from src.take import synthesize_take, verdict_category
 
 _TOPIC_FOR_METRIC = {
@@ -341,6 +347,112 @@ class RegressionTests(unittest.TestCase):
         rich_result = synthesize(take, [_val_insight("fcf_yield", "low")], "FY")
         self.assertEqual(cheap_result.business_quality.quality, rich_result.business_quality.quality)
         self.assertEqual(cheap_result.business_quality, rich_result.business_quality)
+
+
+class AggregateDisclosureTests(unittest.TestCase):
+    """Milestone 16.2: the aggregate reading carries its own disclosure.
+
+    The decision recorded for aggregate valuation is to DISCLOSE and not to
+    exclude: a flagged metric still counts toward `metrics_available` and
+    still contributes its direction, and the reading says that one of the
+    metrics behind it carries a limitation. These tests pin both halves --
+    that the disclosure appears, and that the arithmetic did not move."""
+
+    def _figure(self, metric, flags=(), period_type="FY", end="2024-12-31"):
+        return CalculatedMetric(
+            metric=metric, label=metric, period_type=period_type,
+            fiscal_year=2024, end=end, value=1.0, unit="ratio", inputs=(),
+            provenance_flags=tuple(flags),
+        )
+
+    def test_a_flag_on_an_underlying_metric_is_recorded(self):
+        val = classify_valuation(
+            [_val_insight("pe_ratio", "low"), _val_insight("price_to_book", "low")],
+            "FY",
+            {"pe_ratio": ("restated_value_pre_restatement_price",)},
+        )
+        self.assertEqual(val.disclosed_metrics, ("pe_ratio",))
+
+    def test_the_reading_itself_is_unchanged_by_a_flag(self):
+        insights = [_val_insight("pe_ratio", "low"), _val_insight("price_to_book", "low")]
+        plain = classify_valuation(insights, "FY", {})
+        flagged = classify_valuation(
+            insights, "FY", {"pe_ratio": ("restated_value_pre_restatement_price",)},
+        )
+        self.assertEqual(plain.direction, flagged.direction)
+        self.assertEqual(plain.metrics_available, flagged.metrics_available)
+        self.assertEqual(plain.missing_metrics, flagged.missing_metrics)
+
+    def test_nothing_flagged_is_an_empty_tuple_not_none(self):
+        # The positive statement: assessed, and clean.
+        val = classify_valuation([_val_insight("pe_ratio", "low")], "FY", {})
+        self.assertEqual(val.disclosed_metrics, ())
+
+    def test_not_assessed_is_none_not_an_empty_tuple(self):
+        # A caller that did not look must not produce a record that reads
+        # as "clean" -- the whole point of three values rather than two.
+        val = classify_valuation([_val_insight("pe_ratio", "low")], "FY")
+        self.assertIsNone(val.disclosed_metrics)
+
+    def test_a_flag_on_a_metric_this_reading_does_not_use_is_not_disclosed(self):
+        val = classify_valuation(
+            [_val_insight("pe_ratio", "low")], "FY",
+            {"fcf_yield": ("restated_value_pre_restatement_price",)},
+        )
+        self.assertEqual(val.disclosed_metrics, ())
+
+    def test_flags_are_collected_across_the_whole_series_not_just_the_latest(self):
+        # A reading against a company's own trailing history rests on all of
+        # it, so a flag on an earlier period still qualifies the reading.
+        flagged = flagged_valuation_metrics(
+            [self._figure("pe_ratio", end="2020-12-31",
+                          flags=("restated_value_pre_restatement_price",)),
+             self._figure("pe_ratio", end="2024-12-31")],
+            "FY",
+        )
+        self.assertEqual(
+            flagged, {"pe_ratio": ("restated_value_pre_restatement_price",)},
+        )
+
+    def test_flags_from_another_period_type_do_not_leak(self):
+        flagged = flagged_valuation_metrics(
+            [self._figure("pe_ratio", period_type="Q",
+                          flags=("restated_value_pre_restatement_price",))],
+            "FY",
+        )
+        self.assertEqual(flagged, {})
+
+    def test_an_unflagged_metric_is_absent_rather_than_empty(self):
+        self.assertEqual(flagged_valuation_metrics([self._figure("pe_ratio")], "FY"), {})
+
+    def test_synthesize_all_without_figures_records_not_assessed(self):
+        results = synthesize_all(
+            {"FY": _take(verdict_score=0.6)}, [_val_insight("pe_ratio", "low")],
+        )
+        self.assertIsNone(results["FY"].valuation.disclosed_metrics)
+
+    def test_synthesize_all_with_figures_records_the_disclosure(self):
+        results = synthesize_all(
+            {"FY": _take(verdict_score=0.6)},
+            [_val_insight("pe_ratio", "low")],
+            [self._figure("pe_ratio", flags=("restated_value_pre_restatement_price",))],
+        )
+        self.assertEqual(results["FY"].valuation.disclosed_metrics, ("pe_ratio",))
+
+    def test_the_disclosure_survives_serialization(self):
+        val = classify_valuation(
+            [_val_insight("pe_ratio", "low")], "FY",
+            {"pe_ratio": ("restated_value_pre_restatement_price",)},
+        )
+        import json
+        round_tripped = json.loads(json.dumps(val.to_dict()))
+        self.assertEqual(round_tripped["disclosed_metrics"], ["pe_ratio"])
+
+    def test_not_assessed_survives_serialization_as_null(self):
+        val = classify_valuation([_val_insight("pe_ratio", "low")], "FY")
+        import json
+        round_tripped = json.loads(json.dumps(val.to_dict()))
+        self.assertIsNone(round_tripped["disclosed_metrics"])
 
 
 if __name__ == "__main__":

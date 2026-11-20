@@ -9,6 +9,8 @@ import type { DerivationIndex } from "../types";
 import { MetricChart } from "./MetricChart";
 import { MetricsTable, type MetricsTableRow } from "./MetricsTable";
 import { DerivedLegend } from "./DerivedLegend";
+import { ProvenanceNote } from "./ProvenanceNote";
+import { collectFlags } from "../lib/provenanceFlags";
 
 const CHART_METRICS = ["revenue_yoy_growth", "gross_margin", "free_cash_flow", "current_ratio", "leverage_ratio"];
 const TABLE_METRICS = [
@@ -43,11 +45,19 @@ function buildTableRows(
       if (m.period_type !== wantedPeriodType) continue;
       if (!byEnd.has(m.end)) {
         byEnd.set(m.end, {
-          fiscal_year: m.fiscal_year, end: m.end, values: {}, derived: {}, derivationTitles: {},
+          fiscal_year: m.fiscal_year, end: m.end, values: {}, derived: {},
+          derivationTitles: {}, provenanceFlags: {},
         });
       }
       const row = byEnd.get(m.end)!;
       row.values[key] = m.value;
+      // Read from the figure itself rather than looked up: these rows ARE
+      // the published CalculatedMetrics. An undefined field means the row
+      // predates provenance being recorded, and is reported as unassessed
+      // at section level rather than as an empty per-cell list here.
+      if (m.provenance_flags && m.provenance_flags.length > 0) {
+        row.provenanceFlags[key] = m.provenance_flags;
+      }
       // Marking and explaining are decided separately and on purpose: the
       // mark comes from the inputs (always present), the explanation from
       // derivations.json (which may not be).
@@ -68,7 +78,13 @@ function buildTableRows(
     .slice(0, TABLE_ROW_LIMIT);
 }
 
-export function MetricsExplorer({ calculated, periodType }: { calculated: CalculatedByMetric; periodType: "FY" | "Q" }) {
+export function MetricsExplorer({
+  calculated,
+  periodType,
+}: {
+  calculated: CalculatedByMetric;
+  periodType: "FY" | "Q";
+}) {
   const { state } = useDealLensData();
   const ticker = state.status === "ready" ? state.data.company.ticker : "TICKER";
   const derivations = state.status === "ready" ? state.data.derivations : null;
@@ -94,6 +110,18 @@ export function MetricsExplorer({ calculated, periodType }: { calculated: Calcul
     tableRows.some((r) => Object.values(r.derived).some(Boolean)) ||
     chartSeries.some((c) => c.series.some((m) => hasDerivedInput(m.inputs)));
 
+  // Whether the figures ON DISPLAY were assessed, and what they carry. A
+  // row written before provenance existed reports unassessed rather than
+  // clean, which is the one thing this must never get wrong.
+  const shown = TABLE_METRICS.flatMap((key) =>
+    (calculated[key] ?? []).filter((m) => m.period_type === periodTypeFor(key, periodType)),
+  );
+  const tableProvenance = shown.length === 0
+    ? { assessed: true as const, flags: [] }
+    : shown.some((m) => m.provenance_flags === undefined)
+      ? { assessed: false as const }
+      : { assessed: true as const, flags: collectFlags(shown.map((m) => m.provenance_flags)) };
+
   if (tableRows.length === 0 && chartSeries.length === 0) return null;
 
   return (
@@ -105,6 +133,11 @@ export function MetricsExplorer({ calculated, periodType }: { calculated: Calcul
         Pasá el cursor sobre el encabezado de una columna para ver una explicación simple de cada métrica.
       </p>
       <DerivedLegend show={hasDerived} className="mt-1.5" />
+      <ProvenanceNote
+        provenance={tableProvenance}
+        subject="las métricas de esta tabla"
+        className="mt-1.5"
+      />
 
       {chartSeries.length > 0 && (
         <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-3">

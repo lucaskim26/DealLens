@@ -193,7 +193,18 @@ class ValuationIntegrationTests(unittest.TestCase):
         ]
         results, skipped = compute_pe_ratio({"diluted_eps": quarters}, [_price("2024-11-22", 141.0)],
                                             [TEN_FOR_ONE])
-        self.assertEqual(skipped, [])
+        # Milestone 16.2: exactly one period can anchor a twelve-month window
+        # here -- the last. The three before it have fewer than four
+        # consecutive quarters behind them and now say so, where previously
+        # they produced nothing and recorded nothing.
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0].end, "2024-10-27")
+        self.assertEqual(
+            [(s.end, s.condition) for s in skipped],
+            [("2024-01-28", "ttm_window_no_contiguous_predecessor"),
+             ("2024-04-28", "ttm_window_no_contiguous_predecessor"),
+             ("2024-07-28", "ttm_window_no_contiguous_predecessor")],
+        )
         self.assertAlmostEqual(results[0].value, 141.0 / (0.60 + 0.60 + 0.67 + 0.78))
 
     def test_pe_unconfirmed_split_sized_restatement_is_a_gap(self):

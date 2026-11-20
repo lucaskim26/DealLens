@@ -10,6 +10,10 @@ import { EvidenceQualityBadge } from "./EvidenceQualityBadge";
 import { MetricEvidence } from "./MetricEvidence";
 import { AssessmentPanel } from "./AssessmentPanel";
 import { useAnalysisStore } from "../../data/AnalysisStoreContext";
+import { useDealLensData } from "../../data/DealLensDataContext";
+import { buildGapIndex, reasonsForMissingPeriods } from "../../lib/gapLookup";
+import { collectFlags, type FigureProvenance } from "../../lib/provenanceFlags";
+import { ProvenanceNote } from "../ProvenanceNote";
 import { PeriodToggle } from "../PeriodToggle";
 
 // Milestone 16.0 step 2: ONE module component for all seven dimensions.
@@ -50,8 +54,41 @@ export function AnalysisModuleView({
   const store = useAnalysisStore();
   const entry = store.current(ticker)?.modules[module.slug];
 
+  const { state } = useDealLensData();
   const config = MODULE_CONFIG[module.slug];
   const quality = evidenceQuality(config, calculated, valuation, periodType);
+
+  // Milestone 16.1. The engine's recorded reasons for the periods this
+  // dimension cannot read, when they were published.
+  const gapIndex = buildGapIndex(state.status === "ready" ? state.data.gaps : null);
+  const reasons = gapIndex.published
+    ? reasonsForMissingPeriods(gapIndex, config.metrics, periodType, quality.missingPeriods)
+    : undefined;
+
+  // Milestone 16.1. Provenance limitations carried by the figures in THIS
+  // dimension, disclosed here rather than only in the manifest. Collected
+  // across the dimension's own series so the note appears beside the
+  // evidence it qualifies.
+  //
+  // Milestone 16.2 moved the markup into the shared ProvenanceNote and
+  // added the unassessed state. A figure whose row carries no
+  // provenance_flags field was never checked, and this module used to read
+  // that as clean -- which is the one inference the field's own
+  // documentation forbids.
+  const seriesFor = (metric: { key: string; source: string }) =>
+    (metric.source === "valuation" ? valuation?.[metric.key] : calculated[metric.key]) ?? [];
+  const dimensionFigures = config.metrics.flatMap((metric) =>
+    seriesFor(metric).filter((m) => m.period_type === periodType),
+  );
+  const provenance: FigureProvenance =
+    dimensionFigures.length === 0
+      ? { assessed: true, flags: [] }
+      : dimensionFigures.some((m) => m.provenance_flags === undefined)
+        ? { assessed: false }
+        : {
+            assessed: true,
+            flags: collectFlags(dimensionFigures.map((m) => m.provenance_flags)),
+          };
 
   const metricKeys = new Set(config.metrics.map((m) => m.key));
   const readings = [...insights, ...valuationInsights].filter(
@@ -69,7 +106,11 @@ export function AnalysisModuleView({
         </p>
       </header>
 
-      <EvidenceQualityBadge quality={quality} periodType={periodType} />
+      <EvidenceQualityBadge
+        quality={quality}
+        periodType={periodType}
+        reasons={reasons}
+      />
 
       <section className="card p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -85,6 +126,12 @@ export function AnalysisModuleView({
             {config.pending}
           </p>
         )}
+
+        <ProvenanceNote
+          provenance={provenance}
+          subject="las cifras de esta dimensión"
+          className="mt-3"
+        />
 
         {config.metrics.length > 0 && (
           <div className="mt-4">
@@ -112,6 +159,21 @@ export function AnalysisModuleView({
           Generada por reglas determinísticas a partir de las series de arriba.
           Describe lo que muestran; no recomienda nada.
         </p>
+
+        {provenance.assessed && provenance.flags.length > 0 && (
+          <p className="mt-3 rounded-control bg-amber-50 p-3 text-xs leading-5 text-amber-900">
+            Al menos una de las series que sostienen esta lectura tiene una
+            limitación de procedencia (ver arriba). La lectura no se recalculó
+            ni se excluyó ninguna serie; se informa la limitación.
+          </p>
+        )}
+        {!provenance.assessed && (
+          <p className="mt-3 text-xs leading-5 text-slate-500">
+            DealLens no tiene registro de la procedencia de las series que
+            sostienen esta lectura, así que no se puede afirmar que esté libre
+            de las limitaciones que hoy sí se informan.
+          </p>
+        )}
 
         {readings.length === 0 ? (
           <p className="mt-4 text-sm leading-6 text-slate-600">

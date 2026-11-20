@@ -147,7 +147,10 @@ export function JournalEntryScreen() {
       </div>
 
       <div className="mt-4">
-        <SnapshotCard snapshot={analysis.snapshot} />
+        <SnapshotCard
+          snapshot={analysis.snapshot}
+          withheld={analysis.snapshotWithheld}
+        />
       </div>
 
       <p className="mt-4 text-xs leading-5 text-slate-500">

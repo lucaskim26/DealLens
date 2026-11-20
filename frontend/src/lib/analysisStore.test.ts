@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import {
   activeAnalysis,
   buildSnapshot,
+  migrateSnapshot,
+  snapshotIsInternallyConsistent,
   newAnalysis,
   previousAnalyses,
   readStore,
@@ -158,6 +160,11 @@ describe("analysis selection", () => {
 });
 
 describe("buildSnapshot", () => {
+  // The fixture that made the old defect invisible: price_to_book has the
+  // SAME end as pe_ratio and no market_price input of its own, so taking
+  // the price from the first metric looked right. It was not: measured over
+  // the sixteen published companies, two of them pair multiples from
+  // different periods, and SBUX's differ by seven years.
   const valuation = {
     pe_ratio: [
       {
@@ -169,35 +176,292 @@ describe("buildSnapshot", () => {
       },
     ],
     price_to_book: [
-      { metric: "price_to_book", period_type: "FY", end: "2025-09-27", value: 55.02, inputs: [] },
+      {
+        metric: "price_to_book",
+        period_type: "FY",
+        end: "2025-09-27",
+        value: 55.02,
+        inputs: [{ metric: "market_price", end: "2025-10-31", value: 270.37 }],
+      },
     ],
     fcf_yield: [],
   };
 
-  it("takes the price from the metric's own market_price input", () => {
+  it("gives each multiple the price and period it was built from", () => {
     const snapshot = buildSnapshot(valuation, "FY");
-    expect(snapshot.price).toBe(270.37);
-    expect(snapshot.priceDate).toBe("2025-10-31");
-    expect(snapshot.peRatio).toBe(36.24);
-    expect(snapshot.pbRatio).toBe(55.02);
-    expect(snapshot.fcfYield).toBeNull();
+    expect(snapshot.pe).toEqual({
+      value: 36.24,
+      periodEnd: "2025-09-27",
+      price: 270.37,
+      priceDate: "2025-10-31",
+      provenanceFlags: [],
+    });
+    expect(snapshot.pb.value).toBe(55.02);
+    expect(snapshot.fcfYield.value).toBeNull();
   });
 
-  it("returns nulls rather than guessing when there is no valuation", () => {
+  it("does NOT lend one multiple's price to another", () => {
+    // THE DEFECT. SBUX's real shape: a current P/E and a Price-to-Book
+    // whose latest period is seven years older, with its own older price.
+    const sbux = {
+      pe_ratio: [
+        {
+          metric: "pe_ratio",
+          period_type: "FY",
+          end: "2025-09-28",
+          value: 30.1,
+          inputs: [{ metric: "market_price", end: "2025-11-14", value: 84.78 }],
+        },
+      ],
+      price_to_book: [
+        {
+          metric: "price_to_book",
+          period_type: "FY",
+          end: "2018-09-30",
+          value: 7.7,
+          inputs: [{ metric: "market_price", end: "2018-11-16", value: 68.16 }],
+        },
+      ],
+      fcf_yield: [],
+    };
+    const snapshot = buildSnapshot(sbux, "FY");
+    expect(snapshot.pe.priceDate).toBe("2025-11-14");
+    expect(snapshot.pb.priceDate).toBe("2018-11-16");
+    expect(snapshot.pb.periodEnd).toBe("2018-09-30");
+    expect(snapshotIsInternallyConsistent(snapshot)).toBe(false);
+  });
+
+  it("reports a consistent snapshot as consistent", () => {
+    expect(snapshotIsInternallyConsistent(buildSnapshot(valuation, "FY"))).toBe(true);
+  });
+
+  it("treats a single multiple as trivially consistent", () => {
+    const only = { pe_ratio: valuation.pe_ratio, price_to_book: [], fcf_yield: [] };
+    expect(snapshotIsInternallyConsistent(buildSnapshot(only, "FY"))).toBe(true);
+  });
+
+  it("records a missing market_price input as null rather than borrowing one", () => {
+    const noPrice = {
+      pe_ratio: [
+        {
+          metric: "pe_ratio",
+          period_type: "FY",
+          end: "2025-09-27",
+          value: 36.24,
+          inputs: [],
+        },
+      ],
+      price_to_book: valuation.price_to_book,
+      fcf_yield: [],
+    };
+    const snapshot = buildSnapshot(noPrice, "FY");
+    expect(snapshot.pe.price).toBeNull();
+    expect(snapshot.pe.priceDate).toBeNull();
+    expect(snapshot.pe.value).toBe(36.24);
+  });
+
+  it("freezes each multiple's provenance flags WITH it", () => {
+    // A journal entry re-read in six months must still disclose what it
+    // disclosed the day it was written, so this cannot be looked up live.
+    const flagged = {
+      pe_ratio: [
+        {
+          ...valuation.pe_ratio[0],
+          provenance_flags: ["restated_value_pre_restatement_price"],
+        },
+      ],
+      price_to_book: [],
+      fcf_yield: [],
+    };
+    expect(buildSnapshot(flagged, "FY").pe.provenanceFlags).toEqual([
+      "restated_value_pre_restatement_price",
+    ]);
+  });
+
+  it("returns empty multiples rather than guessing when there is no valuation", () => {
     const snapshot = buildSnapshot(null, "Q");
-    expect(snapshot).toEqual({
-      price: null,
-      priceDate: null,
-      peRatio: null,
-      pbRatio: null,
-      fcfYield: null,
-      periodEnd: null,
-      periodType: "Q",
-    });
+    expect(snapshot.periodType).toBe("Q");
+    for (const multiple of [snapshot.pe, snapshot.pb, snapshot.fcfYield]) {
+      expect(multiple).toEqual({
+        value: null,
+        periodEnd: null,
+        price: null,
+        priceDate: null,
+        provenanceFlags: [],
+      });
+    }
   });
 
   it("ignores periods of the other type", () => {
-    expect(buildSnapshot(valuation, "Q").peRatio).toBeNull();
+    expect(buildSnapshot(valuation, "Q").pe.value).toBeNull();
+  });
+});
+
+describe("snapshot migration", () => {
+  // THE JOURNAL IS THE PART OF DEALLENS WORTH KEEPING. A shape change may
+  // never cost somebody an analysis, so every shape a record can already
+  // be in on somebody's disk is covered here -- not one ideal fixture.
+  //
+  // And legacy provenance is never upgraded to verified provenance: a flat
+  // record's three multiples shared one price because that is all that was
+  // stored, not because anything checked they agreed.
+
+  const flat = {
+    price: 270.37,
+    priceDate: "2025-10-31",
+    peRatio: 36.24,
+    pbRatio: 55.02,
+    fcfYield: 0.031,
+    periodEnd: "2025-09-27",
+    periodType: "FY" as const,
+  };
+
+  it("carries a populated legacy snapshot forward without losing a figure", () => {
+    const migrated = migrateSnapshot(flat)!;
+    expect(migrated.pe.value).toBe(36.24);
+    expect(migrated.pb.value).toBe(55.02);
+    expect(migrated.fcfYield.value).toBe(0.031);
+    expect(migrated.periodType).toBe("FY");
+  });
+
+  it("marks a legacy snapshot as legacy rather than as verified", () => {
+    expect(migrateSnapshot(flat)!.legacyFlatProvenance).toBe(true);
+  });
+
+  it("gives every legacy multiple the one price that was stored", () => {
+    const migrated = migrateSnapshot(flat)!;
+    for (const multiple of [migrated.pe, migrated.pb, migrated.fcfYield]) {
+      expect(multiple.price).toBe(270.37);
+      expect(multiple.priceDate).toBe("2025-10-31");
+      expect(multiple.periodEnd).toBe("2025-09-27");
+    }
+  });
+
+  it("gives a legacy record no provenance flags, which is an absence of information", () => {
+    const migrated = migrateSnapshot(flat)!;
+    expect(migrated.pe.provenanceFlags).toEqual([]);
+    // And the legacy marker is still set, so nothing reads the empty list
+    // as "there was nothing to disclose".
+    expect(migrated.legacyFlatProvenance).toBe(true);
+  });
+
+  it("migrates an all-null legacy snapshot and keeps it distinct from a refusal", () => {
+    // A company with no market-data run. An honest absence, and NOT the
+    // same thing as a withheld snapshot.
+    const empty = {
+      price: null, priceDate: null, peRatio: null, pbRatio: null,
+      fcfYield: null, periodEnd: null, periodType: "Q" as const,
+    };
+    const migrated = migrateSnapshot(empty)!;
+    expect(migrated).not.toBeNull();
+    expect(migrated.pe.value).toBeNull();
+    expect(migrated.periodType).toBe("Q");
+  });
+
+  it("leaves a record with no snapshot as null", () => {
+    expect(migrateSnapshot(null)).toBeNull();
+    expect(migrateSnapshot(undefined)).toBeNull();
+  });
+
+  it("fills in missing fields on a partial legacy snapshot", () => {
+    const partial = { peRatio: 12.0, periodType: "FY" as const };
+    const migrated = migrateSnapshot(partial)!;
+    expect(migrated.pe.value).toBe(12.0);
+    expect(migrated.pb.value).toBeNull();
+    expect(migrated.pe.price).toBeNull();
+    expect(migrated.legacyFlatProvenance).toBe(true);
+  });
+
+  it("defaults an unrecognised periodType to FY rather than storing nonsense", () => {
+    const migrated = migrateSnapshot({ peRatio: 1, periodType: "annual" })!;
+    expect(migrated.periodType).toBe("FY");
+  });
+
+  it("passes a current-shape snapshot through unchanged", () => {
+    const current = buildSnapshot(
+      {
+        pe_ratio: [
+          {
+            metric: "pe_ratio", period_type: "FY", end: "2025-09-27", value: 36.24,
+            inputs: [{ metric: "market_price", end: "2025-10-31", value: 270.37 }],
+          },
+        ],
+        price_to_book: [], fcf_yield: [],
+      },
+      "FY",
+    );
+    const migrated = migrateSnapshot(current)!;
+    expect(migrated.pe).toEqual(current.pe);
+    expect(migrated.legacyFlatProvenance).toBeUndefined();
+  });
+
+  it("repairs a current-shape snapshot that is missing a multiple", () => {
+    const damaged = { periodType: "FY", pe: { value: 10, periodEnd: "2025-09-27" } };
+    const migrated = migrateSnapshot(damaged)!;
+    expect(migrated.pe.value).toBe(10);
+    expect(migrated.pb).toEqual({
+      value: null, periodEnd: null, price: null, priceDate: null, provenanceFlags: [],
+    });
+  });
+});
+
+describe("readStore migration of whole records", () => {
+  it("reads a legacy record that already holds a conclusion, keeping it", () => {
+    const legacy = [{
+      id: "A", ticker: "AAPL", startedAt: "2026-01-01", updatedAt: "2026-01-02",
+      completedAt: "2026-01-02", concludedAt: "2026-01-02",
+      conclusion: "comprar", thesis: "lo que me convenció",
+      modules: { negocio: { assessment: "solida", notes: "n", updatedAt: "2026-01-02" } },
+      snapshot: {
+        price: 100, priceDate: "2026-01-01", peRatio: 20, pbRatio: 5,
+        fcfYield: 0.04, periodEnd: "2025-12-31", periodType: "FY",
+      },
+    }];
+    const read = readStore(backend(JSON.stringify(legacy)));
+    expect(read.status).toBe("ready");
+    if (read.status !== "ready") return;
+    const analysis = read.analyses[0];
+    expect(analysis.conclusion).toBe("comprar");
+    expect(analysis.concludedAt).toBe("2026-01-02");
+    // The thesis was a plain string in that build, and the notes are still here.
+    expect(analysis.thesis.convinced).toBe("lo que me convenció");
+    expect(analysis.modules.negocio?.notes).toBe("n");
+    // The snapshot survived, as legacy provenance.
+    expect(analysis.snapshot?.pe.value).toBe(20);
+    expect(analysis.snapshot?.legacyFlatProvenance).toBe(true);
+    // And it is not a refusal.
+    expect(analysis.snapshotWithheld).toBeNull();
+  });
+
+  it("reads a legacy record with no snapshot at all", () => {
+    const legacy = [{ id: "B", ticker: "KO", startedAt: "2026-01-01", modules: {} }];
+    const read = readStore(backend(JSON.stringify(legacy)));
+    expect(read.status).toBe("ready");
+    if (read.status !== "ready") return;
+    expect(read.analyses[0].snapshot).toBeNull();
+    expect(read.analyses[0].snapshotWithheld).toBeNull();
+  });
+
+  it("reads a legacy record with an all-null snapshot without calling it a refusal", () => {
+    const legacy = [{
+      id: "C", ticker: "CVNA", startedAt: "2026-01-01", modules: {},
+      snapshot: {
+        price: null, priceDate: null, peRatio: null, pbRatio: null,
+        fcfYield: null, periodEnd: null, periodType: "FY",
+      },
+    }];
+    const read = readStore(backend(JSON.stringify(legacy)));
+    if (read.status !== "ready") throw new Error("expected ready");
+    expect(read.analyses[0].snapshot).not.toBeNull();
+    expect(read.analyses[0].snapshot?.pe.value).toBeNull();
+    expect(read.analyses[0].snapshotWithheld).toBeNull();
+  });
+
+  it("never writes to the stored bytes while reading a legacy record", () => {
+    const raw = JSON.stringify([{ id: "D", ticker: "T", startedAt: "2026-01-01", modules: {} }]);
+    const store = backend(raw);
+    readStore(store);
+    expect(store.raw()).toBe(raw);
   });
 });
 

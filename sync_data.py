@@ -31,10 +31,31 @@ import shutil
 import sys
 from pathlib import Path
 
+from src import provenance
 from src.companies import TICKER_TO_CIK
 
 ROOT = Path(__file__).parent
 DEST = ROOT / "frontend" / "public" / "data"
+
+GAPS_FILE = "gaps.json"
+
+# Milestone 16.1. Each pipeline stage writes its gaps to its own file, in
+# one of two shapes: three stages write a flat list, valuation writes
+# {period_level, topic_level}. The LEVEL of each flat file is recorded here
+# from the writer that produced it, NOT inferred from which optional fields
+# a record happens to set -- src/models.py's EvidenceGap docstring forbids
+# that inference, and it would be guesswork besides.
+#
+#   (directory, filename suffix, level)
+#
+# `level` is None for the already-bucketed valuation file, whose own keys
+# are carried through verbatim.
+GAP_SOURCES: list[tuple[str, str, str | None]] = [
+    ("calculated", "calculated_gaps", "period_level"),
+    ("insights", "insights_gaps", "topic_level"),
+    ("take", "take_gaps", "topic_level"),
+    ("valuation", "valuation_gaps", None),
+]
 
 
 def sources_for(ticker: str) -> list[tuple[Path, str]]:
@@ -158,6 +179,83 @@ def sync_derivations(ticker: str, dest_dir: Path) -> int:
     return payload["count"]
 
 
+def gap_sources_for(ticker: str) -> list[tuple[Path, str, str | None]]:
+    return [
+        (ROOT / "data" / directory / f"{ticker}_{suffix}.json", directory, level)
+        for directory, suffix, level in GAP_SOURCES
+    ]
+
+
+def build_gaps_payload(ticker: str) -> dict:
+    """Every EvidenceGap the pipeline recorded for this company, in one
+    artifact, with each stage's own shape preserved.
+
+    WHY THIS IS PUBLISHED AT ALL. The engine records a structured reason for
+    every refusal and has done since Milestone 12.1 -- 1,476 records across
+    the current universe -- but sync_data.py never copied them, so the
+    frontend could say WHICH periods a dimension has no reading for and not
+    WHY. The evidence-quality badge said so in as many words. Publishing
+    these turns the product's central claim, that a gap is a statement
+    rather than a silence, into something a reader can actually see.
+
+    WHAT IS NOT DONE HERE. Nothing is reinterpreted, merged, renamed or
+    summarised. A stage missing from disk is recorded as absent rather than
+    as an empty list: "this stage recorded no gaps" and "this stage was
+    never run" are different facts, and a consumer must be able to tell
+    them apart -- the same distinction readStore() keeps between an empty
+    store and an unreadable one.
+    """
+    stages: dict[str, dict] = {}
+    for source, stage, level in gap_sources_for(ticker):
+        if not source.exists():
+            stages[stage] = {
+                "source": str(source.relative_to(ROOT)),
+                "present": False,
+                "period_level": [],
+                "topic_level": [],
+            }
+            continue
+        payload = json.loads(source.read_text())
+        entry: dict = {
+            "source": str(source.relative_to(ROOT)),
+            "present": True,
+            "period_level": [],
+            "topic_level": [],
+        }
+        if level is None:
+            # Already bucketed by the writer; carried through as written.
+            if not isinstance(payload, dict):
+                raise ValueError(
+                    f"{source} should hold {{period_level, topic_level}} but holds "
+                    f"{type(payload).__name__} -- the gap writer and this reader disagree"
+                )
+            entry["period_level"] = payload.get("period_level", [])
+            entry["topic_level"] = payload.get("topic_level", [])
+        else:
+            if not isinstance(payload, list):
+                raise ValueError(
+                    f"{source} should hold a list of gaps but holds "
+                    f"{type(payload).__name__} -- the gap writer and this reader disagree"
+                )
+            entry[level] = payload
+        stages[stage] = entry
+    return {"schema": provenance.ARTIFACT_SCHEMA[GAPS_FILE], "stages": stages}
+
+
+def sync_gaps(ticker: str, dest_dir: Path) -> int:
+    """Writes GAPS_FILE. Written even when every stage is empty, for the
+    same reason sync_derivations writes an empty index: a missing file and
+    an empty one mean different things to a fetch."""
+    payload = build_gaps_payload(ticker)
+    (dest_dir / GAPS_FILE).write_text(json.dumps(payload, indent=2))
+    total = sum(
+        len(stage["period_level"]) + len(stage["topic_level"])
+        for stage in payload["stages"].values()
+    )
+    print(f"wrote {_fmt(dest_dir / GAPS_FILE)} ({total} evidence gaps)")
+    return total
+
+
 def optional_sources_for(ticker: str) -> list[tuple[Path, str]]:
     # Milestone 08: Valuation is its own, optional pipeline stage (needs a
     # market-data API key via fetch_market_data.py) -- its absence
@@ -226,7 +324,53 @@ def sync_ticker(ticker: str, dest_root: Path) -> None:
     ticker_dest.mkdir(parents=True, exist_ok=True)
     sync_required(sources_for(ticker), ticker_dest, ticker)
     sync_derivations(ticker, ticker_dest)
+    sync_gaps(ticker, ticker_dest)
     sync_optional(optional_sources_for(ticker), ticker_dest, ticker)
+    write_ticker_manifest(ticker, ticker_dest)
+
+
+def write_ticker_manifest(ticker: str, dest_dir: Path) -> None:
+    """Stamps what produced the files just written.
+
+    Last, deliberately: the manifest hashes its siblings, so every one of
+    them must already be on disk and final.
+    """
+    cik = TICKER_TO_CIK.get(ticker)
+    inputs = [provenance.market_input_for(ticker)]
+    if cik is not None:
+        inputs.insert(0, provenance.sec_input_for(ticker, cik))
+    manifest = provenance.build_manifest(
+        ticker, dest_dir, inputs, provenance.validation_summary(dest_dir)
+    )
+    (dest_dir / provenance.MANIFEST_FILE).write_text(json.dumps(manifest, indent=2))
+    engine = manifest["engine"]
+    state = "dirty" if engine["dirty"] else "clean"
+    commit = (engine["commit"] or "unknown")[:12]
+    print(f"wrote {_fmt(dest_dir / provenance.MANIFEST_FILE)} "
+          f"(engine {commit}, {state}, {len(manifest['artifacts'])} artifacts)")
+
+
+def missing_required_sources(tickers: list[str]) -> list[str]:
+    """Every required source that does not exist, for every ticker, BEFORE
+    anything is copied.
+
+    sync_required raises on the first absent file, and main() used to call
+    it inside a bare loop over 16 companies. A failure on the ninth left
+    eight tickers freshly written and seven as they were, with
+    companies.json still listing all sixteen -- a published tree holding two
+    vintages at once and nothing on it saying so, which is the exact defect
+    this milestone exists to remove. Checking first is the primary defence;
+    the staged swap below is the second.
+    """
+    problems = []
+    for ticker in tickers:
+        for source, _dest_name in sources_for(ticker):
+            if not source.exists():
+                problems.append(f"{ticker}: {source.relative_to(ROOT)}")
+        normalized = normalized_source_for(ticker)
+        if not normalized.exists():
+            problems.append(f"{ticker}: {normalized.relative_to(ROOT)}")
+    return problems
 
 
 def write_manifest(dest_root: Path, tickers: list[str]) -> None:
@@ -247,6 +391,76 @@ def write_manifest(dest_root: Path, tickers: list[str]) -> None:
     print(f"wrote {_fmt(manifest_path)} ({len(manifest)} companies)")
 
 
+def publish(tickers: list[str], dest_root: Path = DEST) -> None:
+    """Sync `tickers` into `dest_root`, all of them or none of them.
+
+    The destination is never written in place. A staging tree is seeded
+    from whatever is published today -- so syncing one company keeps the
+    other fifteen, exactly as before -- the requested tickers are written
+    into it, the whole tree is stamped, and only then does it replace the
+    live one. A failure anywhere above leaves the published tree untouched.
+    """
+    problems = missing_required_sources(tickers)
+    if problems:
+        raise FileNotFoundError(
+            "nothing was published, because these required sources are missing:\n  "
+            + "\n  ".join(problems)
+            + "\n\nRun the corresponding run_meli_*.py scripts first."
+        )
+
+    staging = dest_root.parent / f".{dest_root.name}.staging"
+    if staging.exists():
+        shutil.rmtree(staging)
+    if dest_root.exists():
+        # Seeded from the live tree so a single-ticker sync does not drop
+        # the companies it was not asked about.
+        shutil.copytree(dest_root, staging)
+    else:
+        staging.mkdir(parents=True)
+
+    try:
+        for ticker in tickers:
+            sync_ticker(ticker, staging)
+        write_manifest(staging, sorted(TICKER_TO_CIK))
+        write_publication(staging, sorted(TICKER_TO_CIK))
+    except Exception:
+        shutil.rmtree(staging, ignore_errors=True)
+        raise
+
+    _swap(staging, dest_root)
+    print(f"published {len(tickers)} ticker(s) to {_fmt(dest_root)}")
+
+
+def _swap(staging: Path, dest_root: Path) -> None:
+    """Replace `dest_root` with `staging`.
+
+    os.replace is atomic for one path, not for a tree of them, so the
+    previous tree is moved aside first and only removed once the new one is
+    in place. If the second rename fails the old tree is put back, so the
+    window in which neither exists is as small as two renames allow.
+    """
+    previous = dest_root.parent / f".{dest_root.name}.previous"
+    if previous.exists():
+        shutil.rmtree(previous)
+    if dest_root.exists():
+        dest_root.rename(previous)
+    try:
+        staging.rename(dest_root)
+    except OSError:
+        if previous.exists() and not dest_root.exists():
+            previous.rename(dest_root)
+        raise
+    shutil.rmtree(previous, ignore_errors=True)
+
+
+def write_publication(dest_root: Path, tickers: list[str]) -> None:
+    record = provenance.build_publication(dest_root, tickers)
+    path = dest_root / provenance.PUBLICATION_FILE
+    path.write_text(json.dumps(record, indent=2))
+    present = sum(1 for t in record["tickers"] if t["present"])
+    print(f"wrote {_fmt(path)} ({present} of {len(tickers)} tickers stamped)")
+
+
 def main() -> None:
     args = sys.argv[1:]
     if args and args[0] == "--all":
@@ -254,11 +468,7 @@ def main() -> None:
     else:
         tickers = [(args[0] if args else "MELI").upper()]
 
-    DEST.mkdir(parents=True, exist_ok=True)
-    for ticker in tickers:
-        sync_ticker(ticker, DEST)
-
-    write_manifest(DEST, sorted(TICKER_TO_CIK))
+    publish(tickers, DEST)
 
 
 if __name__ == "__main__":

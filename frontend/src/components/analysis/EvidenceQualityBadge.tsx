@@ -1,4 +1,5 @@
 import type { EvidenceQuality, QualityLevel } from "../../lib/evidenceQuality";
+import type { PeriodReason } from "../../lib/gapLookup";
 import { METRIC_LABEL } from "../../lib/metricLabels";
 import { formatDate } from "../../lib/format";
 
@@ -35,9 +36,15 @@ const LEVEL: Record<
 export function EvidenceQualityBadge({
   quality,
   periodType,
+  // Milestone 16.1. One entry per missing period, with the engine's own
+  // recorded reason or an explicit null. Absent (undefined) means no gaps
+  // artifact was published at all, which is a different statement from
+  // "nothing was recorded" -- and the copy below says which.
+  reasons,
 }: {
   quality: EvidenceQuality;
   periodType: "FY" | "Q";
+  reasons?: PeriodReason[];
 }) {
   const style = LEVEL[quality.level];
   const incomplete = quality.perMetric.filter((m) => m.available < m.expected);
@@ -92,28 +99,69 @@ export function EvidenceQualityBadge({
 
           {quality.missingPeriods.length > 0 && (
             <div className="mt-3 border-t border-slate-200 pt-3">
-              <p className="text-xs leading-5 text-slate-500">
-                Sin lectura completa en{" "}
-                {quality.missingPeriods.length === 1
-                  ? "este período"
-                  : "estos períodos"}
-                :{" "}
-                <span className="figure text-slate-600">
-                  {quality.missingPeriods
-                    .slice(0, MAX_LISTED)
-                    .map((end) =>
-                      periodType === "FY" ? end.slice(0, 4) : formatDate(end),
-                    )
-                    .join(" · ")}
-                </span>
-                {quality.missingPeriods.length > MAX_LISTED &&
-                  ` y ${quality.missingPeriods.length - MAX_LISTED} más`}
-              </p>
-              <p className="mt-2 text-xs leading-5 text-slate-500">
-                El motor registra por qué descarta cada uno, pero esos vacíos de
-                evidencia todavía no se publican junto con los datos: por ahora
-                figura cuáles faltan, no por qué.
-              </p>
+              {reasons === undefined ? (
+                <>
+                  <p className="text-xs leading-5 text-slate-500">
+                    Sin lectura completa en{" "}
+                    {quality.missingPeriods.length === 1
+                      ? "este período"
+                      : "estos períodos"}
+                    :{" "}
+                    <span className="figure text-slate-600">
+                      {quality.missingPeriods
+                        .slice(0, MAX_LISTED)
+                        .map((end) =>
+                          periodType === "FY" ? end.slice(0, 4) : formatDate(end),
+                        )
+                        .join(" · ")}
+                    </span>
+                    {quality.missingPeriods.length > MAX_LISTED &&
+                      ` y ${quality.missingPeriods.length - MAX_LISTED} más`}
+                  </p>
+                  <p className="mt-2 text-xs leading-5 text-slate-500">
+                    El motor registra por qué descarta cada uno, pero esos vacíos
+                    de evidencia no se publicaron junto con estos datos: por ahora
+                    figura cuáles faltan, no por qué.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="text-xs leading-5 text-slate-500">
+                    Sin lectura completa en{" "}
+                    <span className="figure text-slate-600">
+                      {quality.missingPeriods.length}
+                    </span>{" "}
+                    {quality.missingPeriods.length === 1 ? "período" : "períodos"}:
+                  </p>
+                  <ul className="mt-2 space-y-1.5">
+                    {reasons.slice(0, MAX_LISTED).map((reason) => (
+                      <li key={reason.end} className="text-xs leading-5">
+                        <span className="figure text-slate-600">
+                          {reason.label ??
+                            (periodType === "FY"
+                              ? reason.end.slice(0, 4)
+                              : formatDate(reason.end))}
+                        </span>
+                        <span className="text-slate-500">
+                          {" — "}
+                          {/* The engine's own words, or the plain fact that
+                              it recorded none. Never a nearby reason: a
+                              period can be missing because another series
+                              in this dimension covers it, in which case
+                              nothing refused anything. */}
+                          {reason.detail ??
+                            "el motor no registró un motivo para este período"}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  {reasons.length > MAX_LISTED && (
+                    <p className="mt-1.5 text-xs leading-5 text-slate-500">
+                      y {reasons.length - MAX_LISTED} más
+                    </p>
+                  )}
+                </>
+              )}
             </div>
           )}
         </>

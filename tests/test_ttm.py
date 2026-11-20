@@ -19,11 +19,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.ttm import (
+    AMBIGUOUS_WINDOW,
     DUPLICATE_PERIOD,
+    NO_CONTIGUOUS_PREDECESSOR,
     NOT_CONTIGUOUS,
     UNBOUNDED_PERIOD,
     Period,
+    anchor_ends,
+    chain_index,
     check_window,
+    contiguous_chains,
     evaluate_windows,
     valid_windows,
 )
@@ -38,6 +43,11 @@ def quarters(*bounds) -> list[Period]:
 CALENDAR_2024 = (
     ("2024-01-01", "2024-03-31"), ("2024-04-01", "2024-06-30"),
     ("2024-07-01", "2024-09-30"), ("2024-10-01", "2024-12-31"),
+)
+
+CALENDAR_2025 = (
+    ("2025-01-01", "2025-03-31"), ("2025-04-01", "2025-06-30"),
+    ("2025-07-01", "2025-09-30"), ("2025-10-01", "2025-12-31"),
 )
 
 
@@ -132,6 +142,170 @@ class WindowEnumerationTests(unittest.TestCase):
         periods = [Period(s, e, marker) for s, e in CALENDAR_2024]
         w = valid_windows(periods)[0]
         self.assertTrue(all(p.payload is marker for p in w.periods))
+
+
+class ContiguousChainTests(unittest.TestCase):
+    """Milestone 16.2: candidates formed by following adjacency.
+
+    The distinction from WindowEnumerationTests above is the whole reason
+    this exists. Positional enumeration can only see runs of four entries
+    that happen to sit together once sorted; a chain walk can see a window
+    whose members are separated in sort order by a re-tagged duplicate.
+    """
+
+    def test_four_consecutive_quarters_form_one_chain(self):
+        chains = contiguous_chains(chain_index(quarters(*CALENDAR_2024)), "2024-12-31")
+        self.assertTrue(chains.unique)
+        self.assertEqual(
+            [(p.start, p.end) for p in chains.chains[0]], list(CALENDAR_2024),
+        )
+
+    def test_every_returned_chain_is_contiguous_without_further_checking(self):
+        # Contiguity is a property of how the chain was built, so
+        # check_window over a returned chain can never fail. That is the
+        # invariant the caller relies on when it skips validation.
+        index = chain_index(quarters(*CALENDAR_2024, *CALENDAR_2025))
+        for end in ("2024-12-31", "2025-03-31", "2025-09-30"):
+            for chain in contiguous_chains(index, end).chains:
+                self.assertTrue(check_window(chain).valid, end)
+
+    def test_a_missing_quarter_leaves_no_chain_and_says_which(self):
+        periods = quarters(
+            ("2024-01-01", "2024-03-31"), ("2024-04-01", "2024-06-30"),
+            # Jul-Sep 2024 is absent.
+            ("2024-10-01", "2024-12-31"))
+        chains = contiguous_chains(chain_index(periods), "2024-12-31")
+        self.assertEqual(chains.chains, ())
+        self.assertEqual(chains.condition, NO_CONTIGUOUS_PREDECESSOR)
+        self.assertIn("found 1 of 4", chains.detail)
+        self.assertIn("2024-09-30", chains.detail)
+
+    def test_an_overlapping_predecessor_is_not_a_predecessor(self):
+        # A quarter starting the same day the previous one ends overlaps by
+        # a day. KO tags 2010-07-02 -> 2010-10-01 alongside a quarter ending
+        # 2010-07-02 for exactly this reason.
+        periods = quarters(
+            ("2024-01-01", "2024-03-31"), ("2024-04-01", "2024-06-30"),
+            ("2024-07-01", "2024-09-30"), ("2024-09-30", "2024-12-31"))
+        chains = contiguous_chains(chain_index(periods), "2024-12-31")
+        self.assertEqual(chains.chains, ())
+        self.assertEqual(chains.condition, NO_CONTIGUOUS_PREDECESSOR)
+
+    def test_a_chain_never_includes_the_same_quarter_twice(self):
+        # The double-counting shape: the anchor quarter tagged twice, which
+        # positional enumeration summed as four quarters.
+        periods = quarters(
+            ("2024-04-01", "2024-06-30"), ("2024-07-01", "2024-09-30"),
+            ("2024-10-01", "2024-12-31"), ("2024-10-02", "2024-12-31"))
+        for chain in contiguous_chains(chain_index(periods), "2024-12-31").chains:
+            ends = [p.end for p in chain]
+            self.assertEqual(len(ends), len(set(ends)))
+
+    def test_a_retagged_quarter_does_not_hide_the_contiguous_window(self):
+        # MELI's quarter ending 2012-09-30, in miniature: the anchor exists
+        # twice, once starting a few days early (an overlap) and once
+        # abutting exactly. Sorted by (end, start) the overlapping copy sits
+        # between the predecessor and the good copy, so a positional run of
+        # four cannot reach the real window -- and a chain walk can.
+        periods = quarters(
+            ("2024-01-01", "2024-03-31"), ("2024-04-01", "2024-06-30"),
+            ("2024-07-01", "2024-09-30"),
+            ("2024-09-26", "2024-12-31"),   # re-tagged, overlaps by 5 days
+            ("2025-01-01", "2024-12-31"))   # placeholder replaced below
+        periods[-1] = Period("2024-10-01", "2024-12-31")
+        index = chain_index(periods)
+
+        self.assertEqual(len(valid_windows(periods)), 0)  # positional: nothing
+        chains = contiguous_chains(index, "2024-12-31")
+        self.assertTrue(chains.unique)
+        self.assertEqual(chains.chains[0][-1].start, "2024-10-01")
+
+    def test_two_genuinely_different_windows_are_both_returned(self):
+        # This module does not choose. Two predecessors abut the anchor,
+        # because the quarter before it is tagged over two different spans,
+        # and both chains are real.
+        periods = quarters(
+            ("2023-09-26", "2023-12-25"), ("2023-10-01", "2023-12-31"),
+            ("2023-12-26", "2024-03-31"), ("2024-01-01", "2024-03-31"),
+            ("2024-04-01", "2024-06-30"), ("2024-07-01", "2024-09-30"))
+        chains = contiguous_chains(chain_index(periods), "2024-09-30")
+        self.assertEqual(len(chains.chains), 2)
+        self.assertFalse(chains.unique)
+        self.assertIsNone(chains.condition)
+
+    def test_a_window_of_one_is_the_period_itself(self):
+        # The annual track: a fiscal year's own figure is already annual.
+        chains = contiguous_chains(chain_index(quarters(*CALENDAR_2024)), "2024-06-30", size=1)
+        self.assertTrue(chains.unique)
+        self.assertEqual(chains.chains[0][0].end, "2024-06-30")
+
+    def test_an_unknown_anchor_is_reported_not_raised(self):
+        chains = contiguous_chains(chain_index(quarters(*CALENDAR_2024)), "1999-12-31")
+        self.assertEqual(chains.chains, ())
+        self.assertIn("no period ends 1999-12-31", chains.detail)
+
+    def test_an_anchor_without_a_start_is_unbounded_not_assumed_adjacent(self):
+        periods = [Period(None, "2024-12-31")] + quarters(*CALENDAR_2024[:3])
+        chains = contiguous_chains(chain_index(periods), "2024-12-31")
+        self.assertEqual(chains.chains, ())
+        self.assertEqual(chains.condition, UNBOUNDED_PERIOD)
+
+    def test_chains_identical_in_bounds_collapse_to_one(self):
+        periods = quarters(*CALENDAR_2024, CALENDAR_2024[-1])
+        chains = contiguous_chains(chain_index(periods), "2024-12-31")
+        self.assertTrue(chains.unique)
+
+    def test_repetition_alone_never_looks_like_ambiguity(self):
+        # The same quarter recorded many times over -- identical bounds --
+        # is one window, however many copies there are. If repetition
+        # multiplied toward the chain ceiling it would be reported as
+        # ambiguity, and nothing here is ambiguous.
+        periods = [Period("2024-10-01", "2024-12-31")]
+        for start, end in CALENDAR_2024[:3]:
+            periods += [Period(start, end)] * 8
+        chains = contiguous_chains(chain_index(periods), "2024-12-31")
+        self.assertTrue(chains.unique)
+        self.assertIsNone(chains.condition)
+
+    def test_too_many_overlapping_tags_is_reported_rather_than_explored(self):
+        # Pathological bounds must not become an unbounded search. Each
+        # level offers four tags with DISTINCT starts, and the level behind
+        # it offers four predecessors for each of those starts, so the walk
+        # would reach 4 chains at depth 1, 16 at depth 2 and 64 at depth 3.
+        fan = 4
+        periods = [Period("2024-10-01", "2024-12-31")]
+        ends = ["2024-09-30"]
+        for level in range(3):
+            starts: list[str] = []
+            for end in ends:
+                base = date.fromisoformat(end) - timedelta(days=89)
+                for i in range(fan):
+                    start = (base - timedelta(days=i)).isoformat()
+                    periods.append(Period(start, end))
+                    starts.append(start)
+            ends = [
+                (date.fromisoformat(s) - timedelta(days=1)).isoformat() for s in starts
+            ]
+
+        chains = contiguous_chains(chain_index(periods), "2024-12-31")
+        self.assertEqual(chains.chains, ())
+        self.assertEqual(chains.condition, AMBIGUOUS_WINDOW)
+        self.assertIn("overlap too heavily", chains.detail)
+
+
+class AnchorEndTests(unittest.TestCase):
+
+    def test_a_period_end_two_facts_claim_is_one_anchor(self):
+        periods = quarters(
+            ("2024-10-01", "2024-12-31"), ("2024-09-26", "2024-12-31"),
+            ("2024-07-01", "2024-09-30"))
+        self.assertEqual(anchor_ends(periods), ["2024-09-30", "2024-12-31"])
+
+    def test_anchors_are_oldest_first(self):
+        self.assertEqual(
+            anchor_ends(quarters(*CALENDAR_2024)),
+            ["2024-03-31", "2024-06-30", "2024-09-30", "2024-12-31"],
+        )
 
 
 class RealDataTests(unittest.TestCase):

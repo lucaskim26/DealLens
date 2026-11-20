@@ -279,5 +279,96 @@ class RealCallSitesProduceValidGapsTests(unittest.TestCase):
             _assert_invariant(self, gap)
 
 
+class PeriodEndJoinKeyTests(unittest.TestCase):
+    """S3. A period-level gap must carry the MACHINE key for its period.
+
+    The frontend joins a gap to the series it explains on
+    (metric, period_type, end). `period_label` cannot supply that: it reads
+    "Q 2009-12-31" for a quarter but "FY2008" for a year, and a fiscal year
+    is not the calendar year of `end` for AAPL, NKE, MU or SBUX. Parsing
+    the label would mis-join exactly those companies, and silently. So the
+    engine emits `end` and the client never guesses.
+    """
+
+    def test_margin_gap_carries_the_period_end(self):
+        facts = {"revenue": [_fact(metric="revenue", end="2024-12-31")]}
+        _results, skipped = compute_margin(
+            facts, "revenue", "cost_of_goods", "gross_margin", "Gross Margin"
+        )
+        self.assertEqual(skipped[0].to_evidence_gap().end, "2024-12-31")
+
+    def test_an_annual_gap_carries_the_end_not_the_fiscal_year(self):
+        """The case label-parsing would get wrong: a non-calendar fiscal
+        year whose label says 2024 while the period ends in 2024-09-28."""
+        facts = {"revenue": [_fact(metric="revenue", period_type="FY",
+                                   fiscal_year=2024, start="2023-10-01",
+                                   end="2024-09-28")]}
+        _results, skipped = compute_margin(
+            facts, "revenue", "cost_of_goods", "gross_margin", "Gross Margin"
+        )
+        gap = skipped[0].to_evidence_gap()
+        self.assertEqual(gap.period_label, "FY2024")
+        self.assertEqual(gap.end, "2024-09-28")
+
+    def test_yoy_gap_carries_the_current_periods_end(self):
+        facts = {"revenue": [_fact(metric="revenue", end="2024-12-31",
+                                   fiscal_period="Q4", period_type="Q")]}
+        _results, skipped = compute_yoy_growth(facts, "revenue", "Revenue")
+        self.assertTrue(skipped)
+        self.assertEqual(skipped[0].to_evidence_gap().end, "2024-12-31")
+
+    def test_free_cash_flow_gap_carries_the_period_end(self):
+        facts = {"cash_flow_from_operations": [
+            _fact(metric="cash_flow_from_operations", end="2024-12-31")]}
+        _results, skipped, _warnings = compute_free_cash_flow(facts)
+        self.assertEqual(skipped[0].to_evidence_gap().end, "2024-12-31")
+
+    def test_intentional_not_derived_gap_carries_the_period_end(self):
+        facts = {"revenue": [_fact(metric="revenue", period_type="YTD-H1",
+                                   fiscal_period="Q2", end="2024-06-30")]}
+        gaps = detect_ytd_only_periods(facts, "revenue")
+        self.assertTrue(gaps)
+        self.assertEqual(gaps[0].to_evidence_gap().end, "2024-06-30")
+
+    def test_a_topic_level_gap_has_no_end_because_it_names_no_period(self):
+        """ContextSkipReason describes a whole period_type. None here means
+        "no reason recorded for this period", which a consumer must never
+        read as a match."""
+        gap = ContextSkipReason(
+            topic="revenue_growth", period_type="FY",
+            reason="found 1 of 3 required observations",
+        ).to_evidence_gap()
+        self.assertIsNone(gap.end)
+        self.assertIsNone(gap.period_label)
+        self.assertEqual(gap.topic, "revenue_growth")
+
+    def test_end_defaults_to_none_so_an_unset_site_is_never_a_false_match(self):
+        gap = SkipReason(
+            metric="gross_margin", period_label="FY2024", reason="x",
+            reason_code="missing_dependency", period_type="FY",
+        ).to_evidence_gap()
+        self.assertIsNone(gap.end)
+
+    def test_every_period_level_gap_from_a_real_valuation_run_carries_an_end(self):
+        """The invariant the frontend depends on, asserted over whole runs
+        rather than one site at a time."""
+        facts = {
+            "diluted_eps": [_fact(metric="diluted_eps", value=-1.0,
+                                  period_type="FY", end="2024-12-31")],
+            "shareholders_equity": [_fact(metric="shareholders_equity", value=0.0,
+                                          period_type="instant-FY", end="2024-12-31")],
+        }
+        for _results, skipped in (
+            compute_pe_ratio(facts, []),
+            compute_price_to_book(facts, []),
+        ):
+            self.assertTrue(skipped)
+            for reason in skipped:
+                gap = reason.to_evidence_gap()
+                self.assertIsNotNone(
+                    gap.end, f"{gap.metric} {gap.period_label} has no join key"
+                )
+
+
 if __name__ == "__main__":
     unittest.main()

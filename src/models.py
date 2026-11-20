@@ -243,9 +243,67 @@ class CalculatedMetric:
     value: float
     unit: str  # "ratio" | "USD"
     inputs: tuple[CalculationInput, ...]
+    # Milestone 16.1. Named limitations of this figure's PROVENANCE, not of
+    # its arithmetic: the number is what it says it is, and something about
+    # where its inputs came from is worth disclosing at the point it is
+    # read. See PROVENANCE_FLAGS for the vocabulary.
+    #
+    # Shared rather than valuation-only on purpose: one shape for every
+    # calculated figure, and the vocabulary is expected to outgrow
+    # valuation. The cost is an empty field on every margin and growth
+    # record, which is the right trade for not maintaining two shapes.
+    #
+    # EMPTY MEANS NO FLAG WAS RAISED. It does NOT mean "verified clean", and
+    # a record written before this field existed carries no information
+    # either way -- a consumer must never infer a clean state from an
+    # absent or legacy value.
+    provenance_flags: tuple[str, ...] = ()
 
     def to_dict(self) -> dict:
         return asdict(self)  # asdict recurses into the inputs tuple too
+
+
+# Milestone 16.1. The flag vocabulary, defined here beside the field rather
+# than at the one call site that raises it, so a reader of the model can see
+# what a flag can say.
+#
+# RESTATED_VALUE_PRE_RESTATEMENT_PRICE is the residual src/price_vintage.py
+# records as deliberately unsolved -- the one failure mode in that module
+# that does not fail safe:
+#
+#   A period is priced at the first close on or after its figures were
+#   FIRST public (`original_filed`), which removes look-ahead on the price.
+#   But the value used is the one the SELECTED filing reported, and when a
+#   later filing materially restated the period, that restated number did
+#   not exist on the price's date. The result is arithmetically valid and
+#   economically inconsistent.
+#
+# Which of those restatements a confirmed corporate action explains is
+# decided by `basis.classify_restatement`, and this flag is raised only for
+# the ones it does NOT. Milestone 16.2 replaced the first attempt at that
+# test -- see that function for why, and for the counts it produces.
+#
+# This flag DISCLOSES; it changes no number and no methodology. Whether
+# these outputs should eventually be withdrawn, re-anchored or left as they
+# are is a separate decision, to be taken with the counts in hand rather
+# than before them.
+RESTATED_VALUE_PRE_RESTATEMENT_PRICE = "restated_value_pre_restatement_price"
+
+# Milestone 16.2. The same situation, except that the evidence does not
+# settle whether a corporate action explains it -- a period restated from or
+# to zero, where no ratio can be compared against an action's.
+#
+# A SEPARATE FLAG RATHER THAN SILENCE OR THE ONE ABOVE. "We cannot tell"
+# differs from "nothing explains this", and collapsing the two would either
+# overstate what is known or hide a limitation entirely. Measured over the
+# current universe this raises nothing; it exists so that the uncomputable
+# case has somewhere honest to go when it arrives.
+RESTATEMENT_BASIS_UNDETERMINED = "restatement_basis_undetermined"
+
+PROVENANCE_FLAGS: frozenset[str] = frozenset({
+    RESTATED_VALUE_PRE_RESTATEMENT_PRICE,
+    RESTATEMENT_BASIS_UNDETERMINED,
+})
 
 
 @dataclass(frozen=True)
@@ -403,6 +461,23 @@ class ValuationRead:
     metrics_expected: int
     missing_metrics: tuple[str, ...]  # e.g. ("pe_ratio",) when TTM EPS <= 0
 
+    # Milestone 16.2. Which of the metrics behind this reading carry a
+    # provenance flag of their own -- so every surface that shows the
+    # aggregate can disclose it, including the company index, which loads
+    # synthesis.json and nothing else.
+    #
+    # THE READING ITSELF IS UNCHANGED. `direction`, `metrics_available` and
+    # `missing_metrics` are computed exactly as before; a flagged metric is
+    # still counted and still contributes its direction. This field adds a
+    # disclosure, not an exclusion, which is the decision taken for
+    # aggregate valuation and recorded here next to the field it governs.
+    #
+    # THREE-VALUED ON PURPOSE. None means NOT ASSESSED -- a run that did not
+    # look, or a record written before this field existed. An empty tuple
+    # means assessed and nothing flagged. A consumer must never read None as
+    # "clean"; the frontend says "procedencia no evaluada" for it.
+    disclosed_metrics: tuple[str, ...] | None = None
+
     def to_dict(self) -> dict:
         return asdict(self)
 
@@ -480,6 +555,21 @@ class EvidenceGap:
 
     topic: str | None = None  # set for topic-level gaps only, e.g. "pe_valuation"
     period_label: str | None = None  # set for period-level gaps only, e.g. "Q 2024-03-31"
+    # Milestone 16.1 (publication integrity). The MACHINE key for the same
+    # period `period_label` names in prose. A consumer joining a gap to a
+    # rendered series needs (metric, period_type, end) -- the same triple
+    # sync_data.derivation_key already uses -- and `period_label` cannot
+    # supply it: "Q 2009-12-31" ends in an ISO date but "FY2008" carries
+    # only a fiscal year, which for AAPL, NKE, MU and SBUX is not the
+    # calendar year of `end`. Parsing the label would mis-join those
+    # companies silently, so the engine emits the key instead of teaching
+    # the client to guess it.
+    #
+    # None for a topic-level gap, which describes a whole period_type
+    # rather than a period, and for the few period-level sites that fail
+    # before a period is identified. A consumer must treat None as "no
+    # reason recorded for this period", never as a match.
+    end: str | None = None
 
     source_system: str | None = None  # "sec_xbrl" | "market_data" -- source_data_missing only
     missing_input: str | None = None  # concept/metric key -- source_data_missing, missing_dependency
