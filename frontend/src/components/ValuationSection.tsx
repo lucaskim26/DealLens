@@ -1,8 +1,13 @@
 import type { CalculatedByMetric, ValuationInsight, ValuationLevel } from "../types";
 import { hasDerivedEvidence } from "../lib/derivations";
-import { collectFlags, seriesProvenance } from "../lib/provenanceFlags";
+import {
+  combineProvenance,
+  seriesProvenance,
+  type FigureProvenance,
+} from "../lib/provenanceFlags";
 import { ValuationInsightCard } from "./ValuationInsightCard";
 import { DerivedLegend } from "./DerivedLegend";
+import { readEvidence } from "../lib/readingGuards";
 import { ProvenanceNote } from "./ProvenanceNote";
 
 // Whether "high"/"low" reads as expensive or cheap depends on the metric:
@@ -54,14 +59,9 @@ export function ValuationSection({
   // summary line above speaks for all three together, so a reader who takes
   // only that away must still see the limitation.
   const perMetric = insights.map((i) => seriesProvenance(valuation?.[i.metric]));
-  const sectionProvenance = perMetric.some((p) => !p.assessed)
-    ? { assessed: false as const }
-    : {
-        assessed: true as const,
-        flags: collectFlags(
-          perMetric.map((p) => (p.assessed ? p.flags : [])),
-        ),
-      };
+  // The section names every cause its cards found (final-review fix C1).
+  // M16.4: the shared combination rule (weaker answer wins, every cause kept).
+  const sectionProvenance: FigureProvenance = combineProvenance(perMetric);
 
   return (
     <section className="mx-auto mt-12 max-w-5xl px-6">
@@ -83,7 +83,12 @@ export function ValuationSection({
             la propia empresa: no es un parámetro universal, y se mantiene separado del veredicto
             de fundamentos de arriba.
           </p>
-          <DerivedLegend show={hasDerivedEvidence(insights)} className="mt-2" />
+          {/* M16.5 (G3): an unreadable evidence series contributes nothing here
+              instead of crashing `.some`; its card says it is unreadable. */}
+          <DerivedLegend
+            show={hasDerivedEvidence(insights.map((i) => ({ evidence: readEvidence(i.evidence) ?? [] })))}
+            className="mt-2"
+          />
           <ProvenanceNote
             provenance={sectionProvenance}
             subject="estos múltiplos"

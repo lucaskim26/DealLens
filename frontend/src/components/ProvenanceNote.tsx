@@ -1,7 +1,9 @@
 import {
-  NOT_ASSESSED,
   PROVENANCE_FLAG_COPY,
+  notAssessed,
   type FigureProvenance,
+  type UnassessedReason,
+  unassessedCopy,
 } from "../lib/provenanceFlags";
 
 // Milestone 16.2: ONE component for every place a provenance limitation is
@@ -25,12 +27,6 @@ import {
  * figure it qualifies -- never by how serious the finding is. */
 type Tone = "block" | "inline";
 
-function unassessedCopy(subject: string): string {
-  return `DealLens no tiene registro de la procedencia de ${subject}. Los datos ` +
-    `publicados son anteriores a que el motor la registrara, así que no se puede ` +
-    `afirmar que esta cifra esté libre de las limitaciones que hoy sí se informan.`;
-}
-
 export function ProvenanceNote({
   provenance,
   subject,
@@ -47,20 +43,43 @@ export function ProvenanceNote({
   if (provenance.assessed && provenance.flags.length === 0) return null;
 
   if (!provenance.assessed) {
-    return (
+    const unassessed = (
       <p
-        className={`text-xs leading-5 text-slate-500 ${className}`}
+        className={`text-xs leading-5 text-slate-500 ${provenance.knownFlags?.length ? "" : className}`}
         data-testid="provenance-unassessed"
       >
-        {unassessedCopy(subject)}
+        {/* When some warnings ARE known, the gap covers only PART of the
+            subject: saying "no record of these multiples" right above a
+            warning that is on record would contradict it. Same wording the
+            aggregate note and Interpretación already use. */}
+        {unassessedCopy(
+          provenance.knownFlags?.length ? `parte de ${subject}` : subject,
+          provenance.reasons,
+        )}
       </p>
+    );
+    // Milestone 16.5 (H1): a not-assessed set can still carry KNOWN
+    // warnings, from the parts that were assessed. They are shown beside
+    // the gap -- never dropped because something else is unknown.
+    if (!provenance.knownFlags?.length) return unassessed;
+    return (
+      <div className={`space-y-2 ${className}`}>
+        {unassessed}
+        <FlagList flags={provenance.knownFlags} tone={tone} />
+      </div>
     );
   }
 
+  return <FlagList flags={provenance.flags} tone={tone} className={className} />;
+}
+
+/** The known warnings themselves -- shared by the assessed and the
+ * partially-assessed states so the two can never render them differently. */
+function FlagList({ flags, tone, className = "" }: { flags: string[]; tone: Tone; className?: string }) {
   if (tone === "inline") {
     return (
       <div className={`space-y-1 ${className}`} data-testid="provenance-flags">
-        {provenance.flags.map((flag) => (
+        {flags.map((flag) => (
           <p
             key={flag}
             className="text-xs leading-5 text-amber-800"
@@ -75,7 +94,7 @@ export function ProvenanceNote({
 
   return (
     <div className={`space-y-2 ${className}`} data-testid="provenance-flags">
-      {provenance.flags.map((flag) => (
+      {flags.map((flag) => (
         <div
           key={flag}
           className="rounded-control border border-amber-200 bg-amber-50 p-3"
@@ -108,6 +127,8 @@ export function ProvenanceNote({
  * fewer metrics means, which is a methodology question and not this one. */
 export function AggregateProvenanceNote({
   disclosedMetrics,
+  complete = true,
+  reasons,
   labelFor,
   className = "",
 }: {
@@ -115,13 +136,30 @@ export function AggregateProvenanceNote({
    * `undefined` means NOT ASSESSED -- a record written before the field
    * existed -- and is never read as "none". */
   disclosedMetrics: string[] | null | undefined;
+  /** Milestone 16.2 remediation. False when at least one metric behind the
+   * reading was never assessed. The known flags are still shown -- a gap
+   * elsewhere never hides a warning -- and the gap is stated beside them. */
+  complete?: boolean;
+  /** Why the disclosure is incomplete, when known (fix C1). When
+   * `disclosedMetrics` is null/undefined and no reason is given, the cause
+   * IS known: the reading's record does not say. */
+  reasons?: UnassessedReason[];
   labelFor: (metric: string) => string;
   className?: string;
 }) {
   if (disclosedMetrics === null || disclosedMetrics === undefined) {
     return (
       <ProvenanceNote
-        provenance={NOT_ASSESSED}
+        provenance={notAssessed(...(reasons ?? ["no_record"]))}
+        subject="las métricas detrás de esta lectura"
+        className={className}
+      />
+    );
+  }
+  if (!complete && disclosedMetrics.length === 0) {
+    return (
+      <ProvenanceNote
+        provenance={notAssessed(...(reasons ?? []))}
         subject="las métricas detrás de esta lectura"
         className={className}
       />
@@ -131,15 +169,24 @@ export function AggregateProvenanceNote({
 
   const names = disclosedMetrics.map(labelFor).join(", ");
   return (
-    <p
-      className={`text-xs leading-5 text-amber-800 ${className}`}
-      data-testid="provenance-aggregate"
-    >
-      Esta lectura incluye {disclosedMetrics.length === 1 ? "una métrica" : "métricas"}{" "}
-      con una limitación de procedencia informada ({names}). El cálculo no cambia:
-      {" "}
-      {disclosedMetrics.length === 1 ? "esa métrica sigue" : "esas métricas siguen"}{" "}
-      contando igual que las demás, y la limitación se informa en lugar de excluirla.
-    </p>
+    <div className={className}>
+      <p
+        className="text-xs leading-5 text-amber-800"
+        data-testid="provenance-aggregate"
+      >
+        Esta lectura incluye {disclosedMetrics.length === 1 ? "una métrica" : "métricas"}{" "}
+        con una limitación de procedencia informada ({names}). El cálculo no cambia:
+        {" "}
+        {disclosedMetrics.length === 1 ? "esa métrica sigue" : "esas métricas siguen"}{" "}
+        contando igual que las demás, y la limitación se informa en lugar de excluirla.
+      </p>
+      {!complete && (
+        <ProvenanceNote
+          provenance={notAssessed(...(reasons ?? []))}
+          subject="parte de las métricas detrás de esta lectura"
+          className="mt-1"
+        />
+      )}
+    </div>
   );
 }

@@ -40,16 +40,22 @@ function multiple(over: Partial<ValuationSnapshot["pe"]> = {}) {
   return { ...EMPTY_MULTIPLE, ...over };
 }
 
+// Explicitly assessed clean (`provenanceFlags: []`). Since 16.2 remediation
+// A, EMPTY_MULTIPLE's default is `null` -- not assessed -- so a "verified"
+// fixture has to say so rather than inherit it.
 const VERIFIED: ValuationSnapshot = {
   periodType: "FY",
   pe: multiple({
     value: 24.5, periodEnd: "2024-09-28", price: 227.52, priceDate: "2024-11-01",
+    provenanceFlags: [],
   }),
   pb: multiple({
     value: 61.2, periodEnd: "2024-09-28", price: 227.52, priceDate: "2024-11-01",
+    provenanceFlags: [],
   }),
   fcfYield: multiple({
     value: 0.0312, periodEnd: "2024-09-28", price: 227.52, priceDate: "2024-11-01",
+    provenanceFlags: [],
   }),
 };
 

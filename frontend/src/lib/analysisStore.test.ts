@@ -194,7 +194,9 @@ describe("buildSnapshot", () => {
       periodEnd: "2025-09-27",
       price: 270.37,
       priceDate: "2025-10-31",
-      provenanceFlags: [],
+      // The fixture rows carry no provenance_flags field, so: NOT assessed.
+      // (Was `[]` before the 16.2 remediation -- the defect itself.)
+      provenanceFlags: null,
     });
     expect(snapshot.pb.value).toBe(55.02);
     expect(snapshot.fcfYield.value).toBeNull();
@@ -287,7 +289,7 @@ describe("buildSnapshot", () => {
         periodEnd: null,
         price: null,
         priceDate: null,
-        provenanceFlags: [],
+        provenanceFlags: null,
       });
     }
   });
@@ -339,9 +341,11 @@ describe("snapshot migration", () => {
 
   it("gives a legacy record no provenance flags, which is an absence of information", () => {
     const migrated = migrateSnapshot(flat)!;
-    expect(migrated.pe.provenanceFlags).toEqual([]);
-    // And the legacy marker is still set, so nothing reads the empty list
-    // as "there was nothing to disclose".
+    // null, not [] (16.2 remediation A): the absence is now in the value
+    // itself, not only in the legacy marker beside it.
+    for (const multiple of [migrated.pe, migrated.pb, migrated.fcfYield]) {
+      expect(multiple.provenanceFlags).toBeNull();
+    }
     expect(migrated.legacyFlatProvenance).toBe(true);
   });
 
@@ -400,7 +404,7 @@ describe("snapshot migration", () => {
     const migrated = migrateSnapshot(damaged)!;
     expect(migrated.pe.value).toBe(10);
     expect(migrated.pb).toEqual({
-      value: null, periodEnd: null, price: null, priceDate: null, provenanceFlags: [],
+      value: null, periodEnd: null, price: null, priceDate: null, provenanceFlags: null,
     });
   });
 });

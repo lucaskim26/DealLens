@@ -68,16 +68,34 @@ function Figure({
             : " · precio no registrado"}
         </p>
       )}
-      {flags.map((flag) => (
-        <p key={flag} className="mt-1 text-xs leading-5 text-amber-700">
+      {(flags ?? []).map((flag) => (
+        <p
+          key={flag}
+          className="mt-1 text-xs leading-5 text-amber-700"
+          data-testid="snapshot-provenance-flag"
+        >
           {PROVENANCE_FLAG_COPY[flag]?.short ?? flag}
         </p>
       ))}
-      {multiple.value !== null && legacy && flags.length === 0 && (
-        <p className="mt-1 text-xs leading-5 text-slate-500">
+      {multiple.value !== null && legacy && (flags === null || flags.length === 0) ? (
+        <p
+          className="mt-1 text-xs leading-5 text-slate-500"
+          data-testid="snapshot-provenance-unassessed"
+        >
           Procedencia por múltiplo no registrada en este análisis.
         </p>
-      )}
+      ) : multiple.value !== null && flags === null ? (
+        // Milestone 16.2 remediation A. A figure frozen without a
+        // provenance record. Said in words, because rendering it with the
+        // silence of an assessed-clean figure would be the journal claiming
+        // a check that never ran.
+        <p
+          className="mt-1 text-xs leading-5 text-slate-500"
+          data-testid="snapshot-provenance-unassessed"
+        >
+          Procedencia no evaluada cuando se congeló esta cifra.
+        </p>
+      ) : null}
     </div>
   );
 }
