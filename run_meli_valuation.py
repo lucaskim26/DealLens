@@ -57,12 +57,12 @@ def save_valuation(results, json_path: Path) -> None:
     by_metric = defaultdict(list)
     for r in results:
         by_metric[r.metric].append(r.to_dict())
-    json_path.write_text(json.dumps(dict(by_metric), indent=2))
+    json_path.write_text(json.dumps(dict(by_metric), indent=2), newline="\n")
 
 
 def save_valuation_insights(insights, json_path: Path) -> None:
     json_path.parent.mkdir(parents=True, exist_ok=True)
-    json_path.write_text(json.dumps([i.to_dict() for i in insights], indent=2))
+    json_path.write_text(json.dumps([i.to_dict() for i in insights], indent=2), newline="\n")
 
 
 def save_gaps(period_level_skipped, topic_level_skipped, json_path: Path) -> None:
@@ -77,7 +77,7 @@ def save_gaps(period_level_skipped, topic_level_skipped, json_path: Path) -> Non
     json_path.write_text(json.dumps({
         "period_level": [s.to_evidence_gap().to_dict() for s in period_level_skipped],
         "topic_level": [s.to_evidence_gap().to_dict() for s in topic_level_skipped],
-    }, indent=2))
+    }, indent=2), newline="\n")
 
 
 def format_value(metric: str, value: float) -> str:

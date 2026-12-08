@@ -441,7 +441,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.json is not None:
         args.json.parent.mkdir(parents=True, exist_ok=True)
-        args.json.write_text(json.dumps(report, indent=2))
+        args.json.write_text(json.dumps(report, indent=2), newline="\n")
         print(f"\nwrote {args.json}")
 
     # A duplicated key is a finding in its own right, so it must affect the

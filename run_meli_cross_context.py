@@ -58,7 +58,7 @@ def save_cross_context(results: dict, json_path: Path) -> None:
     json_path.write_text(json.dumps(
         {period_type: [insight.to_dict() for insight in items] for period_type, items in results.items()},
         indent=2,
-    ))
+    ), newline="\n")
 
 
 def _signal_of(item) -> str:

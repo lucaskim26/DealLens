@@ -1,0 +1,6 @@
+# Generated trees are hashed byte-for-byte by their manifests and by
+# frontend/scripts/verify_publication.mjs. Git must never rewrite their line
+# endings, or a checkout on another OS (Vercel builds on Linux) no longer
+# matches the hashes recorded where the data was generated.
+data/** -text
+frontend/public/data/** -text

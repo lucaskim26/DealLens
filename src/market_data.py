@@ -107,7 +107,7 @@ def fetch_weekly_prices(ticker: str, raw_cache_path: Path, force_refresh: bool =
         raise MarketDataError(f"Alpha Vantage did not return price data for {ticker!r}: {message}")
 
     raw_cache_path.parent.mkdir(parents=True, exist_ok=True)
-    raw_cache_path.write_text(json.dumps(data, indent=2))
+    raw_cache_path.write_text(json.dumps(data, indent=2), newline="\n")
     return data
 
 

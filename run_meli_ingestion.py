@@ -92,7 +92,7 @@ def save_normalized(facts_by_metric: dict, json_path: Path, csv_path: Path) -> N
         metric: [f.to_dict() for f in facts]
         for metric, facts in facts_by_metric.items()
     }
-    json_path.write_text(json.dumps(as_json, indent=2))
+    json_path.write_text(json.dumps(as_json, indent=2), newline="\n")
 
     with csv_path.open("w", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=CSV_FIELDS)
@@ -178,7 +178,7 @@ def main() -> None:
     company_facts = fetch_company_facts(cik, raw_path, force_refresh=args.refresh)
 
     company_json_path.parent.mkdir(parents=True, exist_ok=True)
-    company_json_path.write_text(json.dumps(build_company_info(company_facts, ticker, cik).to_dict(), indent=2))
+    company_json_path.write_text(json.dumps(build_company_info(company_facts, ticker, cik).to_dict(), indent=2), newline="\n")
 
     facts_by_metric, report = normalize_all(company_facts)
     save_normalized(facts_by_metric, normalized_json_path, normalized_csv_path)

@@ -205,7 +205,7 @@ def create(root: Path, label: str | None = None, force: bool = False) -> Path:
         "input_hashes": hash_trees(trees=INPUT_TREES),
         "files": digests,
     }
-    (point / MANIFEST_NAME).write_text(json.dumps(manifest, indent=2))
+    (point / MANIFEST_NAME).write_text(json.dumps(manifest, indent=2), newline="\n")
 
     print(f"restore point {point}")
     print(f"  engine {(commit or 'unknown')[:12]}"
