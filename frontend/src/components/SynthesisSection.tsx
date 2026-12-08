@@ -8,6 +8,7 @@ import type {
 import { businessQualityStyle, VALUATION_DIRECTION_STYLES } from "../lib/signalStyles";
 import { formatDate, BUSINESS_QUALITY_LABEL, VALUATION_DIRECTION_LABEL } from "../lib/format";
 import { METRIC_LABEL } from "../lib/metricLabels";
+import { valuationMetricLabel } from "../lib/valuationPeriod";
 import {
   contributingValuationMetrics,
   readStringList,
@@ -95,7 +96,7 @@ function BusinessQualityCard({ businessQuality }: { businessQuality: BusinessQua
 // because they describe an earlier period (src/synthesis.py
 // split_by_period). Named with their own date so a reader never wonders
 // where the P/E went -- and never mistakes it for a current figure.
-function OutOfPeriodNote({ items }: { items: unknown }) {
+function OutOfPeriodNote({ items, periodType }: { items: unknown; periodType: "FY" | "Q" }) {
   if (!Array.isArray(items) || items.length === 0) return null;
   const valid = items.filter(
     (o): o is { metric: string; end: string } =>
@@ -106,7 +107,7 @@ function OutOfPeriodNote({ items }: { items: unknown }) {
     <p className="mt-2 text-xs leading-5 text-slate-500" data-testid="valuation-out-of-period-note">
       No se usa{valid.length > 1 ? "n" : ""} en esta lectura por describir otro período:{" "}
       {valid
-        .map((o) => `${METRIC_LABEL[o.metric] ?? o.metric} (último dato del ${formatDate(o.end)})`)
+        .map((o) => `${valuationMetricLabel(o.metric, periodType)} (último dato del ${formatDate(o.end)})`)
         .join(", ")}
       .
     </p>
@@ -117,8 +118,10 @@ function ValuationCard({
   valuation,
   disclosure,
   outOfPeriod,
+  periodType,
 }: {
   outOfPeriod?: unknown;
+  periodType: "FY" | "Q";
   valuation: ValuationRead | null;
   // Milestone 16.2. Which of the metrics behind this reading carry a
   // provenance limitation, and whether every one of them was assessed. An
@@ -130,7 +133,7 @@ function ValuationCard({
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-400">Valuación</h3>
         <p className="mt-3 text-lg font-medium text-slate-400">Evidencia de valuación insuficiente</p>
-        <OutOfPeriodNote items={outOfPeriod} />
+        <OutOfPeriodNote items={outOfPeriod} periodType={periodType} />
       </div>
     );
   }
@@ -168,7 +171,7 @@ function ValuationCard({
         labelFor={(m) => METRIC_LABEL[m] ?? m}
         className="mt-2"
       />
-      <OutOfPeriodNote items={outOfPeriod} />
+      <OutOfPeriodNote items={outOfPeriod} periodType={periodType} />
     </div>
   );
 }
@@ -277,6 +280,7 @@ export function SynthesisSection({
           valuation={synthesis.valuation}
           disclosure={disclosure}
           outOfPeriod={(synthesis as { out_of_period_valuation?: unknown }).out_of_period_valuation}
+          periodType={periodType ?? synthesis.period_type}
         />
       </div>
 
