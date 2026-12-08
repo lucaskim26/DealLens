@@ -106,10 +106,9 @@ export function DataScreen() {
       <CrossMetricSection insights={crossContext?.[period] ?? []} />
       <SignalColumns bullCase={take.bull_case} bearCase={take.bear_case} />
       <ValuationSection
-        insights={(valuationInsights ?? []).filter(
-          (i) => i.period_type === period,
-        )}
+        insights={valuationInsights ?? []}
         valuation={valuation}
+        period={{ type: period, end: take.end }}
       />
       <NeutralNotes signals={take.neutral_notes} />
       <VerdictBasis basis={take.basis} />

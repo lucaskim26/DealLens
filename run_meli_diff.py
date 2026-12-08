@@ -54,7 +54,7 @@ def parse_args() -> argparse.Namespace:
 
 def save_diff(results: dict, json_path: Path) -> None:
     json_path.parent.mkdir(parents=True, exist_ok=True)
-    json_path.write_text(json.dumps({k: v.to_dict() for k, v in results.items()}, indent=2))
+    json_path.write_text(json.dumps({k: v.to_dict() for k, v in results.items()}, indent=2), newline="\n")
 
 
 def print_report(entity: str, results: dict, json_path: Path) -> None:

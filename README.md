@@ -88,6 +88,14 @@ Cada script cachea la respuesta cruda de SEC en `data/raw/`, así que sólo el
 primero hace una request de red. Agregá `--refresh` para forzar una descarga
 nueva.
 
+La SEC exige que cada request se identifique con un nombre y un email de
+contacto. Ese contacto es tuyo y no vive en el código: definilo en el entorno
+antes de descargar (las corridas desde el caché no lo necesitan):
+
+```bash
+export DEALLENS_SEC_USER_AGENT="DealLens tu-email@ejemplo.com"
+```
+
 Para la parte de valuación hacen falta precios de mercado, que vienen de
 Alpha Vantage (tiene plan gratuito):
 

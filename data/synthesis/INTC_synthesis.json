@@ -16,11 +16,23 @@
       "fiscal_year": 2025,
       "end": "2025-12-27",
       "direction": "mixed",
-      "metrics_available": 3,
+      "metrics_available": 2,
       "metrics_expected": 3,
-      "missing_metrics": []
+      "missing_metrics": [
+        "pe_ratio"
+      ],
+      "disclosed_metrics": [
+        "fcf_yield",
+        "price_to_book"
+      ]
     },
-    "label": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n mixta"
+    "label": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n mixta",
+    "out_of_period_valuation": [
+      {
+        "metric": "pe_ratio",
+        "end": "2023-12-30"
+      }
+    ]
   },
   "Q": {
     "period_type": "Q",
@@ -39,10 +51,14 @@
       "fiscal_year": 2026,
       "end": "2026-06-27",
       "direction": "rich",
-      "metrics_available": 3,
+      "metrics_available": 2,
       "metrics_expected": 3,
-      "missing_metrics": []
+      "missing_metrics": [
+        "pe_ratio"
+      ],
+      "disclosed_metrics": []
     },
-    "label": "Calidad del negocio s\u00f3lida \u00b7 Cotiza cara respecto de su propia historia"
+    "label": "Calidad del negocio s\u00f3lida \u00b7 Cotiza cara respecto de su propia historia",
+    "out_of_period_valuation": []
   }
 }

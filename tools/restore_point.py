@@ -65,7 +65,7 @@ REPO = Path(__file__).resolve().parent.parent
 # restored as whole trees rather than file by file so that a file the run
 # ADDED is removed again -- a stray artifact left behind is exactly the
 # mixed-vintage condition a rollback has to undo.
-GENERATED_TREES = ("data", "frontend/public/data")
+GENERATED_TREES = provenance.GENERATED_TREES
 
 # The cached upstream inputs. Hashed into the record so that a later run can
 # prove it started from the same bytes: identical engine plus identical
@@ -124,7 +124,7 @@ def hash_trees(
         if not root.exists():
             continue
         for path in _files_under(root):
-            digests[str(path.relative_to(repo))] = provenance.sha256_of(path)
+            digests[path.relative_to(repo).as_posix()] = provenance.sha256_of(path)
     return digests
 
 
@@ -205,7 +205,7 @@ def create(root: Path, label: str | None = None, force: bool = False) -> Path:
         "input_hashes": hash_trees(trees=INPUT_TREES),
         "files": digests,
     }
-    (point / MANIFEST_NAME).write_text(json.dumps(manifest, indent=2))
+    (point / MANIFEST_NAME).write_text(json.dumps(manifest, indent=2), newline="\n")
 
     print(f"restore point {point}")
     print(f"  engine {(commit or 'unknown')[:12]}"

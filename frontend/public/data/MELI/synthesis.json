@@ -18,9 +18,11 @@
       "direction": "cheap",
       "metrics_available": 3,
       "metrics_expected": 3,
-      "missing_metrics": []
+      "missing_metrics": [],
+      "disclosed_metrics": []
     },
-    "label": "Calidad del negocio mixta \u00b7 Cotiza barata respecto de su propia historia"
+    "label": "Calidad del negocio mixta \u00b7 Cotiza barata respecto de su propia historia",
+    "out_of_period_valuation": []
   },
   "Q": {
     "period_type": "Q",
@@ -39,10 +41,19 @@
       "fiscal_year": 2026,
       "end": "2026-06-30",
       "direction": "cheap",
-      "metrics_available": 3,
+      "metrics_available": 2,
       "metrics_expected": 3,
-      "missing_metrics": []
+      "missing_metrics": [
+        "pe_ratio"
+      ],
+      "disclosed_metrics": []
     },
-    "label": "Calidad del negocio mixta \u00b7 Cotiza barata respecto de su propia historia"
+    "label": "Calidad del negocio mixta \u00b7 Cotiza barata respecto de su propia historia",
+    "out_of_period_valuation": [
+      {
+        "metric": "pe_ratio",
+        "end": "2024-09-30"
+      }
+    ]
   }
 }

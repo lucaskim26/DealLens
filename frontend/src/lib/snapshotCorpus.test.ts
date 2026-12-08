@@ -113,8 +113,12 @@ describe("buildSnapshot over the published corpus", () => {
             .sort((a, b) => a.end.localeCompare(b.end));
           if (series.length === 0) continue;
           const latest = series[series.length - 1];
+          // Milestone 16.2 remediation A: an absent field freezes as null
+          // (NOT assessed). This line used to expect `?? []`, which encoded
+          // the defect -- and over the corpus published at baseline every
+          // row lacks the field, so every snapshot was frozen as clean.
           expect(snapshot.pe.provenanceFlags, `${ticker} ${periodType}`).toEqual(
-            latest.provenance_flags ?? [],
+            latest.provenance_flags ?? null,
           );
         }
       }

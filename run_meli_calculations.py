@@ -34,7 +34,7 @@ ROOT = Path(__file__).parent
 
 CSV_FIELDS = [
     "metric", "label", "period_type", "fiscal_year", "end", "value", "unit",
-    "inputs",
+    "inputs", "provenance_flags",
 ]
 
 METRIC_ORDER = [
@@ -56,7 +56,7 @@ def save_gaps(skipped, json_path: Path) -> None:
     couldn't be calculated -- previously computed but only ever printed
     (see print_report) and then discarded. See src.models.EvidenceGap."""
     json_path.parent.mkdir(parents=True, exist_ok=True)
-    json_path.write_text(json.dumps([s.to_evidence_gap().to_dict() for s in skipped], indent=2))
+    json_path.write_text(json.dumps([s.to_evidence_gap().to_dict() for s in skipped], indent=2), newline="\n")
 
 
 def save_calculated(results, json_path: Path, csv_path: Path) -> None:
@@ -65,7 +65,7 @@ def save_calculated(results, json_path: Path, csv_path: Path) -> None:
     by_metric = defaultdict(list)
     for r in results:
         by_metric[r.metric].append(r.to_dict())
-    json_path.write_text(json.dumps(dict(by_metric), indent=2))
+    json_path.write_text(json.dumps(dict(by_metric), indent=2), newline="\n")
 
     with csv_path.open("w", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=CSV_FIELDS)
@@ -77,6 +77,7 @@ def save_calculated(results, json_path: Path, csv_path: Path) -> None:
                 f"revision_type={i['revision_type']})"
                 for i in row["inputs"]
             )
+            row["provenance_flags"] = "; ".join(row.get("provenance_flags") or ())
             writer.writerow(row)
 
 
@@ -151,7 +152,7 @@ def main() -> None:
     company_facts = fetch_company_facts(cik, raw_path, force_refresh=args.refresh)
 
     company_json_path.parent.mkdir(parents=True, exist_ok=True)
-    company_json_path.write_text(json.dumps(build_company_info(company_facts, ticker, cik).to_dict(), indent=2))
+    company_json_path.write_text(json.dumps(build_company_info(company_facts, ticker, cik).to_dict(), indent=2), newline="\n")
 
     facts_by_metric, normalize_report = normalize_all(company_facts)
     results, skipped, warnings = calculate_all(facts_by_metric)

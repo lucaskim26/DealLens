@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { MODULES } from "../lib/modules";
-import { completedCount } from "../lib/analysisStore";
+import { completedCount, snapshotProvenanceSummary } from "../lib/analysisStore";
 import { useAnalysisStore } from "../data/AnalysisStoreContext";
 import { useCompanies } from "../data/CompaniesContext";
 import {
@@ -124,6 +124,34 @@ export function JournalScreen() {
                       </span>
                     </p>
                   )}
+                  {/* Final-review fix S1. The frozen figures above are
+                      qualified here as they are on the entry itself; a
+                      marker, not the full copy, because the entry it links
+                      to (SnapshotCard) says which figure and why. */}
+                  {analysis.snapshot &&
+                    (() => {
+                      const p = snapshotProvenanceSummary(analysis.snapshot);
+                      return (
+                        <>
+                          {p.flagged && (
+                            <p
+                              className="mt-0.5 text-[11px] text-amber-700"
+                              data-testid="journal-provenance-flagged"
+                            >
+                              Con limitación de procedencia informada
+                            </p>
+                          )}
+                          {p.unassessed && (
+                            <p
+                              className="mt-0.5 text-[11px] text-slate-500"
+                              data-testid="journal-provenance-unassessed"
+                            >
+                              Procedencia no evaluada al congelar
+                            </p>
+                          )}
+                        </>
+                      );
+                    })()}
                 </Link>
               </li>
             );

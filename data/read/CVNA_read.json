@@ -19,15 +19,29 @@
         "period_type": "FY",
         "fiscal_year": 2025,
         "end": "2025-12-31",
-        "direction": "mixed",
-        "metrics_available": 3,
+        "direction": "cheap",
+        "metrics_available": 1,
         "metrics_expected": 3,
-        "missing_metrics": []
+        "missing_metrics": [
+          "price_to_book",
+          "fcf_yield"
+        ],
+        "disclosed_metrics": []
       },
-      "label": "Calidad del negocio s\u00f3lida \u00b7 Evidencia de valuaci\u00f3n mixta"
+      "label": "Calidad del negocio s\u00f3lida \u00b7 Cotiza barata respecto de su propia historia",
+      "out_of_period_valuation": [
+        {
+          "metric": "fcf_yield",
+          "end": "2024-12-31"
+        },
+        {
+          "metric": "price_to_book",
+          "end": "2024-12-31"
+        }
+      ]
     },
-    "headline": "Calidad del negocio s\u00f3lida \u00b7 Evidencia de valuaci\u00f3n mixta",
-    "evidence_status": "Calidad del negocio basada en 5 de 5 dimensiones. Valuaci\u00f3n basada en 3 de 3 m\u00e9tricas.",
+    "headline": "Calidad del negocio s\u00f3lida \u00b7 Cotiza barata respecto de su propia historia",
+    "evidence_status": "Calidad del negocio basada en 5 de 5 dimensiones. Valuaci\u00f3n basada en 1 de 3 m\u00e9tricas.",
     "caveats": []
   },
   "Q": {
@@ -47,14 +61,15 @@
         "dimensions_expected": 5
       },
       "valuation": null,
-      "label": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n insuficiente"
+      "label": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n insuficiente",
+      "out_of_period_valuation": []
     },
     "headline": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n insuficiente",
     "evidence_status": "Calidad del negocio basada en 5 de 5 dimensiones.",
     "caveats": [
-      "P/E requiere 12 observaciones hist\u00f3ricas para poder compararse; actualmente s\u00f3lo hay 2 disponibles, principalmente porque la m\u00e9trica estuvo matem\u00e1ticamente indefinida durante buena parte de la historia de la empresa.",
+      "P/E requiere 12 observaciones hist\u00f3ricas para poder compararse; actualmente s\u00f3lo hay 0 disponibles.",
       "Precio/valor libro requiere 12 observaciones hist\u00f3ricas para poder compararse; actualmente s\u00f3lo hay 2 disponibles, principalmente porque no se pudo emparejar de forma confiable una cifra complementaria requerida en muchos per\u00edodos.",
-      "Rendimiento de flujo de caja libre requiere 12 observaciones hist\u00f3ricas para poder compararse; actualmente s\u00f3lo hay 3 disponibles, principalmente porque no se pudo emparejar de forma confiable una cifra complementaria requerida en muchos per\u00edodos."
+      "Rendimiento de flujo de caja libre requiere 12 observaciones hist\u00f3ricas para poder compararse; actualmente s\u00f3lo hay 2 disponibles, principalmente porque no se pudo emparejar de forma confiable una cifra complementaria requerida en muchos per\u00edodos."
     ]
   }
 }

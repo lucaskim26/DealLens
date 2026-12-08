@@ -10,7 +10,12 @@ import { MetricChart } from "./MetricChart";
 import { MetricsTable, type MetricsTableRow } from "./MetricsTable";
 import { DerivedLegend } from "./DerivedLegend";
 import { ProvenanceNote } from "./ProvenanceNote";
-import { collectFlags } from "../lib/provenanceFlags";
+import {
+  combineProvenance,
+  readStringList,
+  rowProvenance,
+  type FigureProvenance,
+} from "../lib/provenanceFlags";
 
 const CHART_METRICS = ["revenue_yoy_growth", "gross_margin", "free_cash_flow", "current_ratio", "leverage_ratio"];
 const TABLE_METRICS = [
@@ -55,8 +60,14 @@ function buildTableRows(
       // the published CalculatedMetrics. An undefined field means the row
       // predates provenance being recorded, and is reported as unassessed
       // at section level rather than as an empty per-cell list here.
-      if (m.provenance_flags && m.provenance_flags.length > 0) {
-        row.provenanceFlags[key] = m.provenance_flags;
+      //
+      // Milestone 16.4 (F2): only a VALID non-empty flag list marks a cell.
+      // A malformed one (a string, say, whose `.length` is truthy) used to
+      // reach MetricsTable as-is and crash its `.map`; it is now left to
+      // the section note, which reports it as unreadable.
+      const cellFlags = readStringList(m.provenance_flags);
+      if (cellFlags !== null && cellFlags.length > 0) {
+        row.provenanceFlags[key] = cellFlags;
       }
       // Marking and explaining are decided separately and on purpose: the
       // mark comes from the inputs (always present), the explanation from
@@ -116,11 +127,13 @@ export function MetricsExplorer({
   const shown = TABLE_METRICS.flatMap((key) =>
     (calculated[key] ?? []).filter((m) => m.period_type === periodTypeFor(key, periodType)),
   );
-  const tableProvenance = shown.length === 0
-    ? { assessed: true as const, flags: [] }
-    : shown.some((m) => m.provenance_flags === undefined)
-      ? { assessed: false as const }
-      : { assessed: true as const, flags: collectFlags(shown.map((m) => m.provenance_flags)) };
+  // `shown.length === 0` renders nothing below (no table, no chart), so the
+  // clean value there is never displayed. Rows are read with the shared
+  // rowProvenance rule (M16.4 F2): absent -> unstamped, null or malformed
+  // -> unreadable, never clean.
+  const tableProvenance: FigureProvenance = shown.length === 0
+    ? { assessed: true, flags: [] }
+    : combineProvenance(shown.map((m) => rowProvenance(m.provenance_flags)));
 
   if (tableRows.length === 0 && chartSeries.length === 0) return null;
 

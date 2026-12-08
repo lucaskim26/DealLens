@@ -14,9 +14,18 @@ import tailwindcss from '@tailwindcss/vite'
 // 'unknown' when git cannot answer -- an exported tarball, or a checkout
 // without history. A null expectation cannot contradict anything, so the app
 // treats it as "no expectation" rather than as a mismatch.
+//
+// It is the last commit that changed ENGINE code (anything outside the
+// generated trees), not HEAD: committing the published data makes a new
+// HEAD, so HEAD could never equal the commit that produced that data.
+// Same rule as scripts/verify_publication.mjs.
 function engineCommit(): string {
   try {
-    return execSync('git rev-parse HEAD', { encoding: 'utf8' }).trim()
+    const out = execSync(
+      'git log -1 --format=%H -- . ":(exclude)data" ":(exclude)frontend/public/data"',
+      { encoding: 'utf8', cwd: '..', stdio: ['ignore', 'pipe', 'ignore'] },
+    ).trim()
+    return out || 'unknown'
   } catch {
     return 'unknown'
   }

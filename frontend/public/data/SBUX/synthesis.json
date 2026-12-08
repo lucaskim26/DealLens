@@ -16,11 +16,22 @@
       "fiscal_year": 2025,
       "end": "2025-09-28",
       "direction": "mixed",
-      "metrics_available": 3,
+      "metrics_available": 2,
       "metrics_expected": 3,
-      "missing_metrics": []
+      "missing_metrics": [
+        "price_to_book"
+      ],
+      "disclosed_metrics": [
+        "fcf_yield"
+      ]
     },
-    "label": "Calidad del negocio d\u00e9bil \u00b7 Evidencia de valuaci\u00f3n mixta"
+    "label": "Calidad del negocio d\u00e9bil \u00b7 Evidencia de valuaci\u00f3n mixta",
+    "out_of_period_valuation": [
+      {
+        "metric": "price_to_book",
+        "end": "2018-09-30"
+      }
+    ]
   },
   "Q": {
     "period_type": "Q",
@@ -38,11 +49,27 @@
       "period_type": "Q",
       "fiscal_year": 2026,
       "end": "2026-06-28",
-      "direction": "mixed",
-      "metrics_available": 3,
+      "direction": "fair",
+      "metrics_available": 1,
       "metrics_expected": 3,
-      "missing_metrics": []
+      "missing_metrics": [
+        "pe_ratio",
+        "price_to_book"
+      ],
+      "disclosed_metrics": [
+        "fcf_yield"
+      ]
     },
-    "label": "Calidad del negocio d\u00e9bil \u00b7 Evidencia de valuaci\u00f3n mixta"
+    "label": "Calidad del negocio d\u00e9bil \u00b7 Valuaci\u00f3n en l\u00ednea con su propia historia",
+    "out_of_period_valuation": [
+      {
+        "metric": "pe_ratio",
+        "end": "2021-06-27"
+      },
+      {
+        "metric": "price_to_book",
+        "end": "2018-07-01"
+      }
+    ]
   }
 }

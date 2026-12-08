@@ -50,6 +50,7 @@ from .models import (
     BusinessQualityRead,
     CalculatedMetric,
     DealLensTake,
+    OutOfPeriodValuation,
     SynthesisResult,
     ValuationInsight,
     ValuationRead,
@@ -192,6 +193,38 @@ def _compose_label(business_quality: BusinessQualityRead | None, valuation: Valu
     return f"{quality_label} · {valuation_label}"
 
 
+def split_by_period(
+    valuation_insights: list[ValuationInsight],
+    period_type: str,
+    period_end: str | None,
+) -> tuple[list[ValuationInsight], tuple[OutOfPeriodValuation, ...]]:
+    """(readings for this period, readings that describe another period).
+
+    v0.1 integrity rule: a valuation reading may describe a period only if
+    its own `end` IS that period's end. Each valuation rule anchors on the
+    latest period its metric happens to have, and for quarterly P/E that
+    can be years old (a TTM window needs four discrete quarters of EPS, and
+    fiscal Q4 EPS is rarely filed discretely). Letting that reading feed
+    the current period's verdict claimed more than the evidence shows.
+
+    `period_end` None means the caller has no period identity to anchor on
+    (no Take); the latest end among the readings then defines the period,
+    and the rule still applies, so readings of different periods are never
+    combined into one verdict.
+    """
+    period_insights = [i for i in valuation_insights if i.period_type == period_type]
+    if not period_insights:
+        return [], ()
+    anchor = period_end if period_end is not None else max(i.end for i in period_insights)
+    current = [i for i in period_insights if i.end == anchor]
+    elsewhere = tuple(
+        OutOfPeriodValuation(metric=i.metric, end=i.end)
+        for i in sorted(period_insights, key=lambda i: i.metric)
+        if i.end != anchor
+    )
+    return current, elsewhere
+
+
 def synthesize(
     take: DealLensTake | None,
     valuation_insights: list[ValuationInsight],
@@ -205,7 +238,10 @@ def synthesize(
     both axes are empty. Never a forced quadrant: either axis alone is
     enough to produce a SynthesisResult."""
     business_quality = classify_business_quality(take)
-    valuation = classify_valuation(valuation_insights, period_type, flagged_metrics)
+    current, out_of_period = split_by_period(
+        valuation_insights, period_type, business_quality.end if business_quality else None,
+    )
+    valuation = classify_valuation(current, period_type, flagged_metrics)
 
     if business_quality is None and valuation is None:
         return None
@@ -220,6 +256,7 @@ def synthesize(
         business_quality=business_quality,
         valuation=valuation,
         label=_compose_label(business_quality, valuation),
+        out_of_period_valuation=out_of_period,
     )
 
 

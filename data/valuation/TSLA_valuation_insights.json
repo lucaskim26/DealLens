@@ -108,114 +108,6 @@
     ]
   },
   {
-    "topic": "pe_valuation",
-    "metric": "pe_ratio",
-    "period_type": "Q",
-    "fiscal_year": 2026,
-    "end": "2026-06-30",
-    "level": "high",
-    "headline": "El P/E est\u00e1 elevado respecto de su propia historia",
-    "detail": "P/E a 30/06/2026: 267,55x vs. mediana de 12 per\u00edodos con datos de 143,21x",
-    "evidence": [
-      {
-        "metric": "pe_ratio",
-        "period_type": "Q",
-        "fiscal_year": 2022,
-        "end": "2022-09-30",
-        "value": 75.41914191419141,
-        "derived": false
-      },
-      {
-        "metric": "pe_ratio",
-        "period_type": "Q",
-        "fiscal_year": 2023,
-        "end": "2023-03-31",
-        "value": 50.09451219512196,
-        "derived": false
-      },
-      {
-        "metric": "pe_ratio",
-        "period_type": "Q",
-        "fiscal_year": 2023,
-        "end": "2023-06-30",
-        "value": 85.67202572347266,
-        "derived": false
-      },
-      {
-        "metric": "pe_ratio",
-        "period_type": "Q",
-        "fiscal_year": 2023,
-        "end": "2023-09-30",
-        "value": 69.33110367892976,
-        "derived": false
-      },
-      {
-        "metric": "pe_ratio",
-        "period_type": "Q",
-        "fiscal_year": 2024,
-        "end": "2024-03-31",
-        "value": 116.30612244897958,
-        "derived": false
-      },
-      {
-        "metric": "pe_ratio",
-        "period_type": "Q",
-        "fiscal_year": 2024,
-        "end": "2024-06-30",
-        "value": 149.08490566037736,
-        "derived": false
-      },
-      {
-        "metric": "pe_ratio",
-        "period_type": "Q",
-        "fiscal_year": 2024,
-        "end": "2024-09-30",
-        "value": 137.34183673469389,
-        "derived": false
-      },
-      {
-        "metric": "pe_ratio",
-        "period_type": "Q",
-        "fiscal_year": 2025,
-        "end": "2025-03-31",
-        "value": 183.8387096774193,
-        "derived": false
-      },
-      {
-        "metric": "pe_ratio",
-        "period_type": "Q",
-        "fiscal_year": 2025,
-        "end": "2025-06-30",
-        "value": 215.0068027210884,
-        "derived": false
-      },
-      {
-        "metric": "pe_ratio",
-        "period_type": "Q",
-        "fiscal_year": 2025,
-        "end": "2025-09-30",
-        "value": 297.06849315068496,
-        "derived": false
-      },
-      {
-        "metric": "pe_ratio",
-        "period_type": "Q",
-        "fiscal_year": 2026,
-        "end": "2026-03-31",
-        "value": 387.9381443298969,
-        "derived": false
-      },
-      {
-        "metric": "pe_ratio",
-        "period_type": "Q",
-        "fiscal_year": 2026,
-        "end": "2026-06-30",
-        "value": 267.54700854700855,
-        "derived": false
-      }
-    ]
-  },
-  {
     "topic": "pb_valuation",
     "metric": "price_to_book",
     "period_type": "Q",
@@ -336,9 +228,9 @@
       {
         "metric": "fcf_yield",
         "period_type": "Q",
-        "fiscal_year": 2019,
-        "end": "2019-09-30",
-        "value": 0.017641348454737294,
+        "fiscal_year": 2016,
+        "end": "2016-09-30",
+        "value": -0.032695405885175895,
         "derived": true
       },
       {
@@ -346,7 +238,7 @@
         "period_type": "Q",
         "fiscal_year": 2020,
         "end": "2020-03-31",
-        "value": 0.00791120991620171,
+        "value": 0.0038778619324209397,
         "derived": false
       },
       {

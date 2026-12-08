@@ -22,9 +22,14 @@
         "direction": "mixed",
         "metrics_available": 3,
         "metrics_expected": 3,
-        "missing_metrics": []
+        "missing_metrics": [],
+        "disclosed_metrics": [
+          "fcf_yield",
+          "price_to_book"
+        ]
       },
-      "label": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n mixta"
+      "label": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n mixta",
+      "out_of_period_valuation": []
     },
     "headline": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n mixta",
     "evidence_status": "Calidad del negocio basada en 5 de 5 dimensiones. Valuaci\u00f3n basada en 3 de 3 m\u00e9tricas.",
@@ -50,15 +55,24 @@
         "period_type": "Q",
         "fiscal_year": 2026,
         "end": "2026-06-30",
-        "direction": "mixed",
-        "metrics_available": 3,
+        "direction": "fair",
+        "metrics_available": 2,
         "metrics_expected": 3,
-        "missing_metrics": []
+        "missing_metrics": [
+          "pe_ratio"
+        ],
+        "disclosed_metrics": [
+          "fcf_yield",
+          "price_to_book"
+        ]
       },
-      "label": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n mixta"
+      "label": "Calidad del negocio mixta \u00b7 Valuaci\u00f3n en l\u00ednea con su propia historia",
+      "out_of_period_valuation": []
     },
-    "headline": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n mixta",
-    "evidence_status": "Calidad del negocio basada en 5 de 5 dimensiones. Valuaci\u00f3n basada en 3 de 3 m\u00e9tricas.",
-    "caveats": []
+    "headline": "Calidad del negocio mixta \u00b7 Valuaci\u00f3n en l\u00ednea con su propia historia",
+    "evidence_status": "Calidad del negocio basada en 5 de 5 dimensiones. Valuaci\u00f3n basada en 2 de 3 m\u00e9tricas.",
+    "caveats": [
+      "P/E requiere 12 observaciones hist\u00f3ricas para poder compararse; actualmente s\u00f3lo hay 0 disponibles."
+    ]
   }
 }

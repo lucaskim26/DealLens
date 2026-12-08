@@ -174,7 +174,7 @@ def sync_derivations(ticker: str, dest_dir: Path) -> int:
         )
     payload = build_derivation_index(json.loads(source.read_text()))
     dest_path = dest_dir / DERIVATIONS_FILE
-    dest_path.write_text(json.dumps(payload, indent=2))
+    dest_path.write_text(json.dumps(payload, indent=2), newline="\n")
     print(f"wrote {_fmt(dest_path)} ({payload['count']} derived facts from {_fmt(source)})")
     return payload["count"]
 
@@ -209,7 +209,7 @@ def build_gaps_payload(ticker: str) -> dict:
     for source, stage, level in gap_sources_for(ticker):
         if not source.exists():
             stages[stage] = {
-                "source": str(source.relative_to(ROOT)),
+                "source": source.relative_to(ROOT).as_posix(),
                 "present": False,
                 "period_level": [],
                 "topic_level": [],
@@ -217,7 +217,7 @@ def build_gaps_payload(ticker: str) -> dict:
             continue
         payload = json.loads(source.read_text())
         entry: dict = {
-            "source": str(source.relative_to(ROOT)),
+            "source": source.relative_to(ROOT).as_posix(),
             "present": True,
             "period_level": [],
             "topic_level": [],
@@ -247,7 +247,7 @@ def sync_gaps(ticker: str, dest_dir: Path) -> int:
     same reason sync_derivations writes an empty index: a missing file and
     an empty one mean different things to a fetch."""
     payload = build_gaps_payload(ticker)
-    (dest_dir / GAPS_FILE).write_text(json.dumps(payload, indent=2))
+    (dest_dir / GAPS_FILE).write_text(json.dumps(payload, indent=2), newline="\n")
     total = sum(
         len(stage["period_level"]) + len(stage["topic_level"])
         for stage in payload["stages"].values()
@@ -273,7 +273,7 @@ def _fmt(path: Path) -> str:
     so this never raises for a caller (e.g. a test) using a directory
     outside ROOT."""
     try:
-        return str(path.relative_to(ROOT))
+        return path.relative_to(ROOT).as_posix()
     except ValueError:
         return str(path)
 
@@ -342,7 +342,7 @@ def write_ticker_manifest(ticker: str, dest_dir: Path) -> None:
     manifest = provenance.build_manifest(
         ticker, dest_dir, inputs, provenance.validation_summary(dest_dir)
     )
-    (dest_dir / provenance.MANIFEST_FILE).write_text(json.dumps(manifest, indent=2))
+    (dest_dir / provenance.MANIFEST_FILE).write_text(json.dumps(manifest, indent=2), newline="\n")
     engine = manifest["engine"]
     state = "dirty" if engine["dirty"] else "clean"
     commit = (engine["commit"] or "unknown")[:12]
@@ -387,7 +387,7 @@ def write_manifest(dest_root: Path, tickers: list[str]) -> None:
             continue
         manifest.append(json.loads(company_path.read_text()))
     manifest_path = dest_root / "companies.json"
-    manifest_path.write_text(json.dumps(manifest, indent=2))
+    manifest_path.write_text(json.dumps(manifest, indent=2), newline="\n")
     print(f"wrote {_fmt(manifest_path)} ({len(manifest)} companies)")
 
 
@@ -456,7 +456,7 @@ def _swap(staging: Path, dest_root: Path) -> None:
 def write_publication(dest_root: Path, tickers: list[str]) -> None:
     record = provenance.build_publication(dest_root, tickers)
     path = dest_root / provenance.PUBLICATION_FILE
-    path.write_text(json.dumps(record, indent=2))
+    path.write_text(json.dumps(record, indent=2), newline="\n")
     present = sum(1 for t in record["tickers"] if t["present"])
     print(f"wrote {_fmt(path)} ({present} of {len(tickers)} tickers stamped)")
 

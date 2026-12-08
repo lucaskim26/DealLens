@@ -1,5 +1,6 @@
 import type { ModuleSlug } from "./modules";
 import { MODULES } from "./modules";
+import { readStringList } from "./provenanceFlags";
 import type { Assessment } from "../components/analysis/AssessmentPanel";
 
 // Milestone 16.0 step 3: analyses that survive a reload.
@@ -46,9 +47,25 @@ export interface MultipleSnapshot {
   priceDate: string | null;
   /** Named limitations of this figure's provenance, frozen WITH it. A
    * journal entry read six months from now must still disclose what it
-   * disclosed the day it was written, so this cannot be looked up live. */
-  provenanceFlags: string[];
+   * disclosed the day it was written, so this cannot be looked up live.
+   *
+   * THREE STATES (Milestone 16.2 remediation A), the same three the
+   * published `provenance_flags` field has:
+   *
+   *     []        assessed, nothing to disclose
+   *     [flag..]  assessed, carries these limitations
+   *     null      NOT assessed -- the figure was frozen from a row that
+   *               carried no provenance record, or the record predates
+   *               this field. Never rendered as clean.
+   *
+   * The 16.1 shape was a plain `string[]` filled with `?? []`, which froze
+   * an unassessed figure exactly as a clean one. */
+  provenanceFlags: string[] | null;
 }
+
+/** The snapshot shape whose `provenanceFlags` is three-valued. Records
+ * without it were written by the 16.1 shape, where `[]` is ambiguous. */
+export const SNAPSHOT_PROVENANCE_VERSION = 2;
 
 export interface ValuationSnapshot {
   periodType: "FY" | "Q";
@@ -60,14 +77,21 @@ export interface ValuationSnapshot {
    * that was stored -- NOT because they were verified to agree. Such a
    * record is never presented as though its provenance were checked. */
   legacyFlatProvenance?: boolean;
+  /** SNAPSHOT_PROVENANCE_VERSION when each multiple's `provenanceFlags`
+   * distinguishes `[]` from `null`. Absent on records written before that,
+   * whose `[]` cannot be trusted to mean "assessed clean". */
+  provenanceVersion?: number;
 }
 
+/** A multiple with no figure. Its provenance is `null`: there is nothing
+ * assessed to report, and a default of `[]` would make any fixture or
+ * caller that fills in a value silently clean. */
 export const EMPTY_MULTIPLE: MultipleSnapshot = {
   value: null,
   periodEnd: null,
   price: null,
   priceDate: null,
-  provenanceFlags: [],
+  provenanceFlags: null,
 };
 
 /** Why a conclusion was recorded without freezing the multiples.
@@ -311,20 +335,41 @@ interface LegacyFlatSnapshot {
  * INTC they demonstrably did not. The migration therefore sets
  * `legacyFlatProvenance`, and every surface that reads a snapshot says so
  * rather than attributing one price to three figures.
+ *
+ * NOR IS UNKNOWN PROVENANCE UPGRADED TO CLEAN (Milestone 16.2 remediation
+ * A). A per-multiple record written before `provenanceVersion` existed
+ * froze `provenance_flags ?? []`, so its `[]` may be a figure nobody
+ * assessed -- and for every snapshot taken from the corpus published so
+ * far, it was: no published valuation row carried the field. Such an `[]`
+ * is read as `null`. A non-empty list is kept, because a flag can only have
+ * come from a row that was assessed. Every record this returns is in the
+ * three-valued shape, so a re-save cannot re-introduce the ambiguity.
  */
 export function migrateSnapshot(raw: unknown): ValuationSnapshot | null {
   if (raw === null || raw === undefined || typeof raw !== "object") return null;
 
-  // Already the current shape: trust it, but make sure the three multiples
-  // exist so no consumer has to guard them.
+  // Already a per-multiple shape: make sure the three multiples exist so no
+  // consumer has to guard them, and resolve what their flags mean.
   if ("pe" in raw || "pb" in raw) {
     const current = raw as Partial<ValuationSnapshot>;
+    const trustEmpty = current.provenanceVersion === SNAPSHOT_PROVENANCE_VERSION;
+    const multiple = (stored: Partial<MultipleSnapshot> | undefined): MultipleSnapshot => {
+      const merged = { ...EMPTY_MULTIPLE, ...(stored ?? {}) };
+      // M16.4: the shared reading -- a list with a malformed entry is not
+      // a valid record either, so it is null, never partially kept.
+      const flags = readStringList(merged.provenanceFlags);
+      return {
+        ...merged,
+        provenanceFlags: flags === null || (flags.length === 0 && !trustEmpty) ? null : flags,
+      };
+    };
     return {
       periodType: current.periodType === "Q" ? "Q" : "FY",
-      pe: { ...EMPTY_MULTIPLE, ...(current.pe ?? {}) },
-      pb: { ...EMPTY_MULTIPLE, ...(current.pb ?? {}) },
-      fcfYield: { ...EMPTY_MULTIPLE, ...(current.fcfYield ?? {}) },
+      pe: multiple(current.pe),
+      pb: multiple(current.pb),
+      fcfYield: multiple(current.fcfYield),
       ...(current.legacyFlatProvenance ? { legacyFlatProvenance: true } : {}),
+      provenanceVersion: SNAPSHOT_PROVENANCE_VERSION,
     };
   }
 
@@ -334,8 +379,8 @@ export function migrateSnapshot(raw: unknown): ValuationSnapshot | null {
     price: flat.price ?? null,
     priceDate: flat.priceDate ?? null,
     // A legacy record carries no flags. That is an absence of information,
-    // never evidence that there was nothing to disclose.
-    provenanceFlags: [],
+    // never evidence that there was nothing to disclose -- so `null`.
+    provenanceFlags: null,
   };
   return {
     periodType: flat.periodType === "Q" ? "Q" : "FY",
@@ -343,6 +388,7 @@ export function migrateSnapshot(raw: unknown): ValuationSnapshot | null {
     pb: { ...shared, value: flat.pbRatio ?? null },
     fcfYield: { ...shared, value: flat.fcfYield ?? null },
     legacyFlatProvenance: true,
+    provenanceVersion: SNAPSHOT_PROVENANCE_VERSION,
   };
 }
 
@@ -474,7 +520,11 @@ export function buildSnapshot(
       price: price?.value ?? null,
       priceDate: price?.end ?? null,
       // Frozen with the figure, so the disclosure survives a republish.
-      provenanceFlags: [...(latest.provenance_flags ?? [])],
+      // An absent field is frozen as `null` -- NOT assessed -- never as
+      // `[]`, which would be the positive claim that nothing was flagged.
+      provenanceFlags:
+        // M16.4: the same reading every other consumer uses.
+        readStringList(latest.provenance_flags),
     };
   };
 
@@ -483,6 +533,26 @@ export function buildSnapshot(
     pe: multipleOf("pe_ratio"),
     pb: multipleOf("price_to_book"),
     fcfYield: multipleOf("fcf_yield"),
+    provenanceVersion: SNAPSHOT_PROVENANCE_VERSION,
+  };
+}
+
+/** What a compact surface (the journal list) must say about a frozen
+ * snapshot's provenance: whether any FIGURE IT SHOWS carries a flag, and
+ * whether any was frozen without an assessment.
+ *
+ * Final-review fix S1. The journal list printed the frozen multiples with
+ * neither, so a flagged or unassessed figure read exactly like a clean
+ * one. Only multiples with a value count -- a dash qualifies nothing. Both
+ * can be true at once, and then both are said. */
+export function snapshotProvenanceSummary(snapshot: ValuationSnapshot): {
+  flagged: boolean;
+  unassessed: boolean;
+} {
+  const shown = [snapshot.pe, snapshot.pb, snapshot.fcfYield].filter((m) => m.value !== null);
+  return {
+    flagged: shown.some((m) => (m.provenanceFlags ?? []).length > 0),
+    unassessed: shown.some((m) => m.provenanceFlags === null),
   };
 }
 

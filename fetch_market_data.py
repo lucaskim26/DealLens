@@ -59,7 +59,7 @@ def main() -> None:
 
     prices = parse_weekly_prices(raw)
     parsed_path.parent.mkdir(parents=True, exist_ok=True)
-    parsed_path.write_text(json.dumps([{"date": p.date, "close": p.close} for p in prices], indent=2))
+    parsed_path.write_text(json.dumps([{"date": p.date, "close": p.close} for p in prices], indent=2), newline="\n")
 
     print(f"\nTicker: {ticker}")
     print("=" * 72)
