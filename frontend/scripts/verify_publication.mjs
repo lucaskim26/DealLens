@@ -51,12 +51,30 @@ function sha256(path) {
   return createHash("sha256").update(readFileSync(path)).digest("hex");
 }
 
-function buildCommit() {
+// The trees the pipeline writes (src/provenance.py GENERATED_TREES).
+const GENERATED_TREES = ["data", "frontend/public/data"];
+
+/** The last commit that changed ENGINE code -- anything outside the
+ * generated trees. Not HEAD: committing the published data necessarily
+ * makes a new HEAD, so "data commit === HEAD" could never hold for a
+ * build of a commit that contains its own data. A later commit that only
+ * touches the generated trees leaves the engine, and this value, as is. */
+export function engineCommitAt(repo = REPO) {
   try {
-    return execSync("git rev-parse HEAD", { cwd: REPO, encoding: "utf8" }).trim();
+    const excludes = GENERATED_TREES.map((t) => `":(exclude)${t}"`).join(" ");
+    const out = execSync(`git log -1 --format=%H -- . ${excludes}`, {
+      cwd: repo,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    return out || null; // shallow clone without that commit: unknown
   } catch {
     return null;
   }
+}
+
+function buildCommit() {
+  return engineCommitAt();
 }
 
 /** Collected rather than thrown one at a time: a reviewer should see every

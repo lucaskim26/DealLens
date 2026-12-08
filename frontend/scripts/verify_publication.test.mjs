@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { verify } from "./verify_publication.mjs";
+import { engineCommitAt, verify } from "./verify_publication.mjs";
 
 // Milestone 16.1, S4b. This verifier can block every deploy, so the
 // PASSING case is tested as carefully as the failures: a check that fails
@@ -189,5 +189,23 @@ describe("verify_publication", () => {
     publish({ commit: OTHER, stalePriceOutputs: 5 });
     const problems = verify({ dataDir: dir, expectedCommit: COMMIT });
     expect(problems.length).toBeGreaterThan(1);
+  });
+});
+
+describe("engineCommitAt", () => {
+  it("names a commit, not HEAD-by-definition, so committing data cannot break the match", () => {
+    const commit = engineCommitAt();
+    // In this repository git answers; a tarball or a shallow clone without
+    // the engine commit yields null, which verify() treats as no expectation.
+    if (commit !== null) expect(commit).toMatch(/^[0-9a-f]{40}$/);
+  });
+
+  it("is null, never a guess, where git cannot answer", () => {
+    const empty = mkdtempSync(join(tmpdir(), "deallens-nogit-"));
+    try {
+      expect(engineCommitAt(empty)).toBeNull();
+    } finally {
+      rmSync(empty, { recursive: true, force: true });
+    }
   });
 });
