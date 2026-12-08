@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "published_at": "2026-12-08T00:48:14+00:00",
+  "published_at": "2026-12-08T00:51:34+00:00",
   "engine": {
-    "commit": "593cda80760f31d63709208c293024feec386d52",
+    "commit": "04294e2b39bfa7d40eda1f487394c2caf73f4473",
     "dirty": false
   },
   "runtime": {
@@ -15,115 +15,115 @@
   "tickers": [
     {
       "ticker": "AAPL",
-      "manifest_sha256": "7111fe3b28c063b1aef0da2069087668c944ad6ab22aa3c212d458985e4d042f",
+      "manifest_sha256": "7d9cf99982d88f9447a09bd36e8ee0167f1dadb3d25c9a092302f1d3927cb047",
       "present": true,
-      "generated_at": "2026-12-08T00:48:08+00:00",
-      "engine_commit": "593cda80760f31d63709208c293024feec386d52"
+      "generated_at": "2026-12-08T00:51:28+00:00",
+      "engine_commit": "04294e2b39bfa7d40eda1f487394c2caf73f4473"
     },
     {
       "ticker": "AMD",
-      "manifest_sha256": "02ae954d9a9e828716c11054bcb84cb4a943a520ca161a66ba0967955ecd1b12",
+      "manifest_sha256": "31a127dddfa492ca9e233f8a0173c497b951ad0e1293883f8e496a67eb6c7989",
       "present": true,
-      "generated_at": "2026-12-08T00:48:09+00:00",
-      "engine_commit": "593cda80760f31d63709208c293024feec386d52"
+      "generated_at": "2026-12-08T00:51:28+00:00",
+      "engine_commit": "04294e2b39bfa7d40eda1f487394c2caf73f4473"
     },
     {
       "ticker": "BA",
-      "manifest_sha256": "2252c9a82337de3b3db47a40be3b9d421951bf27fe9ab6cd39bbc66847c31331",
+      "manifest_sha256": "b21d54640e308c2866d3781e23d5ef8d78103c811a3dd5908d1d0b72017c575a",
       "present": true,
-      "generated_at": "2026-12-08T00:48:09+00:00",
-      "engine_commit": "593cda80760f31d63709208c293024feec386d52"
+      "generated_at": "2026-12-08T00:51:29+00:00",
+      "engine_commit": "04294e2b39bfa7d40eda1f487394c2caf73f4473"
     },
     {
       "ticker": "CVNA",
-      "manifest_sha256": "6f165e50964ec23f2851575ae21ae7dda3104b34b7c721358f6b0bf6d9245a41",
+      "manifest_sha256": "272cebca778ecb7f78fa39c2d1d92530512d83a277b27f27ec55dd1d7443e30a",
       "present": true,
-      "generated_at": "2026-12-08T00:48:10+00:00",
-      "engine_commit": "593cda80760f31d63709208c293024feec386d52"
+      "generated_at": "2026-12-08T00:51:29+00:00",
+      "engine_commit": "04294e2b39bfa7d40eda1f487394c2caf73f4473"
     },
     {
       "ticker": "INTC",
-      "manifest_sha256": "4e7aba918aa2253d195eb47daf67e6a0f0f624774c73d8b4406f393b2cc0c56a",
+      "manifest_sha256": "b6ac49388a83c166f0cfa47ff3846880c93498059df2d9f931517a09f9f9df3b",
       "present": true,
-      "generated_at": "2026-12-08T00:48:10+00:00",
-      "engine_commit": "593cda80760f31d63709208c293024feec386d52"
+      "generated_at": "2026-12-08T00:51:29+00:00",
+      "engine_commit": "04294e2b39bfa7d40eda1f487394c2caf73f4473"
     },
     {
       "ticker": "KO",
-      "manifest_sha256": "39ebb0da95edf7ffee61d2f8395debcc7637bf5b77b76174b95bf2f3d11a4b14",
+      "manifest_sha256": "35ce3f7f44fdb866509e1404ecae487903e779734906347b6666eeeef0b03fbf",
       "present": true,
-      "generated_at": "2026-12-08T00:48:10+00:00",
-      "engine_commit": "593cda80760f31d63709208c293024feec386d52"
+      "generated_at": "2026-12-08T00:51:30+00:00",
+      "engine_commit": "04294e2b39bfa7d40eda1f487394c2caf73f4473"
     },
     {
       "ticker": "MELI",
-      "manifest_sha256": "80b5650a88796684fd68754cb49e53cba80db4ee3d1a80ffa2f3cadb512662a4",
+      "manifest_sha256": "5589cd6077f78777d539e196937cdff8d0d4c12da70c905a7c05c3f891ca359d",
       "present": true,
-      "generated_at": "2026-12-08T00:48:11+00:00",
-      "engine_commit": "593cda80760f31d63709208c293024feec386d52"
+      "generated_at": "2026-12-08T00:51:30+00:00",
+      "engine_commit": "04294e2b39bfa7d40eda1f487394c2caf73f4473"
     },
     {
       "ticker": "META",
-      "manifest_sha256": "5c03316da15d1cf62644faa6147d7ae310737594d86018b8fb9830e6fd14942f",
+      "manifest_sha256": "f610d30c51b671ea4aadd2a1d34d2f5ac1e303150986b55e818b2eacb78a3596",
       "present": true,
-      "generated_at": "2026-12-08T00:48:11+00:00",
-      "engine_commit": "593cda80760f31d63709208c293024feec386d52"
+      "generated_at": "2026-12-08T00:51:30+00:00",
+      "engine_commit": "04294e2b39bfa7d40eda1f487394c2caf73f4473"
     },
     {
       "ticker": "MU",
-      "manifest_sha256": "965a7356f53b5df945b56397cfd2a09541d175f604cbe23ade5eb871804a425b",
+      "manifest_sha256": "d4366f2c581f182936a511ee6ef6243cc49ee525e0f583525a2fe27cdc40a01d",
       "present": true,
-      "generated_at": "2026-12-08T00:48:11+00:00",
-      "engine_commit": "593cda80760f31d63709208c293024feec386d52"
+      "generated_at": "2026-12-08T00:51:31+00:00",
+      "engine_commit": "04294e2b39bfa7d40eda1f487394c2caf73f4473"
     },
     {
       "ticker": "NKE",
-      "manifest_sha256": "a9e802567bba24dcd97846f47c85f8a684a286fe504fc19b3bca591a417e59ce",
+      "manifest_sha256": "4002ae1d9de3180045d295502d9168662332bfbfd539d93570b99ba73138631b",
       "present": true,
-      "generated_at": "2026-12-08T00:48:12+00:00",
-      "engine_commit": "593cda80760f31d63709208c293024feec386d52"
+      "generated_at": "2026-12-08T00:51:31+00:00",
+      "engine_commit": "04294e2b39bfa7d40eda1f487394c2caf73f4473"
     },
     {
       "ticker": "NVDA",
-      "manifest_sha256": "e8a3e9ae96617b4cbd9c4a9f84ab4532a1a18571a7ece3609dfc363b788eed5b",
+      "manifest_sha256": "3a6e3d1918b6870dae5d2a6d52c6e27ea78ecbcd0c6ff0549290a8b21c51fd1a",
       "present": true,
-      "generated_at": "2026-12-08T00:48:12+00:00",
-      "engine_commit": "593cda80760f31d63709208c293024feec386d52"
+      "generated_at": "2026-12-08T00:51:32+00:00",
+      "engine_commit": "04294e2b39bfa7d40eda1f487394c2caf73f4473"
     },
     {
       "ticker": "PFE",
-      "manifest_sha256": "74ad8066ed84f09c12026006e95299e3a6f509ee86f837172e90d45525855d11",
+      "manifest_sha256": "d7f917573c1723c8524b398f5787188cc0a12472d37618ed67180dc5a8ab9db2",
       "present": true,
-      "generated_at": "2026-12-08T00:48:13+00:00",
-      "engine_commit": "593cda80760f31d63709208c293024feec386d52"
+      "generated_at": "2026-12-08T00:51:32+00:00",
+      "engine_commit": "04294e2b39bfa7d40eda1f487394c2caf73f4473"
     },
     {
       "ticker": "SBUX",
-      "manifest_sha256": "b06b4af0cf547a42e402b5ab645b6e0969a291c076e7ed510115cad47cef459c",
+      "manifest_sha256": "a0840b0ac3f4afd5e67dc79f92105da30458a999fbdaad3940e7076767743065",
       "present": true,
-      "generated_at": "2026-12-08T00:48:13+00:00",
-      "engine_commit": "593cda80760f31d63709208c293024feec386d52"
+      "generated_at": "2026-12-08T00:51:32+00:00",
+      "engine_commit": "04294e2b39bfa7d40eda1f487394c2caf73f4473"
     },
     {
       "ticker": "T",
-      "manifest_sha256": "a53c55eabef5ac61efeae1b2369da601b6a91231ffaebd776cd622f9cfa576b2",
+      "manifest_sha256": "6b58572dd819c143bfadeb9187b8ff194d78ed6f7202a834169088db29f380fc",
       "present": true,
-      "generated_at": "2026-12-08T00:48:13+00:00",
-      "engine_commit": "593cda80760f31d63709208c293024feec386d52"
+      "generated_at": "2026-12-08T00:51:33+00:00",
+      "engine_commit": "04294e2b39bfa7d40eda1f487394c2caf73f4473"
     },
     {
       "ticker": "TSLA",
-      "manifest_sha256": "1fb5473010ae57d5dfe75cf4b43ecb866c1f7a9c8d1168cf4ad17c7bf06a6742",
+      "manifest_sha256": "19bc6b9e0091ddbca5244ca2038ee1f4a06c763e737792cbbbd959a46ab581ea",
       "present": true,
-      "generated_at": "2026-12-08T00:48:14+00:00",
-      "engine_commit": "593cda80760f31d63709208c293024feec386d52"
+      "generated_at": "2026-12-08T00:51:33+00:00",
+      "engine_commit": "04294e2b39bfa7d40eda1f487394c2caf73f4473"
     },
     {
       "ticker": "WBD",
-      "manifest_sha256": "7fcb2af6a4c03ba381580a6922602b8d549f1bf98f8e2d9f07fd02438edb125e",
+      "manifest_sha256": "d17e71548e38d311dc8cea01e85b68c6aed541846442b60112dd34afc27d2a6a",
       "present": true,
-      "generated_at": "2026-12-08T00:48:14+00:00",
-      "engine_commit": "593cda80760f31d63709208c293024feec386d52"
+      "generated_at": "2026-12-08T00:51:33+00:00",
+      "engine_commit": "04294e2b39bfa7d40eda1f487394c2caf73f4473"
     }
   ]
 }
