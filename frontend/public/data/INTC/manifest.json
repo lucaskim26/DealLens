@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "ticker": "INTC",
-  "generated_at": "2026-12-08T00:19:19+00:00",
+  "generated_at": "2026-12-08T00:30:57+00:00",
   "engine": {
-    "commit": "b4dc18d8784b9f32fc511b9f3cd5acd82a9757e9",
+    "commit": "de501142d99f0bf7668bb6f582df9c912af2c07f",
     "dirty": false
   },
   "runtime": {
@@ -110,14 +110,14 @@
     },
     {
       "name": "read.json",
-      "sha256": "1e7178e9290bea53199eab00f6a3468819afba7492a249222b8a10e49fdf7196",
-      "bytes": 2575,
+      "sha256": "aa797851be8c6205950ca04ce247953cecbac3364d013f6beb5d4e863de5aea0",
+      "bytes": 2777,
       "schema": 1
     },
     {
       "name": "synthesis.json",
-      "sha256": "a2255e01beb92e44aeacaea7c4c8061ff435b6a52445b8081b600f2db5dafd38",
-      "bytes": 1403,
+      "sha256": "6bcfc3f01eef035e9fbe96fb1f0c5354416522bd224a01e4cd93a70cadabbe42",
+      "bytes": 1587,
       "schema": 1
     },
     {

@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "ticker": "BA",
-  "generated_at": "2026-12-08T00:19:18+00:00",
+  "generated_at": "2026-12-08T00:30:56+00:00",
   "engine": {
-    "commit": "b4dc18d8784b9f32fc511b9f3cd5acd82a9757e9",
+    "commit": "de501142d99f0bf7668bb6f582df9c912af2c07f",
     "dirty": false
   },
   "runtime": {
@@ -110,14 +110,14 @@
     },
     {
       "name": "read.json",
-      "sha256": "8eb6ee1c6d80ad3da4df02c164aa81ce99f68c0ccb63dccc6cc4c209c82f56d6",
-      "bytes": 2232,
+      "sha256": "097874ca2b5cce95e7de1140029f04f2c09bc72a3389b53aba0c5b2dfb1fa282",
+      "bytes": 2411,
       "schema": 1
     },
     {
       "name": "synthesis.json",
-      "sha256": "bb0c3371d63387fda67cce334008743c95c60db29d42f115d586e96a64927cb1",
-      "bytes": 1457,
+      "sha256": "5a0352083a2ea8c557720d4159ee1d3030d296800e8432b210565bf3821feb10",
+      "bytes": 1620,
       "schema": 1
     },
     {

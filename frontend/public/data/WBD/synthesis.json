@@ -25,7 +25,8 @@
         "price_to_book"
       ]
     },
-    "label": "Calidad del negocio mixta \u00b7 Cotiza cara respecto de su propia historia"
+    "label": "Calidad del negocio mixta \u00b7 Cotiza cara respecto de su propia historia",
+    "out_of_period_valuation": []
   },
   "Q": {
     "period_type": "Q",
@@ -43,12 +44,20 @@
       "period_type": "Q",
       "fiscal_year": 2026,
       "end": "2026-06-30",
-      "direction": "mixed",
-      "metrics_available": 3,
+      "direction": "rich",
+      "metrics_available": 2,
       "metrics_expected": 3,
-      "missing_metrics": [],
+      "missing_metrics": [
+        "pe_ratio"
+      ],
       "disclosed_metrics": []
     },
-    "label": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n mixta"
+    "label": "Calidad del negocio mixta \u00b7 Cotiza cara respecto de su propia historia",
+    "out_of_period_valuation": [
+      {
+        "metric": "pe_ratio",
+        "end": "2014-12-31"
+      }
+    ]
   }
 }

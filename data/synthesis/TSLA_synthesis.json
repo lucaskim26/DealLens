@@ -24,7 +24,8 @@
         "price_to_book"
       ]
     },
-    "label": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n mixta"
+    "label": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n mixta",
+    "out_of_period_valuation": []
   },
   "Q": {
     "period_type": "Q",
@@ -53,6 +54,7 @@
         "price_to_book"
       ]
     },
-    "label": "Calidad del negocio mixta \u00b7 Valuaci\u00f3n en l\u00ednea con su propia historia"
+    "label": "Calidad del negocio mixta \u00b7 Valuaci\u00f3n en l\u00ednea con su propia historia",
+    "out_of_period_valuation": []
   }
 }

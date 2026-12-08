@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "ticker": "TSLA",
-  "generated_at": "2026-12-08T00:19:22+00:00",
+  "generated_at": "2026-12-08T00:31:01+00:00",
   "engine": {
-    "commit": "b4dc18d8784b9f32fc511b9f3cd5acd82a9757e9",
+    "commit": "de501142d99f0bf7668bb6f582df9c912af2c07f",
     "dirty": false
   },
   "runtime": {
@@ -110,14 +110,14 @@
     },
     {
       "name": "read.json",
-      "sha256": "2004fd0f70fd5944945958af33478dc8044019033551a777729da8e3610a18f8",
-      "bytes": 2378,
+      "sha256": "d2869aaf872d04cd88c2271e4d460a7ea8412ff482a17b4259376810346a2672",
+      "bytes": 2454,
       "schema": 1
     },
     {
       "name": "synthesis.json",
-      "sha256": "911ff93a3d04c0ffb8c5f8bffba945f31b091ee613c3efd6efa894572c63930c",
-      "bytes": 1460,
+      "sha256": "63a9f70783c4a4de6fe5f42158ddaf02640af26ab0f27f087f77a2024929ed99",
+      "bytes": 1532,
       "schema": 1
     },
     {

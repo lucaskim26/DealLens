@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "ticker": "PFE",
-  "generated_at": "2026-12-08T00:19:21+00:00",
+  "generated_at": "2026-12-08T00:30:59+00:00",
   "engine": {
-    "commit": "b4dc18d8784b9f32fc511b9f3cd5acd82a9757e9",
+    "commit": "de501142d99f0bf7668bb6f582df9c912af2c07f",
     "dirty": false
   },
   "runtime": {
@@ -110,14 +110,14 @@
     },
     {
       "name": "read.json",
-      "sha256": "13c5e1dd0187bebb42f2a0c837ae68ceeef6e95656c0391eea8c01cdbb137397",
-      "bytes": 2645,
+      "sha256": "80c260c148300f3485fe1471c8bb7abebb7d3808e5bfe8567951aea863dd9657",
+      "bytes": 2721,
       "schema": 1
     },
     {
       "name": "synthesis.json",
-      "sha256": "39c06fb64be8f7feda23ffe8e32ad9b0f60dda71c1e163641b920dea30b28075",
-      "bytes": 1450,
+      "sha256": "77e461e6b7942d6b5f183cefc5f8e278d22f3389cb78ffcc72c0c4189921a2de",
+      "bytes": 1522,
       "schema": 1
     },
     {

@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "ticker": "WBD",
-  "generated_at": "2026-12-08T00:19:22+00:00",
+  "generated_at": "2026-12-08T00:31:01+00:00",
   "engine": {
-    "commit": "b4dc18d8784b9f32fc511b9f3cd5acd82a9757e9",
+    "commit": "de501142d99f0bf7668bb6f582df9c912af2c07f",
     "dirty": false
   },
   "runtime": {
@@ -110,14 +110,14 @@
     },
     {
       "name": "read.json",
-      "sha256": "2769283ed8b67f1df04b8b744a7e5357f50863ce2ea803d5798befdcdae1631f",
-      "bytes": 2431,
+      "sha256": "bb64fcd5b1702715e385e770af9f9e0bf9381210c90a4660bd063ee6c3e31895",
+      "bytes": 2650,
       "schema": 1
     },
     {
       "name": "synthesis.json",
-      "sha256": "354f8286dda371ba3772009aa309fa3879a01b226d3921f3cff3b824eaf251f5",
-      "bytes": 1389,
+      "sha256": "f22b40a94bce9dacd06b6b0ad9473bdb2df3ad1cd8e37fcab4ad0cc490ba5150",
+      "bytes": 1581,
       "schema": 1
     },
     {

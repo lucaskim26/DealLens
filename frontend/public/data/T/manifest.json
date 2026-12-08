@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "ticker": "T",
-  "generated_at": "2026-12-08T00:19:22+00:00",
+  "generated_at": "2026-12-08T00:31:00+00:00",
   "engine": {
-    "commit": "b4dc18d8784b9f32fc511b9f3cd5acd82a9757e9",
+    "commit": "de501142d99f0bf7668bb6f582df9c912af2c07f",
     "dirty": false
   },
   "runtime": {
@@ -110,14 +110,14 @@
     },
     {
       "name": "read.json",
-      "sha256": "7b6e6627f7c54df022ba4006e431a3a28697d6766fe2f8aa401f43825f82cdce",
-      "bytes": 2647,
+      "sha256": "ac9d40f9045b09f3ed9e6ecfd656bc8247c308261d029d71ed4229d961950af0",
+      "bytes": 2826,
       "schema": 1
     },
     {
       "name": "synthesis.json",
-      "sha256": "e53a574d71e8d32cc4cda591907459cf30ed42c3c69d26bc7f568dd114c5279e",
-      "bytes": 1456,
+      "sha256": "c41c15f359e4d62a2a265a88a352edffe907f8c9fcc7f16010bdfe40adbf2a5e",
+      "bytes": 1619,
       "schema": 1
     },
     {

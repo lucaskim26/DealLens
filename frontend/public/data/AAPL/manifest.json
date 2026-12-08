@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "ticker": "AAPL",
-  "generated_at": "2026-12-08T00:19:17+00:00",
+  "generated_at": "2026-12-08T00:30:55+00:00",
   "engine": {
-    "commit": "b4dc18d8784b9f32fc511b9f3cd5acd82a9757e9",
+    "commit": "de501142d99f0bf7668bb6f582df9c912af2c07f",
     "dirty": false
   },
   "runtime": {
@@ -110,14 +110,14 @@
     },
     {
       "name": "read.json",
-      "sha256": "579f5acfb440add65db90f2759fbde29bcdf95917dd299045a55bdc3a106344a",
-      "bytes": 2209,
+      "sha256": "c7f4e6e208905b54428c90c02b5f0d3ff5c9c6c181717ec239e4beb48a1b0997",
+      "bytes": 2446,
       "schema": 1
     },
     {
       "name": "synthesis.json",
-      "sha256": "f21c7d16bd4c1eccbce4d7912a8c9a5495b8d2636aa6f6b3e3b5407a9a41afd0",
-      "bytes": 1436,
+      "sha256": "89dd6ffe680d4dcc30f75615eb78987807a92f2b0e8548d4a3fe1f3a0417a1b4",
+      "bytes": 1637,
       "schema": 1
     },
     {
