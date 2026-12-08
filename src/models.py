@@ -483,6 +483,21 @@ class ValuationRead:
 
 
 @dataclass(frozen=True)
+class OutOfPeriodValuation:
+    """A valuation reading that exists but describes a DIFFERENT period than
+    the one being read -- e.g. a quarterly P/E from 2021 beside a 2026
+    quarter. It is kept (the history is real) and named, but it never feeds
+    the reading for the period in front of the reader: a five-year-old
+    multiple cannot say whether a company trades rich today."""
+
+    metric: str
+    end: str  # the period the reading actually describes
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
 class SynthesisResult:
     """Milestone 09A: describes the RELATIONSHIP between Business Quality
     and Valuation for one period -- never a combined investment score.
@@ -499,6 +514,10 @@ class SynthesisResult:
     business_quality: BusinessQualityRead | None
     valuation: ValuationRead | None
     label: str  # e.g. "Strong business quality · Trading cheap relative to its own history"
+    # Valuation readings left out of `valuation` because they describe an
+    # earlier period than this one (see OutOfPeriodValuation). Empty means
+    # every available reading matched this period.
+    out_of_period_valuation: tuple[OutOfPeriodValuation, ...] = ()
 
     def to_dict(self) -> dict:
         return asdict(self)

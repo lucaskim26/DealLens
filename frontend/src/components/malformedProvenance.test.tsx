@@ -30,6 +30,8 @@ import { MetricsExplorer } from "./MetricsExplorer";
 import { SynthesisSection } from "./SynthesisSection";
 import { CompanyCard } from "./CompanyGrid";
 
+const FY_2024 = { type: "FY" as const, end: "2024-12-31" };
+
 // Milestone 16.4: malformed provenance and reading safety.
 //
 //   F1  CompanyGrid read a malformed `disclosed_metrics` (number, boolean,
@@ -219,10 +221,10 @@ describe("F2 consistency across consumers", () => {
       const surfaces: [string, () => string][] = [
         ["AnalysisModule", () => html(
           <AnalysisModuleView ticker="T" module={valuacion} calculated={{}} valuation={valuation}
-            insights={[]} valuationInsights={[]} periodType="FY" />,
+            insights={[]} valuationInsights={[]} periodType="FY" periodEnd="2024-12-31" />,
         )],
         ["ValuationSection", () => html(
-          <ValuationSection insights={[insight("pe_ratio"), insight("price_to_book")]} valuation={valuation} />,
+          <ValuationSection period={FY_2024} insights={[insight("pe_ratio"), insight("price_to_book")]} valuation={valuation} />,
         )],
         ["SynthesisSection", () => html(
           <SynthesisSection synthesis={reading()} read={null} valuation={valuation} periodType="FY" />,
@@ -256,7 +258,7 @@ describe("F2 consistency across consumers", () => {
 
   it("the ValuationSection card for the clean metric stays clean beside the malformed one", () => {
     const out = html(
-      <ValuationSection
+      <ValuationSection period={FY_2024}
         insights={[insight("pe_ratio"), insight("price_to_book")]}
         valuation={{ pe_ratio: [row("pe_ratio", null)], price_to_book: [row("price_to_book", [])] }}
       />,

@@ -202,6 +202,7 @@ export function AnalysisScreen() {
               insights={state.data.insights}
               valuationInsights={state.data.valuationInsights ?? []}
               periodType={period}
+              periodEnd={state.data.takes[period]?.end ?? null}
             />
           )}
 

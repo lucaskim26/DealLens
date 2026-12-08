@@ -147,7 +147,7 @@ function setData(f: Fixture, period: "FY" | "Q") {
       status: "ready",
       data: {
         company: { ticker: "TEST", name: "Test", cik: 1 },
-        takes: { FY: {}, Q: {} },
+        takes: { FY: { end: "2024-12-31" }, Q: { end: "2024-09-30" } },
         insights: [],
         calculated: f.calculated,
         valuation: f.valuation,
@@ -195,7 +195,11 @@ describe("DataScreen", () => {
     valuation: CalculatedByMetric | null;
     periodType: "FY" | "Q";
   };
-  type ValuationProps = { insights: ValuationInsight[]; valuation: CalculatedByMetric | null };
+  type ValuationProps = {
+    insights: ValuationInsight[];
+    valuation: CalculatedByMetric | null;
+    period: { type: "FY" | "Q"; end: string | null };
+  };
   type ExplorerProps = { calculated: CalculatedByMetric; periodType: "FY" | "Q" };
 
   it("passes SynthesisSection the period's reading and the published figures, by reference", () => {
@@ -243,13 +247,16 @@ describe("DataScreen", () => {
     expect(last<SynthesisProps>("SynthesisSection").synthesis).toBeNull();
   });
 
-  it("passes ValuationSection only the current period's insights, unmodified", () => {
+  it("passes ValuationSection the insights unmodified and the period it must read", () => {
+    // v0.1: the period filter lives in ValuationSection (lib/valuationPeriod),
+    // which needs the period's END, not only its type, to keep a reading of
+    // an earlier period from speaking for this one.
     const f = fixture();
     setData(f, "Q");
     renderData();
     const p = last<ValuationProps>("ValuationSection");
-    expect(p.insights).toEqual([f.valuationInsights![1]]);
-    expect(p.insights[0]).toBe(f.valuationInsights![1]);
+    expect(p.insights).toBe(f.valuationInsights);
+    expect(p.period).toEqual({ type: "Q", end: "2024-09-30" });
     expect(p.valuation).toBe(f.valuation);
   });
 

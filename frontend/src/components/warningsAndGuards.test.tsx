@@ -40,6 +40,8 @@ import { MetricsExplorer } from "./MetricsExplorer";
 import { SynthesisSection } from "./SynthesisSection";
 import { CompanyCard } from "./CompanyGrid";
 
+const FY_2024 = { type: "FY" as const, end: "2024-12-31" };
+
 // Milestone 16.5.
 //
 //   H1  a known warning combined with an unassessed figure was DROPPED --
@@ -239,7 +241,7 @@ describe("H1: AnalysisModule shows the gap and the known warning", () => {
   const render = (valuation: CalculatedByMetric | null, valuationInsights: ValuationInsight[] = []) =>
     html(
       <AnalysisModuleView ticker="T" module={valuacion} calculated={{}} valuation={valuation}
-        insights={[]} valuationInsights={valuationInsights} periodType="FY" />,
+        insights={[]} valuationInsights={valuationInsights} periodType="FY" periodEnd="2024-12-31" />,
     );
   const INTERP_FLAGGED = "Al menos una de las series que sostienen esta lectura";
   const INTERP_PART = "no tiene registro de la procedencia de parte de las series";
@@ -303,7 +305,7 @@ describe("H1: ValuationSection shows the gap and the known warning", () => {
 
   it("a P/E series mixing a flagged row and an unstamped row: card AND section show both", () => {
     const out = html(
-      <ValuationSection
+      <ValuationSection period={FY_2024}
         insights={[insight("pe_ratio"), insight("price_to_book")]}
         valuation={{
           pe_ratio: [row("pe_ratio", "2023-12-31", [A]), row("pe_ratio", "2024-12-31", "absent")],
@@ -323,7 +325,7 @@ describe("H1: ValuationSection shows the gap and the known warning", () => {
 
   it("two warnings on two cards + a gap on a third: the section shows both warnings and the gap", () => {
     const out = html(
-      <ValuationSection
+      <ValuationSection period={FY_2024}
         insights={[insight("pe_ratio"), insight("price_to_book"), insight("fcf_yield")]}
         valuation={{
           pe_ratio: [row("pe_ratio", "2024-12-31", [A])],
@@ -500,7 +502,7 @@ describe("G3: ValuationInsightCard evidence", () => {
 
   it("ValuationSection does not crash on a card with malformed evidence", () => {
     expect(() =>
-      html(<ValuationSection insights={[insight("pe_ratio", { evidence: null })]} valuation={null} />),
+      html(<ValuationSection period={FY_2024} insights={[insight("pe_ratio", { evidence: null })]} valuation={null} />),
     ).not.toThrow();
   });
 

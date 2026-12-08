@@ -174,6 +174,9 @@ export interface SynthesisResult {
   business_quality: BusinessQualityRead | null;
   valuation: ValuationRead | null;
   label: string;
+  // v0.1: readings left out because they describe another period. Absent
+  // in data published before this rule existed.
+  out_of_period_valuation?: { metric: string; end: string }[];
 }
 
 // synthesis.json: {"FY": SynthesisResult, "Q": SynthesisResult} -- a

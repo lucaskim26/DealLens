@@ -20,6 +20,7 @@ from src.synthesis import (
     classify_business_quality,
     classify_valuation,
     flagged_valuation_metrics,
+    split_by_period,
     synthesize,
     synthesize_all,
 )
@@ -336,7 +337,9 @@ class RegressionTests(unittest.TestCase):
         # score field anywhere -- business_quality and valuation are the
         # only content-bearing fields besides the plain-text label.
         field_names = {f.name for f in dataclasses.fields(SynthesisResult)}
-        self.assertEqual(field_names, {"period_type", "fiscal_year", "end", "business_quality", "valuation", "label"})
+        self.assertEqual(field_names, {"period_type", "fiscal_year", "end", "business_quality", "valuation", "label",
+             # v0.1: a disclosure of readings left out, not a score.
+             "out_of_period_valuation"})
 
     def test_valuation_data_does_not_alter_business_quality_classification(self):
         # A rich valuation reading alongside a strong business must not
@@ -457,3 +460,68 @@ class AggregateDisclosureTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OutOfPeriodValuationTests(unittest.TestCase):
+    """v0.1 integrity rule: a valuation reading of another period never
+    feeds the reading of this one. The case that motivated it: AAPL's
+    quarter ending 2026-06-27 read "rich" partly on a P/E from 2021-06-26."""
+
+    CURRENT = "2026-06-27"
+    OLD = "2021-06-26"
+
+    def _q(self, metric, level, end):
+        return _val_insight(metric, level, period_type="Q", fiscal_year=int(end[:4]), end=end)
+
+    def test_an_old_multiple_does_not_feed_the_current_reading(self):
+        take = _take(period_type="Q", fiscal_year=2026, end=self.CURRENT)
+        result = synthesize(take, [
+            self._q("pe_ratio", "high", self.OLD),       # rich, but from 2021
+            self._q("price_to_book", "fair", self.CURRENT),
+            self._q("fcf_yield", "fair", self.CURRENT),
+        ], "Q")
+        self.assertEqual(result.valuation.direction, "fair")
+        self.assertEqual(result.valuation.metrics_available, 2)
+        self.assertIn("pe_ratio", result.valuation.missing_metrics)
+        self.assertEqual(result.valuation.end, self.CURRENT)
+
+    def test_the_left_out_reading_is_named_with_its_own_date(self):
+        take = _take(period_type="Q", fiscal_year=2026, end=self.CURRENT)
+        result = synthesize(take, [
+            self._q("pe_ratio", "high", self.OLD),
+            self._q("price_to_book", "fair", self.CURRENT),
+        ], "Q")
+        self.assertEqual(
+            [(o.metric, o.end) for o in result.out_of_period_valuation],
+            [("pe_ratio", self.OLD)],
+        )
+        self.assertEqual(list(result.to_dict()["out_of_period_valuation"]),
+                         [{"metric": "pe_ratio", "end": self.OLD}])
+
+    def test_only_old_multiples_means_valuation_is_unavailable_not_inferred(self):
+        take = _take(period_type="Q", fiscal_year=2026, end=self.CURRENT)
+        result = synthesize(take, [self._q("pe_ratio", "high", self.OLD)], "Q")
+        self.assertIsNone(result.valuation)
+        self.assertIn("insuficiente", result.label)
+        self.assertEqual(len(result.out_of_period_valuation), 1)
+
+    def test_without_a_take_readings_of_different_periods_are_not_combined(self):
+        current, elsewhere = split_by_period([
+            self._q("pe_ratio", "high", self.OLD),
+            self._q("price_to_book", "low", self.CURRENT),
+        ], "Q", None)
+        self.assertEqual([i.metric for i in current], ["price_to_book"])
+        self.assertEqual([o.metric for o in elsewhere], ["pe_ratio"])
+
+    def test_readings_that_match_the_period_are_untouched(self):
+        take = _take(period_type="Q", fiscal_year=2026, end=self.CURRENT)
+        insights = [self._q(m, "fair", self.CURRENT) for m in ("pe_ratio", "price_to_book", "fcf_yield")]
+        result = synthesize(take, insights, "Q")
+        self.assertEqual(result.valuation.metrics_available, 3)
+        self.assertEqual(result.out_of_period_valuation, ())
+
+    def test_other_period_type_is_ignored(self):
+        take = _take(period_type="Q", fiscal_year=2026, end=self.CURRENT)
+        fy = _val_insight("pe_ratio", "high", period_type="FY", end="2025-09-27")
+        result = synthesize(take, [fy, self._q("price_to_book", "fair", self.CURRENT)], "Q")
+        self.assertEqual(result.out_of_period_valuation, ())

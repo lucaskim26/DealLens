@@ -33,6 +33,8 @@ import { SynthesisSection } from "./SynthesisSection";
 import { CompanyCard } from "./CompanyGrid";
 import { JournalScreen } from "../screens/JournalScreen";
 
+const FY_2024 = { type: "FY" as const, end: "2024-12-31" };
+
 // The three defects from the final consolidated provenance review:
 //
 //   R1  the runtime guard threw on a missing/malformed `missing_metrics`;
@@ -211,7 +213,7 @@ describe("C1: the copy names the identified cause", () => {
       html(
         <AnalysisModuleView
           ticker="TEST" module={valuacion} calculated={{}} valuation={valuation}
-          insights={[]} valuationInsights={insights} periodType="FY"
+          insights={[]} valuationInsights={insights} periodType="FY" periodEnd="2024-12-31"
         />,
       );
 
@@ -233,14 +235,14 @@ describe("C1: the copy names the identified cause", () => {
     });
 
     it("ValuationSection, no valuation.json: 'missing figures' on the section and each card", () => {
-      const out = html(<ValuationSection insights={[vInsight("pe_ratio")]} valuation={null} />);
+      const out = html(<ValuationSection period={FY_2024} insights={[vInsight("pe_ratio")]} valuation={null} />);
       expect(statedReasons(out)).toEqual(["missing_figures"]);
       expect(out.split(COPY.missing_figures).length - 1).toBe(2);
     });
 
     it("ValuationSection, unstamped series: 'old data'", () => {
       const out = html(
-        <ValuationSection insights={[vInsight("pe_ratio")]} valuation={{ pe_ratio: [row("pe_ratio", "absent")] }} />,
+        <ValuationSection period={FY_2024} insights={[vInsight("pe_ratio")]} valuation={{ pe_ratio: [row("pe_ratio", "absent")] }} />,
       );
       expect(statedReasons(out)).toEqual(["unstamped"]);
     });

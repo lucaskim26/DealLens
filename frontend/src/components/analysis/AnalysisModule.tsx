@@ -1,4 +1,9 @@
 import type { AnalysisModule as ModuleDefinition } from "../../lib/modules";
+import {
+  splitValuationByPeriod,
+  unavailableValuationCopy,
+} from "../../lib/valuationPeriod";
+import { formatDate } from "../../lib/format";
 import type {
   CalculatedByMetric,
   Insight,
@@ -47,6 +52,7 @@ export function AnalysisModuleView({
   insights,
   valuationInsights,
   periodType,
+  periodEnd,
 }: {
   ticker: string;
   module: ModuleDefinition;
@@ -55,6 +61,10 @@ export function AnalysisModuleView({
   insights: Insight[];
   valuationInsights: ValuationInsight[];
   periodType: "FY" | "Q";
+  // v0.1: the end of the period being read. Required, so no caller can let
+  // a valuation reading of another period speak for this one. null = no
+  // period to anchor on: then no valuation reading counts as current.
+  periodEnd: string | null;
 }) {
   // Step 3: the assessment lives in the saved analysis, not in component
   // state, so leaving the dimension (or the page) keeps it.
@@ -106,10 +116,22 @@ export function AnalysisModuleView({
   const dimensionFigures = figuresByMetric.flatMap((f) => f.figures);
 
   const metricKeys = new Set(config.metrics.map((m) => m.key));
-  const readings = [...insights, ...valuationInsights].filter(
-    (i) => metricKeys.has(i.metric) && i.period_type === periodType,
+  // v0.1: a valuation reading counts only if it describes THIS period
+  // (lib/valuationPeriod). One that describes an earlier period is named
+  // below as unavailable-for-this-period, with its own date.
+  const valuationByPeriod = splitValuationByPeriod(
+    valuationInsights.filter((i) => metricKeys.has(i.metric)),
+    periodType,
+    periodEnd,
   );
-  const readMetrics = new Set(readings.map((r) => r.metric));
+  const readings = [
+    ...insights.filter((i) => metricKeys.has(i.metric) && i.period_type === periodType),
+    ...valuationByPeriod.current,
+  ];
+  const outOfPeriod = valuationByPeriod.outOfPeriod;
+  // Out-of-period readings are printed too (as dated history), so they
+  // count as readings shown when asking whether their figures are loaded.
+  const readMetrics = new Set([...readings, ...outOfPeriod].map((r) => r.metric));
   const readingWithoutFigures = figuresByMetric.some(
     (f) => f.figures.length === 0 && readMetrics.has(f.key),
   );
@@ -235,6 +257,25 @@ export function AnalysisModuleView({
                 </p>
                 <p className="mt-1 text-sm leading-6 text-slate-600">
                   {reading.detail}
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {outOfPeriod.length > 0 && (
+          <ul className="mt-4 space-y-3" data-testid="valuation-out-of-period">
+            {outOfPeriod.map((older) => (
+              <li
+                key={`older-${older.topic}-${older.end}`}
+                className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3"
+              >
+                <p className="text-sm font-medium text-slate-700">
+                  {unavailableValuationCopy(older.metric, periodType)}
+                </p>
+                <p className="mt-1 text-xs leading-5 text-slate-500">
+                  Dato histórico, no usado en esta lectura: el último disponible es del{" "}
+                  {formatDate(older.end)} y describe otro período. {older.detail}
                 </p>
               </li>
             ))}

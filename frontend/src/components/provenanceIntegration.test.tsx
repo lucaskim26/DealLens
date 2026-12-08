@@ -21,6 +21,8 @@ import { MetricsExplorer } from "./MetricsExplorer";
 import { SynthesisSection } from "./SynthesisSection";
 import { CompanyCard } from "./CompanyGrid";
 
+const FY_2024 = { type: "FY" as const, end: "2024-12-31" };
+
 // Milestone 16.2: the provenance contract at each of the five places that
 // render it.
 //
@@ -157,7 +159,7 @@ describe("1. AnalysisModuleView", () => {
         valuation={valuation}
         insights={[]}
         valuationInsights={[]}
-        periodType="FY"
+        periodType="FY" periodEnd="2024-12-31"
       />,
     );
   }
@@ -322,7 +324,7 @@ describe("3. ValuationSection + ValuationInsightCard", () => {
   const CARD_UNASSESSED = "no tiene registro de la procedencia de los múltiplos de esta tarjeta";
 
   function section(valuation: CalculatedByMetric | null | undefined) {
-    return html(<ValuationSection insights={INSIGHTS} valuation={valuation} />);
+    return html(<ValuationSection period={FY_2024} insights={INSIGHTS} valuation={valuation} />);
   }
 
   it("clean: neither the section nor any card discloses anything", () => {
@@ -703,7 +705,7 @@ describe("1b. AnalysisModuleView -- M16.3 D2", () => {
         valuation={valuation}
         insights={[]}
         valuationInsights={valuationInsights}
-        periodType="FY"
+        periodType="FY" periodEnd="2024-12-31"
       />,
     );
   }
