@@ -11,12 +11,17 @@ caches the raw response to disk, so re-runs don't re-hit SEC unless asked to.
 from __future__ import annotations
 
 import json
+import os
 import ssl
 import urllib.error
 import urllib.request
 from pathlib import Path
 
-SEC_USER_AGENT = "DealLens research prototype lucasvkim@gmail.com"
+# SEC asks for an app or company name plus an admin contact email.
+# The contact is the operator's, so it comes from the environment -- never
+# from source, where it would be published with the repository. Only a
+# network fetch needs it: runs from the cache never read it.
+SEC_USER_AGENT_ENV_VAR = "DEALLENS_SEC_USER_AGENT"
 COMPANY_FACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
 
 
@@ -40,6 +45,17 @@ class SecRequestError(RuntimeError):
     pass
 
 
+def _user_agent() -> str:
+    agent = os.environ.get(SEC_USER_AGENT_ENV_VAR, "").strip()
+    if not agent:
+        raise SecRequestError(
+            f"{SEC_USER_AGENT_ENV_VAR} is not set. SEC requires a User-Agent naming "
+            f"the requester and a contact email (\"DealLens <your email>\"). "
+            f"Set it in the environment; it is never read from source."
+        )
+    return agent
+
+
 def fetch_company_facts(cik: int, raw_cache_path: Path, force_refresh: bool = False) -> dict:
     """Fetch SEC company facts for a given CIK.
 
@@ -52,7 +68,7 @@ def fetch_company_facts(cik: int, raw_cache_path: Path, force_refresh: bool = Fa
         return json.loads(raw_cache_path.read_text())
 
     url = COMPANY_FACTS_URL.format(cik=cik)
-    request = urllib.request.Request(url, headers={"User-Agent": SEC_USER_AGENT})
+    request = urllib.request.Request(url, headers={"User-Agent": _user_agent()})
 
     try:
         with urllib.request.urlopen(request, timeout=30, context=_ssl_context()) as response:
