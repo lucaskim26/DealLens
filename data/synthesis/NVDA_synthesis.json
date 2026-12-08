@@ -18,7 +18,11 @@
       "direction": "mixed",
       "metrics_available": 3,
       "metrics_expected": 3,
-      "missing_metrics": []
+      "missing_metrics": [],
+      "disclosed_metrics": [
+        "fcf_yield",
+        "price_to_book"
+      ]
     },
     "label": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n mixta"
   },
@@ -38,13 +42,17 @@
       "period_type": "Q",
       "fiscal_year": 2027,
       "end": "2026-07-26",
-      "direction": "cheap",
+      "direction": "mixed",
       "metrics_available": 2,
       "metrics_expected": 3,
       "missing_metrics": [
         "fcf_yield"
+      ],
+      "disclosed_metrics": [
+        "pe_ratio",
+        "price_to_book"
       ]
     },
-    "label": "Calidad del negocio mixta \u00b7 Cotiza barata respecto de su propia historia"
+    "label": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n mixta"
   }
 }

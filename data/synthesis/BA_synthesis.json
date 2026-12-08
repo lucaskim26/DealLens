@@ -18,7 +18,12 @@
       "direction": "mixed",
       "metrics_available": 3,
       "metrics_expected": 3,
-      "missing_metrics": []
+      "missing_metrics": [],
+      "disclosed_metrics": [
+        "fcf_yield",
+        "pe_ratio",
+        "price_to_book"
+      ]
     },
     "label": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n mixta"
   },
@@ -41,7 +46,12 @@
       "direction": "mixed",
       "metrics_available": 3,
       "metrics_expected": 3,
-      "missing_metrics": []
+      "missing_metrics": [],
+      "disclosed_metrics": [
+        "fcf_yield",
+        "pe_ratio",
+        "price_to_book"
+      ]
     },
     "label": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n mixta"
   }

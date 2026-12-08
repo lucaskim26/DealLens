@@ -22,7 +22,8 @@
         "direction": "mixed",
         "metrics_available": 3,
         "metrics_expected": 3,
-        "missing_metrics": []
+        "missing_metrics": [],
+        "disclosed_metrics": []
       },
       "label": "Calidad del negocio s\u00f3lida \u00b7 Evidencia de valuaci\u00f3n mixta"
     },
@@ -52,9 +53,9 @@
     "headline": "Calidad del negocio mixta \u00b7 Evidencia de valuaci\u00f3n insuficiente",
     "evidence_status": "Calidad del negocio basada en 5 de 5 dimensiones.",
     "caveats": [
-      "P/E requiere 12 observaciones hist\u00f3ricas para poder compararse; actualmente s\u00f3lo hay 2 disponibles, principalmente porque la m\u00e9trica estuvo matem\u00e1ticamente indefinida durante buena parte de la historia de la empresa.",
+      "P/E requiere 12 observaciones hist\u00f3ricas para poder compararse; actualmente s\u00f3lo hay 0 disponibles.",
       "Precio/valor libro requiere 12 observaciones hist\u00f3ricas para poder compararse; actualmente s\u00f3lo hay 2 disponibles, principalmente porque no se pudo emparejar de forma confiable una cifra complementaria requerida en muchos per\u00edodos.",
-      "Rendimiento de flujo de caja libre requiere 12 observaciones hist\u00f3ricas para poder compararse; actualmente s\u00f3lo hay 3 disponibles, principalmente porque no se pudo emparejar de forma confiable una cifra complementaria requerida en muchos per\u00edodos."
+      "Rendimiento de flujo de caja libre requiere 12 observaciones hist\u00f3ricas para poder compararse; actualmente s\u00f3lo hay 2 disponibles, principalmente porque no se pudo emparejar de forma confiable una cifra complementaria requerida en muchos per\u00edodos."
     ]
   }
 }

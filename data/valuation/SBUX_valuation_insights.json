@@ -111,106 +111,106 @@
     "topic": "pe_valuation",
     "metric": "pe_ratio",
     "period_type": "Q",
-    "fiscal_year": 2026,
-    "end": "2026-06-28",
+    "fiscal_year": 2021,
+    "end": "2021-06-27",
     "level": "high",
     "headline": "El P/E est\u00e1 elevado respecto de su propia historia",
-    "detail": "P/E a 28/06/2026: 49,88x vs. mediana de 12 per\u00edodos con datos de 34,55x",
+    "detail": "P/E a 27/06/2021: 50,81x vs. mediana de 12 per\u00edodos con datos de 33,83x",
     "evidence": [
       {
         "metric": "pe_ratio",
         "period_type": "Q",
-        "fiscal_year": 2023,
-        "end": "2023-01-01",
-        "value": 37.25,
+        "fiscal_year": 2018,
+        "end": "2018-09-30",
+        "value": 21.233644859813083,
         "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
-        "fiscal_year": 2023,
-        "end": "2023-04-02",
-        "value": 36.96896551724137,
+        "fiscal_year": 2019,
+        "end": "2018-12-30",
+        "value": 30.27111111111111,
         "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
-        "fiscal_year": 2023,
-        "end": "2023-07-02",
-        "value": 30.41691842900302,
+        "fiscal_year": 2019,
+        "end": "2019-03-31",
+        "value": 33.78787878787879,
         "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
-        "fiscal_year": 2024,
-        "end": "2023-12-31",
-        "value": 27.190058479532162,
+        "fiscal_year": 2019,
+        "end": "2019-06-30",
+        "value": 33.86879432624114,
         "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
-        "fiscal_year": 2024,
-        "end": "2024-03-31",
-        "value": 21.75892857142857,
+        "fiscal_year": 2019,
+        "end": "2019-09-29",
+        "value": 28.740614334470987,
         "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
-        "fiscal_year": 2024,
-        "end": "2024-06-30",
-        "value": 21.679999999999996,
+        "fiscal_year": 2020,
+        "end": "2019-12-29",
+        "value": 27.722222222222218,
         "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
-        "fiscal_year": 2025,
-        "end": "2024-12-29",
-        "value": 33.65,
+        "fiscal_year": 2020,
+        "end": "2020-03-29",
+        "value": 26.259786476868324,
         "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
-        "fiscal_year": 2025,
-        "end": "2025-03-30",
-        "value": 32.07954545454546,
+        "fiscal_year": 2020,
+        "end": "2020-06-28",
+        "value": 68.94594594594592,
         "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
-        "fiscal_year": 2025,
-        "end": "2025-06-29",
-        "value": 35.453061224489794,
+        "fiscal_year": 2020,
+        "end": "2020-09-27",
+        "value": 124.1038961038961,
         "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
-        "fiscal_year": 2026,
-        "end": "2025-12-28",
-        "value": 51.657303370786515,
+        "fiscal_year": 2021,
+        "end": "2020-12-27",
+        "value": 172.875,
         "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
-        "fiscal_year": 2026,
-        "end": "2026-03-29",
-        "value": 68.76623376623377,
+        "fiscal_year": 2021,
+        "end": "2021-03-28",
+        "value": 136.29761904761904,
         "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
-        "fiscal_year": 2026,
-        "end": "2026-06-28",
-        "value": 49.88151658767773,
+        "fiscal_year": 2021,
+        "end": "2021-06-27",
+        "value": 50.80753138075314,
         "derived": false
       }
     ]
@@ -246,7 +246,7 @@
         "period_type": "Q",
         "fiscal_year": 2015,
         "end": "2015-03-29",
-        "value": 6.347033717775892,
+        "value": 12.694067435551784,
         "derived": false
       },
       {

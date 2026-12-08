@@ -39,12 +39,20 @@
     "topic": "pb_valuation",
     "metric": "price_to_book",
     "period_type": "FY",
-    "fiscal_year": 2025,
-    "end": "2025-12-31",
-    "level": "fair",
-    "headline": "El precio/valor libro est\u00e1 en l\u00ednea con su propia historia",
-    "detail": "Precio/valor libro a FY2025: 21,94x vs. mediana de 3 per\u00edodos con datos de 23,43x",
+    "fiscal_year": 2024,
+    "end": "2024-12-31",
+    "level": "low",
+    "headline": "El precio/valor libro est\u00e1 deprimido respecto de su propia historia",
+    "detail": "Precio/valor libro a FY2024: 23,43x vs. mediana de 3 per\u00edodos con datos de 41,29x",
     "evidence": [
+      {
+        "metric": "price_to_book",
+        "period_type": "FY",
+        "fiscal_year": 2021,
+        "end": "2021-12-31",
+        "value": 41.28614003267974,
+        "derived": false
+      },
       {
         "metric": "price_to_book",
         "period_type": "FY",
@@ -60,14 +68,6 @@
         "end": "2024-12-31",
         "value": 23.42984111111111,
         "derived": false
-      },
-      {
-        "metric": "price_to_book",
-        "period_type": "FY",
-        "fiscal_year": 2025,
-        "end": "2025-12-31",
-        "value": 21.940169642545772,
-        "derived": false
       }
     ]
   },
@@ -75,12 +75,20 @@
     "topic": "fcf_yield_valuation",
     "metric": "fcf_yield",
     "period_type": "FY",
-    "fiscal_year": 2025,
-    "end": "2025-12-31",
-    "level": "low",
-    "headline": "El rendimiento del flujo de caja libre est\u00e1 deprimido respecto de su propia historia",
-    "detail": "Rendimiento de FCF a FY2025: 0,01x vs. mediana de 3 per\u00edodos con datos de 0,03x (un rendimiento de flujo de caja libre m\u00e1s alto generalmente refleja un precio relativo m\u00e1s bajo, a diferencia del P/E o el precio/valor libro)",
+    "fiscal_year": 2024,
+    "end": "2024-12-31",
+    "level": "fair",
+    "headline": "El rendimiento del flujo de caja libre est\u00e1 en l\u00ednea con su propia historia",
+    "detail": "Rendimiento de FCF a FY2024: 0,03x vs. mediana de 3 per\u00edodos con datos de 0,03x (un rendimiento de flujo de caja libre m\u00e1s alto generalmente refleja un precio relativo m\u00e1s bajo, a diferencia del P/E o el precio/valor libro)",
     "evidence": [
+      {
+        "metric": "fcf_yield",
+        "period_type": "FY",
+        "fiscal_year": 2022,
+        "end": "2022-12-31",
+        "value": -2.273311809676552,
+        "derived": false
+      },
       {
         "metric": "fcf_yield",
         "period_type": "FY",
@@ -95,14 +103,6 @@
         "fiscal_year": 2024,
         "end": "2024-12-31",
         "value": 0.028013386998085383,
-        "derived": false
-      },
-      {
-        "metric": "fcf_yield",
-        "period_type": "FY",
-        "fiscal_year": 2025,
-        "end": "2025-12-31",
-        "value": 0.01177543900216141,
         "derived": false
       }
     ]

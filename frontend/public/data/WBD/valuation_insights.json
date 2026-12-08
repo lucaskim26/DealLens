@@ -7,22 +7,22 @@
     "end": "2025-12-31",
     "level": "high",
     "headline": "El P/E est\u00e1 elevado respecto de su propia historia",
-    "detail": "P/E a FY2025: 97,14x vs. mediana de 3 per\u00edodos con datos de 10,10x",
+    "detail": "P/E a FY2025: 97,14x vs. mediana de 3 per\u00edodos con datos de 28,35x",
     "evidence": [
       {
         "metric": "pe_ratio",
         "period_type": "FY",
-        "fiscal_year": 2020,
-        "end": "2020-12-31",
-        "value": 8.591160220994475,
+        "fiscal_year": 2012,
+        "end": "2012-12-31",
+        "value": 28.346774193548388,
         "derived": false
       },
       {
         "metric": "pe_ratio",
         "period_type": "FY",
-        "fiscal_year": 2021,
-        "end": "2021-12-31",
-        "value": 10.097402597402597,
+        "fiscal_year": 2013,
+        "end": "2013-12-31",
+        "value": 27.882154882154882,
         "derived": false
       },
       {
@@ -111,18 +111,66 @@
     "topic": "pe_valuation",
     "metric": "pe_ratio",
     "period_type": "Q",
-    "fiscal_year": 2025,
-    "end": "2025-09-30",
-    "level": "high",
-    "headline": "El P/E est\u00e1 elevado respecto de su propia historia",
-    "detail": "P/E a 30/09/2025: 51,52x vs. mediana de 12 per\u00edodos con datos de 18,47x",
+    "fiscal_year": 2014,
+    "end": "2014-12-31",
+    "level": "low",
+    "headline": "El P/E est\u00e1 deprimido respecto de su propia historia",
+    "detail": "P/E a 31/12/2014: 18,63x vs. mediana de 12 per\u00edodos con datos de 24,96x",
     "evidence": [
+      {
+        "metric": "pe_ratio",
+        "period_type": "Q",
+        "fiscal_year": 2012,
+        "end": "2012-03-31",
+        "value": 19.465909090909093,
+        "derived": false
+      },
+      {
+        "metric": "pe_ratio",
+        "period_type": "Q",
+        "fiscal_year": 2012,
+        "end": "2012-06-30",
+        "value": 18.816546762589926,
+        "derived": false
+      },
+      {
+        "metric": "pe_ratio",
+        "period_type": "Q",
+        "fiscal_year": 2012,
+        "end": "2012-09-30",
+        "value": 20.6021897810219,
+        "derived": false
+      },
+      {
+        "metric": "pe_ratio",
+        "period_type": "Q",
+        "fiscal_year": 2012,
+        "end": "2012-12-31",
+        "value": 28.232931726907626,
+        "derived": false
+      },
+      {
+        "metric": "pe_ratio",
+        "period_type": "Q",
+        "fiscal_year": 2013,
+        "end": "2013-03-31",
+        "value": 30.734375000000004,
+        "derived": false
+      },
+      {
+        "metric": "pe_ratio",
+        "period_type": "Q",
+        "fiscal_year": 2013,
+        "end": "2013-06-30",
+        "value": 31.370229007633586,
+        "derived": false
+      },
       {
         "metric": "pe_ratio",
         "period_type": "Q",
         "fiscal_year": 2013,
         "end": "2013-09-30",
-        "value": 18.301775147928993,
+        "value": 31.69675090252708,
         "derived": false
       },
       {
@@ -130,7 +178,7 @@
         "period_type": "Q",
         "fiscal_year": 2013,
         "end": "2013-12-31",
-        "value": 20.758389261744966,
+        "value": 27.788590604026847,
         "derived": false
       },
       {
@@ -138,7 +186,7 @@
         "period_type": "Q",
         "fiscal_year": 2014,
         "end": "2014-03-31",
-        "value": 20.62,
+        "value": 24.353333333333335,
         "derived": false
       },
       {
@@ -146,7 +194,7 @@
         "period_type": "Q",
         "fiscal_year": 2014,
         "end": "2014-06-30",
-        "value": 18.975460122699385,
+        "value": 25.561349693251532,
         "derived": false
       },
       {
@@ -163,54 +211,6 @@
         "fiscal_year": 2014,
         "end": "2014-12-31",
         "value": 18.632530120481928,
-        "derived": false
-      },
-      {
-        "metric": "pe_ratio",
-        "period_type": "Q",
-        "fiscal_year": 2021,
-        "end": "2021-03-31",
-        "value": 11.785714285714285,
-        "derived": false
-      },
-      {
-        "metric": "pe_ratio",
-        "period_type": "Q",
-        "fiscal_year": 2021,
-        "end": "2021-06-30",
-        "value": 7.258706467661693,
-        "derived": false
-      },
-      {
-        "metric": "pe_ratio",
-        "period_type": "Q",
-        "fiscal_year": 2021,
-        "end": "2021-09-30",
-        "value": 5.6684782608695645,
-        "derived": false
-      },
-      {
-        "metric": "pe_ratio",
-        "period_type": "Q",
-        "fiscal_year": 2022,
-        "end": "2022-03-31",
-        "value": 8.441860465116278,
-        "derived": false
-      },
-      {
-        "metric": "pe_ratio",
-        "period_type": "Q",
-        "fiscal_year": 2022,
-        "end": "2022-06-30",
-        "value": 33.159090909090914,
-        "derived": false
-      },
-      {
-        "metric": "pe_ratio",
-        "period_type": "Q",
-        "fiscal_year": 2025,
-        "end": "2025-09-30",
-        "value": 51.52272727272727,
         "derived": false
       }
     ]

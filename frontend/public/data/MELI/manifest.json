@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "ticker": "MELI",
+  "generated_at": "2026-12-08T00:15:45+00:00",
+  "engine": {
+    "commit": "b8eebcbf12823beb9b7fab5931fa8101e38405b3",
+    "dirty": false
+  },
+  "runtime": {
+    "python": "3.12.10",
+    "implementation": "CPython",
+    "platform": "Windows-10",
+    "certifi": null
+  },
+  "parameters": {
+    "price_vintage.PRICE_VINTAGE_MAX_DAYS": 180,
+    "context.TRAILING_WINDOW": 3,
+    "context._VALUATION_DEVIATION_BAND": 0.15,
+    "ttm.TTM_QUARTERS": 4,
+    "valuation._TTM_QUARTERS": 4,
+    "ttm.MAX_CHAINS": 32,
+    "basis._PRICE_JUMP": 1.8,
+    "basis._RATIO_TOLERANCE": 0.25,
+    "basis._RESTATEMENT_RATIO_TOLERANCE": 0.1,
+    "basis._ASSERTION_WINDOW_DAYS": 400,
+    "share_integrity._SCALE_TOLERANCE": 0.05,
+    "share_integrity._INVERSE_TOLERANCE": 0.15,
+    "share_integrity._MATERIAL_RATIO": 1.5,
+    "share_integrity._BASIS_RATIO": 1.8,
+    "share_integrity._BASIS_NEIGHBOURS": 3,
+    "share_integrity._BASIS_MIN_NEIGHBOURS": 3,
+    "normalize._MAX_PROMPT_FILING_DAYS": 105,
+    "normalize._MAX_PLAUSIBLE_FY_OFFSET": 1,
+    "take._DEFAULT_TOPIC_WEIGHT": 1.0,
+    "take._STRONG_THRESHOLD": 0.4
+  },
+  "artifact_schema": {
+    "company.json": 1,
+    "take.json": 1,
+    "insights.json": 1,
+    "calculated.json": 1,
+    "synthesis.json": 1,
+    "read.json": 1,
+    "cross_context.json": 1,
+    "diff.json": 1,
+    "derivations.json": 1,
+    "valuation.json": 1,
+    "valuation_insights.json": 1,
+    "gaps.json": 1
+  },
+  "inputs": [
+    {
+      "role": "sec",
+      "source_file": "data/raw/CIK0001099590.json",
+      "sha256": "55615101cd23c9f287a2162dacda825df0caa32fc377f8d7e29cf57159511fe3",
+      "bytes": 3895647,
+      "provider": "sec_edgar_companyfacts",
+      "present": true
+    },
+    {
+      "role": "market",
+      "source_file": null,
+      "sha256": null,
+      "provider": "alpha_vantage",
+      "present": false
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "calculated.json",
+      "sha256": "0a3d15d37cbede2a688063488946b5b6739b33ca342bfd21923d30199117d896",
+      "bytes": 544685,
+      "schema": 1
+    },
+    {
+      "name": "company.json",
+      "sha256": "b3659b06e26c7ff2af4f675a0486c2fa1a489865108d6f31fdb4263925913496",
+      "bytes": 76,
+      "schema": 1
+    },
+    {
+      "name": "cross_context.json",
+      "sha256": "abe3bdf051fd2a5d6c04d67d4106df6115ae338ff0155a6d9213cefebcd582f4",
+      "bytes": 7861,
+      "schema": 1
+    },
+    {
+      "name": "derivations.json",
+      "sha256": "36aa9f4cb68370689bf5579337d7f5104eca53c3ebac745088500bfcf9637b46",
+      "bytes": 107983,
+      "schema": 1
+    },
+    {
+      "name": "diff.json",
+      "sha256": "d7102ff449b50bc074e421550b60e4a28de9b7c4f981d82211a9423209834b5f",
+      "bytes": 29734,
+      "schema": 1
+    },
+    {
+      "name": "gaps.json",
+      "sha256": "85532f776b7713cc3f5eea0a3eb6cd2a3e5cf3ddbc4564816d021cee4d55fa99",
+      "bytes": 75851,
+      "schema": 1
+    },
+    {
+      "name": "insights.json",
+      "sha256": "fc2b537872b406ab7842a1ddb4bdac11cb642ff29122afd43088e9f79fb9748c",
+      "bytes": 10681,
+      "schema": 1
+    },
+    {
+      "name": "read.json",
+      "sha256": "c490d16923d8a8759d04cae4aeb377ca21e7a9f4cdc3f1fc000c793b345bb734",
+      "bytes": 2108,
+      "schema": 1
+    },
+    {
+      "name": "synthesis.json",
+      "sha256": "440502b9d8421f1b456d1aeedbbd5535223ac894b36d8c05dd956d21aaabf7f3",
+      "bytes": 1327,
+      "schema": 1
+    },
+    {
+      "name": "take.json",
+      "sha256": "70f10715aea07b195d165b27ecf5bc96e1a7552beffd5ee5c00dfd6b1d7d354a",
+      "bytes": 2948,
+      "schema": 1
+    },
+    {
+      "name": "valuation.json",
+      "sha256": "24a4ae4a4418e0bd37dc516c50e82cc6a82e894120b01ce862a1a7f6220067de",
+      "bytes": 182261,
+      "schema": 1
+    },
+    {
+      "name": "valuation_insights.json",
+      "sha256": "ebbe20e3fc48610ac17db1b272e113a7bea2ffe83ea1d98047c60cb277774a52",
+      "bytes": 11888,
+      "schema": 1
+    }
+  ],
+  "validation": {
+    "price_vintage_max_days": 180,
+    "valuation_outputs": 158,
+    "stale_price_outputs": 0,
+    "duplicate_period_keys": 0,
+    "provenance_flagged_outputs": 0,
+    "gap_counts_by_reason_code": {
+      "insufficient_history": 8,
+      "intentional_not_derived": 4,
+      "invalid_metric_condition": 48,
+      "missing_dependency": 47,
+      "source_data_missing": 5
+    }
+  }
+}
