@@ -178,6 +178,39 @@ class EngineCommitTests(unittest.TestCase):
         self.assertFalse(dirty)
 
 
+    def test_a_status_git_cannot_answer_is_never_reported_as_clean(self):
+        original = provenance._git
+
+        def fake(*args):
+            return "a" * 40 if args[0] == "rev-parse" else None
+
+        provenance._git = fake
+        try:
+            commit, dirty = engine_commit()
+        finally:
+            provenance._git = original
+        self.assertEqual(commit, "a" * 40)
+        self.assertTrue(dirty)
+
+    def test_the_generated_trees_do_not_make_the_engine_dirty(self):
+        """Every pipeline stage rewrites data/; if that counted, no stamp
+        after the first stage could ever be clean."""
+        original = provenance._git
+        seen = []
+
+        def fake(*args):
+            seen.append(args)
+            return "a" * 40 if args[0] == "rev-parse" else ""
+
+        provenance._git = fake
+        try:
+            engine_commit()
+        finally:
+            provenance._git = original
+        status_args = next(a for a in seen if a[0] == "status")
+        for tree in provenance.GENERATED_TREES:
+            self.assertIn(f":(exclude){tree}", status_args)
+
 class RuntimeTests(unittest.TestCase):
 
     def test_the_runtime_block_is_populated(self):

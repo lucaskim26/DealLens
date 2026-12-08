@@ -65,7 +65,7 @@ REPO = Path(__file__).resolve().parent.parent
 # restored as whole trees rather than file by file so that a file the run
 # ADDED is removed again -- a stray artifact left behind is exactly the
 # mixed-vintage condition a rollback has to undo.
-GENERATED_TREES = ("data", "frontend/public/data")
+GENERATED_TREES = provenance.GENERATED_TREES
 
 # The cached upstream inputs. Hashed into the record so that a later run can
 # prove it started from the same bytes: identical engine plus identical

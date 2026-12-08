@@ -169,6 +169,10 @@ def _git(*args: str) -> str | None:
     return done.stdout.strip()
 
 
+# The trees the pipeline writes. tools/restore_point.py copies exactly these.
+GENERATED_TREES = ("data", "frontend/public/data")
+
+
 def engine_commit() -> tuple[str | None, bool]:
     """(commit, dirty). `dirty` is True when the commit cannot be trusted to
     describe the code that ran -- including when there is no commit at all,
@@ -176,7 +180,15 @@ def engine_commit() -> tuple[str | None, bool]:
     commit = _git("rev-parse", "HEAD")
     if commit is None:
         return None, True
-    status = _git("status", "--porcelain")
+    # The pipeline's own output trees are excluded: every stage rewrites
+    # them, so counting them made every stage after the first report a
+    # dirty engine, and a clean stamp was unreachable by construction.
+    # What the stamp vouches for is the CODE that ran, not its output.
+    excludes = [f":(exclude){tree}" for tree in GENERATED_TREES]
+    status = _git("status", "--porcelain", "--", ".", *excludes)
+    if status is None:
+        # git answered rev-parse but not status: unknown is never clean.
+        return commit, True
     return commit, bool(status)
 
 
