@@ -34,7 +34,7 @@ ROOT = Path(__file__).parent
 
 CSV_FIELDS = [
     "metric", "label", "period_type", "fiscal_year", "end", "value", "unit",
-    "inputs",
+    "inputs", "provenance_flags",
 ]
 
 METRIC_ORDER = [
@@ -77,6 +77,7 @@ def save_calculated(results, json_path: Path, csv_path: Path) -> None:
                 f"revision_type={i['revision_type']})"
                 for i in row["inputs"]
             )
+            row["provenance_flags"] = "; ".join(row.get("provenance_flags") or ())
             writer.writerow(row)
 
 

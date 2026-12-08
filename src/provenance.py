@@ -226,7 +226,7 @@ class InputSource:
                     "provider": self.provider, "present": False}
         return {
             "role": self.role,
-            "source_file": str(self.path.relative_to(ROOT)),
+            "source_file": self.path.relative_to(ROOT).as_posix(),
             "sha256": sha256_of(self.path),
             "bytes": self.path.stat().st_size,
             "provider": self.provider,

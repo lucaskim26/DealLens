@@ -209,7 +209,7 @@ def build_gaps_payload(ticker: str) -> dict:
     for source, stage, level in gap_sources_for(ticker):
         if not source.exists():
             stages[stage] = {
-                "source": str(source.relative_to(ROOT)),
+                "source": source.relative_to(ROOT).as_posix(),
                 "present": False,
                 "period_level": [],
                 "topic_level": [],
@@ -217,7 +217,7 @@ def build_gaps_payload(ticker: str) -> dict:
             continue
         payload = json.loads(source.read_text())
         entry: dict = {
-            "source": str(source.relative_to(ROOT)),
+            "source": source.relative_to(ROOT).as_posix(),
             "present": True,
             "period_level": [],
             "topic_level": [],
@@ -273,7 +273,7 @@ def _fmt(path: Path) -> str:
     so this never raises for a caller (e.g. a test) using a directory
     outside ROOT."""
     try:
-        return str(path.relative_to(ROOT))
+        return path.relative_to(ROOT).as_posix()
     except ValueError:
         return str(path)
 

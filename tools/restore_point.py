@@ -124,7 +124,7 @@ def hash_trees(
         if not root.exists():
             continue
         for path in _files_under(root):
-            digests[str(path.relative_to(repo))] = provenance.sha256_of(path)
+            digests[path.relative_to(repo).as_posix()] = provenance.sha256_of(path)
     return digests
 
 
